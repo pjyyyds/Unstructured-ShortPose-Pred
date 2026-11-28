@@ -113,6 +113,17 @@ class TestWave32AIDVCCPA(unittest.TestCase):
         self.assertEqual(tuple(oj["paths"].shape), (2, 4, 20, 2))
         self.assertEqual(float(oj["paths"][:, 0].abs().max().item()), 0.0)
 
+        # 3. Verify 3D (seeds, N, 2) tubes_d contract with _eval_zero_retrain_conformal
+        import numpy as np
+        from scripts.run_wave19_dut_imptc_conflict_and_conformal_5seed import _eval_zero_retrain_conformal
+
+        rng = np.random.default_rng(32)
+        tubes_3d = {"AID_VCCPA_M2b_ZeroShot": rng.uniform(0.1, 0.8, size=(2, 40, 2))}
+        cv_t = rng.uniform(0.1, 0.9, size=(40,))
+        grp = np.array(["c0"] * 20 + ["c1"] * 20)
+        cf = _eval_zero_retrain_conformal(tubes_3d, cv_t, grp)
+        self.assertIn("AID_VCCPA_M2b_ZeroShot", cf["cross_group_ordered_pairs_no_retrain"])
+
 
 if __name__ == "__main__":
     unittest.main()

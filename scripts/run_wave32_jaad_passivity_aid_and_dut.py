@@ -272,7 +272,7 @@ def run_dut_zeroshot_aid_vccpa(
         ("AID_VCCPA_M2b_ZeroShot", O2AIDPoseVehicleCPAPassivityRay6SlotNet, True),
     )
     err_d = {nm: np.zeros((len(SEEDS), nd, 2), dtype=np.float64) for nm, *_ in arms_d}
-    tubes_d = {nm: np.zeros((len(SEEDS), nd), dtype=np.float64) for nm, *_ in arms_d}
+    tubes_d = {nm: np.zeros((len(SEEDS), nd, 2), dtype=np.float64) for nm, *_ in arms_d}
     max_pose_swing, max_o2_err = 0.0, 0.0
     for si, seed in enumerate(SEEDS):
         for nm, cls_n, u_nbr in arms_d:
@@ -293,9 +293,12 @@ def run_dut_zeroshot_aid_vccpa(
                 sch.step()
             net.eval()
             with torch.inference_mode():
-                pd = net(hd, be_d, pv_d, sk_d, qv_d, mp_d, None, None, None, None, edd, icd, nmd, odd, fsd)["paths"][:, 0].cpu().numpy()
+                p6 = net(hd, be_d, pv_d, sk_d, qv_d, mp_d, None, None, None, None, edd, icd, nmd, odd, fsd)["paths"].cpu().numpy()
+                pd = p6[:, 0]
                 dd = np.linalg.norm(pd - dut["truth"], axis=-1)
-                err_d[nm][si], tubes_d[nm][si] = np.column_stack((dd.mean(1), dd[:, -1])), dd.max(1)
+                du6 = np.linalg.norm(p6 - dut["truth"][:, None], axis=-1).min(axis=1).max(axis=1)
+                err_d[nm][si] = np.column_stack((dd.mean(1), dd[:, -1]))
+                tubes_d[nm][si] = np.column_stack((dd.max(1), du6))
                 if si == 0 and nm == "AID_VCCPA_M2b_ZeroShot":
                     psw = net(hd, torch.randn_like(be_d) * 4.0, torch.randn_like(pv_d) * 2.0, torch.randn_like(sk_d) * 3.0, torch.ones_like(qv_d), mp_d, None, None, None, None, edd, icd, nmd, odd, fsd)["paths"][:, 0].cpu().numpy()
                     max_pose_swing = float(np.abs(psw - pd).max())
@@ -322,7 +325,7 @@ def run_dut_zeroshot_aid_vccpa(
                 "paired_aid_vccpa_minus_m0": _loc_bootstrap_ci(em["AID_VCCPA_M2b_ZeroShot"][sm] - em["VCCPA_M0_ZeroShot"][sm], grp_d[sm]),
                 "paired_aid_vccpa_minus_pcr6_radial": _loc_bootstrap_ci(em["AID_VCCPA_M2b_ZeroShot"][sm] - em["PCR6_M2b_Radial_ZeroShot"][sm], grp_d[sm]),
             }
-    conf_d = _eval_zero_retrain_conformal({nm: v.mean(0) for nm, v in tubes_d.items()}, dut["cv_tube"], grp_d)
+    conf_d = _eval_zero_retrain_conformal(tubes_d, dut["cv_tube"], grp_d)
     return {"zero_pose_5axis_max_swing_m": max_pose_swing, "o2_5angle_equivariance_max_err_m": max_o2_err, "strata": out_d, "conformal_72pairs": conf_d}
 
 
