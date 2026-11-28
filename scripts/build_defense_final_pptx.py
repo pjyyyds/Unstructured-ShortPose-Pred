@@ -80,6 +80,15 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w23_j = json.loads((res / "wave23_jaad_autopose_and_isofpr_leadtime_5seed_verified.json").read_text())
     w25_p = json.loads((res / "wave25_pinns_explicit_audit_and_emergence_safe_5seed_verified.json").read_text())
     w25_j = json.loads((res / "wave25_jaad_reappearance_per_event_audit_5seed_verified.json").read_text())
+    w26_a = json.loads((res / "wave26_pinns_jrdb_ekr6_emergence_5seed_verified.json").read_text())
+    w26_b = json.loads((res / "wave26_jaad_full17_reappear_and_conformal_fpr_5seed_verified.json").read_text())
+    w27_a = json.loads((res / "wave27_pinns_pj_iakf_emergence_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w27_b = json.loads((res / "wave27_jaad_cusum_and_ray_traj_5seed_verified.json").read_text())
+    w28_a = json.loads((res / "wave28_pinns_tm_rkr6_and_conformal_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w28_b = json.loads((res / "wave28_jaad_scale_ray_neural_5seed_verified.json").read_text())["jaad2_scale_ray_neural_5seed"]
+    w29_a = json.loads((res / "wave29_pinns_pcr6_emergence_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w30_b = json.loads((res / "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json").read_text())
+    w31_p = json.loads((res / "wave31_pinns_cpa_tube_pcr6_5seed_verified.json").read_text())["pinns_4site_loso"]
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -127,6 +136,16 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
         "imp_cf": f"{imp_cf['90']['cov_u6']*100:.2f}% / {imp_cf['95']['cov_u6']*100:.2f}%",
         "jrdb_hyb": f"{jc_hyb['90']['M3_speed_spread_scaled']['u6_cov']*100:.2f}% / {jc_hyb['95']['M3_speed_spread_scaled']['u6_cov']*100:.2f}%",
         "t4_lat": f"{b12['p50_ms']:.3f} / {b12['p95_ms']:.3f} ms",
+        "pcr6_74": f"{w29_a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['PCR6_Full_Slot0']['ade1_full_m']:.4f} / {w29_a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['PCR6_Full_Slot0']['fde1_full_m']:.4f} m",
+        "tmr6_323": f"{w28_a['strata']['first_short_323']['models_group_equal']['TMR6_Full_OOFRegime']['ade1_full_m']:.4f} / {w28_a['strata']['first_short_323']['models_group_equal']['TMR6_Full_OOFRegime']['fde1_full_m']:.4f} m",
+        "pose_74": f"{w27_a['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['rkr6_pose_no_nbr_full']['pooled_window_weighted']['mean']['ade_m']*100:+.2f} / {w27_a['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['rkr6_pose_no_nbr_full']['group_equal']['mean']['ade_m']*100:+.2f} cm",
+        "cpa_74": f"{w31_p['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['cpa_vs_radial_full_slot0']['group_equal']['mean']['ade_m']*100:+.2f} cm",
+        "j28_953": f"{w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f} / {w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['fde_2s']:.4f}",
+        "f17_st": f"{w26_b['jaad2_per_event_reappearance_and_visible_alarm_audit']['strict_recovered_summary_by_class']['Start']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/12",
+        "np_fpr": f"{w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%",
+        "sprt_sp": f"{w27_b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/10 (p={w27_b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['mcnemar_iso_unrestricted']['autopose_vs_kin']['exact_two_sided_p']:.5f})",
+        "jrdb_ekr": f"{w26_a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} / {w26_a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} m",
+        "eth_pcr": f"{w30_b['eth_ucy_5scene_lodo']['strata']['all_5scenes']['models']['PCR6_M2b_Conflict_ZeroPose']['ade_5scene_m']:.4f} m",
     }
 
 
@@ -162,8 +181,8 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     p3 = tf.add_paragraph()
     p3.text = (
         "答辩人：彭嘉钰    指导教师：姚丹亚 教授\n"
-        f"清华大学自动化系  |  64 份 SHA-256 验证归档 · 全集最优 {m['cm_p']} (T4 {m['cm_t4']})\n"
-        f"核心结论直陈：<0.5 m 实体初现（显式 74 / Wave-24 86 窗，仅 1 起步）池化仍是匀速最优 {m['core74_cv']}（四地 86 窗匀速 {m['core86_cv']} vs 新模型 {m['core86_cm']}）"
+        f"清华大学自动化系  |  75 份（前序 64 份 + Waves 26–31 新增 11 份）SHA-256 归档 · 全集 {m['cm_p']} (T4 {m['cm_t4']})\n"
+        f"核心初现突破与诚实边界：74 窗纯姿态单因素 {m['pose_74']} 显著，PCR6 池化降至 {m['pcr6_74']}（匀速 {m['core74_cv']}，14 片段对 CV 区间仍跨零；323 窗四地 {m['tmr6_323']} 胜匀速）"
     )
     p3.font.size = Pt(14.5)
     p3.font.color.rgb = WHITE
@@ -276,14 +295,14 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                     "JRDB >=1 m/s 快速行人 90% 覆盖率由 75.06% 跃升至 89.51%（历史重训经验覆盖单独区分）"],
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
-    # Slide 14: RTMPose-17 Post-Reappearance Lead-Time & Project Completion (with Fig 22)
-    _add_fig_slide(14, "04 研究计划与预期成果", "JAAD 2.0 逐事件重现后预警审计与 Waves 1–25 收官",
-                   "64 份 SHA-256 归档与 22/431 (5.10%) 重现后预警验证",
-                   [f"JAAD 2.0 匹配 22/431=5.10% 测试误报率（验证定阈漂移为 2.78% vs 7.89%）：起步召回 {m['auto_rec']}，停步 0.0% -> 30.0%",
-                    f"逐事件 [t_reappear, t_alarm, t_onset] 核验：3/4 新增起步命中在完全恢复可见后触发（纯可见帧召回 {m['vis_rec']}）",
-                    f"共同命中精确分母：严格起步 Auto+Veh vs Veh (n=5) 早 +340.0 ms；全测试集 Auto vs Kin (n=10/14) 早 {m['com_lead']}",
-                    "累计完成 64 份双层 SHA-256 验证归档（4 含姿态 + 3 零姿态基准，136 项不重复单测全绿）"],
-                   "fig22_wave22_apa_leadtime_and_delayed_onset.png")
+    # Slide 14: Waves 26-31 Viewing-Ray, CPA-Tube & Full-17 Post-Reappearance Synthesis (with Fig 23)
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–31 核心初现突破、重现后预警与全基准收官",
+                   "75 份 SHA-256 归档：视线各向异性、CPA-Tube 与全 17 关节预警",
+                   [f"PINNS 单因素突破：74 窗纯姿态 {m['pose_74']} 显著，CPA-Tube 较径向降 {m['cpa_74']}，323 窗四地 {m['tmr6_323']} 胜匀速",
+                    f"JAAD 22/431=5.10% 同误报率：由 Wave 25 {m['auto_rec']} 升至全 17 关节 {m['f17_st']} 追平人工注视，NP 定阈 {m['np_fpr']}",
+                    f"五帧序贯 Vis-SPRT 停步召回 {m['sprt_sp']}（6/6 重现后）；共同命中早 {m['com_lead']}；轨迹降至 {m['j28_953']}",
+                    f"JRDB 达 {m['jrdb_ekr']}，ETH/UCY 首胜匀速 {m['eth_pcr']}；累计 75 份（含 64 份前序）归档全绿"],
+                   "fig23_wave26_31_ray_cpa_and_deocclusion.png")
 
     # Slides 15-20: Outcomes, Thanks, & 4 Appendix Slides
     for pg, sec, ttl, h1, b1, h2, b2 in [

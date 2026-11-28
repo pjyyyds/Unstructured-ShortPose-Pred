@@ -56,7 +56,11 @@ class TestDefensePptxAndReviewLinks(unittest.TestCase):
                 "89.76% / 95.50%",
                 "88.89% / 94.20%",
                 "4.782 / 5.231 ms",
-                "64 份",
+                "75 份",
+                "0.5164 / 1.0753 m",
+                "0.3458 / 0.8220 m",
+                "8/12",
+                "0.03125",
             ):
                 self.assertIn(expected, joined)
             self.assertNotIn("0.26%", joined)

@@ -114,7 +114,8 @@ class TestIeeeLatexSubmission(unittest.TestCase):
                 names = set(zf.namelist())
                 self.assertIn("main.tex", names)
                 self.assertIn("references.bib", names)
-                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 6)
+                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 7)
+                self.assertIn("figures/fig23_wave26_31_ray_cpa_and_deocclusion.png", names)
 
 
 if __name__ == "__main__":
