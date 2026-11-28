@@ -124,6 +124,32 @@ class TestWave32AIDVCCPA(unittest.TestCase):
         cf = _eval_zero_retrain_conformal(tubes_3d, cv_t, grp)
         self.assertIn("AID_VCCPA_M2b_ZeroShot", cf["cross_group_ordered_pairs_no_retrain"])
 
+        # 4. Verify Wave 33 mechanistic gate diagnostics helper on synthetic cohort
+        from src.models.emergence_kalman_residual_6slot import compute_split_anatomical_covisibility
+        from scripts.run_wave33_pinns_aid_vccpa_diagnostics_and_conformal import compute_mechanistic_gate_diagnostics
+
+        n_s = 12
+        gd_s = {
+            "history": torch.randn(n_s, 5, 2, dtype=torch.float64),
+            "bio_even": torch.randn(n_s, 5, 11),
+            "pose_vec_world": torch.randn(n_s, 5, 2, 2, dtype=torch.float64) * 0.2,
+            "signed_knee": torch.randn(n_s, 5, 1) * 0.1,
+            "quality": torch.ones(n_s, 4) * 0.8,
+            "m_pose": torch.ones(n_s),
+            "edges": torch.randn(n_s, 12, 8).abs(),
+            "is_car": (torch.rand(n_s, 12) > 0.5).float(),
+            "nbr_mask": torch.ones(n_s, 12),
+        }
+        sc_s = compute_split_anatomical_covisibility(None, None, gd_s["bio_even"], gd_s["pose_vec_world"], gd_s["signed_knee"], gd_s["quality"])
+        g_s = np.array(["america_crossroad"] * 6 + ["japan_crossroad"] * 5 + ["thailand_street"])
+        st_s = {
+            "explicit_phys_emergence_118": np.ones(n_s, dtype=bool),
+            "explicit_phys_emergence_active_maneuvers": np.array([True] * 6 + [False] * 6),
+            "core_explicit_short_phys_lt0p5m": np.ones(n_s, dtype=bool),
+        }
+        dg = compute_mechanistic_gate_diagnostics(gd_s, sc_s, np.zeros((n_s, 30, 2)), rng.normal(size=(n_s, 30, 2)), g_s, st_s)
+        self.assertIn("core74_conflict_gates_by_site", dg)
+
 
 if __name__ == "__main__":
     unittest.main()
