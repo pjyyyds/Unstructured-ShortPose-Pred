@@ -86,11 +86,12 @@ def compute_mechanistic_gate_diagnostics(
     am74 = c74 & (grp_arr == "america_crossroad")
     rho_all, p_all = spearmanr(ap_np, nonlin)
     rho_118, p_118 = spearmanr(ap_np[e118], nonlin[e118])
+    _sf = lambda v: 0.0 if (v is None or np.isnan(v)) else float(v)
     return {
-        "a_pose_mean_explicit_active_61": float(ap_np[m61].mean()),
-        "a_pose_mean_explicit_maintain_57": float(ap_np[maint57].mean()),
-        "spearman_a_pose_vs_nonlinearity_all1482": {"rho": float(rho_all), "p": float(p_all)},
-        "spearman_a_pose_vs_nonlinearity_explicit118": {"rho": float(rho_118), "p": float(p_118)},
+        "a_pose_mean_explicit_active_61": _sf(ap_np[m61].mean()),
+        "a_pose_mean_explicit_maintain_57": _sf(ap_np[maint57].mean()),
+        "spearman_a_pose_vs_nonlinearity_all1482": {"rho": _sf(rho_all), "p": _sf(p_all)},
+        "spearman_a_pose_vs_nonlinearity_explicit118": {"rho": _sf(rho_118), "p": _sf(p_118)},
         "core74_conflict_gates_by_site": {
             "thailand_street_N1": {"w_radial": float(w_rad[th74].mean()), "w_cpa_narrow": float(wc_np[th74].mean()), "w_vccpa": float(wv_np[th74].mean())},
             "japan_crossroad_N23": {"w_radial": float(w_rad[ja74].mean()), "w_cpa_narrow": float(wc_np[ja74].mean()), "w_vccpa": float(wv_np[ja74].mean())},
