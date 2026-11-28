@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import time
 import zipfile
 
@@ -267,18 +269,35 @@ def main() -> None:
     ap.add_argument("--joint-zip", type=Path, required=True)
     ap.add_argument("--causal-map-bin", type=Path, required=True)
     ap.add_argument("--imptc-tar", type=Path, required=True)
+    ap.add_argument("--scratch-dir", type=Path, default=Path("/tmp/w30_true20f_scratch"))
+    ap.add_argument("--dut-zip", type=Path, default=None)
     ap.add_argument("--zip-path", type=Path, default=Path("wave30_multidur_and_imptc_pcr6.zip"))
     args = ap.parse_args()
 
     t0 = time.perf_counter()
+    if not args.matched_obs_npz.exists():
+        from scripts.run_heldout_cloud import pip_install, stage
+        from scripts.run_pinns_matched_durations import collect
+
+        probe = subprocess.run(
+            [sys.executable, "-c", "import onnxruntime as ort; raise SystemExit('CUDAExecutionProvider' not in ort.get_available_providers())"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if probe.returncode and torch.cuda.is_available():
+            pip_install("onnxruntime-gpu")
+        ds_dir, onnx_p = stage(args.scratch_dir)
+        collect(ds_dir, onnx_p, args.pose_npz, args.matched_obs_npz)
+
     if not torch.cuda.is_available():
         torch.set_num_threads(4)
     dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    print(f"[Wave 30] Running True-20f Multi-Duration (T=2,5,8,10,20) + Zero-Shot IMPTC PCR6 on {dev}...", flush=True)
+    print(f"[Wave 30A] Running True-20f Multi-Duration (T=2,5,8,10,20) + Zero-Shot IMPTC PCR6 on {dev}...", flush=True)
     md = run_true20f_pcr6_multiduration(args.matched_npz, args.meta_dir, args.pose_npz, args.matched_obs_npz, dev)
     im = run_zeroshot_imptc_pcr6(args.meta_dir, args.pose_npz, args.joint_zip, args.causal_map_bin, args.imptc_tar, dev)
     summary = {
         "wave": "wave30_true20f_multiduration_and_imptc_zeroshot_pcr6_5seed",
+        "device": torch.cuda.get_device_name(dev) if dev.type == "cuda" else "CPU",
         "elapsed_s": float(time.perf_counter() - t0),
         "true20f_multiduration_623": md,
         "imptc_564_zeroshot_transfer": im,
