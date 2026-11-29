@@ -90,6 +90,8 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w29_h = json.loads((res / "wave29_hardware_latency_and_jrdb_conformal_5seed_verified.json").read_text())
     w30_b = json.loads((res / "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json").read_text())
     w34_p = json.loads((res / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w35_p = json.loads((res / "wave35_pinns_deocc_usable_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w35_j = json.loads((res / "wave35_jaad_auto_occ_and_fpr_5seed_verified.json").read_text())
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -148,13 +150,17 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"四地 {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f} "
             f"vs {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f} m"
         ),
-        "scpa_74": f"{w34_p['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['aid_scpa_minus_radial_pcr6']['group_equal']['mean']['ade_m']*100:+.2f} cm（118 窗 {w34_p['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m）",
+        "scpa_74": f"{w34_p['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['aid_scpa_minus_radial_pcr6']['group_equal']['mean']['ade_m']*100:+.2f} cm（118 窗 {w34_p['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m / UD {w35_p['strata']['explicit_phys_emergence_118']['models_group_equal']['UD_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m）",
+        "ud_pose61": f"{w35_p['strata']['explicit_phys_emergence_active_maneuvers']['paired_ci']['ud_scpa_pose_minus_deocc_m2b']['group_equal']['mean']['ade_m']*100:+.2f} cm",
         "j28_953": f"{w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f} / {w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['fde_2s']:.4f}",
-        "f17_st": f"5/12->{w26_b['jaad2_per_event_reappearance_and_visible_alarm_audit']['strict_recovered_summary_by_class']['Start']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/12（恢复可见且早于起步 2/12->5/12）",
-        "np_fpr": f"起步 {w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}% / 停步 {w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+        "f17_st": f"5/12->{w26_b['jaad2_per_event_reappearance_and_visible_alarm_audit']['strict_recovered_summary_by_class']['Start']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/12（恢复可见早报 2/12->5/12，+车 6/12）",
+        "np_fpr": (
+            f"旧 20D {w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%/{w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}% "
+            f"-> OOF {w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%/{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%/{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%"
+        ),
         "sprt_sp": (
-            f"自动门控 {w27_b['autovis_camera_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/10 (p=0.125)"
-            f"（人工 occ=0 参照 6/10, p={w27_b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['mcnemar_iso_unrestricted']['autopose_vs_kin']['exact_two_sided_p']:.5f}）"
+            f"零标签 Occ24 {w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['event_audit']['strict_recovered_summary_by_class']['Stop']['models']['Lead_AutoPose_OccAware24']['iso_hits_unrestricted']}/10 "
+            f"(p={w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['occ24_mcnemar']['Stop']['occ24_vs_kin_iso']['exact_two_sided_p']:.5f}；旧 20D 4/10, p=0.125)"
         ),
         "pcr6_lat": f"{w29_h['hardware_latency_and_params']['models']['PCR6_Full']['B12']['p50_ms']:.2f} / {w29_h['hardware_latency_and_params']['models']['PCR6_Full']['B12']['p95_ms']:.2f} ms",
         "jrdb_ekr": f"{w26_a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} / {w26_a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} m",
@@ -194,7 +200,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     p3 = tf.add_paragraph()
     p3.text = (
         "答辩人：彭嘉钰    指导教师：姚丹亚 教授\n"
-        f"清华大学自动化系  |  78 份 SHA-256 归档 · 全集 CondMedoid {m['cm_p']} (T4 {m['cm_t4']})、AID-SCPA {m['scpa_all']}\n"
+        f"清华大学自动化系  |  80 份 SHA-256 归档 · 全集 CondMedoid {m['cm_p']} (T4 {m['cm_t4']})、AID-SCPA {m['scpa_all']}\n"
         f"核心初现同组 86 窗对 CV 差距 2.30->0.58 cm ({m['scpa_86']})；74 窗 {m['scpa_74_dual']}（PCR6 {m['pcr6_74']} vs 匀速 {m['core74_cv']}；323 窗 {m['tmr6_323']}）"
     )
     p3.font.size = Pt(14.5)
@@ -256,7 +262,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
          [f"研究内容一：结构单调质量门控 M1_mono_q、>=50 px 可用阈值与 <0.5 m 匀速边界",
           "研究内容二：20 m 被动折线负向检验（2.36% 穿线）与 10 m 因果径向冲突门控",
           f"研究内容三：解耦五动作 Platt 校准重排（PINNS {m['dec_p']}）与零重训分裂共形"],
-         "跨场景留一验证规模（78 份 SHA-256 归档）",
+         "跨场景留一验证规模（80 份 SHA-256 归档）",
          ["PINNS 四国跨站留一（1,482 不重叠窗 + 623 真 20 帧窗）与 JRDB 九地留一（5,836 窗）",
           f"DUT（3,066 窗）与 IMPTC（564 窗）冻结权重零样本迁移共形覆盖 {m['dut_cf']} / {m['imp_cf']}",
           "同步覆盖 JTA（960 窗）与北京路侧 DAIR-V2X（54 窗），全系固定五随机种子"]),
@@ -308,11 +314,11 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                     "JRDB >=1 m/s 快速行人 90% 覆盖率由 75.06% 跃升至 89.51%（历史重训经验覆盖单独区分）"],
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
-    # Slide 14: Waves 26-34 Same-Model Dual-Weighting Emergence & Event-Level Alarms (with Fig 23)
-    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–34 同模型遮挡初现演进、逐例早报与全基准收官",
-                   "78 份 SHA-256 归档：同组 86/74 双口径与 5/12 可见早报",
-                   [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；74 窗 RKR6 纯姿态 {m['pose_74']}（AID-SCPA 同类 -0.62 cm 跨零），较径向 {m['scpa_74']}",
-                    f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；Wave 26 同构 {m['f17_st']}，NP 测试 FPR {m['np_fpr']}",
+    # Slide 14: Waves 26-35 Same-Model Dual-Weighting Emergence & Non-Oracle Alarms (with Fig 23)
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–35 遮挡初现演进、零标签停步门控与全基准收官",
+                   "80 份 SHA-256 归档：61 机动窗显著增益与零标签 6/10 停步",
+                   [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；61 机动窗 UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（SCPA -0.62），较径向 {m['scpa_74']}",
+                    f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}，NP {m['np_fpr']}",
                     f"Vis-SPRT 停步 {m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹降至 {m['j28_953']}",
                     f"JRDB 达 {m['jrdb_ekr']}，ETH/UCY 首胜匀速 {m['eth_pcr']}；特征前向 PCR6 {m['pcr6_lat']}"],
                    "fig23_wave26_31_ray_cpa_and_deocclusion.png")
@@ -323,7 +329,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
          "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–12、图 10–23）", "IEEE T-ITS 双栏英文手稿及 Overleaf 即传 IEEEtran LaTeX 源码包"]),
         (16, "致谢", "总结与致谢",
-         "三项有证据支撑的核心结论", ["整套正交等变与冲突走廊方法稳定降低跨站总体误差（全集 0.4382 / 0.4451 m，118 初现窗 0.5300 m）", "短时姿态在特定条件下具独立收益（RKR6 姿态 -0.70 cm；JAAD 5/12 恢复可见且早于起步报警）", "极短位移（<0.5 m）初现仍为性能边界（86 窗差距缩至 0.58 cm，74 窗与末两点匀速统计持平）"],
+         "三项有证据支撑的核心结论", ["整套正交等变与冲突走廊方法稳定降低跨站总体误差（全集 0.4382 / 0.4451 m，118 初现窗 0.5294 / 0.5300 m）", "短时姿态在主动初现机动（UD-SCPA -0.92 cm）与零标签预警（5/12 起步早报、6/10 停步）中具显著独立收益", "极短位移（<0.5 m）静止主导初现仍为性能边界（86 窗差距缩至 0.58 cm，74 窗与末两点匀速统计持平）"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),
         (17, "附录 网络原理与参考文献", "附录一：运动与姿态编码、结构单调质量门控",
          "O(2) Frenet 奇偶双流（Proposition 2）", ["以最近 >0.05 m 位移构建局部正交基 B=[u, u_perp]（静止回退至冠状面朝向）", "镜像流翻转横向坐标与左右膝角不对称度，保证严格反射等变"],

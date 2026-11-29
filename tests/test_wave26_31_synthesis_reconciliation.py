@@ -25,12 +25,14 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             "wave32_jaad_passivity_aid_and_dut_5seed_verified.json",
             "wave33_pinns_aid_vccpa_diag_conformal_5seed_verified.json",
             "wave34_pinns_aid_scpa_5seed_verified.json",
+            "wave35_pinns_deocc_usable_scpa_5seed_verified.json",
+            "wave35_jaad_auto_occ_and_fpr_5seed_verified.json",
         )
         for fn in archives:
             doc = json.loads((res / fn).read_text(encoding="utf-8"))
             prov = doc.get("provenance") or doc.get("verification")
             self.assertIsNotNone(prov, f"Missing provenance in {fn}")
-            for hk in ("inner_zip_sha256", "summary_json_sha256", "summary_sha256"):
+            for hk in ("inner_zip_sha256", "summary_json_sha256", "summary_sha256", "inner_summary_sha256", "outer_zip_sha256"):
                 if hk in prov:
                     self.assertEqual(len(prov[hk]), 64, f"Invalid {hk} in {fn}")
 
@@ -50,12 +52,16 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
         w30b = json.loads((res / "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json").read_text())
         w32b = json.loads((res / "wave32_jaad_passivity_aid_and_dut_5seed_verified.json").read_text())
         w34 = json.loads((res / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
+        w35a = json.loads((res / "wave35_pinns_deocc_usable_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
+        w35b = json.loads((res / "wave35_jaad_auto_occ_and_fpr_5seed_verified.json").read_text())
 
         req_tokens = (
             f"{w29a['strata']['all_1482']['models_group_equal']['PCR6_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w28a['strata']['first_short_323']['models_group_equal']['TMR6_Full_OOFRegime']['ade1_full_m']:.4f}",
             f"{w29a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['PCR6_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w35a['strata']['explicit_phys_emergence_118']['models_group_equal']['UD_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w35a['strata']['all_1482']['models_group_equal']['UD_SCPA_Usable50_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['all_1482']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['core_wave24_short_phys_86']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
             f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f}",
@@ -71,11 +77,17 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w30b['jta228_native_emergence']['strata']['official_locked_test_all']['models']['PCR6_NoRayGain']['ade_m']:.4f}",
             f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%",
             f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%",
             f"{w27b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['mcnemar_iso_unrestricted']['autopose_vs_kin']['exact_two_sided_p']:.5f}",
             "5/12",
+            "6/12",
             "8/12",
             "4/10",
             "6/10",
+            "0.92",
+            "0.76",
             "0.62",
             "+2.14",
             "9.83",
