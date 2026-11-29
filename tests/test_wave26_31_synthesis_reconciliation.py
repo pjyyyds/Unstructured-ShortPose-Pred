@@ -22,12 +22,15 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             "wave30_multidur_and_imptc_pcr6_5seed_verified.json",
             "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json",
             "wave31_pinns_cpa_tube_pcr6_5seed_verified.json",
+            "wave32_jaad_passivity_aid_and_dut_5seed_verified.json",
+            "wave33_pinns_aid_vccpa_diag_conformal_5seed_verified.json",
+            "wave34_pinns_aid_scpa_5seed_verified.json",
         )
         for fn in archives:
             doc = json.loads((res / fn).read_text(encoding="utf-8"))
             prov = doc.get("provenance") or doc.get("verification")
             self.assertIsNotNone(prov, f"Missing provenance in {fn}")
-            for hk in ("inner_zip_sha256", "summary_json_sha256"):
+            for hk in ("inner_zip_sha256", "summary_json_sha256", "summary_sha256"):
                 if hk in prov:
                     self.assertEqual(len(prov[hk]), 64, f"Invalid {hk} in {fn}")
 
@@ -35,7 +38,7 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
         self.assertTrue(fig23.is_file())
         self.assertGreater(fig23.stat().st_size, 300_000)
 
-    def test_exact_wave26_31_metrics_and_candid_ci_across_all_documents(self) -> None:
+    def test_exact_wave26_34_metrics_and_candid_ci_across_all_documents(self) -> None:
         root = Path(__file__).resolve().parents[1]
         res = root / "results"
         w26a = json.loads((res / "wave26_pinns_jrdb_ekr6_emergence_5seed_verified.json").read_text())
@@ -45,13 +48,16 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
         w28b = json.loads((res / "wave28_jaad_scale_ray_neural_5seed_verified.json").read_text())["jaad2_scale_ray_neural_5seed"]
         w29a = json.loads((res / "wave29_pinns_pcr6_emergence_5seed_verified.json").read_text())["pinns_4site_loso"]
         w30b = json.loads((res / "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json").read_text())
-        w31 = json.loads((res / "wave31_pinns_cpa_tube_pcr6_5seed_verified.json").read_text())["pinns_4site_loso"]
+        w32b = json.loads((res / "wave32_jaad_passivity_aid_and_dut_5seed_verified.json").read_text())
+        w34 = json.loads((res / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
 
         req_tokens = (
             f"{w29a['strata']['all_1482']['models_group_equal']['PCR6_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w28a['strata']['first_short_323']['models_group_equal']['TMR6_Full_OOFRegime']['ade1_full_m']:.4f}",
             f"{w29a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['PCR6_Full_Slot0']['ade1_full_m']:.4f}",
-            f"{w31['strata']['explicit_phys_emergence_118']['models_group_equal']['CPAR6_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w34['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w32b['dut_3066_zeroshot_aid_vccpa_5seed']['strata']['lowdisp_lt0p5m']['PCR6_M2b_Radial_ZeroShot']['ade_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
             f"{w28b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f}",
@@ -62,7 +68,7 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w27b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['mcnemar_iso_unrestricted']['autopose_vs_kin']['exact_two_sided_p']:.5f}",
             "8/12",
             "6/10",
-            "+1.97",
+            "+2.14",
             "fig23_wave26_31_ray_cpa_and_deocclusion.png",
         )
         for rel in (

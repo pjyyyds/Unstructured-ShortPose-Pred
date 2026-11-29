@@ -24,6 +24,7 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     w30a = json.loads((results_dir / "wave30_multidur_and_imptc_pcr6_5seed_verified.json").read_text())
     w30b = json.loads((results_dir / "wave30_jta228_and_eth_ucy_pcr6_5seed_verified.json").read_text())
     w31 = json.loads((results_dir / "wave31_pinns_cpa_tube_pcr6_5seed_verified.json").read_text())["pinns_4site_loso"]
+    w34 = json.loads((results_dir / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -43,22 +44,22 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
 
     rows_f = [
         ("Split-Pose (M1-M0) | Core-74 Pool", _ci_cm(w27a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
-        ("Split-Pose (M1-M0) | LowDisp-323 Pool", _ci_cm(w27a["strata"]["first_short_323"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
+        ("AID-Pose vs RawPose | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_vs_raw_pose_under_scpa"], "group_equal"), "#117A65"),
         ("Ray-Gain G_ray (Full-NoRay) | Core-74 4Site", _ci_cm(w29a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["pcr6_ray_gain_minus_noray"], "group_equal"), "#2874A6"),
         ("Ray-Gain G_ray (Full-NoRay) | All-1482 Pool", _ci_cm(w29a["strata"]["all_1482"]["paired_ci"]["pcr6_ray_gain_minus_noray"], "pooled_window_weighted"), "#2874A6"),
-        ("CPA-Tube vs Radial | Core-74 4Site", _ci_cm(w31["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["cpa_vs_radial_full_slot0"], "group_equal"), "#6C3483"),
-        ("CPA-Tube vs Radial | Explicit-118 4Site", _ci_cm(w31["strata"]["explicit_phys_emergence_118"]["paired_ci"]["cpa_vs_radial_full_slot0"], "group_equal"), "#6C3483"),
+        ("AID-SCPA vs Radial PCR6 | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_minus_radial_pcr6"], "group_equal"), "#6C3483"),
+        ("AID-SCPA vs Narrow CPAR6 | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_minus_narrow_cpar6"], "group_equal"), "#6C3483"),
         ("TMR6 OOFRegime - CV | LowDisp-323 4Site", _ci_cm(w28a["strata"]["first_short_323"]["paired_ci"]["tmr6_oof_regime_minus_CV"], "group_equal"), "#B03A2E"),
-        ("CPAR6 OOFRegime - CV | Explicit-118 4Site", _ci_cm(w31["strata"]["explicit_phys_emergence_118"]["paired_ci"]["cpar6_oof_regime_minus_CV"], "group_equal"), "#B03A2E"),
-        ("PCR6 Slot0 - CV | Core-74 Pool (14 clips*)", _ci_cm(w29a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["pcr6_full_slot0_minus_CV"], "pooled_window_weighted"), "#7F8C8D"),
+        ("AID-SCPA OOF - CV | Explicit-118 4Site", _ci_cm(w34["strata"]["explicit_phys_emergence_118"]["paired_ci"]["aid_scpa_oof_minus_CV"], "group_equal"), "#B03A2E"),
+        ("AID-SCPA Slot0 - CV | Core-74 Pool (14 clips*)", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "pooled_window_weighted"), "#7F8C8D"),
     ]
     yf = np.arange(len(rows_f))[::-1]
     ax.axvline(0.0, color="#2C3E50", linestyle="--", linewidth=1.1, alpha=0.85)
     for yi, (lbl, (mn, lo, hi), col) in zip(yf, rows_f):
         ax.errorbar(mn, yi, xerr=[[mn - lo], [hi - mn]], fmt="o", color=col, ecolor=col, elinewidth=1.8, capsize=3.5, markersize=5.5)
-        ax.text(hi + 0.14, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
+        ax.text(max(hi, 0.0) + 0.15, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
     ax.set_yticks(yf, [r[0] for r in rows_f], fontsize=7.7)
-    ax.set_xlim(-5.35, 5.05)
+    ax.set_xlim(-6.15, 5.25)
     ax.set_xlabel("3.0s Top-1 ADE Difference (cm; Negative = Improvement, 95% CI)")
     ax.set_title("(a) PINNS Single-Factor CIs (*Core-74 vs CV spans 0 over 14 clips)")
     ax.grid(axis="x", linestyle=":", alpha=0.38)

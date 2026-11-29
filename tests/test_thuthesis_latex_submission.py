@@ -57,6 +57,10 @@ class TestThuThesisLatexSubmission(unittest.TestCase):
         self.assertIn(f"{cm_p['ade1_full_m']:.4f} / {cm_p['fde1_full_m']:.4f}", tex)
         self.assertNotIn("+873.1", tex)
 
+        w34_p = json.loads((res / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())
+        scpa_e118 = w34_p["pinns_4site_loso"]["strata"]["explicit_phys_emergence_118"]["models_group_equal"]["AID_SCPA_Full_OOFRegime"]
+        self.assertIn(f"{scpa_e118['ade1_full_m']:.4f} / {scpa_e118['fde1_full_m']:.4f}", tex)
+
         with tempfile.TemporaryDirectory() as td:
             out_zip = build_thuthesis_overleaf_zip(Path(td) / "thu_overleaf.zip")
             with zipfile.ZipFile(out_zip) as zf:
