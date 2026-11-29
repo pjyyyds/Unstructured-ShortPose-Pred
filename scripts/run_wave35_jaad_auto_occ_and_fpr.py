@@ -20,10 +20,12 @@ from scripts.run_wave23_jaad_autopose_and_isofpr_leadtime import (
     TAUS_10HZ,
     VEH_ACT_MAP,
     _fetch_url_bytes,
+    _kpts5_to_autopose,
     extract_jaad_rtmpose_keypoints,
 )
 from scripts.run_wave25_jaad_reappearance_per_event_audit import (
     audit_per_event_timestamps_and_visible_alarms,
+    exact_mcnemar_two_sided_p,
     extract_jaad_slide_reappearance_metadata,
 )
 from scripts.run_wave26_jaad_full17_reappear_and_conformal_fpr import (
@@ -151,7 +153,7 @@ def build_jaad2_wave35_slide_cohort(scratch_dir: Path) -> dict:
     kpt_map = extract_jaad_rtmpose_keypoints(vfb_list, scratch_dir)
     z17 = np.zeros((17, 3), dtype=np.float32)
 
-    sk_l, sp20_l, sq4_l, sp24_l, sq6_l, sc8_l, sh_l, sqh_l, sv_l, sdh_l = ([] for _ in range(10))
+    sk_l, sp12_l, sq2_l, sp20_l, sq4_l, sp24_l, sq6_l, sc8_l, sh_l, sqh_l, sv_l, sdh_l = ([] for _ in range(12))
     sy_l, stau_l, seid_l, secls_l, sneg_l, sdeocc_b_l, sdeocc_s_l, svid_l, ssp_l = ([] for _ in range(9))
     for vid, sp, trk_k, pid_t, boxes, pose_map, veh_map, t0_r, hr, c_id, tau_v, eid, is_neg, f_on in slide_specs:
         href = max(float(np.median([boxes[rf]["h"] for rf in hr])), 25.0)
@@ -160,6 +162,7 @@ def build_jaad2_wave35_slide_cohort(scratch_dir: Path) -> dict:
         kin5 = np.concatenate((xy, vel, np.linalg.norm(vel, axis=-1, keepdims=True)), axis=-1)
         k5 = np.stack([kpt_map.get((vid, trk_k, rf), z17) for rf in hr], axis=0)
         bx5 = np.array([[boxes[rf]["fcx"], boxes[rf]["fby"], boxes[rf]["w"], boxes[rf]["h"]] for rf in hr], dtype=np.float32)
+        p12, q2 = _kpts5_to_autopose(k5, href)
         p20, q4 = kpts5_to_full17_split_autopose(k5, href)
         p24, q6, c8 = kpts5_to_occ_aware_full17_autopose(k5, bx5, href)
         hm5 = np.zeros((5, 8), dtype=np.float32)
@@ -177,13 +180,14 @@ def build_jaad2_wave35_slide_cohort(scratch_dir: Path) -> dict:
             yv[c_id] = 1.0
         was_b = any(boxes.get(t0_r - 3 * d, {}).get("occ") in ("full", "part") for d in range(1, 16))
         was_s = any(boxes.get(f_on - 3 * d, {}).get("occ") in ("full", "part") for d in range(2, 16)) and (boxes.get(f_on, {}).get("occ") == "none")
-        sk_l.append(kin5); sp20_l.append(p20); sq4_l.append(q4); sp24_l.append(p24); sq6_l.append(q6); sc8_l.append(c8)
+        sk_l.append(kin5); sp12_l.append(p12); sq2_l.append(q2); sp20_l.append(p20); sq4_l.append(q4); sp24_l.append(p24); sq6_l.append(q6); sc8_l.append(c8)
         sh_l.append(hm5); sqh_l.append(qh2); sv_l.append(vh3); sdh_l.append(dh_rate); sy_l.append(yv); stau_l.append(tau_v)
         seid_l.append(eid); secls_l.append(c_id); sneg_l.append(is_neg); sdeocc_b_l.append(was_b); sdeocc_s_l.append(was_s)
         svid_l.append(vid); ssp_l.append(sp)
 
     return {
         "kin": np.asarray(sk_l, dtype=np.float32),
+        "auto_pose12": np.asarray(sp12_l, dtype=np.float32), "auto_q2": np.asarray(sq2_l, dtype=np.float32),
         "auto_pose20": np.asarray(sp20_l, dtype=np.float32), "auto_q4": np.asarray(sq4_l, dtype=np.float32),
         "auto_pose24": np.asarray(sp24_l, dtype=np.float32), "auto_q6": np.asarray(sq6_l, dtype=np.float32),
         "cam_occ8": np.asarray(sc8_l, dtype=np.float32), "dh_rate": np.asarray(sdh_l, dtype=np.float64),
@@ -209,7 +213,7 @@ def fit_train_video_oof_probs(
     device: torch.device,
     net_cls: type = JAADPostReappearPrecursorNet,
     n_folds: int = 5,
-    epochs: int = 24,
+    epochs: int = 18,
 ) -> dict[str, np.ndarray]:
     """5-fold video-disjoint out-of-fold predictions on train split so train-OOF negatives are unseen-video exchangeable!"""
     tr = np.flatnonzero(split == "train")
@@ -240,7 +244,7 @@ def fit_train_video_oof_probs(
                 gen = torch.Generator().manual_seed(seed + 233 + 17 * fid)
                 for _ in range(epochs):
                     net.train()
-                    for b in torch.randperm(len(itr_t), generator=gen).split(128):
+                    for b in torch.randperm(len(itr_t), generator=gen).split(256):
                         ib = itr_t[b.to(device)]
                         opt.zero_grad(set_to_none=True)
                         lg, dl = net(kt[ib], pt[ib], qt[ib], vt[ib])
@@ -342,6 +346,23 @@ def summarize_visible_strictly_pre_onset_starts(event_audit: dict) -> dict:
     return out
 
 
+def compute_occ24_mcnemar_summary(event_audit: dict) -> dict:
+    """Exact paired McNemar tests for 24D OccAware AutoPose against M0, 20D RTMPose-17, and M2_veh."""
+    out = {}
+    for cn, evs in event_audit["per_event_strict_recovered_log"].items():
+        if not evs:
+            continue
+        hv = lambda m: np.array([bool(e["per_model"][m]["hit_pre_onset_iso_5p1"]) for e in evs], dtype=bool)
+        hv_vis = lambda m: np.array([bool((e["per_model"][m]["lead_ms_from_first_visible_alarm"] or 0.0) > 0.0) for e in evs], dtype=bool)
+        out[cn] = {
+            "occ24_vs_kin_iso": exact_mcnemar_two_sided_p(hv("Lead_M0_kin_only"), hv("Lead_AutoPose_OccAware24")),
+            "occ24_vs_rtmpose17_iso": exact_mcnemar_two_sided_p(hv("Lead_AutoPose_rtmpose17"), hv("Lead_AutoPose_OccAware24")),
+            "occ24_veh_vs_veh_iso": exact_mcnemar_two_sided_p(hv("Lead_M2_kin_veh"), hv("Lead_AutoPose_OccAware24_veh")),
+            "occ24_vs_kin_vis_strict_pre": exact_mcnemar_two_sided_p(hv_vis("Lead_M0_kin_only"), hv_vis("Lead_AutoPose_OccAware24")),
+        }
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scratch-dir", type=Path, required=True)
@@ -358,9 +379,11 @@ def main() -> None:
 
     lead_arms = [
         ("Lead_M0_kin_only", slide_ds["auto_pose20"], slide_ds["auto_q4"], False, False),
+        ("Lead_AutoPose_CovisSafe", slide_ds["auto_pose12"], slide_ds["auto_q2"], True, False),
         ("Lead_AutoPose_rtmpose17", slide_ds["auto_pose20"], slide_ds["auto_q4"], True, False),
         ("Lead_AutoPose_OccAware24", slide_ds["auto_pose24"], slide_ds["auto_q6"], True, False),
-        ("Lead_M2_kin_veh", slide_ds["auto_pose24"], slide_ds["auto_q6"], False, True),
+        ("Lead_M2_kin_veh", slide_ds["auto_pose20"], slide_ds["auto_q4"], False, True),
+        ("Lead_AutoPose_veh", slide_ds["auto_pose20"], slide_ds["auto_q4"], True, True),
         ("Lead_AutoPose_OccAware24_veh", slide_ds["auto_pose24"], slide_ds["auto_q6"], True, True),
         ("Lead_HumanAttr_orient_gaze", slide_ds["human_attr"], slide_ds["human_q"], True, False),
     ]
@@ -373,6 +396,7 @@ def main() -> None:
         slide_ds["is_neg"], slide_ds["vid"], slide_ds["split"], list(SEEDS), device,
     )
     ev_start_audit = audit_per_event_timestamps_and_visible_alarms(p_va, p_te, slide_ds, meta)
+    ev_start_mcnemar_occ24 = compute_occ24_mcnemar_summary(ev_start_audit)
     vis_pre_starts = summarize_visible_strictly_pre_onset_starts(ev_start_audit)
     np_conf = audit_mondrian_and_video_oof_conformal(p_tr, p_tr_oof, p_va, p_te, slide_ds)
 
@@ -416,14 +440,17 @@ def main() -> None:
         gt_tr_oof = apply_symmetric_visibility_gate(s_tr_oof, gm_tr)
         gt_va = apply_symmetric_visibility_gate(s_va, gm_va)
         gt_te = apply_symmetric_visibility_gate(s_te, gm_te)
+        ev_g = audit_per_event_timestamps_and_visible_alarms(gt_va, gt_te, slide_ds, meta)
         sprt_gates_out[g_nm] = {
-            "event_audit": audit_per_event_timestamps_and_visible_alarms(gt_va, gt_te, slide_ds, meta),
+            "event_audit": ev_g,
+            "occ24_mcnemar": compute_occ24_mcnemar_summary(ev_g),
             "conformal_np_protocols": audit_mondrian_and_video_oof_conformal(gt_tr, gt_tr_oof, gt_va, gt_te, slide_ds),
         }
 
     summary = {
         "wave": "wave35_jaad_auto_occ_and_fpr_5seed",
         "start_precursor_event_audit": ev_start_audit,
+        "start_precursor_occ24_mcnemar": ev_start_mcnemar_occ24,
         "visible_strictly_pre_onset_starts_12": vis_pre_starts,
         "conformal_np_fpr_protocols": np_conf,
         "sprt_visibility_gates_comparison": sprt_gates_out,

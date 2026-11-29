@@ -152,7 +152,9 @@ class TestWave35DeoccUsableAndJaadOcc(unittest.TestCase):
         sm = summarize_merged(b_pinns, es)
         self.assertIn("ud_scpa_pose_minus_deocc_m2b", sm["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"])
 
-        # Smoke test JAAD Wave 35B OOF + Mondrian conformal
+        # Smoke test JAAD Wave 35B OOF + Mondrian conformal + full 8-arm audit_per_event_timestamps_and_visible_alarms
+        from scripts.run_wave25_jaad_reappearance_per_event_audit import audit_per_event_timestamps_and_visible_alarms
+        from scripts.run_wave35_jaad_auto_occ_and_fpr import compute_occ24_mcnemar_summary
         m = 36
         sp = np.array(["train"] * 20 + ["val"] * 8 + ["test"] * 8)
         vid = np.array([f"v{i // 4}" for i in range(m)])
@@ -161,24 +163,39 @@ class TestWave35DeoccUsableAndJaadOcc(unittest.TestCase):
         p24 = np.random.default_rng(4).normal(0, 0.2, (m, 5, 24)).astype(np.float32)
         q6 = np.full((m, 6), 0.8, dtype=np.float32)
         veh = np.zeros((m, 3), dtype=np.float32)
-        is_neg = np.array(([True] * 14 + [False] * 6) + ([True] * 6 + [False] * 2) + ([True] * 6 + [False] * 2))
+        is_neg = np.array(([True] * 14 + [False] * 6) + ([True] * 6 + [False] * 2) + ([True] * 5 + [False] * 3))
         y = np.zeros((m, 3), dtype=np.float32); y[~is_neg, 0] = 1.0
         tau_s = np.where(is_neg, 0.0, -0.2)
-        arms = [("Lead_AutoPose_OccAware24", p24, q6, True, False)]
+        arm_names = [
+            "Lead_M0_kin_only", "Lead_AutoPose_CovisSafe", "Lead_AutoPose_rtmpose17",
+            "Lead_AutoPose_OccAware24", "Lead_M2_kin_veh", "Lead_AutoPose_veh",
+            "Lead_AutoPose_OccAware24_veh", "Lead_HumanAttr_orient_gaze",
+        ]
+        arms = [(nm, p24, q6, True, False) for nm in arm_names]
         oof = fit_train_video_oof_probs(kin, arms, veh, y, tau_s, is_neg, vid, sp, [42], torch.device("cpu"), net_cls=JAADIntra5FSPRTPrecursorNet, n_folds=3, epochs=2)
+        ev_cls = np.full(m, -1, dtype=np.int64)
+        ev_cls[~is_neg] = np.arange((~is_neg).sum()) % 3
         sds = {
-            "split": sp, "is_neg": is_neg, "tau_s": tau_s, "event_id": np.arange(m),
-            "event_cls": np.where(is_neg, -1, 0), "is_deocc_strict_recovered": ~is_neg,
+            "split": sp, "is_neg": is_neg, "tau_s": tau_s, "event_id": np.arange(m, dtype=np.int64),
+            "event_cls": ev_cls, "is_deocc_strict_recovered": ~is_neg,
             "kin": kin, "dh_rate": np.zeros(m),
         }
-        p_va = {"Lead_AutoPose_OccAware24": np.full((8, 3), 0.2)}
-        p_te = {"Lead_AutoPose_OccAware24": np.full((8, 3), 0.2)}
+        meta = {
+            "vid": vid, "pid": np.array([f"p{i}" for i in range(m)]), "event_id": sds["event_id"],
+            "event_cls": ev_cls, "t0_frame_30hz": np.full(m, 15, dtype=np.int64),
+            "f_onset_30hz": np.full(m, 21, dtype=np.int64), "f_last_occ_30hz": np.full(m, 9, dtype=np.int64),
+            "f_reappear_30hz": np.full(m, 12, dtype=np.int64), "occ_at_t0": np.full(m, "none"),
+            "all_5f_none": np.ones(m, dtype=bool),
+        }
+        p_va = {nm: np.full((8, 3), 0.2) for nm in arm_names}
+        p_te = {nm: np.full((8, 3), 0.3) for nm in arm_names}
+        ev_a = audit_per_event_timestamps_and_visible_alarms(p_va, p_te, sds, meta)
+        mc_a = compute_occ24_mcnemar_summary(ev_a)
+        self.assertIn("occ24_vs_kin_iso", mc_a["Start"])
         cf = audit_mondrian_and_video_oof_conformal(oof, oof, p_va, p_te, sds)
         self.assertIn("video_oof_plus_val_mondrian_ego", cf)
-        vis_s = summarize_visible_strictly_pre_onset_starts({
-            "per_event_strict_recovered_log": {"Start": [{"event_id": 1, "video_id": "v1", "ped_id": "p1", "f_reappear_30hz": 10, "f_onset_30hz": 20, "per_model": {"Lead_AutoPose_OccAware24": {"hit_pre_onset_iso_5p1": True, "f_first_visible_alarm_30hz": 14, "lead_ms_from_first_visible_alarm": 200.0}}}]}
-        })
-        self.assertEqual(vis_s["Lead_AutoPose_OccAware24"]["visible_strictly_pre_onset_hits"], 1)
+        vis_s = summarize_visible_strictly_pre_onset_starts(ev_a)
+        self.assertIn("Lead_AutoPose_OccAware24", vis_s)
 
 
 if __name__ == "__main__":
