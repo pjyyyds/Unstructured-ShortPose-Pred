@@ -1,0 +1,295 @@
+"""Wave 35A: Dual-GPU Sharded PINNS 5-Seed Evaluation of Usable-Pose (>=50px) Shutoff & Source-Calibrated De-Occlusion Jump Filter."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import time
+import zipfile
+
+import numpy as np
+import torch
+
+from scripts.run_wave18_conflict_gated_interaction_5seed import safe_site_clip_ci
+from scripts.run_wave23_pinns_video_audit_and_6slot_ranker import _fit_cond_precursor_head
+from scripts.run_wave25_pinns_explicit_audit_and_emergence_safe import _pooled_clip_bootstrap_ci
+from scripts.run_wave29_pinns_pcr6_emergence import SEEDS
+from scripts.run_wave34_pinns_aid_scpa_fast import _load_pinns_bundle
+from src.models.aid_vccpa_pcr6 import O2AIDSocialCPAPassivityRay6SlotNet
+from src.models.apa_precursor_leadtime import build_delayed_onset_start_stop_candidates
+from src.models.cond_precursor_ranker import build_conditioned_precursor_features, select_medoid_expected_ade
+from src.models.deocc_usable_scpa import (
+    O2UsableDeoccSocialCPAPassivityRay6SlotNet,
+    calibrate_source_deocc_jump_params,
+    compute_deocc_jump_filtered_velocity,
+)
+from src.models.emergence_kalman_residual_6slot import (
+    apply_ekr6_regime_selector,
+    compute_split_anatomical_covisibility,
+    ekr6_decoupled_slot0_and_maneuver_loss,
+)
+from src.models.emergence_maneuver_6slot import (
+    fit_strict_source_platt_and_slot_selector,
+    horizon_and_post_onset_errors,
+)
+from src.models.passivity_ray_pcr6 import fit_site_balanced_pcr6_oof_selector
+
+# (name, use_pose, use_usable_shutoff, use_jump_filter)
+ARMS = (
+    ("SCPA_M2b_nopose", False, False, False),
+    ("AID_SCPA_Full_Slot0", True, False, False),
+    ("UD_SCPA_Usable50_Slot0", True, True, False),
+    ("UD_SCPA_DeoccM2b_nopose", False, True, True),
+    ("UD_SCPA_Full_Slot0", True, True, True),
+)
+ALL_NAMES = ["DeoccJump_KinOnly"] + [a[0] for a in ARMS] + ["UD_SCPA_Full_OOFRegime"]
+ZERO_JUMP = {"kappa_jump": 0.0, "w_ray_damp": 0.0, "sigma_ray_js": 0.0, "d_ref": 0.55}
+
+
+def _fwd_ud(
+    model: O2AIDSocialCPAPassivityRay6SlotNet,
+    gd: dict[str, torch.Tensor],
+    split_covis: dict[str, torch.Tensor] | None,
+    jac_t: torch.Tensor | None,
+    idx_t: torch.Tensor,
+) -> dict[str, torch.Tensor]:
+    sc_sub = {k: v[idx_t] for k, v in split_covis.items()} if split_covis is not None else None
+    return model(
+        history=gd["history"][idx_t],
+        bio_even=gd["bio_even"][idx_t],
+        pose_vec_world=gd["pose_vec_world"][idx_t],
+        signed_knee=gd["signed_knee"][idx_t],
+        q_vec=gd["quality"][idx_t],
+        m_pose=gd["m_pose"][idx_t],
+        split_covis=sc_sub,
+        jac_uv_world=jac_t[idx_t] if jac_t is not None else None,
+        bbox_h=gd["bbox_h"][idx_t],
+        ank_conf=gd["ank_conf"][idx_t],
+        edges=gd["edges"][idx_t],
+        is_car=gd["is_car"][idx_t],
+        nbr_mask=gd["nbr_mask"][idx_t],
+        obs_dt=gd["obs_dt"][idx_t],
+        fut_times_s=gd["fut_s"][idx_t],
+    )
+
+
+def fit_ud_scpa_fold(
+    seed: int,
+    use_pose: bool,
+    use_usable: bool,
+    jcfg: dict[str, float] | None,
+    grp_arr: np.ndarray,
+    gd: dict[str, torch.Tensor],
+    split_covis: dict[str, torch.Tensor] | None,
+    jac_t: torch.Tensor | None,
+    tr_ids: np.ndarray,
+    batch_size: int,
+    epochs: int,
+    lr: float,
+    device: torch.device,
+) -> O2AIDSocialCPAPassivityRay6SlotNet:
+    torch.manual_seed(seed + (163 if use_pose else 0) + 317 + 23)
+    if (not use_usable) and (jcfg is None):
+        model = O2AIDSocialCPAPassivityRay6SlotNet(use_pose=use_pose, use_interaction=True, use_ray_aniso_gain=True, use_aid_pose=True).to(device)
+    else:
+        model = O2UsableDeoccSocialCPAPassivityRay6SlotNet(
+            use_pose=use_pose, use_interaction=True, use_ray_aniso_gain=True,
+            use_aid_pose=True, use_usable_shutoff=use_usable, jump_cfg=jcfg or ZERO_JUMP,
+        ).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1.5e-4)
+    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(epochs, 1))
+    g_tr = grp_arr[tr_ids]
+    u_g = sorted(set(g_tr.tolist()))
+    w_np = np.zeros(len(tr_ids), dtype=np.float64)
+    for g in u_g:
+        m = g_tr == g
+        w_np[m] = len(tr_ids) / (len(u_g) * max(int(m.sum()), 1))
+    w_all = torch.zeros(gd["history"].size(0), dtype=torch.float64, device=device)
+    w_all[torch.from_numpy(tr_ids).to(device)] = torch.from_numpy(w_np).to(device)
+    tr_t = torch.from_numpy(tr_ids).to(device)
+    ya_tr, va_tr = gd["y_act"][tr_t], gd["valid_act"][tr_t]
+    pw = ((va_tr.float().sum(0) - ya_tr.float().sum(0)) / ya_tr.float().sum(0).clamp_min(1.0)).clamp(1.0, 14.0)
+    rng = np.random.default_rng(seed + 109)
+    for _ in range(epochs):
+        perm = rng.permutation(tr_ids)
+        for s in range(0, len(perm), batch_size):
+            b_t = torch.from_numpy(perm[s : s + batch_size]).to(device)
+            out = _fwd_ud(model, gd, split_covis, jac_t, b_t)
+            loss = ekr6_decoupled_slot0_and_maneuver_loss(out, gd["truth"][b_t], gd["history"][b_t], w_all[b_t], gd["y_act"][b_t], gd["valid_act"][b_t], pw)
+            if loss is not None:
+                opt.zero_grad(set_to_none=True); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0); opt.step()
+        sch.step()
+    model.eval()
+    return model
+
+
+def run_shard(b: dict, seed_list: list[int], epochs: int, device: torch.device) -> dict[str, np.ndarray]:
+    dt = 0.1
+    n, tf = len(b["hist"]), b["truth"].shape[1]
+    gd, grp_arr, jac_g = b["gd"], b["grp"], b["jac"]
+    groups = sorted(set(grp_arr.tolist()))
+    g_to_id = {g: i for i, g in enumerate(groups)}
+    grp_id_t = torch.tensor([g_to_id[g] for g in grp_arr.tolist()], dtype=torch.long, device=device)
+    fut_s_np = gd["fut_s"].detach().cpu().numpy()
+    cor_xy = gd["pose_vec_world"][:, -1, 0].detach().cpu().numpy()
+    path_len_all = np.linalg.norm(np.diff(b["hist"], axis=1), axis=-1).sum(axis=1)
+    cv_world = b["hist"][:, -1:, :] + ((b["hist"][:, -1] - b["hist"][:, -2]) / dt)[:, None, :] * fut_s_np[:, :, None]
+    with torch.inference_mode():
+        sc = compute_split_anatomical_covisibility(b["kpts"].to(device), b["bbox"].to(device), gd["bio_even"], gd["pose_vec_world"], gd["signed_knee"], gd["quality"])
+        feat20 = build_conditioned_precursor_features(gd["history"], gd["bio_even"], gd["pose_vec_world"], gd["signed_knee"], gd["quality"], gd["m_pose"], gd["edges"], gd["is_car"], gd["nbr_mask"], gd["obs_dt"])
+
+    jcfg_by_held: dict[str, dict[str, float]] = {}
+    err_kin_1 = np.zeros((n, 6), dtype=np.float64)
+    for held in groups:
+        te, tr = np.flatnonzero(grp_arr == held), np.flatnonzero(grp_arr != held)
+        te_g, tr_g = torch.from_numpy(te).to(device), torch.from_numpy(tr).to(device)
+        jcfg = calibrate_source_deocc_jump_params(gd["history"][tr_g], gd["obs_dt"][tr_g], gd["fut_s"][tr_g], gd["truth"][tr_g], jac_g[tr_g], gd["bbox_h"][tr_g], gd["ank_conf"][tr_g], grp_id_t[tr_g])
+        jcfg_by_held[str(held)] = jcfg
+        with torch.inference_mode():
+            vf = compute_deocc_jump_filtered_velocity(gd["history"][te_g], gd["obs_dt"][te_g], jac_g[te_g], gd["bbox_h"][te_g], gd["ank_conf"][te_g], **jcfg)["v_filt"].cpu().numpy()
+        p_kin = b["hist"][te, -1:, :] + vf[:, None, :] * fut_s_np[te, :, None]
+        err_kin_1[te] = horizon_and_post_onset_errors(p_kin, b["truth"][te], b["onset"][te], dt=dt)
+
+    err_s = {nm: np.zeros((len(seed_list), n, 6), dtype=np.float64) for nm in ALL_NAMES}
+    for si in range(len(seed_list)):
+        err_s["DeoccJump_KinOnly"][si] = err_kin_1
+    t0 = time.perf_counter()
+    for si, seed in enumerate(seed_list):
+        for held in groups:
+            te, tr = np.flatnonzero(grp_arr == held), np.flatnonzero(grp_arr != held)
+            te_g, tr_g = torch.from_numpy(te).to(device), torch.from_numpy(tr).to(device)
+            jcfg_h = jcfg_by_held[str(held)]
+            for nm, up, uus, ujf in ARMS:
+                mf = fit_ud_scpa_fold(seed, up, uus, jcfg_h if ujf else None, grp_arr, gd, sc, jac_g, tr, 128, epochs, 1.8e-3, device)
+                with torch.inference_mode():
+                    ot = _fwd_ud(mf, gd, sc, jac_g, te_g)
+                    pwt, lgt = ot["paths"].cpu().numpy(), ot["logits"].cpu().numpy()
+                err_s[nm][si, te] = horizon_and_post_onset_errors(pwt[:, 0], b["truth"][te], b["onset"][te], dt=dt)
+                if nm == "UD_SCPA_Full_Slot0":
+                    src_gs = sorted(set(grp_arr[tr].tolist()))
+                    oof_ml, oof_cal, oof_pk = np.zeros((len(tr), 6)), np.zeros((len(tr), 5)), np.zeros((len(tr), 6, tf, 2))
+                    for gv in src_gs:
+                        vml = grp_arr[tr] == gv; itr, iva = tr[~vml], tr[vml]
+                        itr_g = torch.from_numpy(itr).to(device)
+                        j_in = calibrate_source_deocc_jump_params(gd["history"][itr_g], gd["obs_dt"][itr_g], gd["fut_s"][itr_g], gd["truth"][itr_g], jac_g[itr_g], gd["bbox_h"][itr_g], gd["ank_conf"][itr_g], grp_id_t[itr_g])
+                        mi = fit_ud_scpa_fold(seed + 19, True, True, j_in, grp_arr, gd, sc, jac_g, itr, 128, max(16, epochs // 2), 1.8e-3, device)
+                        with torch.inference_mode():
+                            oo = _fwd_ud(mi, gd, sc, jac_g, torch.from_numpy(iva).to(device))
+                            otr = _fwd_ud(mi, gd, sc, jac_g, itr_g)
+                            oof_ml[vml], oof_pk[vml] = oo["logits"].cpu().numpy(), oo["paths"].cpu().numpy()
+                        chi = _fit_cond_precursor_head(seed + 19, feat20, otr["act_logits"].detach(), gd["y_act"][itr], gd["valid_act"][itr], itr, device)
+                        with torch.inference_mode():
+                            oof_cal[vml] = chi(feat20[torch.from_numpy(iva).to(device)], oo["act_logits"]).cpu().numpy()
+                    med_st = float(np.median(b["onset"][tr][b["ya"][tr, 0], 0]) * dt) if b["ya"][tr, 0].any() else 0.7
+                    st_o, sp_o = build_delayed_onset_start_stop_candidates(b["hist"][tr], cor_xy[tr], np.full(len(tr), med_st), fut_s_np[tr], dt_obs=dt)
+                    oof_a = oof_pk.copy(); oof_a[:, 1], oof_a[:, 2] = st_o, sp_o
+                    cc = fit_strict_source_platt_and_slot_selector(oof_ml, oof_cal, oof_a, b["truth"][tr], b["ya"][tr], b["va"][tr])
+                    pco = 1.0 / (1.0 + np.exp(-np.clip(oof_cal * np.asarray(cc["a_pl"])[None] + np.asarray(cc["b_pl"])[None], -30.0, 30.0)))
+                    ixo = select_medoid_expected_ade(oof_a, oof_ml, pco, b["va"][tr], beta=max(float(cc["beta"]), 0.15))
+                    rcfg_s = fit_site_balanced_pcr6_oof_selector(cv_world[tr], oof_pk[:, 0], oof_a[np.arange(len(tr)), ixo], b["truth"][tr], path_len_all[tr], grp_arr[tr])
+                    with torch.inference_mode():
+                        otrf = _fwd_ud(mf, gd, sc, jac_g, tr_g)
+                    chf = _fit_cond_precursor_head(seed, feat20, otrf["act_logits"].detach(), gd["y_act"][tr], gd["valid_act"][tr], tr, device)
+                    with torch.inference_mode():
+                        cal_te = chf(feat20[te_g], ot["act_logits"]).cpu().numpy()
+                    stt, spt = build_delayed_onset_start_stop_candidates(b["hist"][te], cor_xy[te], np.full(len(te), med_st), fut_s_np[te], dt_obs=dt)
+                    pwa = pwt.copy(); pwa[:, 1], pwa[:, 2] = stt, spt
+                    pct = 1.0 / (1.0 + np.exp(-np.clip(cal_te * np.asarray(cc["a_pl"])[None] + np.asarray(cc["b_pl"])[None], -30.0, 30.0)))
+                    ixt = select_medoid_expected_ade(pwa, lgt, pct, b["va"][te], beta=max(float(cc["beta"]), 0.15))
+                    preg = apply_ekr6_regime_selector(cv_world[te], pwt[:, 0], pwa[np.arange(len(te)), ixt], path_len_all[te], rcfg_s)
+                    err_s["UD_SCPA_Full_OOFRegime"][si, te] = horizon_and_post_onset_errors(preg, b["truth"][te], b["onset"][te], dt=dt)
+        print(f"[Wave 35A Shard] Finished seed={seed} ({si+1}/{len(seed_list)}) elapsed={time.perf_counter()-t0:.1f}s", flush=True)
+    return err_s
+
+
+def summarize_merged(b: dict, err_s: dict[str, np.ndarray]) -> dict:
+    dt = 0.1
+    grp_arr, unit_arr, strata = b["grp"], b["unit"], b["strata"]
+    groups = sorted(set(grp_arr.tolist()))
+    g_to_id = {g: i for i, g in enumerate(groups)}
+    grp_id_t = torch.tensor([g_to_id[g] for g in grp_arr.tolist()], dtype=torch.long, device=b["gd"]["history"].device)
+    fut_s_np = b["gd"]["fut_s"].detach().cpu().numpy()
+    cv_world = b["hist"][:, -1:, :] + ((b["hist"][:, -1] - b["hist"][:, -2]) / dt)[:, None, :] * fut_s_np[:, :, None]
+    err_cv = horizon_and_post_onset_errors(cv_world, b["truth"], b["onset"], dt=dt)
+    em = {nm: err_s[nm].mean(axis=0) for nm in ALL_NAMES}
+    keys6 = ("ade1_full_m", "fde1_full_m", "ade1_trig_0p5s_m", "ade1_trig_1p0s_m", "ade1_post_onset_0p5s_m", "ade1_post_onset_1p0s_m")
+    _agg_eq = lambda a6, m: {k: float(np.mean([a6[m & (grp_arr == g)].mean(axis=0) for g in groups if np.any(m & (grp_arr == g))], axis=0)[j]) for j, k in enumerate(keys6)}
+    _agg_pool = lambda a6, m: {k: float(a6[m].mean(axis=0)[j]) for j, k in enumerate(keys6)}
+    _pair_b = lambda d2, m: {"n": int(m.sum())} if int(m.sum()) < 4 else {"group_equal": safe_site_clip_ci(d2[m], grp_arr[m], unit_arr[m]), "pooled_window_weighted": _pooled_clip_bootstrap_ci(d2[m], unit_arr[m])}
+
+    jcfg_per_fold = {}
+    for held in groups:
+        tr_g = torch.from_numpy(np.flatnonzero(grp_arr != held)).to(b["gd"]["history"].device)
+        jcfg_per_fold[str(held)] = calibrate_source_deocc_jump_params(
+            b["gd"]["history"][tr_g], b["gd"]["obs_dt"][tr_g], b["gd"]["fut_s"][tr_g], b["gd"]["truth"][tr_g],
+            b["jac"][tr_g], b["gd"]["bbox_h"][tr_g], b["gd"]["ank_conf"][tr_g], grp_id_t[tr_g],
+        )
+
+    strata_out = {}
+    for s_nm, msk in strata.items():
+        if not msk.any():
+            continue
+        per_grp = {str(g): {"n_windows": int((msk & (grp_arr == g)).sum()), "n_units": len(set(unit_arr[msk & (grp_arr == g)].tolist())), "models": {"Last2_CV": _agg_pool(err_cv, msk & (grp_arr == g)), **{nm: _agg_pool(em[nm], msk & (grp_arr == g)) for nm in ALL_NAMES}}} for g in groups if np.any(msk & (grp_arr == g))}
+        strata_out[s_nm] = {
+            "n_windows": int(msk.sum()),
+            "n_units": len(set(unit_arr[msk].tolist())),
+            "n_groups": len(set(grp_arr[msk].tolist())),
+            "models_group_equal": {"Last2_CV": _agg_eq(err_cv, msk), **{nm: _agg_eq(em[nm], msk) for nm in ALL_NAMES}},
+            "models_pooled_window_weighted": {"Last2_CV": _agg_pool(err_cv, msk), **{nm: _agg_pool(em[nm], msk) for nm in ALL_NAMES}},
+            "per_group_breakdown": per_grp,
+            "paired_ci": {
+                "ud_scpa_full_minus_CV": _pair_b(em["UD_SCPA_Full_Slot0"][:, :2] - err_cv[:, :2], msk),
+                "ud_scpa_oof_minus_CV": _pair_b(em["UD_SCPA_Full_OOFRegime"][:, :2] - err_cv[:, :2], msk),
+                "ud_usable50_minus_CV": _pair_b(em["UD_SCPA_Usable50_Slot0"][:, :2] - err_cv[:, :2], msk),
+                "ud_usable50_minus_aid_scpa": _pair_b(em["UD_SCPA_Usable50_Slot0"][:, :2] - em["AID_SCPA_Full_Slot0"][:, :2], msk),
+                "ud_scpa_full_minus_aid_scpa": _pair_b(em["UD_SCPA_Full_Slot0"][:, :2] - em["AID_SCPA_Full_Slot0"][:, :2], msk),
+                "ud_scpa_pose_minus_deocc_m2b": _pair_b(em["UD_SCPA_Full_Slot0"][:, :2] - em["UD_SCPA_DeoccM2b_nopose"][:, :2], msk),
+                "ud_usable50_pose_minus_scpa_m2b": _pair_b(em["UD_SCPA_Usable50_Slot0"][:, :2] - em["SCPA_M2b_nopose"][:, :2], msk),
+                "deocc_kin_minus_CV": _pair_b(em["DeoccJump_KinOnly"][:, :2] - err_cv[:, :2], msk),
+            },
+        }
+    return {"n_windows": len(b["hist"]), "source_calibrated_jump_cfg_by_heldout_site": jcfg_per_fold, "strata": strata_out}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--meta-dir", type=Path, required=True)
+    ap.add_argument("--pose-npz", type=Path, required=True)
+    ap.add_argument("--joint-zip", type=Path, required=True)
+    ap.add_argument("--causal-map-bin", type=Path, required=True)
+    ap.add_argument("--video-cache-dir", type=Path, default=Path("/tmp/w35_vids"))
+    ap.add_argument("--explicit-audit-json", type=Path, default=Path("data/annotations/pinns_explicit_241_visual_audit.json"))
+    ap.add_argument("--wave24-labels-json", type=Path, default=Path("data/annotations/pinns_blind_raw_video_emergence_labels.json"))
+    ap.add_argument("--seeds", type=str, default="42,1024,2025,3407,4096")
+    ap.add_argument("--shard-out", type=Path, default=None)
+    ap.add_argument("--merge-shards", type=Path, nargs="*", default=None)
+    ap.add_argument("--zip-path", type=Path, default=Path("wave35_pinns_deocc_usable_scpa.zip"))
+    ap.add_argument("--epochs", type=int, default=34)
+    args = ap.parse_args()
+
+    dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    b = _load_pinns_bundle(args, dev)
+    b["gd"]["bbox_h"] = b["bbox"][:, :, 3].to(dev)
+    b["gd"]["ank_conf"] = (0.5 * (b["kpts"][:, :, 15, 2] + b["kpts"][:, :, 16, 2])).clamp(0.0, 1.0).to(dev)
+    if args.merge_shards:
+        shards = [np.load(p, allow_pickle=False) for p in args.merge_shards]
+        err_all = {nm: np.concatenate([s[nm] for s in shards], axis=0) for nm in ALL_NAMES}
+        assert err_all[ALL_NAMES[0]].shape[0] == len(SEEDS), err_all[ALL_NAMES[0]].shape
+        summary = {"wave": "wave35_pinns_deocc_usable_scpa_5seed", "pinns_4site_loso": summarize_merged(b, err_all)}
+        raw_b = (json.dumps(summary, indent=2, allow_nan=False) + "\n").encode("utf-8")
+        sha_b = (json.dumps({"summary.json": hashlib.sha256(raw_b).hexdigest()}, indent=2) + "\n").encode("utf-8")
+        args.zip_path.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(args.zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("summary.json", raw_b); zf.writestr("sha256.json", sha_b)
+        print(f"Saved {args.zip_path} ({args.zip_path.stat().st_size} bytes)", flush=True)
+    else:
+        s_list = [int(x) for x in args.seeds.split(",") if x.strip()]
+        es = run_shard(b, s_list, args.epochs, dev)
+        assert args.shard_out is not None
+        np.savez_compressed(args.shard_out, **es)
+        print(f"Saved shard {args.shard_out} for seeds={s_list}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
