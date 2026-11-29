@@ -60,11 +60,19 @@ class TestDefensePptxAndReviewLinks(unittest.TestCase):
                 "0.5164 / 1.0753 m",
                 "-3.29 cm",
                 "0.5300 m",
+                "0.4451 m",
+                "0.3636 m",
+                "0.3599 m",
                 "0.3458 / 0.8220 m",
+                "5/12",
                 "8/12",
+                "4/10",
+                "15.78%",
+                "8.83 / 9.83 ms",
                 "0.03125",
             ):
                 self.assertIn(expected, joined)
+            self.assertNotIn("0.3536", joined)
             self.assertNotIn("0.26%", joined)
             self.assertNotIn("0.2764", joined)
             self.assertNotIn("+873.1 ms", joined)

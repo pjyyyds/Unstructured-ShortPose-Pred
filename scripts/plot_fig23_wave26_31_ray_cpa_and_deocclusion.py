@@ -43,128 +43,128 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
         return sub["mean"]["ade_m"] * 100.0, sub["ci95"]["ade_m"][0] * 100.0, sub["ci95"]["ade_m"][1] * 100.0
 
     rows_f = [
-        ("Split-Pose (M1-M0) | Core-74 Pool", _ci_cm(w27a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
+        ("RKR6 Split-Pose (M1-M0) | Core-74 Pool", _ci_cm(w27a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
+        ("AID-SCPA Pose (Full-M2b) | Core-74 Pool*", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aidpose_with_scpa_minus_m2b"], "pooled_window_weighted"), "#5D6D7E"),
         ("AID-Pose vs RawPose | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_vs_raw_pose_under_scpa"], "group_equal"), "#117A65"),
-        ("Ray-Gain G_ray (Full-NoRay) | Core-74 4Site", _ci_cm(w29a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["pcr6_ray_gain_minus_noray"], "group_equal"), "#2874A6"),
-        ("Ray-Gain G_ray (Full-NoRay) | All-1482 Pool", _ci_cm(w29a["strata"]["all_1482"]["paired_ci"]["pcr6_ray_gain_minus_noray"], "pooled_window_weighted"), "#2874A6"),
         ("AID-SCPA vs Radial PCR6 | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_minus_radial_pcr6"], "group_equal"), "#6C3483"),
-        ("AID-SCPA vs Narrow CPAR6 | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_minus_narrow_cpar6"], "group_equal"), "#6C3483"),
-        ("TMR6 OOFRegime - CV | LowDisp-323 4Site", _ci_cm(w28a["strata"]["first_short_323"]["paired_ci"]["tmr6_oof_regime_minus_CV"], "group_equal"), "#B03A2E"),
         ("AID-SCPA OOF - CV | Explicit-118 4Site", _ci_cm(w34["strata"]["explicit_phys_emergence_118"]["paired_ci"]["aid_scpa_oof_minus_CV"], "group_equal"), "#B03A2E"),
-        ("AID-SCPA Slot0 - CV | Core-74 Pool (14 clips*)", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "pooled_window_weighted"), "#7F8C8D"),
+        ("TMR6 OOFRegime - CV | LowDisp-323 4Site", _ci_cm(w28a["strata"]["first_short_323"]["paired_ci"]["tmr6_oof_regime_minus_CV"], "group_equal"), "#B03A2E"),
+        ("AID-SCPA OOF - CV | Same Core-86 4Site", _ci_cm(w34["strata"]["core_wave24_short_phys_86"]["paired_ci"]["aid_scpa_oof_minus_CV"], "group_equal"), "#D35400"),
+        ("AID-SCPA Slot0 - CV | Core-74 Pool*", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "pooled_window_weighted"), "#7F8C8D"),
+        ("AID-SCPA Slot0 - CV | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "group_equal"), "#D35400"),
     ]
     yf = np.arange(len(rows_f))[::-1]
     ax.axvline(0.0, color="#2C3E50", linestyle="--", linewidth=1.1, alpha=0.85)
     for yi, (lbl, (mn, lo, hi), col) in zip(yf, rows_f):
         ax.errorbar(mn, yi, xerr=[[mn - lo], [hi - mn]], fmt="o", color=col, ecolor=col, elinewidth=1.8, capsize=3.5, markersize=5.5)
-        ax.text(max(hi, 0.0) + 0.15, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=7.2, color=col, fontweight="bold")
-    ax.set_yticks(yf, [r[0] for r in rows_f], fontsize=7.7)
-    ax.set_xlim(-6.15, 5.25)
-    ax.set_xlabel("3.0s Top-1 ADE Difference (cm; Negative = Improvement, 95% CI)")
-    ax.set_title("(a) PINNS Single-Factor CIs (*Core-74 vs CV spans 0 over 14 clips)")
+        ax.text(max(hi, 0.0) + 0.15, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=7.1, color=col, fontweight="bold")
+    ax.set_yticks(yf, [r[0] for r in rows_f], fontsize=7.5)
+    ax.set_xlim(-6.15, 5.55)
+    ax.set_xlabel("3.0s Top-1 ADE Difference (cm; Negative = Better, 95% Cluster-Bootstrap CI)")
+    ax.set_title("(a) PINNS CIs: RKR6 Pose vs Final AID-SCPA & Dual-Weighting Core-74/86")
     ax.grid(axis="x", linestyle=":", alpha=0.38)
 
-    # Panel (b): Breaking Last-2 CV Across 6 De-Occlusion / Low-Displacement Benchmarks
+    # Panel (b): Same-Cohort Progression (Core-86 & Core-74 Dual Weightings) + Cross-Benchmark ADE
     ax = axes[0, 1]
+    w23_p = json.loads((results_dir / "wave23_pinns_video_audit_and_6slot_ranker_5seed_verified.json").read_text())
     w23_j = json.loads((results_dir / "wave23_jaad_autopose_and_isofpr_leadtime_5seed_verified.json").read_text())["jaad2_trajectory_autopose_vs_human_5seed"]["test_strata"]
-    w23_jr = json.loads((results_dir / "wave23_pinns_video_audit_and_6slot_ranker_5seed_verified.json").read_text())["jrdb_9loc_lolo"]["strata"]
+    w23_jr = w23_p["jrdb_9loc_lolo"]["strata"]
     w21_eth = json.loads((results_dir / "wave21_jaad_deocclusion_and_eth_ucy_6dataset_5seed_verified.json").read_text())["eth_ucy_5scene_lodo"]["strata"]
-    w21_jta = json.loads((results_dir / "wave21_jrdb_and_jta_emergence_maneuvers_5seed_verified.json").read_text())["jta_native_urban_emergence"]["strata"]
 
     b_lbls = [
-        "PINNS\nLowDisp-323\n(Pool m)",
-        "PINNS\nCore-74 <0.5m\n(Pool m)",
-        "JRDB\nDeocc-<0.5m\n(N=422 m)",
-        "JAAD 2.0\nStrict-168\n(Bbox-H)",
-        "ETH/UCY\n5-Scene All\n(N=4187 m)",
-        "JTA-228\nLocked-1267\n(3.2s m)",
+        "PINNS Core-86\n(4-Site m)",
+        "PINNS Core-74\n(4-Site m)",
+        "PINNS Core-74\n(Pooled m)",
+        "JRDB <0.5m\n(N=422 m)",
+        "JAAD Strict\n(168 BboxH)",
+        "ETH/UCY All\n(4187 m)",
     ]
     v_cv = [
-        w28a["strata"]["first_short_323"]["models_pooled_window_weighted"]["Last2_CV"]["ade1_full_m"],
-        w29a["strata"]["core_explicit_short_phys_lt0p5m"]["models_pooled_window_weighted"]["Last2_CV"]["ade1_full_m"],
+        w34["strata"]["core_wave24_short_phys_86"]["models_group_equal"]["Last2_CV"]["ade1_full_m"],
+        w34["strata"]["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Last2_CV"]["ade1_full_m"],
+        w34["strata"]["core_explicit_short_phys_lt0p5m"]["models_pooled_window_weighted"]["Last2_CV"]["ade1_full_m"],
         w26a["jrdb_9loc_lolo"]["strata"]["true_deocc_lowdisp_lt0p5m"]["models_pooled_window_weighted"]["Last2_CV"]["ade1_full_m"],
         w28b["test_strata"]["strict_5frame_deoccluded_168"]["models"]["Last2_CV"]["ade_2s"],
         w30b["eth_ucy_5scene_lodo"]["strata"]["all_5scenes"]["models"]["Last2_CV"]["ade_5scene_m"],
-        w30b["jta228_native_emergence"]["strata"]["official_locked_test_all"]["models"]["Last2_CV"]["ade_m"],
     ]
     v_w25 = [
-        w25a["strata"]["first_short_323"]["models_pooled_window_weighted"]["S6_Full_CondMedoid"]["ade1_full_m"],
+        w25a["strata"]["core_wave24_short_phys_86"]["models_site_equal"]["S6_Full_CondMedoid"]["ade1_full_m"],
+        w25a["strata"]["core_explicit_short_phys_lt0p5m"]["models_site_equal"]["S6_Full_CondMedoid"]["ade1_full_m"],
         w25a["strata"]["core_explicit_short_phys_lt0p5m"]["models_pooled_window_weighted"]["S6_Full_CondMedoid"]["ade1_full_m"],
         w23_jr["true_deocc_lowdisp_lt0p5m"]["models"]["S6_Full_CondMedoid"]["ade1_full_m"] if "true_deocc_lowdisp_lt0p5m" in w23_jr else 0.4363,
         w23_j["strict_5frame_deoccluded_168"]["models"]["J_AutoPose_veh"]["ade_2p0s_bbox_h"],
         w21_eth["all_5scenes"]["models"]["S6_M2b_nopose_nbr"]["ade1_full_m"],
-        w21_jta["official_locked_test_all"]["models"]["S6_Full_pose_nbr"]["ade1_full_m"],
     ]
     v_new = [
-        w29a["strata"]["first_short_323"]["models_pooled_window_weighted"]["PCR6_Full_Slot0"]["ade1_full_m"],
-        w29a["strata"]["core_explicit_short_phys_lt0p5m"]["models_pooled_window_weighted"]["PCR6_Full_Slot0"]["ade1_full_m"],
+        w34["strata"]["core_wave24_short_phys_86"]["models_group_equal"]["AID_SCPA_Full_OOFRegime"]["ade1_full_m"],
+        w34["strata"]["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["AID_SCPA_Full_Slot0"]["ade1_full_m"],
+        w34["strata"]["core_explicit_short_phys_lt0p5m"]["models_pooled_window_weighted"]["AID_SCPA_Full_Slot0"]["ade1_full_m"],
         w26a["jrdb_9loc_lolo"]["strata"]["true_deocc_lowdisp_lt0p5m"]["models_pooled_window_weighted"]["EKR6_M2b_nopose_conflict"]["ade1_full_m"],
         w28b["test_strata"]["strict_5frame_deoccluded_168"]["models"]["J28_AutoPose17_ScaleRay_Veh"]["ade_2s"],
         w30b["eth_ucy_5scene_lodo"]["strata"]["all_5scenes"]["models"]["PCR6_M2b_Conflict_ZeroPose"]["ade_5scene_m"],
-        w30b["jta228_native_emergence"]["strata"]["official_locked_test_all"]["models"]["PCR6_NoRayGain"]["ade_m"],
     ]
     xb = np.arange(len(b_lbls))
     r1 = ax.bar(xb - 0.25, v_cv, width=0.24, color="#34495E", label="Last-2 Constant Velocity")
-    r2 = ax.bar(xb, v_w25, width=0.24, color="#85C1E9", label="Wave 21-25 Baseline (S6/CondMedoid)")
-    r3 = ax.bar(xb + 0.25, v_new, width=0.24, color="#5B2C6F", label="Wave 26-31 (TMR6/PCR6/EKR6/ScaleRay)")
+    r2 = ax.bar(xb, v_w25, width=0.24, color="#85C1E9", label="Wave 21-25 (S6 / CondMedoid)")
+    r3 = ax.bar(xb + 0.25, v_new, width=0.24, color="#5B2C6F", label="Wave 26-34 (AID-SCPA / EKR6 / J28 / PCR6)")
     for b in r3:
         h = b.get_height()
         ax.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.3f}", ha="center", va="bottom", fontsize=7.0, color="#4A235A", fontweight="bold")
-    ax.set_xticks(xb, b_lbls, fontsize=7.5)
+    ax.set_xticks(xb, b_lbls, fontsize=7.4)
     ax.set_ylabel("Top-1 Forecast ADE (m or Bbox-H)")
     ax.set_ylim(0, 0.66)
-    ax.set_title("(b) Cross-Benchmark Top-1 ADE: Below CV Across All 6 Cohorts")
-    ax.legend(frameon=False, fontsize=7.3, loc="upper left")
+    ax.set_title("(b) Core-86/74 Dual Weightings (Gap 2.30->0.58cm) & Cross-Benchmark ADE")
+    ax.legend(frameon=False, fontsize=7.1, loc="upper left")
     ax.grid(axis="y", linestyle="--", alpha=0.32)
 
-    # Panel (c): JAAD 2.0 Post-Reappearance Pre-Onset Alarms (Start N=12 & Stop N=10 @ 5.10% FPR + NP Conformal)
+    # Panel (c): Same-Architecture JAAD 2.0 Alarms (5/12 Visible Pre-Onset Starts & Auto vs Oracle Stop)
     ax = axes[1, 0]
-    w25b = json.loads((results_dir / "wave25_jaad_reappearance_per_event_audit_5seed_verified.json").read_text())["jaad2_per_event_reappearance_and_visible_alarm_audit"]["strict_recovered_summary_by_class"]
     st26 = w26b["jaad2_per_event_reappearance_and_visible_alarm_audit"]["strict_recovered_summary_by_class"]["Start"]["models"]
-    sp27 = w27b["strict_t0_visible_gated_intra5f_sprt"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]["models"]
-    p_stop = w27b["strict_t0_visible_gated_intra5f_sprt"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]["mcnemar_iso_unrestricted"]["autopose_vs_kin"]["exact_two_sided_p"]
-    np_fpr = w26b["jaad2_conformal_np_fpr_stability_audit"]["models"]["Lead_AutoPose_rtmpose17"]["Start"]["conformal_np_test_fpr"] * 100.0
+    evs_st = w26b["jaad2_per_event_reappearance_and_visible_alarm_audit"]["per_event_strict_recovered_log"]["Start"]
+    def _cnt_vis_pre_onset(mk: str) -> int:
+        return sum(1 for e in evs_st if (e["per_model"][mk]["lead_ms_from_first_visible_alarm"] or 0.0) > 0.0)
+    sp_auto = w27b["autovis_camera_gated_intra5f_sprt"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]
+    sp_ora = w27b["strict_t0_visible_gated_intra5f_sprt"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]
+    np_st = w26b["jaad2_conformal_np_fpr_stability_audit"]["models"]["Lead_AutoPose_rtmpose17"]["Start"]["conformal_np_test_fpr"] * 100.0
+    np_sp = w26b["jaad2_conformal_np_fpr_stability_audit"]["models"]["Lead_AutoPose_rtmpose17"]["Stop"]["conformal_np_test_fpr"] * 100.0
 
-    c_cats = ["Start All\n(N=12 @ 22/431)", "Start P2 Vis\n(t>=t_reapp @ 18/344)", "Stop Vis-SPRT\n(6/6>=t_reapp @ 22/431)", "Stop P2 Vis\n(t>=t_reapp @ 18/344)"]
+    c_cats = ["Start All<=Onset\n(N=12 @ 22/431)", "Start Vis & <Onset\n(5/12 True Early)", "Stop Auto-PoseQ\n(No Oracle, p=.125)", "Stop Oracle occ=0\n(GT Gate, p=.031)"]
     xc = np.arange(len(c_cats))
     v_kin = [
-        w25b["Start"]["models"]["Lead_M0_kin_only"]["iso_hits_unrestricted"] / 12.0 * 100.0,
-        w25b["Start"]["models"]["Lead_M0_kin_only"]["protocol2_visible_only_hits"] / 12.0 * 100.0,
-        sp27["Lead_M0_kin_only"]["iso_hits_unrestricted"] / 10.0 * 100.0,
-        sp27["Lead_M0_kin_only"]["protocol2_visible_only_hits"] / 10.0 * 100.0,
-    ]
-    v_w25p = [
-        w25b["Start"]["models"]["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 12.0 * 100.0,
-        w25b["Start"]["models"]["Lead_AutoPose_rtmpose17"]["protocol2_visible_only_hits"] / 12.0 * 100.0,
-        w25b["Stop"]["models"]["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 10.0 * 100.0,
-        w25b["Stop"]["models"]["Lead_AutoPose_rtmpose17"]["protocol2_visible_only_hits"] / 10.0 * 100.0,
+        st26["Lead_M0_kin_only"]["iso_hits_unrestricted"] / 12.0 * 100.0,
+        _cnt_vis_pre_onset("Lead_M0_kin_only") / 12.0 * 100.0,
+        sp_auto["models"]["Lead_M0_kin_only"]["iso_hits_unrestricted"] / 10.0 * 100.0,
+        sp_ora["models"]["Lead_M0_kin_only"]["iso_hits_unrestricted"] / 10.0 * 100.0,
     ]
     v_f17 = [
         st26["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 12.0 * 100.0,
-        st26["Lead_AutoPose_rtmpose17"]["protocol2_visible_only_hits"] / 12.0 * 100.0,
-        sp27["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 10.0 * 100.0,
-        sp27["Lead_AutoPose_rtmpose17"]["protocol2_visible_only_hits"] / 10.0 * 100.0,
+        _cnt_vis_pre_onset("Lead_AutoPose_rtmpose17") / 12.0 * 100.0,
+        sp_auto["models"]["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 10.0 * 100.0,
+        sp_ora["models"]["Lead_AutoPose_rtmpose17"]["iso_hits_unrestricted"] / 10.0 * 100.0,
     ]
     v_hum = [
         st26["Lead_HumanAttr_orient_gaze"]["iso_hits_unrestricted"] / 12.0 * 100.0,
-        st26["Lead_HumanAttr_orient_gaze"]["protocol2_visible_only_hits"] / 12.0 * 100.0,
-        sp27["Lead_HumanAttr_orient_gaze"]["iso_hits_unrestricted"] / 10.0 * 100.0,
-        sp27["Lead_HumanAttr_orient_gaze"]["protocol2_visible_only_hits"] / 10.0 * 100.0,
+        _cnt_vis_pre_onset("Lead_HumanAttr_orient_gaze") / 12.0 * 100.0,
+        sp_auto["models"]["Lead_HumanAttr_orient_gaze"]["iso_hits_unrestricted"] / 10.0 * 100.0,
+        sp_ora["models"]["Lead_HumanAttr_orient_gaze"]["iso_hits_unrestricted"] / 10.0 * 100.0,
     ]
-    ax.bar(xc - 0.27, v_kin, width=0.18, color="#7F8C8D", label="Kin-Only (M0)")
-    ax.bar(xc - 0.09, v_w25p, width=0.18, color="#F39C12", label="Wave 25 AutoPose-6D")
-    bf = ax.bar(xc + 0.09, v_f17, width=0.18, color="#117A65", label="Full-17 Split AutoPose (Ours)")
-    ax.bar(xc + 0.27, v_hum, width=0.18, color="#2E86C1", label="Human Gaze+Orient")
+    ax.bar(xc - 0.24, v_kin, width=0.22, color="#7F8C8D", label="Wave-26 Kin-Only (M0)")
+    bf = ax.bar(xc, v_f17, width=0.22, color="#117A65", label="Full-17 Split AutoPose")
+    ax.bar(xc + 0.24, v_hum, width=0.22, color="#2E86C1", label="Human Orient+Gaze")
     for b in bf:
         h = b.get_height()
-        ax.text(b.get_x() + b.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.2, color="#0E6251", fontweight="bold")
-    ax.annotate(f"Exact McNemar p={p_stop:.5f}\nNP Conformal FPR={np_fpr:.2f}% (<=5%)", xy=(2.09, v_f17[2]), xytext=(1.32, 76.0),
-                arrowprops={"arrowstyle": "->", "color": "#117A65", "lw": 1.1}, fontsize=7.3, color="#0B5345", fontweight="bold")
-    ax.set_xticks(xc, c_cats, fontsize=7.7)
-    ax.set_ylabel("Strict De-Occluded Pre-Onset Recall (%)")
-    ax.set_ylim(0, 92)
-    ax.set_title("(c) JAAD 2.0 Pre-Onset Alarms: Full-17 AutoPose Ties Human (8/12, 6/10)")
-    ax.legend(frameon=False, fontsize=7.2, ncol=2, loc="upper left")
+        ax.text(b.get_x() + b.get_width() / 2, h + 1.4, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.1, color="#0E6251", fontweight="bold")
+    c_note = (
+        f"5/12 Vis & <Onset: #518(800ms), #1152(200ms), #1235(1000ms), #1417(300ms), #1449(800ms)\n"
+        f"NP Test FPR: Start {np_st:.2f}% (16/431) vs Stop {np_sp:.2f}% (68/431); 1st-frame tie w/ Human: 1/8 (#1420)"
+    )
+    ax.text(0.02, 0.96, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=6.35,
+            bbox={"boxstyle": "round,pad=0.25", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
+    ax.set_xticks(xc, c_cats, fontsize=7.4)
+    ax.set_ylabel("Recall at Matched 5.10% Test FPR (%)")
+    ax.set_ylim(0, 96)
+    ax.set_title("(c) Same-Arch JAAD Alarms: 5/12 Visible Pre-Onset Starts & Auto Stop (4/10)")
+    ax.legend(frameon=False, fontsize=7.1, ncol=3, loc="upper left", bbox_to_anchor=(0.0, 0.80))
     ax.grid(axis="y", linestyle="--", alpha=0.32)
 
     # Panel (d): Zero-Retrain Split-Conformal Safety Tubes & Real Tesla T4 Hardware Latency
@@ -187,15 +187,15 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
         pct = (b.get_height() - rc) / rc * 100.0
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.05, f"{pct:.0f}%", ha="center", va="bottom", fontsize=7.1, color="#4A235A", fontweight="bold")
     box_txt = (
-        f"Tesla T4 Real-GPU P50 (B=12): EKR6 {lat['EKR6_Full']['B12']['p50_ms']:.2f}ms | PCR6 {lat['PCR6_Full']['B12']['p50_ms']:.2f}ms | SPRT {lat['JAAD_Intra5F_SPRT']['B12']['p50_ms']:.2f}ms\n"
+        f"Feature-Forward T4 B=12 P50/P95 (excl. decode/track/pose): PCR6/SCPA {lat['PCR6_Full']['B12']['p50_ms']:.2f}/{lat['PCR6_Full']['B12']['p95_ms']:.2f}ms | SPRT {lat['JAAD_Intra5F_SPRT']['B12']['p50_ms']:.2f}/{lat['JAAD_Intra5F_SPRT']['B12']['p95_ms']:.2f}ms\n"
         f"True-20f Gate Spearman rho(g_up, q1): T=5 +{md30['T=5']['spearman_rho_gate_upper_vs_q1']:.3f} -> T=10 +{md30['T=10']['spearman_rho_gate_upper_vs_q1']:.3f} -> T=20 +{md30['T=20']['spearman_rho_gate_upper_vs_q1']:.3f}"
     )
-    ax.text(0.02, 0.96, box_txt, transform=ax.transAxes, va="top", ha="left", fontsize=7.1,
-            bbox={"boxstyle": "round,pad=0.32", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
+    ax.text(0.02, 0.96, box_txt, transform=ax.transAxes, va="top", ha="left", fontsize=6.9,
+            bbox={"boxstyle": "round,pad=0.30", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
     ax.set_xticks(xd, d_cats, fontsize=7.6)
     ax.set_ylabel("Zero-Retrain Split-Conformal Tube Radius")
     ax.set_ylim(0, 3.85)
-    ax.set_title("(d) Zero-Retrain Conformal Safety Tubes, True-20f Gate & T4 Latency")
+    ax.set_title("(d) Zero-Retrain Conformal Safety Tubes & Feature-Forward T4 Latency")
     ax.legend(frameon=False, fontsize=7.2, loc="upper right", bbox_to_anchor=(1.0, 0.79))
     ax.grid(axis="y", linestyle="--", alpha=0.32)
 

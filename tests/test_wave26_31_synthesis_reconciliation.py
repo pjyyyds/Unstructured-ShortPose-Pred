@@ -56,7 +56,12 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w28a['strata']['first_short_323']['models_group_equal']['TMR6_Full_OOFRegime']['ade1_full_m']:.4f}",
             f"{w29a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['PCR6_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w34['strata']['all_1482']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
+            f"{w34['strata']['core_wave24_short_phys_86']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f}",
+            f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
+            f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w32b['dut_3066_zeroshot_aid_vccpa_5seed']['strata']['lowdisp_lt0p5m']['PCR6_M2b_Radial_ZeroShot']['ade_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
@@ -65,10 +70,15 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w30b['eth_ucy_5scene_lodo']['strata']['all_5scenes']['models']['PCR6_M2b_Conflict_ZeroPose']['ade_5scene_m']:.4f}",
             f"{w30b['jta228_native_emergence']['strata']['official_locked_test_all']['models']['PCR6_NoRayGain']['ade_m']:.4f}",
             f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}%",
             f"{w27b['strict_t0_visible_gated_intra5f_sprt']['event_audit']['strict_recovered_summary_by_class']['Stop']['mcnemar_iso_unrestricted']['autopose_vs_kin']['exact_two_sided_p']:.5f}",
+            "5/12",
             "8/12",
+            "4/10",
             "6/10",
+            "0.62",
             "+2.14",
+            "9.83",
             "fig23_wave26_31_ray_cpa_and_deocclusion.png",
         )
         for rel in (
@@ -79,6 +89,7 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             "reviews/PROJECT_REVIEW_SUMMARY.md",
         ):
             txt = (root / rel).read_text(encoding="utf-8")
+            self.assertNotIn("0.3536", txt, f"Misstated core_74 4-site CV 0.3536 found in {rel}")
             for tok in req_tokens:
                 tok_tex = tok.replace("%", "\\%") if rel.endswith(".tex") else tok
                 self.assertIn(tok_tex, txt, f"Missing {tok_tex!r} in {rel}")
