@@ -296,10 +296,10 @@ def run_jrdb_aid_vccpa(repo_root: Path, epochs: int, device: torch.device) -> di
             "n_windows": int(msk.sum()),
             "models_9loc_equal": {"Last2_CV": _eq(err_cv, msk), **{nm: _eq(em[nm], msk) for nm in em}},
             "paired_9loc_ci": {
-                "aid_vccpa_full_minus_CV": _loc_bootstrap_ci(em["AID_VCCPA_Full_Slot0"][msk, :2] - err_cv[msk, :2], loc_arr[msk], act_arr[msk]),
-                "aid_vccpa_m2b_minus_CV": _loc_bootstrap_ci(em["VCCPA_M2b_nopose_vccpa"][msk, :2] - err_cv[msk, :2], loc_arr[msk], act_arr[msk]),
-                "aid_vccpa_vs_pcr6_radial": _loc_bootstrap_ci(em["AID_VCCPA_Full_Slot0"][msk, :2] - em["PCR6_Full_Radial"][msk, :2], loc_arr[msk], act_arr[msk]),
-                "aidpose_m1_minus_m0": _loc_bootstrap_ci(em["VCCPA_M1_aidpose_nonbr"][msk, :2] - em["VCCPA_M0_nopose_nonbr"][msk, :2], loc_arr[msk], act_arr[msk]),
+                "aid_vccpa_full_minus_CV": _loc_bootstrap_ci(em["AID_VCCPA_Full_Slot0"][msk, :2] - err_cv[msk, :2], loc_arr[msk]),
+                "aid_vccpa_m2b_minus_CV": _loc_bootstrap_ci(em["VCCPA_M2b_nopose_vccpa"][msk, :2] - err_cv[msk, :2], loc_arr[msk]),
+                "aid_vccpa_vs_pcr6_radial": _loc_bootstrap_ci(em["AID_VCCPA_Full_Slot0"][msk, :2] - em["PCR6_Full_Radial"][msk, :2], loc_arr[msk]),
+                "aidpose_m1_minus_m0": _loc_bootstrap_ci(em["VCCPA_M1_aidpose_nonbr"][msk, :2] - em["VCCPA_M0_nopose_nonbr"][msk, :2], loc_arr[msk]),
             },
         }
     return {"n_windows": n, "strata": out_st}

@@ -115,6 +115,16 @@ class O2AIDPoseVehicleCPAPassivityRay6SlotNet(O2PassivityRay6SlotNet):
         )
         self.use_aid_pose = bool(use_aid_pose)
 
+    def _interaction_gates(
+        self,
+        edges: torch.Tensor,
+        is_car: torch.Tensor,
+        nbr_mask: torch.Tensor,
+        v_last_spd: torch.Tensor,
+        horizon_s: float,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        return compute_vehicle_corridor_cpa_gate(edges, is_car, nbr_mask, v_last_spd, horizon_s=horizon_s)
+
     def forward(
         self,
         history: torch.Tensor,
@@ -188,8 +198,8 @@ class O2AIDPoseVehicleCPAPassivityRay6SlotNet(O2PassivityRay6SlotNet):
         t_max = t_sec[:, -1:].clamp_min(1.0)
         risk_f = disp_all.new_zeros((bsz, 5))
         if self.use_interaction and edges is not None and is_car is not None and nbr_mask is not None:
-            w_nbr_act, risk_f, edge_cor_w = compute_vehicle_corridor_cpa_gate(
-                edges, is_car, nbr_mask, v_last_spd, horizon_s=float(t_max[0, 0].item())
+            w_nbr_act, risk_f, edge_cor_w = self._interaction_gates(
+                edges, is_car, nbr_mask, v_last_spd, float(t_max[0, 0].item())
             )
             dp_l = torch.einsum("bmk,bks->bms", edges[:, :, 0:2].double(), basis.double()).float()
             dv_l = torch.einsum("bmk,bks->bms", edges[:, :, 2:4].double(), basis.double()).float()
@@ -254,3 +264,47 @@ class O2AIDPoseVehicleCPAPassivityRay6SlotNet(O2PassivityRay6SlotNet):
         anc5 = dp0_loc[:, None, :] + 0.55 * (v_filt_loc[:, None, :] * t_sec[:, :, None])
         paths_loc = torch.cat((slot0_loc[:, None], torch.stack((anc1, anc2, anc3, anc4, anc5), dim=1) + delta5), dim=1)
         return {"paths": origin.double()[:, None, :, :] + torch.einsum("bkts,bws->bktw", paths_loc, basis.double()), "logits": logits, "act_logits": act_logits, "valid": valid, "gate_upper": g_up, "gate_lower": g_lo}
+
+
+def compute_social_corridor_cpa_gate(
+    edges: torch.Tensor,
+    is_car: torch.Tensor,
+    nbr_mask: torch.Tensor,
+    v_last_spd: torch.Tensor,
+    horizon_s: float = 3.0,
+    r_ped_m: float = 1.75,
+    r_car_m: float = 1.65,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """All-neighbor O(2)-invariant CPA corridor (r_ped=1.75m, r_car=1.65m): filters >3m sidewalk/lane passers while keeping crowd flow."""
+    dp = edges[:, :, 0:2].double()
+    dv = edges[:, :, 2:4].double()
+    dist_n = edges[:, :, 4].float()
+    vrad = edges[:, :, 5].float()
+    valid_m = (nbr_mask.float() > 0.5).float()
+    car_f = is_car.float()
+
+    dv_sq = dv.square().sum(dim=-1)
+    dot_pv = (dp * dv).sum(dim=-1)
+    t_cpa = (-dot_pv / (dv_sq + 1e-4)).clamp(0.0, float(horizon_s)).float()
+    d_cpa = torch.linalg.vector_norm(dp + t_cpa.double()[:, :, None] * dv, dim=-1).float()
+
+    r_cor = float(r_ped_m) * (1.0 - car_f) + float(r_car_m) * car_f
+    cor_w = torch.exp(-((d_cpa / r_cor) ** 2))
+    w_app = (valid_m * torch.sigmoid((vrad - 0.18) / 0.25) * torch.exp(-dist_n / 5.0) * cor_w).amax(dim=1)
+
+    mob_ego = torch.tanh((v_last_spd.float() / 0.42) ** 2)
+    perp_d = torch.sqrt((dist_n.square() - (dot_pv.float() / dv_sq.sqrt().clamp_min(0.25).float()).square()).clamp_min(0.0))
+    w_gap = mob_ego * (valid_m * car_f * torch.sigmoid((-vrad - 0.22) / 0.30) * torch.exp(-((perp_d / 1.55) ** 2)) * torch.exp(-dist_n / 4.2)).amax(dim=1)
+    w_nbr_act = torch.maximum(w_app, 0.45 * w_gap)
+
+    edge_cor_w = torch.exp(-((d_cpa / (r_cor * 1.30)) ** 2))
+    eff_vr = valid_m * F.relu(vrad) * cor_w
+    risk_f = torch.stack((w_app, w_gap, eff_vr.amax(dim=1) / 3.0, (eff_vr / dist_n.clamp_min(0.5)).amax(dim=1), (valid_m * car_f * (vrad > 0.25).float() * (d_cpa < 1.75).float()).amax(dim=1)), dim=-1)
+    return w_nbr_act, risk_f, edge_cor_w
+
+
+class O2AIDSocialCPAPassivityRay6SlotNet(O2AIDPoseVehicleCPAPassivityRay6SlotNet):
+    """Zero-extra-parameter (24,299 params) O(2) model uniting Viewing-Ray Gain, Social+Vehicle CPA Corridor (1.75m/1.65m), & AID-Pose."""
+
+    def _interaction_gates(self, edges: torch.Tensor, is_car: torch.Tensor, nbr_mask: torch.Tensor, v_last_spd: torch.Tensor, horizon_s: float) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        return compute_social_corridor_cpa_gate(edges, is_car, nbr_mask, v_last_spd, horizon_s=horizon_s)

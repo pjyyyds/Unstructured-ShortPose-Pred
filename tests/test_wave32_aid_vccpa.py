@@ -150,6 +150,23 @@ class TestWave32AIDVCCPA(unittest.TestCase):
         dg = compute_mechanistic_gate_diagnostics(gd_s, sc_s, np.zeros((n_s, 30, 2)), rng.normal(size=(n_s, 30, 2)), g_s, st_s)
         self.assertIn("core74_conflict_gates_by_site", dg)
 
+        # 5. Verify Wave 34 Social+Vehicle CPA Corridor (O2AIDSocialCPAPassivityRay6SlotNet)
+        from src.models.aid_vccpa_pcr6 import O2AIDSocialCPAPassivityRay6SlotNet, compute_social_corridor_cpa_gate
+        import scripts.run_wave34_pinns_aid_scpa_fast  # noqa: F401
+
+        scpa = O2AIDSocialCPAPassivityRay6SlotNet().eval()
+        self.assertEqual(sum(p.numel() for p in scpa.parameters()), 24299)
+        ed2 = torch.zeros(2, 12, 8)
+        nm2 = torch.zeros(2, 12); nm2[:, 0] = 1.0
+        ic2 = torch.zeros(2, 12)  # both are pedestrians (is_car == 0)!
+        # Ped 0: passing harmlessly on adjacent sidewalk at y=3.23m -> suppressed!
+        ed2[0, 0, :6] = torch.tensor([2.0, 3.23, -1.5, 0.0, math.hypot(2.0, 3.23), 0.79])
+        # Ped 1: genuine social crowd crossing at y=1.35m -> preserved!
+        ed2[1, 0, :6] = torch.tensor([2.0, 1.35, -1.5, 0.0, math.hypot(2.0, 1.35), 1.24])
+        w_scpa, _, _ = compute_social_corridor_cpa_gate(ed2, ic2, nm2, torch.tensor([0.25, 0.25]))
+        self.assertLess(float(w_scpa[0].item()), 0.03)
+        self.assertGreater(float(w_scpa[1].item()), 0.25)
+
 
 if __name__ == "__main__":
     unittest.main()
