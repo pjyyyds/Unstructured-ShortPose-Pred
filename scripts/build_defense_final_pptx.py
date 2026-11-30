@@ -145,22 +145,35 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
         "scpa_all": f"{w34_p['strata']['all_1482']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f} m",
         "scpa_86": f"{w34_p['strata']['core_wave24_short_phys_86']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m",
         "scpa_74_dual": (
-            f"池化 {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f} "
+            f"池化 W34 {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}"
+            f"->W35 {w35_p['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['UD_SCPA_Full_Slot0']['ade1_full_m']:.4f} "
             f"vs CV {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['Last2_CV']['ade1_full_m']:.4f} m [-2.65,+2.14]、"
-            f"四地 {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f} "
+            f"四站 W34 {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}"
+            f"->W35 {w35_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['UD_SCPA_Full_Slot0']['ade1_full_m']:.4f} "
             f"vs {w34_p['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f} m"
         ),
         "scpa_74": f"{w34_p['strata']['core_explicit_short_phys_lt0p5m']['paired_ci']['aid_scpa_minus_radial_pcr6']['group_equal']['mean']['ade_m']*100:+.2f} cm（118 窗 {w34_p['strata']['explicit_phys_emergence_118']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m / UD {w35_p['strata']['explicit_phys_emergence_118']['models_group_equal']['UD_SCPA_Full_OOFRegime']['ade1_full_m']:.4f} m）",
-        "ud_pose61": f"{w35_p['strata']['explicit_phys_emergence_active_maneuvers']['paired_ci']['ud_scpa_pose_minus_deocc_m2b']['group_equal']['mean']['ade_m']*100:+.2f} cm",
+        "ud_pose61": (
+            f"{w35_p['strata']['explicit_phys_emergence_active_maneuvers']['paired_ci']['ud_scpa_pose_minus_deocc_m2b']['group_equal']['mean']['ade_m']*100:+.2f} cm / "
+            f"{w35_p['strata']['explicit_phys_emergence_active_maneuvers']['paired_ci']['ud_scpa_pose_minus_deocc_m2b']['pooled_window_weighted']['mean']['ade_m']*100:+.2f} cm"
+        ),
         "j28_953": f"{w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f} / {w28_b['test_strata']['all_locked_test_953']['models']['J28_AutoPose17_ScaleRay_Veh']['fde_2s']:.4f}",
-        "f17_st": f"5/12->{w26_b['jaad2_per_event_reappearance_and_visible_alarm_audit']['strict_recovered_summary_by_class']['Start']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/12（恢复可见早报 2/12->5/12，+车 6/12）",
+        "f17_st": f"5/12->{w26_b['jaad2_per_event_reappearance_and_visible_alarm_audit']['strict_recovered_summary_by_class']['Start']['models']['Lead_AutoPose_rtmpose17']['iso_hits_unrestricted']}/12（可见早报 2/12->5/12 p=0.25 自身均值620ms，+车 4/12->6/12 p=0.50）",
         "np_fpr": (
-            f"旧 20D {w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%/{w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}% "
-            f"-> OOF {w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%/{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%/{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%"
+            f"旧20D {w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%/{w26_b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}%；"
+            f"SPRT+相机 Val {w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['val_only_legacy_speed_z']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['val_only_legacy_speed_z']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['val_only_legacy_speed_z']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%(6/29)、"
+            f"OOF {w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%；"
+            f"独立Lead OOF {w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%/"
+            f"{w35_j['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%(0/10停,4/29)"
         ),
         "sprt_sp": (
-            f"零标签 Occ24 {w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['event_audit']['strict_recovered_summary_by_class']['Stop']['models']['Lead_AutoPose_OccAware24']['iso_hits_unrestricted']}/10 "
-            f"(p={w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['occ24_mcnemar']['Stop']['occ24_vs_kin_iso']['exact_two_sided_p']:.5f}；旧 20D 4/10, p=0.125)"
+            f"检出(含当帧/恢复前)推理无需人工标签 {w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['event_audit']['strict_recovered_summary_by_class']['Stop']['models']['Lead_AutoPose_OccAware24']['iso_hits_unrestricted']}/10 "
+            f"(p={w35_j['sprt_visibility_gates_comparison']['zero_label_anatomical_lower_gate']['occ24_mcnemar']['Stop']['occ24_vs_kin_iso']['exact_two_sided_p']:.5f}；旧20D 4/10 p=0.125)，严格恢复可见早报 3/10 (p=0.25)"
         ),
         "pcr6_lat": f"{w29_h['hardware_latency_and_params']['models']['PCR6_Full']['B12']['p50_ms']:.2f} / {w29_h['hardware_latency_and_params']['models']['PCR6_Full']['B12']['p95_ms']:.2f} ms",
         "jrdb_ekr": f"{w26_a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} / {w26_a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f} m",
@@ -315,11 +328,11 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
     # Slide 14: Waves 26-35 Same-Model Dual-Weighting Emergence & Non-Oracle Alarms (with Fig 23)
-    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–35 遮挡初现演进、零标签停步门控与全基准收官",
-                   "80 份 SHA-256 归档：61 机动窗显著增益与零标签 6/10 停步",
-                   [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；61 机动窗 UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（SCPA -0.62），较径向 {m['scpa_74']}",
-                    f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}，NP {m['np_fpr']}",
-                    f"Vis-SPRT 停步 {m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹降至 {m['j28_953']}",
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–35 遮挡初现演进、停步检出与早报区分及分网络误报对账",
+                   "80 份 SHA-256 归档：两站 61 转向窗修正与停步检出/早报区分",
+                   [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；两站 61 转向窗（美57/日4, 8段）UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（较径向 {m['scpa_74']}）",
+                    f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}；{m['np_fpr']}",
+                    f"Vis-SPRT 停步：{m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹 {m['j28_953']}",
                     f"JRDB 达 {m['jrdb_ekr']}，ETH/UCY 首胜匀速 {m['eth_pcr']}；特征前向 PCR6 {m['pcr6_lat']}"],
                    "fig23_wave26_31_ray_cpa_and_deocclusion.png")
 
@@ -329,7 +342,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
          "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–12、图 10–23）", "IEEE T-ITS 双栏英文手稿及 Overleaf 即传 IEEEtran LaTeX 源码包"]),
         (16, "致谢", "总结与致谢",
-         "三项有证据支撑的核心结论", ["整套正交等变与冲突走廊方法稳定降低跨站总体误差（全集 0.4382 / 0.4451 m，118 初现窗 0.5294 / 0.5300 m）", "短时姿态在主动初现机动（UD-SCPA -0.92 cm）与零标签预警（5/12 起步早报、6/10 停步）中具显著独立收益", "极短位移（<0.5 m）静止主导初现仍为性能边界（86 窗差距缩至 0.58 cm，74 窗与末两点匀速统计持平）"],
+         "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体与较宽初现改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，全部 118 个初现窗四站 0.5689 -> 0.5294 / 0.5300 m；两站 61 转向窗姿态修正 -0.92 / -0.76 cm", "动作检出与极低位移边界分列：停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)；核心 74 窗固定首选池化 0.5178->0.5369 vs 匀速 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),
         (17, "附录 网络原理与参考文献", "附录一：运动与姿态编码、结构单调质量门控",
          "O(2) Frenet 奇偶双流（Proposition 2）", ["以最近 >0.05 m 位移构建局部正交基 B=[u, u_perp]（静止回退至冠状面朝向）", "镜像流翻转横向坐标与左右膝角不对称度，保证严格反射等变"],

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import unittest
 
 
@@ -68,6 +69,8 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['AID_SCPA_Full_OOFRegime']['ade1_full_m']:.4f}",
             f"{w34['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['AID_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
+            f"{w35a['strata']['core_explicit_short_phys_lt0p5m']['models_pooled_window_weighted']['UD_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
+            f"{w35a['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['UD_SCPA_Full_Slot0']['ade1_full_m']:.4f}",
             f"{w32b['dut_3066_zeroshot_aid_vccpa_5seed']['strata']['lowdisp_lt0p5m']['PCR6_M2b_Radial_ZeroShot']['ade_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['all_5836']['models_group_equal']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
             f"{w26a['jrdb_9loc_lolo']['strata']['true_deocc_lowdisp_lt0p5m']['models_pooled_window_weighted']['EKR6_M2b_nopose_conflict']['ade1_full_m']:.4f}",
@@ -77,6 +80,11 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             f"{w30b['jta228_native_emergence']['strata']['official_locked_test_all']['models']['PCR6_NoRayGain']['ade_m']:.4f}",
             f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Start']['conformal_np_test_fpr']*100:.2f}%",
             f"{w26b['jaad2_conformal_np_fpr_stability_audit']['models']['Lead_AutoPose_rtmpose17']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['val_only_legacy_speed_z']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['val_only_legacy_speed_z']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%",
+            f"{w35b['sprt_visibility_gates_comparison']['train_fitted_camera_only_occ_gate']['conformal_np_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%",
             f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Start']['conformal_np_test_fpr']*100:.2f}%",
             f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Stop']['conformal_np_test_fpr']*100:.2f}%",
             f"{w35b['conformal_np_fpr_protocols']['video_oof_plus_val_mondrian_ego']['Lead_AutoPose_OccAware24']['Cross']['conformal_np_test_fpr']*100:.2f}%",
@@ -84,8 +92,13 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
             "5/12",
             "6/12",
             "8/12",
+            "3/10",
             "4/10",
             "6/10",
+            "6/29",
+            "4/29",
+            "0.25",
+            "0.50",
             "0.92",
             "0.76",
             "0.62",
@@ -102,9 +115,18 @@ class TestWave26To31SynthesisReconciliation(unittest.TestCase):
         ):
             txt = (root / rel).read_text(encoding="utf-8")
             self.assertNotIn("0.3536", txt, f"Misstated core_74 4-site CV 0.3536 found in {rel}")
+            self.assertIsNone(
+                re.search(r"(?<![0-9])(?:6|4|1)/30\b", txt),
+                f"Misstated Cross denominator /30 found in {rel}",
+            )
             for tok in req_tokens:
                 tok_tex = tok.replace("%", "\\%") if rel.endswith(".tex") else tok
                 self.assertIn(tok_tex, txt, f"Missing {tok_tex!r} in {rel}")
+
+        ev_map = (root / "paper/PPT_20Slides_Defense_Evidence_Map.md").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"(?<![0-9])(?:6|4|1)/30\b", ev_map))
+        for tok in ("3/10", "6/10", "6/29", "4/29", "0.5369", "0.3725", "9.05%", "7.19%"):
+            self.assertIn(tok, ev_map)
 
 
 if __name__ == "__main__":

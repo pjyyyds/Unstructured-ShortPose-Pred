@@ -69,19 +69,30 @@ class TestDefensePptxAndReviewLinks(unittest.TestCase):
                 "5/12",
                 "6/12",
                 "8/12",
+                "3/10",
                 "4/10",
                 "6/10",
+                "6/29",
+                "4/29",
+                "0.5369",
+                "0.3725",
+                "6.96%",
+                "9.05%",
+                "7.19%",
                 "15.78%",
                 "4.64%",
                 "2.78%",
                 "8.83 / 9.83 ms",
                 "0.03125",
+                "两站 61 转向窗",
+                "自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。",
             ):
                 self.assertIn(expected, joined)
             self.assertNotIn("0.3536", joined)
             self.assertNotIn("0.26%", joined)
             self.assertNotIn("0.2764", joined)
             self.assertNotIn("+873.1 ms", joined)
+            self.assertIsNone(re.search(r"(?<![0-9])(?:6|4|1)/30\b", joined))
 
     def test_project_review_summary_links_and_waves_19_20(self) -> None:
         root = Path(__file__).resolve().parents[1]
