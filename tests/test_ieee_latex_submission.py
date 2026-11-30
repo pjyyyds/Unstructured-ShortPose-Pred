@@ -121,6 +121,31 @@ class TestIeeeLatexSubmission(unittest.TestCase):
                 self.assertEqual(len([n for n in names if n.startswith("figures/")]), 7)
                 self.assertIn("figures/fig23_wave26_31_ray_cpa_and_deocclusion.png", names)
 
+    def test_ieee_abstract_word_count_and_no_codenames(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        tex = (root / "paper/ieee_tits_latex/main.tex").read_text(encoding="utf-8")
+        md = (root / "paper/IEEE_TITS_ShortPose_Manuscript.md").read_text(encoding="utf-8")
+
+        m_tex = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)
+        self.assertIsNotNone(m_tex)
+        ab_tex = m_tex.group(1).strip()
+
+        m_md = re.search(r"## Abstract\s+(.*?)\s+\*\*Index Terms\*\*", md, re.S)
+        self.assertIsNotNone(m_md)
+        ab_md = m_md.group(1).strip()
+
+        for label, ab in (("latex", ab_tex), ("markdown", ab_md)):
+            words = ab.split()
+            self.assertGreaterEqual(len(words), 150, f"{label} abstract too short: {len(words)}")
+            self.assertLessEqual(len(words), 250, f"{label} abstract exceeds 250 IEEE word limit: {len(words)}")
+            for banned in ("Wave", "O2-M", "UD-SCPA", "AID-SCPA", "PCR6", "CondMedoid", "RKR6", "TMR6"):
+                self.assertNotIn(banned, ab, f"Internal codename/wave {banned!r} found in {label} abstract")
+            for req in ("56.89", "52.94", "0.92", "0.76", "6/10", "5/12", "3/10", "0.25"):
+                self.assertIn(req, ab, f"Missing core result/boundary {req!r} in {label} abstract")
+
+        self.assertIn("riaz2025pedgt", tex)
+        self.assertIn("10.1109/IV64158.2025.11097602", md)
+
 
 if __name__ == "__main__":
     unittest.main()
