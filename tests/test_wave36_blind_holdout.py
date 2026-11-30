@@ -99,6 +99,50 @@ class TestWave36BlindHoldout(unittest.TestCase):
         self.assertIn("PedGT_GraphTransformer_IV2025", s_json)
         self.assertIn("J28_AutoPose17_ScaleRay_Veh", s_json)
 
+    def test_wave36_verified_archives_and_manuscript_reconciliation(self) -> None:
+        import hashlib
+
+        root = Path(__file__).resolve().parents[1]
+        prereg_bytes = (root / "data/annotations/wave36_blind_holdout_preregistration.json").read_bytes()
+        expected_sha = hashlib.sha256(prereg_bytes).hexdigest()
+        self.assertEqual(expected_sha, "a00c2bc0dc9b80f6394937756cc3ac1d077f70f772f4c6d1a813baa8bb7fd061")
+
+        j81 = json.loads((root / "results/wave36_jrdb_untouched_blind_holdout_5seed_verified.json").read_text())
+        j82 = json.loads((root / "results/wave36_pie_set03_blind_holdout_5seed_verified.json").read_text())
+        self.assertEqual(j81["preregistration_sha256"], expected_sha)
+        self.assertEqual(j82["preregistration_sha256"], expected_sha)
+        self.assertEqual(j81["provenance"]["kaggle_script_version_id"], "376040748")
+        self.assertEqual(j82["provenance"]["kaggle_script_version_id"], "376040167")
+
+        st_all = j81["results"]["strata"]["all_blind_windows"]["models_scene_equal"]
+        self.assertAlmostEqual(st_all["EKR6_Full_Slot0"]["ade1_full_m"], 0.2396, places=4)
+        self.assertAlmostEqual(st_all["Last2_CV"]["ade1_full_m"], 0.2552, places=4)
+        self.assertAlmostEqual(st_all["Official_SocialTransmotion"]["ade1_full_m"], 0.2653, places=4)
+
+        lk = j82["blind_action_early_warning"]["primary_locked_jaad_val_np_thresholds"]
+        sprt = lk["models"]["SPRT_Occ24_TrainCamGate"]
+        self.assertEqual(sprt["Cross"]["strict_post_reappear_pre_onset_hits"], 11)
+        self.assertEqual(sprt["Stop"]["strict_post_reappear_pre_onset_hits"], 7)
+        self.assertEqual(sprt["Start"]["strict_post_reappear_pre_onset_hits"], 6)
+        self.assertAlmostEqual(
+            lk["paired_mcnemar"]["occ24_camgate_vs_pedgt"]["Cross"]["strict_post_reappear_pre_onset"]["exact_two_sided_p"],
+            0.0224609375,
+            places=6,
+        )
+
+        docs = [
+            "paper/IEEE_TITS_ShortPose_Manuscript.md",
+            "paper/ieee_tits_latex/main.tex",
+            "paper/ShortPose_Unstructured_Pedestrian_Paper.md",
+            "paper/thuthesis_latex/main.tex",
+            "paper/PPT_20Slides_Defense_Evidence_Map.md",
+            "reviews/PROJECT_REVIEW_SUMMARY.md",
+        ]
+        for rel in docs:
+            txt = (root / rel).read_text(encoding="utf-8")
+            for token in ("0.2396", "0.2552", "0.2653", "0.3552", "11/60", "7/82", "20/82", "0.3055", "0.3206"):
+                self.assertIn(token, txt, f"Missing {token!r} in {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

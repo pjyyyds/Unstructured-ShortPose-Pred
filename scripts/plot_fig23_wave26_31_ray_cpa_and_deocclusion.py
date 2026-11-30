@@ -27,6 +27,8 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     w34 = json.loads((results_dir / "wave34_pinns_aid_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
     w35a = json.loads((results_dir / "wave35_pinns_deocc_usable_scpa_5seed_verified.json").read_text())["pinns_4site_loso"]
     w35b = json.loads((results_dir / "wave35_jaad_auto_occ_and_fpr_5seed_verified.json").read_text())
+    w36a = json.loads((results_dir / "wave36_jrdb_untouched_blind_holdout_5seed_verified.json").read_text())["results"]
+    w36b = json.loads((results_dir / "wave36_pie_set03_blind_holdout_5seed_verified.json").read_text())
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -46,25 +48,28 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
 
     rows_f = [
         ("UD-SCPA Pose (Full-M2b) | Turn-61 2Site", _ci_cm(w35a["strata"]["explicit_phys_emergence_active_maneuvers"]["paired_ci"]["ud_scpa_pose_minus_deocc_m2b"], "group_equal"), "#117A65"),
+        ("Blind JRDB Turn-47 Pose (M1-M0) | 3Scn", _ci_cm(w36a["strata"]["blind_turn_active_maneuvers"]["paired_ci"]["pose_gain_m1_minus_m0"], "scene_equal"), "#0E6655"),
         ("RKR6 Split-Pose (M1-M0) | Core-74 Pool", _ci_cm(w27a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
         ("AID-SCPA Pose (Full-M2b) | Core-74 Pool*", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aidpose_with_scpa_minus_m2b"], "pooled_window_weighted"), "#5D6D7E"),
+        ("Blind JRDB All-1124 Full - OffST | 3Scn", _ci_cm(w36a["strata"]["all_blind_windows"]["paired_ci"]["full_slot0_minus_official_st"], "scene_equal"), "#1F618D"),
         ("AID-SCPA vs Radial PCR6 | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_minus_radial_pcr6"], "group_equal"), "#6C3483"),
         ("UD-SCPA OOF - CV | Explicit-118 4Site", _ci_cm(w35a["strata"]["explicit_phys_emergence_118"]["paired_ci"]["ud_scpa_oof_minus_CV"], "group_equal"), "#B03A2E"),
         ("TMR6 OOFRegime - CV | LowDisp-323 4Site", _ci_cm(w28a["strata"]["first_short_323"]["paired_ci"]["tmr6_oof_regime_minus_CV"], "group_equal"), "#B03A2E"),
         ("AID-SCPA OOF - CV | Same Core-86 4Site", _ci_cm(w34["strata"]["core_wave24_short_phys_86"]["paired_ci"]["aid_scpa_oof_minus_CV"], "group_equal"), "#D35400"),
         ("AID-SCPA Slot0 - CV | Core-74 Pool*", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "pooled_window_weighted"), "#7F8C8D"),
         ("AID-SCPA Slot0 - CV | Core-74 4Site", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aid_scpa_full_minus_CV"], "group_equal"), "#D35400"),
+        ("Blind JRDB <0.5m-76 Full - CV | 3Scn*", _ci_cm(w36a["strata"]["blind_deocc_lowdisp_lt0p5m"]["paired_ci"]["full_slot0_minus_CV"], "scene_equal"), "#7F8C8D"),
         ("UD-SCPA Slot0 - CV | Core-74 4Site", _ci_cm(w35a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["ud_scpa_full_minus_CV"], "group_equal"), "#922B21"),
     ]
     yf = np.arange(len(rows_f))[::-1]
     ax.axvline(0.0, color="#2C3E50", linestyle="--", linewidth=1.1, alpha=0.85)
     for yi, (lbl, (mn, lo, hi), col) in zip(yf, rows_f):
-        ax.errorbar(mn, yi, xerr=[[mn - lo], [hi - mn]], fmt="o", color=col, ecolor=col, elinewidth=1.7, capsize=3.3, markersize=5.2)
-        ax.text(max(hi, 0.0) + 0.15, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=6.85, color=col, fontweight="bold")
-    ax.set_yticks(yf, [r[0] for r in rows_f], fontsize=7.2)
-    ax.set_xlim(-6.45, 5.75)
-    ax.set_xlabel("3.0s Top-1 ADE Difference (cm; Negative = Better, 95% Cluster-Bootstrap CI)")
-    ax.set_title("(a) PINNS CIs: Turn-61 (2-Site US57/JP4) Pose vs Core-74 Boundary")
+        ax.errorbar(mn, yi, xerr=[[mn - lo], [hi - mn]], fmt="o", color=col, ecolor=col, elinewidth=1.6, capsize=3.0, markersize=4.8)
+        ax.text(max(hi, 0.0) + 0.14, yi, f"{mn:+.2f} [{lo:+.2f}, {hi:+.2f}]", va="center", ha="left", fontsize=6.45, color=col, fontweight="bold")
+    ax.set_yticks(yf, [r[0] for r in rows_f], fontsize=6.75)
+    ax.set_xlim(-6.55, 7.90)
+    ax.set_xlabel("Top-1 ADE Difference (cm; Negative = Better, 95% Cluster-Bootstrap CI)")
+    ax.set_title("(a) PINNS & Blind JRDB CIs: Turn Pose Gains vs <0.5m CV Boundary")
     ax.grid(axis="x", linestyle=":", alpha=0.38)
 
     # Panel (b): Same-Cohort Progression (Core-86 & Core-74 Dual Weightings) + Cross-Benchmark ADE
@@ -167,17 +172,19 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     for idx_b in (2, 3):
         h = bo[idx_b].get_height()
         ax.text(bo[idx_b].get_x() + bo[idx_b].get_width() / 2, h + 1.3, f"{h:.0f}%", ha="center", va="bottom", fontsize=6.7, color="#A04000", fontweight="bold")
+    pie_lk = w36b["blind_action_early_warning"]["primary_locked_jaad_val_np_thresholds"]["models"]["SPRT_Occ24_TrainCamGate"]
     c_note = (
         f"SPRT+TrainCam NP (12/10/29): Val {np_cam_val['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Cross']['conformal_np_test_fpr']*100:.2f}% (8/12,3/10,6/29) | OOF {np_cam_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Cross']['conformal_np_test_fpr']*100:.2f}%\n"
-        f"Separate Ungated Lead-Net OOF-NP: {np_lead_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Cross']['conformal_np_test_fpr']*100:.2f}% (6/12, 0/10, 4/29); 20D 5/12 own mean=620ms"
+        f"Separate Ungated Lead-Net OOF-NP: {np_lead_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Cross']['conformal_np_test_fpr']*100:.2f}% (6/12, 0/10, 4/29); 20D 5/12 own mean=620ms\n"
+        f"Blind PIE Locked (48/82/60): Cross {pie_lk['Cross']['strict_post_reappear_pre_onset_hits']}/60 ({pie_lk['Cross']['realized_test_fpr']*100:.2f}% FPR, p=.0225 vs NoPose/PedGT 2/60) | Stop {pie_lk['Stop']['strict_post_reappear_pre_onset_hits']}/82 (p=.25; Iso5% 20/82)"
     )
-    ax.text(0.02, 0.96, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=6.05,
-            bbox={"boxstyle": "round,pad=0.25", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
+    ax.text(0.02, 0.97, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=5.85,
+            bbox={"boxstyle": "round,pad=0.23", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
     ax.set_xticks(xc, c_cats, fontsize=7.2)
     ax.set_ylabel("Recall at Matched 5.10% Test FPR (%)")
-    ax.set_ylim(0, 99)
-    ax.set_title("(c) JAAD: <=Onset Stop Det. (6/10) vs Strict Vis Pre-Onset (3/10)")
-    ax.legend(frameon=False, fontsize=6.8, ncol=4, loc="upper left", bbox_to_anchor=(0.0, 0.80))
+    ax.set_ylim(0, 108)
+    ax.set_title("(c) JAAD Stop Det. (6/10) vs Strict Pre-Onset (3/10) & Blind PIE")
+    ax.legend(frameon=False, fontsize=6.7, ncol=4, loc="upper left", bbox_to_anchor=(0.0, 0.77))
     ax.grid(axis="y", linestyle="--", alpha=0.32)
 
     # Panel (d): Zero-Retrain Split-Conformal Safety Tubes & Real Tesla T4 Hardware Latency
