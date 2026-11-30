@@ -627,7 +627,7 @@ def evaluate_pie_blind_trajectories(jd: dict[str, np.ndarray], seeds: list[int],
     pt, qt = torch.from_numpy(jd["auto_pose20"]).to(device), torch.from_numpy(jd["auto_q4"]).to(device)
     jt, bt = torch.from_numpy(jd["pedgt_j"]).to(device), torch.from_numpy(jd["pedgt_b"]).to(device)
     yat, vat = torch.from_numpy(jd["y_act"]).to(device), torch.from_numpy(jd["v_act"]).to(device)
-    pw_c = ((vat[tr].float().sum(0) - yat[tr].float().sum(0)) / yat[tr].float().sum(0).clamp_min(1.0)).clamp(1.0, 12.0)
+    pw_c = ((vat[tr_t].float().sum(0) - yat[tr_t].float().sum(0)) / yat[tr_t].float().sum(0).clamp_min(1.0)).clamp(1.0, 12.0)
 
     m_names = ("J28_SameArch_NoPose_Veh", "J28_AutoPose17_ScaleRay_Veh", "PedGT_GraphTransformer_TrajHead")
     err_s = {nm: np.zeros((len(seeds), len(te), 4), dtype=np.float64) for nm in m_names}

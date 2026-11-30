@@ -292,8 +292,9 @@ def _fit_eval_official_st(
         dropout=0.1, output_scale=1, obs_and_pred=9, num_tokens=2, device=str(device),
     ).to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=1.5e-4, weight_decay=1e-4)
-    h_loc = rotate_world_to_local(torch.from_numpy(hist_np - hist_np[:, -1:]), rot_t).float().numpy()
-    y_loc = rotate_world_to_local(torch.from_numpy(truth_np), rot_t).float().to(device)
+    rot_cpu = rot_t.detach().cpu()
+    h_loc = rotate_world_to_local(torch.from_numpy(hist_np - hist_np[:, -1:]), rot_cpu).float().numpy()
+    y_loc = rotate_world_to_local(torch.from_numpy(truth_np), rot_cpu).float().to(device)
     ltwh = boxes_np.copy()
     ltwh[:, :, :2] -= 0.5 * boxes_np[:, :, 2:]
     tok = np.zeros((len(hist_np), 2, 2, 4), dtype=np.float32)
@@ -319,8 +320,8 @@ def _fit_eval_official_st(
     with torch.inference_mode():
         te_t = torch.from_numpy(te_ids).to(device)
         pad_te = torch.zeros((len(te_ids), 1), dtype=torch.bool, device=device)
-        p_loc = net(x_all[te_t], pad_te)[:, 2:, 0].double()
-        return rotate_local_to_world(p_loc, rot_t[te_t]).cpu().numpy()
+        p_loc = net(x_all[te_t], pad_te)[:, 2:, 0].detach().cpu().double()
+        return rotate_local_to_world(p_loc, rot_cpu[te_ids]).numpy()
 
 
 def evaluate_jrdb_blind_holdout_5seed(data: dict, repo_root: Path, epochs: int, device: torch.device, seeds: tuple[int, ...] = SEEDS) -> dict:
