@@ -173,10 +173,12 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
         h = bo[idx_b].get_height()
         ax.text(bo[idx_b].get_x() + bo[idx_b].get_width() / 2, h + 1.3, f"{h:.0f}%", ha="center", va="bottom", fontsize=6.7, color="#A04000", fontweight="bold")
     pie_lk = w36b["blind_action_early_warning"]["primary_locked_jaad_val_np_thresholds"]["models"]["SPRT_Occ24_TrainCamGate"]
+    def _pie_true_1st(cn: str) -> int:
+        return sum(1 for e in pie_lk[cn]["events"] if (e["f_first_leq_onset_alarm_30hz"] is not None) and (e["f_reappear_30hz"] <= e["f_first_leq_onset_alarm_30hz"] < e["f_onset_30hz"]))
     c_note = (
         f"SPRT+TrainCam NP (12/10/29): Val {np_cam_val['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Cross']['conformal_np_test_fpr']*100:.2f}% (8/12,3/10,6/29) | OOF {np_cam_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Cross']['conformal_np_test_fpr']*100:.2f}%\n"
         f"Separate Ungated Lead-Net OOF-NP: {np_lead_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Cross']['conformal_np_test_fpr']*100:.2f}% (6/12, 0/10, 4/29); 20D 5/12 own mean=620ms\n"
-        f"Blind PIE Locked (48/82/60): Cross {pie_lk['Cross']['strict_post_reappear_pre_onset_hits']}/60 ({pie_lk['Cross']['realized_test_fpr']*100:.2f}% FPR, p=.0225 vs NoPose/PedGT 2/60) | Stop {pie_lk['Stop']['strict_post_reappear_pre_onset_hits']}/82 (p=.25; Iso5% 20/82)"
+        f"Blind PIE 1st-Alarm (48/82/60): Cross {_pie_true_1st('Cross')}/60 ({pie_lk['Cross']['realized_test_fpr']*100:.2f}% FPR, p=.0225 NoPose 2/60, p=.0063 PedGT 1/60) | Stop {_pie_true_1st('Stop')}/82 (p=.125)"
     )
     ax.text(0.02, 0.97, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=5.85,
             bbox={"boxstyle": "round,pad=0.23", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})

@@ -190,9 +190,9 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"<0.5m初现76窗 CV {w36_jr['strata']['blind_deocc_lowdisp_lt0p5m']['models_scene_equal']['Last2_CV']['ade1_full_m']:.4f} vs {w36_jr['strata']['blind_deocc_lowdisp_lt0p5m']['models_scene_equal']['EKR6_Full_Slot0']['ade1_full_m']:.4f} m"
         ),
         "w36_pie": (
-            f"Cross {w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Cross']['strict_post_reappear_pre_onset_hits']}/60 "
-            f"(0.36% FPR, vs NoPose/PedGT 2/60 p=0.0225)，锁定 Stop "
-            f"{w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82 (p=0.25；同5.08%诊断 20/82)，"
+            f"Cross {sum(1 for e in w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Cross']['events'] if (e['f_first_leq_onset_alarm_30hz'] is not None) and (e['f_reappear_30hz'] <= e['f_first_leq_onset_alarm_30hz'] < e['f_onset_30hz']))}/60 "
+            f"(0.36% FPR, vs NoPose 2/60 p=0.0225, PedGT 1/60 p=0.00635)，锁定 Stop "
+            f"{sum(1 for e in w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['events'] if (e['f_first_leq_onset_alarm_30hz'] is not None) and (e['f_reappear_30hz'] <= e['f_first_leq_onset_alarm_30hz'] < e['f_onset_30hz']))}/82 (vs 3/82 p=0.125；同5.08%诊断 20/82)，"
             f"鱼眼轨迹去姿态 {w36_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_SameArch_NoPose_Veh']['ade_2s']:.4f} vs {w36_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f}"
         ),
     }
@@ -357,9 +357,9 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     for pg, sec, ttl, h1, b1, h2, b2 in [
         (15, "04 研究计划与预期成果", "预期成果达成情况与实测硬件帕累托",
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
-         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–13、图 10–23）", "IEEE T-ITS 双栏英文手稿（摘要 244 词）及 Overleaf 即传 IEEEtran LaTeX 源码包"]),
+         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–13、图 10–23）", "IEEE T-ITS 双栏英文手稿（摘要 247 词）及 Overleaf 即传 IEEEtran LaTeX 源码包"]),
         (16, "致谢", "总结与致谢",
-         "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体、较宽初现与独立盲测改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，118 初现窗 0.5689 -> 0.5294 / 0.5300 m，两站 61 转向窗姿态 -0.92 / -0.76 cm；盲测 JRDB 0.2396 vs CV 0.2552 / Official_ST 0.2653 m（无邻转向 -1.40 cm），盲测 PIE 锁定阈值 Cross 11/60 vs 2/60 (p=0.0225)", "检出与极低位移边界分列：JAAD 停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)，盲测 PIE 锁定 Stop 7/82 (p=0.25；同5.08%诊断 20/82)；PINNS 74 窗（池化 0.5178->0.5369 vs 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m）与盲测 JRDB 76 窗（0.3552 m）匀速均未破"],
+         "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体、较宽初现与独立盲测改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，118 初现窗 0.5689 -> 0.5294 / 0.5300 m，两站 61 转向窗姿态 -0.92 / -0.76 cm；盲测 JRDB 0.2396 vs CV 0.2552 / Official_ST 0.2653 m（无邻转向 -1.40 cm），盲测 PIE 严格首报 Cross 11/60 vs 去姿态 2/60 (p=0.0225) / PedGT 1/60 (p=0.00635)", "检出与极低位移边界分列：JAAD 停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)，盲测 PIE 锁定 Stop 7/82 vs 3/82 (p=0.125；同5.08%诊断 20/82)；PINNS 74 窗（池化 0.5178->0.5369 vs 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m）与盲测 JRDB 76 窗（0.3552 m）匀速均未破"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),
         (17, "附录 网络原理与参考文献", "附录一：运动与姿态编码、结构单调质量门控",
          "O(2) Frenet 奇偶双流（Proposition 2）", ["以最近 >0.05 m 位移构建局部正交基 B=[u, u_perp]（静止回退至冠状面朝向）", "镜像流翻转横向坐标与左右膝角不对称度，保证严格反射等变"],

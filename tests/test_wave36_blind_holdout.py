@@ -140,7 +140,7 @@ class TestWave36BlindHoldout(unittest.TestCase):
         ]
         for rel in docs:
             txt = (root / rel).read_text(encoding="utf-8")
-            for token in ("0.2396", "0.2552", "0.2653", "0.3552", "11/60", "7/82", "20/82", "0.3055", "0.3206"):
+            for token in ("0.2396", "0.2552", "0.2653", "0.3552", "11/60", "1/60", "0.00635", "7/82", "20/82", "0.3055", "0.3206"):
                 self.assertIn(token, txt, f"Missing {token!r} in {rel}")
 
 
