@@ -1,0 +1,62 @@
+{
+  "protocol_id": "wave36_one_shot_independent_blind_holdout_v1",
+  "status": "LOCKED_PREREGISTERED_BEFORE_BLIND_EXECUTION",
+  "seeds": [42, 1024, 2025, 3407, 4096],
+  "no_post_hoc_retuning": true,
+  "track_a_jrdb_untouched_vault": {
+    "train_recordings_count": 10,
+    "train_manifest": "reviews/jrdb_development/train_split_odometry.json",
+    "untouched_blind_recordings": [
+      {"stem": "gates-ai-lab-2019-02-08_0", "release_member": "jrdb/data/val/gates-ai-lab-2019-02-08_0_shift_0.ndjson"},
+      {"stem": "packard-poster-session-2019-03-20_1", "release_member": "jrdb/data/test/packard-poster-session-2019-03-20_1_shift_0.ndjson"},
+      {"stem": "tressider-2019-03-16_0", "release_member": "jrdb/data/test/tressider-2019-03-16_0_shift_0.ndjson"}
+    ],
+    "obs_steps_2p5hz": 2,
+    "pose_frames_15hz": 5,
+    "fut_steps_2p5hz": 7,
+    "locked_primary_model": "EKR6_Full_Slot0",
+    "mandatory_comparators": [
+      "Last2_CV",
+      "EKR6_M2b_nopose_conflict",
+      "EKR6_M0_nopose_nonbr",
+      "EKR6_M1_splitpose_nonbr",
+      "Official_SocialTransmotion",
+      "Frenet_SocialTransmotion_3DPose",
+      "Frenet_HST_3DPose"
+    ],
+    "locked_strata": [
+      "all_blind_windows",
+      "blind_deocclusion_emergence_all",
+      "blind_turn_active_maneuvers",
+      "blind_deocc_turn_maneuvers",
+      "blind_deocc_lowdisp_lt0p5m",
+      "blind_lowdisp_all_lt0p5m"
+    ]
+  },
+  "track_b_pie_set03_untouched_videos": {
+    "source_train_dataset": "JAAD_2.0_default_train",
+    "source_calibration_dataset": "JAAD_2.0_default_val",
+    "untouched_blind_dataset": "PIE_set03_official_test_all_19_videos",
+    "obs_frames_10hz": 5,
+    "stride_30hz": 3,
+    "locked_primary_alarm_model": "SPRT_Occ24_TrainCamGate",
+    "locked_primary_threshold_rule": "jaad_val_np_alpha_0p05_legacy_speed_z",
+    "locked_first_alarm_definitions": {
+      "primary_strict_early_warning": "f_reappear <= f_first_alarm < f_onset (unoccluded occ=='none' recovered AND strictly pre-onset)",
+      "secondary_up_to_onset_detection": "f_first_alarm <= f_onset (reported separately, never conflated)",
+      "secondary_diagnostic": "retrospective_iso_pie_test_fpr_0p050 (clearly labeled sensitivity diagnostic)"
+    },
+    "mandatory_alarm_comparators": [
+      "M0_KinOnly_Box",
+      "SameArch_NoPose_SPRT_TrainCamGate",
+      "SPRT_Occ24_Ungated",
+      "PedGT_GraphTransformer_IV2025"
+    ],
+    "zero_shot_dashcam_trajectory_check": {
+      "source_dataset": "JAAD_2.0_default_train",
+      "coordinate_space": "box_height_normalized_scale_ray_2p0s_10hz_no_flat_earth_depth_assumption",
+      "locked_primary_traj_model": "J28_AutoPose17_ScaleRay_Veh",
+      "comparators": ["Last2_CV", "J28_SameArch_NoPose_Veh", "PedGT_GraphTransformer_TrajHead"]
+    }
+  }
+}
