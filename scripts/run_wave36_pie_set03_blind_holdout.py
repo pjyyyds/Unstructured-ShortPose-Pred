@@ -65,6 +65,7 @@ PIE_SET03_VIDS: tuple[str, ...] = tuple(f"video_{i:04d}" for i in range(1, 20))
 
 
 def _pie_obd_to_veh_map(obd_xml_bytes: bytes) -> dict[int, float]:
+    """Strictly causal ego-vehicle action proxy using only historical [fid - 15, fid] speed (zero >fid access)."""
     root = ET.fromstring(obd_xml_bytes)
     spd: dict[int, float] = {}
     for vf in root.findall("./frame"):
@@ -73,12 +74,12 @@ def _pie_obd_to_veh_map(obd_xml_bytes: bytes) -> dict[int, float]:
         spd[fid] = s
     out: dict[int, float] = {}
     for fid, s in spd.items():
-        dv = spd.get(fid + 15, s) - spd.get(max(0, fid - 15), s)
+        dv_hist = s - spd.get(max(0, fid - 15), s)
         if s < 1.0:
             out[fid] = 0.0
-        elif dv < -1.8:
+        elif dv_hist < -0.9:
             out[fid] = 0.25
-        elif dv > 1.8:
+        elif dv_hist > 0.9:
             out[fid] = 1.0
         elif s < 25.0:
             out[fid] = 0.50
@@ -483,21 +484,32 @@ def _score_events_at_thresholds(
             idx_e = np.flatnonzero(m_e)[ord_i]
             f_on = int(fon_te[idx_e[0]])
             f_reap = int(freap_te[idx_e[0]])
-            fired_leq = [int(t0_te[j]) for j in idx_e if tau_te[j] <= 1e-9 and scores_te[j, ci] >= th]
-            fired_vis_pre = [
+            fired_j = [int(j) for j in idx_e if tau_te[j] <= 1e-9 and scores_te[j, ci] >= th]
+            j_first = fired_j[0] if fired_j else None
+            f_first = int(t0_te[j_first]) if j_first is not None else None
+            occ_first = str(occ_te[j_first]) if j_first is not None else None
+            strict_first_in_vis_pre = (
+                (f_first is not None)
+                and (f_reap <= f_first < f_on)
+                and (occ_first == "none")
+            )
+            premature_occ_alarm = (f_first is not None) and ((f_first < f_reap) or (occ_first != "none"))
+            fired_vis_legacy = [
                 int(t0_te[j]) for j in idx_e
                 if (t0_te[j] >= f_reap) and (t0_te[j] < f_on) and (occ_te[j] == "none") and (scores_te[j, ci] >= th)
             ]
-            f_vis = min(fired_vis_pre) if fired_vis_pre else None
-            lead_vis_ms = float((f_on - f_vis) * (1000.0 / 30.0)) if f_vis is not None else 0.0
+            lead_vis_ms = float((f_on - f_first) * (1000.0 / 30.0)) if strict_first_in_vis_pre else 0.0
             ev_rows.append({
                 "event_id": int(eid), "video_id": str(vid_te[idx_e[0]]), "ped_id": str(pid_te[idx_e[0]]),
                 "f_reappear_30hz": f_reap, "f_onset_30hz": f_on,
-                "hit_up_to_onset_detection": bool(len(fired_leq) > 0),
-                "f_first_leq_onset_alarm_30hz": min(fired_leq) if fired_leq else None,
-                "hit_strict_post_reappear_pre_onset": bool(f_vis is not None),
-                "f_first_strict_visible_pre_alarm_30hz": f_vis,
+                "hit_up_to_onset_detection": bool(f_first is not None),
+                "f_first_leq_onset_alarm_30hz": f_first,
+                "occ_at_first_alarm": occ_first,
+                "premature_occluded_first_alarm": bool(premature_occ_alarm),
+                "hit_strict_post_reappear_pre_onset": bool(strict_first_in_vis_pre),
+                "f_first_strict_visible_pre_alarm_30hz": f_first if strict_first_in_vis_pre else None,
                 "strict_visible_pre_lead_ms": round(lead_vis_ms, 2),
+                "legacy_filtered_visible_pre_hit": bool(len(fired_vis_legacy) > 0),
             })
         vis_leads = [r["strict_visible_pre_lead_ms"] for r in ev_rows if r["hit_strict_post_reappear_pre_onset"]]
         by_cls[cn] = {
@@ -509,6 +521,8 @@ def _score_events_at_thresholds(
             "strict_post_reappear_pre_onset_hits": sum(int(r["hit_strict_post_reappear_pre_onset"]) for r in ev_rows),
             "strict_post_reappear_pre_onset_recall": float(sum(int(r["hit_strict_post_reappear_pre_onset"]) for r in ev_rows) / max(len(eids), 1)),
             "strict_post_reappear_own_mean_lead_ms": float(np.mean(vis_leads)) if vis_leads else 0.0,
+            "premature_occluded_first_alarm_count": sum(int(r["premature_occluded_first_alarm"]) for r in ev_rows),
+            "legacy_filtered_visible_pre_hits": sum(int(r["legacy_filtered_visible_pre_hit"]) for r in ev_rows),
             "up_to_onset_detection_hits": sum(int(r["hit_up_to_onset_detection"]) for r in ev_rows),
             "up_to_onset_detection_recall": float(sum(int(r["hit_up_to_onset_detection"]) for r in ev_rows) / max(len(eids), 1)),
             "events": ev_rows,
@@ -725,10 +739,74 @@ def main() -> None:
     ap.add_argument("--scratch-dir", type=Path, required=True)
     ap.add_argument("--prereg-json", type=Path, default=Path("data/annotations/wave36_blind_holdout_preregistration.json"))
     ap.add_argument("--zip-path", type=Path, default=Path("wave36_pie_set03_blind_holdout.zip"))
+    ap.add_argument("--extract-pie-vids", type=str, default="")
+    ap.add_argument("--extract-jaad-only", action="store_true")
+    ap.add_argument("--shard-kpts-out", type=Path, default=None)
+    ap.add_argument("--merge-pie-shards", type=Path, nargs="*", default=None)
     args = ap.parse_args()
 
     t0 = time.perf_counter()
     args.scratch_dir.mkdir(parents=True, exist_ok=True)
+    if args.extract_jaad_only:
+        jaad_blob = _fetch_url_bytes(JAAD_ZIP_URL, args.scratch_dir / "jaad2.zip")
+        j_splits, j_tracks = {}, []
+        with zipfile.ZipFile(io.BytesIO(jaad_blob)) as zf:
+            pfx = "JAAD-JAAD_2.0/"
+            for sp in ("train", "val", "test"):
+                for v in zf.read(f"{pfx}split_ids/default/{sp}.txt").decode("utf-8").splitlines():
+                    if v.strip():
+                        j_splits[v.strip()] = sp
+            for af in sorted(n for n in zf.namelist() if n.startswith(f"{pfx}annotations/video_") and n.endswith(".xml")):
+                v = Path(af).stem
+                if j_splits.get(v, "train") == "test":
+                    continue
+                for tr_i, tr in enumerate(ET.fromstring(zf.read(af)).findall(".//track")):
+                    if tr.attrib.get("label") != "pedestrian":
+                        continue
+                    bxs = {int(bx.attrib["frame"]): {"fcx": 0.5 * (float(bx.attrib["xtl"]) + float(bx.attrib["xbr"])), "cy": 0.5 * (float(bx.attrib["ytl"]) + float(bx.attrib["ybr"])), "fby": float(bx.attrib["ybr"]), "w": max(float(bx.attrib["xbr"]) - float(bx.attrib["xtl"]), 4.0), "h": max(float(bx.attrib["ybr"]) - float(bx.attrib["ytl"]), 12.0), "occ": {a.attrib.get("name", ""): (a.text or "").strip() for a in bx.findall("attribute")}.get("occlusion", "none"), "walk": 1 if {a.attrib.get("name", ""): (a.text or "").strip() for a in bx.findall("attribute")}.get("action", "standing") == "walking" else 0, "cross": 1.0 if {a.attrib.get("name", ""): (a.text or "").strip() for a in bx.findall("attribute")}.get("cross", "") == "crossing" else 0.0} for bx in tr.findall("box") if bx.attrib.get("outside", "0") != "1"}
+                    if len(bxs) >= 48:
+                        j_tracks.append((v, j_splits.get(v, "train"), f"{tr_i}:", "", bxs, {}))
+        _, _, j_vfb = _collect_specs_from_tracks(j_tracks, traj_stride=45, max_neg_per_track=999)
+        extract_jaad_rtmpose_keypoints(j_vfb, args.scratch_dir)
+        return
+    if args.extract_pie_vids:
+        want_v = {x.strip() for x in args.extract_pie_vids.split(",") if x.strip()}
+        pie_blob = _fetch_url_bytes(PIE_REPO_URL, args.scratch_dir / "pie_repo.zip")
+        p_tracks = []
+        with zipfile.ZipFile(io.BytesIO(pie_blob)) as pzf:
+            ann_zf = zipfile.ZipFile(io.BytesIO(pzf.read("PIE-master/annotations/annotations.zip")))
+            for vid in sorted(want_v):
+                ann_mem = f"annotations/set03/{vid}_annt.xml"
+                if ann_mem not in ann_zf.namelist():
+                    continue
+                for tr_i, tr in enumerate(ET.fromstring(ann_zf.read(ann_mem)).findall(".//track")):
+                    if tr.attrib.get("label") != "pedestrian":
+                        continue
+                    bxs, pid_t = {}, ""
+                    for bx in tr.findall("box"):
+                        if bx.attrib.get("outside", "0") == "1":
+                            continue
+                        fr = int(bx.attrib["frame"])
+                        at = {a.attrib.get("name", ""): (a.text or "").strip() for a in bx.findall("attribute")}
+                        pid_t = at.get("id", pid_t)
+                        xtl, ytl, xbr, ybr = float(bx.attrib["xtl"]), float(bx.attrib["ytl"]), float(bx.attrib["xbr"]), float(bx.attrib["ybr"])
+                        bxs[fr] = {"fcx": 0.5 * (xtl + xbr), "cy": 0.5 * (ytl + ybr), "fby": ybr, "w": max(xbr - xtl, 4.0), "h": max(ybr - ytl, 12.0), "occ": at.get("occlusion", "none"), "walk": 1 if at.get("action", "standing") == "walking" else 0, "cross": 1.0 if at.get("cross", "") in ("crossing", "1") else 0.0}
+                    if len(bxs) >= 48:
+                        p_tracks.append((vid, "test", f"{tr_i}:{pid_t}", pid_t, bxs, {}))
+        _, _, p_vfb = _collect_specs_from_tracks(p_tracks, traj_stride=90, max_neg_per_track=6)
+        km = extract_pie_set03_rtmpose_keypoints(p_vfb, args.scratch_dir)
+        assert args.shard_kpts_out is not None
+        kl = sorted(km)
+        np.savez_compressed(args.shard_kpts_out, keys_json=json.dumps(kl), kpts=np.stack([km[k] for k in kl], 0))
+        return
+    if args.merge_pie_shards:
+        merged_k, merged_a = [], []
+        for sp_f in args.merge_pie_shards:
+            with np.load(sp_f, allow_pickle=False) as cz:
+                merged_k.extend(json.loads(str(cz["keys_json"])))
+                merged_a.append(cz["kpts"])
+        np.savez_compressed(args.scratch_dir / "pie_set03_rtmpose_cache.npz", keys_json=json.dumps(merged_k), kpts=np.concatenate(merged_a, 0))
+
     prereg_sha = hashlib.sha256(args.prereg_json.read_bytes()).hexdigest()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     traj_all, slide_all = load_jaad_source_and_pie_blind(args.scratch_dir)
