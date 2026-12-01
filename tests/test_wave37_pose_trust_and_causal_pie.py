@@ -108,6 +108,52 @@ class TestWave37PoseTrustAndCausalPie(unittest.TestCase):
         self.assertIn("blind_true_standing_gt_lt0p25m", res["strata"])
         self.assertIn("SamePred_FootTurn_PoseTrust", res["strata"]["all_blind_windows"]["models_scene_equal"])
 
+    def test_wave37_verified_archives_and_manuscript_reconciliation(self) -> None:
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        j83 = json.loads((root / "results/wave37_pose_trust_same_predictor_5seed_verified.json").read_text())
+        j84 = json.loads((root / "results/wave37_pie_set03_causal_blind_holdout_5seed_verified.json").read_text())
+
+        self.assertEqual(j83["provenance"]["kaggle_script_version_id"], "376191605")
+        self.assertEqual(len(j83["provenance"]["outer_zip_sha256"]), 64)
+        self.assertEqual(j84["provenance"]["kaggle_script_version_id"], "376191907")
+        self.assertEqual(len(j84["provenance"]["outer_zip_sha256"]), 64)
+        self.assertEqual(j84["preregistration_sha256"], "a00c2bc0dc9b80f6394937756cc3ac1d077f70f772f4c6d1a813baa8bb7fd061")
+
+        st_p = j83["pinns_4site_loso_same_predictor"]["strata"]["true_standing_gt_lt0p25m"]["mean_pred_disp_m_pooled"]
+        st_j = j83["jrdb_untouched_blind_same_predictor"]["strata"]["blind_true_standing_gt_lt0p25m"]["mean_pred_disp_m_pooled"]
+        self.assertAlmostEqual(st_p["SamePred_AlwaysPose"], 0.0955, places=4)
+        self.assertAlmostEqual(st_p["SamePred_FootTurn_PoseTrust"], 0.0921, places=4)
+        self.assertAlmostEqual(st_j["SamePred_AlwaysPose"], 0.0209, places=4)
+        self.assertAlmostEqual(st_j["SamePred_FootTurn_PoseTrust"], 0.0196, places=4)
+        self.assertEqual(j83["pinns_4site_loso_same_predictor"]["strata"]["core_74_true_standing"]["n_windows"], 1)
+        self.assertAlmostEqual(
+            j83["jrdb_untouched_blind_same_predictor"]["strata"]["blind_turn_active_maneuvers"]["models_scene_equal"]["SamePred_FootTurn_PoseTrust"]["ade1_full_m"],
+            0.8645, places=4,
+        )
+
+        tj84 = j84["blind_dashcam_scale_ray_trajectory"]["strata"]["all_pie_set03_windows"]["models"]
+        self.assertAlmostEqual(tj84["J28_SameArch_NoPose_Veh"]["ade_2s"], 0.3055, places=4)
+        self.assertAlmostEqual(tj84["J28_AutoPose17_ScaleRay_Veh"]["ade_2s"], 0.3207, places=4)
+        iso84 = j84["blind_action_early_warning"]["secondary_diagnostic_retrospective_iso_pie_fpr_0p050"]["models"]["SPRT_Occ24_TrainCamGate"]
+        self.assertEqual(iso84["Stop"]["strict_post_reappear_pre_onset_hits"], 30)
+        self.assertEqual(iso84["Cross"]["strict_post_reappear_pre_onset_hits"], 22)
+
+        docs = [
+            "paper/IEEE_TITS_ShortPose_Manuscript.md",
+            "paper/ieee_tits_latex/main.tex",
+            "paper/ShortPose_Unstructured_Pedestrian_Paper.md",
+            "paper/thuthesis_latex/main.tex",
+            "paper/PPT_20Slides_Defense_Evidence_Map.md",
+            "reviews/PROJECT_REVIEW_SUMMARY.md",
+        ]
+        for rel in docs:
+            txt = (root / rel).read_text(encoding="utf-8")
+            for tok in ("9.21", "1.96", "0.8645", "0.3665", "0.3207", "30/82", "22/60"):
+                self.assertIn(tok, txt, f"Missing Wave 37 token {tok!r} in {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

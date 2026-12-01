@@ -29,6 +29,8 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     w35b = json.loads((results_dir / "wave35_jaad_auto_occ_and_fpr_5seed_verified.json").read_text())
     w36a = json.loads((results_dir / "wave36_jrdb_untouched_blind_holdout_5seed_verified.json").read_text())["results"]
     w36b = json.loads((results_dir / "wave36_pie_set03_blind_holdout_5seed_verified.json").read_text())
+    w37a = json.loads((results_dir / "wave37_pose_trust_same_predictor_5seed_verified.json").read_text())
+    w37b = json.loads((results_dir / "wave37_pie_set03_causal_blind_holdout_5seed_verified.json").read_text())
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -49,6 +51,7 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     rows_f = [
         ("UD-SCPA Pose (Full-M2b) | Turn-61 2Site", _ci_cm(w35a["strata"]["explicit_phys_emergence_active_maneuvers"]["paired_ci"]["ud_scpa_pose_minus_deocc_m2b"], "group_equal"), "#117A65"),
         ("Blind JRDB Turn-47 Pose (M1-M0) | 3Scn", _ci_cm(w36a["strata"]["blind_turn_active_maneuvers"]["paired_ci"]["pose_gain_m1_minus_m0"], "scene_equal"), "#0E6655"),
+        ("SamePred FootTurn-NoPose | JRDB Turn-47", _ci_cm(w37a["jrdb_untouched_blind_same_predictor"]["strata"]["blind_turn_active_maneuvers"]["paired_ci"]["foot_turn_minus_nopose_slot0"], "scene_equal"), "#148F77"),
         ("RKR6 Split-Pose (M1-M0) | Core-74 Pool", _ci_cm(w27a["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["rkr6_pose_no_nbr_full"], "pooled_window_weighted"), "#117A65"),
         ("AID-SCPA Pose (Full-M2b) | Core-74 Pool*", _ci_cm(w34["strata"]["core_explicit_short_phys_lt0p5m"]["paired_ci"]["aidpose_with_scpa_minus_m2b"], "pooled_window_weighted"), "#5D6D7E"),
         ("Blind JRDB All-1124 Full - OffST | 3Scn", _ci_cm(w36a["strata"]["all_blind_windows"]["paired_ci"]["full_slot0_minus_official_st"], "scene_equal"), "#1F618D"),
@@ -173,15 +176,16 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
         h = bo[idx_b].get_height()
         ax.text(bo[idx_b].get_x() + bo[idx_b].get_width() / 2, h + 1.3, f"{h:.0f}%", ha="center", va="bottom", fontsize=6.7, color="#A04000", fontweight="bold")
     pie_lk = w36b["blind_action_early_warning"]["primary_locked_jaad_val_np_thresholds"]["models"]["SPRT_Occ24_TrainCamGate"]
+    pie37_iso = w37b["blind_action_early_warning"]["secondary_diagnostic_retrospective_iso_pie_fpr_0p050"]["models"]["SPRT_Occ24_TrainCamGate"]
     def _pie_true_1st(cn: str) -> int:
         return sum(1 for e in pie_lk[cn]["events"] if (e["f_first_leq_onset_alarm_30hz"] is not None) and (e["f_reappear_30hz"] <= e["f_first_leq_onset_alarm_30hz"] < e["f_onset_30hz"]))
     c_note = (
         f"SPRT+TrainCam NP (12/10/29): Val {np_cam_val['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Cross']['conformal_np_test_fpr']*100:.2f}% (8/12,3/10,6/29) | OOF {np_cam_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Cross']['conformal_np_test_fpr']*100:.2f}%\n"
         f"Separate Ungated Lead-Net OOF-NP: {np_lead_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Cross']['conformal_np_test_fpr']*100:.2f}% (6/12, 0/10, 4/29); 20D 5/12 own mean=620ms\n"
-        f"Blind PIE 1st-Alarm (48/82/60): Cross {_pie_true_1st('Cross')}/60 ({pie_lk['Cross']['realized_test_fpr']*100:.2f}% FPR, p=.0225 NoPose 2/60, p=.0063 PedGT 1/60) | Stop {_pie_true_1st('Stop')}/82 (p=.125)"
+        f"Blind PIE 1st-Alarm: Cross {_pie_true_1st('Cross')}/60 ({pie_lk['Cross']['realized_test_fpr']*100:.2f}% FPR, p=.0225 vs 2/60, p=.0063 PedGT) | Stop {_pie_true_1st('Stop')}/82 (CPU 8/82 p=.031; @5.08% {pie37_iso['Stop']['strict_post_reappear_pre_onset_hits']}/82)"
     )
-    ax.text(0.02, 0.97, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=5.85,
-            bbox={"boxstyle": "round,pad=0.23", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
+    ax.text(0.02, 0.97, c_note, transform=ax.transAxes, va="top", ha="left", fontsize=5.45,
+            bbox={"boxstyle": "round,pad=0.22", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
     ax.set_xticks(xc, c_cats, fontsize=7.2)
     ax.set_ylabel("Recall at Matched 5.10% Test FPR (%)")
     ax.set_ylim(0, 108)
@@ -208,12 +212,15 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     for b, rc in zip(bu, r_cv):
         pct = (b.get_height() - rc) / rc * 100.0
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.05, f"{pct:.0f}%", ha="center", va="bottom", fontsize=7.1, color="#4A235A", fontweight="bold")
+    st_pin = w37a["pinns_4site_loso_same_predictor"]["strata"]["true_standing_gt_lt0p25m"]["mean_pred_disp_m_pooled"]
+    st_jr = w37a["jrdb_untouched_blind_same_predictor"]["strata"]["blind_true_standing_gt_lt0p25m"]["mean_pred_disp_m_pooled"]
+    n_c74_st = w37a["pinns_4site_loso_same_predictor"]["strata"]["core_74_true_standing"]["n_windows"]
     box_txt = (
         f"Feature-Forward T4 B=12 P50/P95 (excl. decode/track/pose): PCR6/SCPA {lat['PCR6_Full']['B12']['p50_ms']:.2f}/{lat['PCR6_Full']['B12']['p95_ms']:.2f}ms | SPRT {lat['JAAD_Intra5F_SPRT']['B12']['p50_ms']:.2f}/{lat['JAAD_Intra5F_SPRT']['B12']['p95_ms']:.2f}ms\n"
-        f"True-20f Gate Spearman rho(g_up, q1): T=5 +{md30['T=5']['spearman_rho_gate_upper_vs_q1']:.3f} -> T=10 +{md30['T=10']['spearman_rho_gate_upper_vs_q1']:.3f} -> T=20 +{md30['T=20']['spearman_rho_gate_upper_vs_q1']:.3f}"
+        f"SamePred FootTurn Standing Drift: PINNS {st_pin['SamePred_AlwaysPose']*100:.2f}->{st_pin['SamePred_FootTurn_PoseTrust']*100:.2f}cm, JRDB {st_jr['SamePred_AlwaysPose']*100:.2f}->{st_jr['SamePred_FootTurn_PoseTrust']*100:.2f}cm (Core-74 standing={n_c74_st}/74; rho +{md30['T=5']['spearman_rho_gate_upper_vs_q1']:.2f}..+{md30['T=20']['spearman_rho_gate_upper_vs_q1']:.2f})"
     )
-    ax.text(0.02, 0.96, box_txt, transform=ax.transAxes, va="top", ha="left", fontsize=6.9,
-            bbox={"boxstyle": "round,pad=0.30", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
+    ax.text(0.02, 0.96, box_txt, transform=ax.transAxes, va="top", ha="left", fontsize=6.15,
+            bbox={"boxstyle": "round,pad=0.26", "facecolor": "#F8F9F9", "edgecolor": "#BDC3C7"})
     ax.set_xticks(xd, d_cats, fontsize=7.6)
     ax.set_ylabel("Zero-Retrain Split-Conformal Tube Radius")
     ax.set_ylim(0, 3.85)
