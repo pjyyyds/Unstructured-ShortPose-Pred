@@ -67,8 +67,9 @@ class TestThuThesisLatexSubmission(unittest.TestCase):
                 names = set(zf.namelist())
                 self.assertIn("main.tex", names)
                 self.assertIn("references.bib", names)
-                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 7)
+                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 8)
                 self.assertIn("figures/fig23_wave26_31_ray_cpa_and_deocclusion.png", names)
+                self.assertIn("figures/fig24_wave40_41_single_version_and_preonset.png", names)
 
 
 if __name__ == "__main__":

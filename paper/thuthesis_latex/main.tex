@@ -285,6 +285,34 @@ When a pedestrian emerges from roadside occlusion on an unstructured road with o
 \end{tabular}
 \end{table}
 
+\section{同版本地面主结果表、冻结模型五帧选路 / 经验贝叶斯收缩与新地点起步筛查（Waves 40--41）}
+为直接检验唯一固定版本主模型在不同场景的胜负边界，评测前锁定 \texttt{RIMM\_SCPA\_Top1\_CondMedoid}（伴随确定性单头 \texttt{FootTurn\_Slot0}），逐项对比末两点匀速、五点最小二乘匀速及同权重关姿态（\texttt{SameWeight\_PoseOff}，零重训置 $m_{\text{pose}}=0$；见表~\ref{tab:thu_w40} 与图~\ref{fig:thu_f24}）：（1）\textbf{同版本主表与 \texttt{PINNS 74} 四站（$49/1/23/1$）拆解：}主模型在 \texttt{PINNS} 全集 $1{,}482$ 窗达 $0.4455/0.9885\text{ m}$（较末两点匀速 $0.4839\text{ m}$ 降 $-3.83\text{ cm}$ $[-5.49,-0.75]\text{ cm}$，较五点匀速 $0.5557\text{ m}$ 降 $-11.02\text{ cm}$，较同权重关姿态 $0.4469\text{ m}$ 降 $-0.13\text{ cm}$），并在 $118$ 初现窗（$0.5210$ vs.\ $0.5689\text{ m}$，$-4.79\text{ cm}$）、$55$ 转向窗（$0.9867$ vs.\ $1.1595\text{ m}$，$-17.28\text{ cm}$；同权重姿态差 $-0.04\text{ cm}$）、$644$ 逼近车窗（$0.5586$ vs.\ $0.6206\text{ m}$，$-6.20\text{ cm}$）及盲测 \texttt{JRDB} $1{,}124$ 窗（$0.2408$ vs.\ $0.2552\text{ m}$，$-1.44\text{ cm}$；$47$ 转向 $0.8617$ vs.\ 同权重关姿态 $0.8626\text{ m}$）获胜；在 \texttt{PINNS 74} 四站等权高 $+1.07\text{ cm}$（$[+0.40,+2.70]\text{ cm}$；池化 $+0.65\text{ cm}$），四站分别为美国 $49$ 窗（匀速 $0.7137$、五点 $0.9228$、关姿态 $0.7177$、主模型 $0.7167\text{ m}$，$+0.30\text{ cm}$）、日本 $23$ 窗（$0.1430 / 0.1578 / 0.1552 / 0.1563\text{ m}$，$+1.33\text{ cm}$）、意大利 $1$ 窗（$0.3389\to 0.3497\text{ m}$，$+1.08\text{ cm}$）、泰国 $1$ 窗（$0.2441\to 0.2598\text{ m}$，$+1.57\text{ cm}$），意/泰两单窗占四地 $50\%$ 权重（美日两主站差 $+0.81\text{ cm}$）。（2）\textbf{五帧匀速选路 vs.\ 四次方经验贝叶斯收缩（\texttt{EB-DualCV}）：}仅凭源折折外三信号 $(s_{\text{vel}},s_{\text{joint}},s_{\text{veh}})$ 的硬切换将诊断集 \texttt{PINNS 74} 缩至 $+0.81\text{ cm}$（意单窗回退 $0.3389\text{ m}$），但在 \texttt{JRDB} 因硬切恶化站立而置 $\text{uf}=1.00$（不予保留硬切）；改为零重训四次方经验贝叶斯六槽共识收缩 \texttt{EB\_DualCV\_Top1} 后，同步推进 \texttt{PINNS}（全集 $0.4444\text{ m}$，$[-0.13,-0.01]\text{ cm}$；$118$ 窗 $0.5175\text{ m}$；$74$ 窗 $0.3672/0.5292\text{ m}$，日本降至 $0.1515\text{ m}$）与盲测 \texttt{JRDB}（全集 $0.2397/0.2353\text{ m}$、$76$ 窗 $0.3585\text{ m}$、站立 $0.0489\text{ m}$）。（3）\textbf{新地点起步前预警 + $\le 45^\circ$ 筛查（\texttt{68784494...}）：}严格按 $t\le t_0$ 可见低速入组，每小时产出 $92.6\text{--}101.6$ 次起步（集齐 $30/96$ 次起步需约 $0.96/3.06\text{ h}$）；在 $3$ 新地点自然近静止 $766$ 例（$24$ 起步、$742$ 未起步）上，五帧三维姿态在同 $33.3\%$（$8/24$，均值 $1{,}600\text{ ms}$）早报下将误报率由 $10.51\%$ 降至 $9.03\%$（聚簇差 $-1.48\%$ $[-3.13\%,-0.66\%]$），条件方向 $\le 45^\circ$ 由 $37.5\%$ 升至 $41.7\%$，但“早报且 $\le 45^\circ$”端到端比例均为 $3/24$（$12.5\%$；解遮挡 $0/3=0\%$）。
+
+\begin{table}[!htbp]
+\centering
+\caption{同版本地面主结果表（冻结 \texttt{RIMM\_SCPA\_Top1}）、\texttt{PINNS 74} 四站明细、\texttt{EB-DualCV} 与新地点起步筛查（五种子）}
+\label{tab:thu_w40}
+\footnotesize
+\begin{tabular}{lllll}
+\toprule
+评测分层 / 新地点协议 & 末两点匀速 & 五点匀速 / 关姿态 & 冻结主模型 \texttt{Top-1} & 五帧选路 / \texttt{EB-DualCV} 及 95\% 区间 \\
+\midrule
+\texttt{PINNS} 全集 $1{,}482$ & 0.4839 / 1.1046 & 0.5557 / 关姿态 0.4469 & \textbf{0.4455 / 0.9885} & 选路 0.4454；\texttt{EB} \textbf{0.4444}（对 \texttt{Top1} $[-0.13,-0.01]\text{ cm}$） \\
+\texttt{PINNS} $118$ / 转向 $55$ / 车 $644$ & 0.5689 / 1.1595 / 0.6206 & 关姿态 \textbf{0.5187} / 0.9871 / 0.5607 & \textbf{0.5210} / \textbf{0.9867} / \textbf{0.5586} & 选路 $118$: 0.5184；\texttt{EB} $118$: \textbf{0.5175}（$-5.14\text{ cm}$）、车 \textbf{0.5580} \\
+\texttt{PINNS Core-74} 汇总与四站 & 四地 \textbf{0.3599} / 池 \textbf{0.5249} & 五点 0.4167 / 关姿态 0.3684 & 四地 0.3706（美 0.7167, 日 0.1563） & 意/泰 $n{=}1$ 占 $50\%$ 权重；选路意 \textbf{0.3389}；\texttt{EB} \textbf{0.3672}（日 \textbf{0.1515}） \\
+盲测 \texttt{JRDB} $1{,}124$ / $76$ / $47$ & 0.2552 / \textbf{0.3552} / 0.8993 & 关姿态 0.2407 / 0.3604 / 0.8626 & 0.2408 / 0.3595 / \textbf{0.8617} & 硬切 $\text{uf}{=}1.00$（不保留）；\texttt{EB} \textbf{0.2397}（$76$: \textbf{0.3585}；站立 \textbf{0.0489}） \\
+新地点起步 + $\le 45^\circ$（$3$ 新景） & 全近静止 $8/24$（10.51\%） & 合格率 $92.6\text{--}101.6$ 起步/h & \textbf{8/24}（\textbf{9.03\%}，$-1.48\%$） & 条件 $\le 45^\circ$ $37.5{\to}\textbf{41.7\%}$；端到端早报+$\le 45^\circ$：$0/3$ 与 $3/24$（12.5\%） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig24_wave40_41_single_version_and_preonset.png}
+\caption{Waves 40--41 同版本冻结主模型胜负区间森林图、\texttt{PINNS Core-74} 四站（$49/23/1/1$）与权重对比、五帧选路 vs.\ 四次方经验贝叶斯共识门控（\texttt{EB-DualCV}）及新地点起步前预警+$\le 45^\circ$ 筛查。}
+\label{fig:thu_f24}
+\end{figure}
+
 \chapter{讨论与局限性分析}
 （1）\textbf{核心 $<0.5\text{ m}$ 初现、独立盲测与固定预测器姿态信任边界：}固定同一批 $86$ 窗，\texttt{AID-SCPA} 将四地对匀速差距由 $+2.30\text{ cm}$ 缩窄至 $+0.58\text{ cm}$（$0.3636$ vs.\ $0.3578\text{ m}$）；严格 $74$ 窗（$14$ 段视频）上，固定首选在窗口等权依次为匀速 $0.5249\text{ m}$、Wave-34 \texttt{AID-SCPA\_Slot0} $0.5178\text{ m}$（$[-2.65, +2.14]\text{ cm}$ 跨零；\texttt{PCR6} $0.5164\text{ m}$）、Wave-35 \texttt{UD-SCPA\_Slot0} $0.5369\text{ m}$，在四站等权依次为匀速 $0.3599\text{ m}$、Wave-34 $0.3655\text{ m}$、Wave-35 $0.3725\text{ m}$，姿态在 \texttt{RKR6}（$-0.70\text{ cm}$）与两站 $61$ 个转向为主机动窗（$-0.92 / -0.76\text{ cm}$）降低误差；独立盲测与固定预测器消融一致印证这一边界：未触碰 \texttt{JRDB} 复现全集优势（$0.2396$ vs.\ $0.2552\text{ m}$）与无邻体转向增益（$-1.40\text{ cm}$），$76$ 个 $<0.5\text{ m}$ 初现窗神经分支未胜匀速（$0.3552\text{ m}$；零神经 \texttt{VN\_RIMM} $0.3507\text{ m}$，$[-1.70,+0.33]\text{ cm}$）；\texttt{PIE} 按观察期首次报警复现事件级可分性（GPU 锁定横穿 $11/60$ vs.\ 去姿态 $2/60, p_{\text{event}}=0.0225$、vs.\ \texttt{PedGT} $1/60, p_{\text{event}}=0.00635$，$17$ 段录像成组 $p_{\text{vid}}=0.375/0.1875$；CPU 锁定停步 $8/82$ vs.\ \texttt{M0} $2/82, p=0.03125$；同 $5.08\%$ 停步 $20/82\text{--}30/82, p\le 7.6\times 10^{-5}$），同时揭示统计单位敏感性、跨相机定阈偏移（锁定停步 $7/82$ vs.\ $3/82, p=0.125$）及归一化 \texttt{bbox-H} 下随数据集变化的姿态效应（\texttt{JAAD} 正向 $0.4164$ vs.\ $0.4234$，而广角鱼眼 \texttt{PIE} 虽由 \texttt{J28} $0.3207$/$0.3206$ 改善至 $0.3050$，同权重开启姿态较 \texttt{NoPose\_SWA} $0.2999$ 仍增 $+0.00620$ $[+0.00440,+0.00809]$）；固定预测器 \texttt{FootTurn} 压低站立漂移（$9.55\to 9.21\text{ cm}$、$2.09\to 1.96\text{ cm}$）并保住转向收益（$-0.254\text{ cm}$），而在 \texttt{core\_74}（$73/74$ 未来三秒离开决策点 $\ge 0.25\text{ m}$）上匀速仍占优（$0.3665$/$0.3706$ vs.\ $0.3599\text{ m}$），新增多路侧机位真实遮挡事件与站立负样本是最具价值的后续数据建设。（2）\textbf{静态折线边界：}双自动规则过滤（$\kappa_{\text{rule}}=0.8731$，穿线率 $0.27\%$）仍逊于 \texttt{No\_Map}（$0.4919\text{ m}$）。（3）\textbf{全部可复现资产：}全部 86 份云端结果归档均通过双层 SHA-256 核验并开源复现代码（\url{https://github.com/pjyyyds/Unstructured-ShortPose-Pred}）。
 

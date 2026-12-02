@@ -75,6 +75,60 @@ def _sub_sig(sig: dict[str, np.ndarray], idx: np.ndarray) -> dict[str, np.ndarra
     return {k: v[idx] for k, v in sig.items()}
 
 
+def _load_pinns_bundle_w40(args: argparse.Namespace, device: torch.device) -> dict:
+    if args.causal_map_bin is not None and args.causal_map_bin.is_file():
+        return _load_pinns_bundle(args, device)
+    import tempfile
+    from scripts.benchmark_heldout_sites import load_site_windows
+    from scripts.ppt_mainline_o2_models import build_ground_pose_o2_inputs, fit_pinns_ground_homography
+    from scripts.run_emergence_and_action_sensitivity import build_emergence_masks
+    from scripts.run_unified_o2_full_gpu_benchmark import load_unified_cohort
+    from scripts.run_wave23_pinns_video_audit_and_6slot_ranker import blind_pinns_homography_and_raw_video_audit
+    from src.models.emergence_maneuver_6slot import compute_action_labels_with_onset
+    from src.models.ray_kalman_and_cusum import compute_homography_jacobian_world
+
+    base = load_unified_cohort(args.meta_dir, args.pose_npz, args.joint_zip)
+    groups_raw, _, _ = load_site_windows(args.meta_dir)
+    rows = [r for s in sorted(groups_raw) for r in groups_raw[s]]
+    keys = [(str(r.clip), int(r.person_id), int(r.t0)) for r in rows]
+    n = len(rows)
+    with np.load(args.pose_npz, allow_pickle=False) as pz:
+        ord_map = {k: i for i, k in enumerate(zip(pz["clip"].tolist(), pz["person_id"].tolist(), pz["t0"].tolist()))}
+        ids = [ord_map[k] for k in keys]
+        kpts_f64 = torch.from_numpy(pz["hist_kpts"][ids].copy())
+        bbox_f64 = torch.from_numpy(pz["hist_bbox"][ids].copy())
+        kpts_t, bbox_t = kpts_f64.to(torch.float32), bbox_f64.to(torch.float32)
+    h_mats, y_sums = np.zeros((n, 3, 3), dtype=np.float64), np.zeros(n, dtype=np.float64)
+    for c in sorted({r.clip for r in rows}):
+        hm, ys = fit_pinns_ground_homography(json.loads((args.meta_dir / "videos" / c.rsplit("_", 1)[0] / "calib.json").read_text()))
+        for i in [idx for idx, r in enumerate(rows) if r.clip == c]:
+            h_mats[i], y_sums[i] = hm, ys
+    hm_t, ys_t = torch.from_numpy(h_mats), torch.from_numpy(y_sums)
+    gp = build_ground_pose_o2_inputs(base["history"], kpts_f64, bbox_f64, hm_t, ys_t)
+    emg_masks = build_emergence_masks(args.meta_dir, base)
+    dp = {**base, **gp, "strata": dict(emg_masks)}
+    jac_t = compute_homography_jacobian_world(bbox_t, hm_t, ys_t).to(device)
+    hist_np, truth_np = dp["history"].numpy(), dp["truth"].numpy()
+    hm5, fm30 = np.ones(5, dtype=np.float32), np.ones(30, dtype=np.float32)
+    ya_p, va_p, on_p = np.zeros((n, 5), dtype=bool), np.zeros((n, 5), dtype=bool), np.full((n, 5), -1, dtype=np.int64)
+    for i in range(n):
+        ya_p[i], va_p[i], on_p[i] = compute_action_labels_with_onset(hist_np[i] - hist_np[i, -1:], hm5, truth_np[i] - hist_np[i, -1:], fm30, dt=0.1)
+    exp_labels = json.loads(args.explicit_audit_json.read_text(encoding="utf-8"))["labels"]
+    with tempfile.TemporaryDirectory() as td:
+        exp_flat = Path(td) / "exp_flat.json"; exp_flat.write_text(json.dumps(exp_labels), encoding="utf-8")
+        cen_w24 = blind_pinns_homography_and_raw_video_audit(args.meta_dir, args.pose_npz, dp, args.video_cache_dir, None, args.wave24_labels_json)
+        cen_exp = blind_pinns_homography_and_raw_video_audit(args.meta_dir, args.pose_npz, dp, args.video_cache_dir, None, exp_flat)
+    act_m = (ya_p[:, :4] & va_p[:, :4]).any(axis=1)
+    turn_m = (ya_p[:, 2] & va_p[:, 2]) | (ya_p[:, 3] & va_p[:, 3])
+    e_exp, e_w24, fs323 = cen_exp["e_phys_all"], cen_w24["e_phys_all"], dp["strata"]["first_short_323"]
+    strata = {"all_1482": np.ones(n, dtype=bool), "explicit_phys_emergence_118": e_exp, "explicit_matched_visible_ctrl_118": cen_exp["matched_visible_ctrl"], "core_explicit_short_phys_lt0p5m": fs323 & e_exp, "core_wave24_short_phys_86": fs323 & e_w24, "explicit_phys_emergence_active_maneuvers": e_exp & act_m, "explicit_phys_emergence_turn_only": e_exp & turn_m, "first_short_323": fs323}
+    gd = {k: dp[k].to(device) for k in ("history", "truth", "bio_even", "pose_vec_world", "signed_knee", "quality", "m_pose", "edges", "is_car", "nbr_mask")}
+    gd["obs_dt"] = torch.full((n, 4), 0.1, dtype=torch.float64, device=device)
+    gd["fut_s"] = torch.arange(1, 31, dtype=torch.float64, device=device)[None].expand(n, -1) * 0.1
+    gd["y_act"], gd["valid_act"] = torch.from_numpy(ya_p).to(device), torch.from_numpy(va_p).to(device)
+    return {"grp": dp["site"], "unit": dp["clip"], "gd": gd, "kpts": kpts_t, "bbox": bbox_t, "jac": jac_t, "hist": hist_np, "truth": truth_np, "ya": ya_p, "va": va_p, "onset": on_p, "strata": strata}
+
+
 def run_pinns_w40_shard(
     b: dict, seed_list: list[int], epochs: int, epochs_w29: int, device: torch.device
 ) -> dict[str, np.ndarray]:
@@ -624,7 +678,16 @@ def evaluate_zeroshot_imptc_and_dut_selector(
             }
         return {"n_windows": ne, "strata": res_s}
 
-    out = {"imptc_564_zeroshot": _eval_ext(adapt_imptc_cohort(load_imptc_with_neighbors(ensure_imptc_sample(imptc_tar))))}
+    imp_p = None
+    for _att in range(5):
+        try:
+            imp_p = ensure_imptc_sample(imptc_tar)
+            break
+        except Exception:
+            if _att == 4:
+                raise
+            time.sleep(2 ** _att)
+    out = {"imptc_564_zeroshot": _eval_ext(adapt_imptc_cohort(load_imptc_with_neighbors(imp_p)))}
     if dut_zip is not None and dut_zip.is_file():
         out["dut_3066_zeroshot"] = _eval_ext(load_dut_graph_cohort(dut_zip))
     return out
@@ -669,13 +732,14 @@ def main() -> None:
     ap.add_argument("--meta-dir", type=Path, required=True)
     ap.add_argument("--pose-npz", type=Path, required=True)
     ap.add_argument("--joint-zip", type=Path, required=True)
-    ap.add_argument("--causal-map-bin", type=Path, required=True)
+    ap.add_argument("--causal-map-bin", type=Path, default=None)
     ap.add_argument("--video-cache-dir", type=Path, default=Path("/tmp/w40_vids"))
     ap.add_argument("--explicit-audit-json", type=Path, default=Path("data/annotations/pinns_explicit_241_visual_audit.json"))
     ap.add_argument("--wave24-labels-json", type=Path, default=Path("data/annotations/pinns_blind_raw_video_emergence_labels.json"))
     ap.add_argument("--repo-root", type=Path, default=Path("."))
     ap.add_argument("--imptc-tar", type=Path, default=Path("/tmp/w40_imptc.tar.gz"))
     ap.add_argument("--dut-zip", type=Path, default=None)
+    ap.add_argument("--jrdb-cache-pkl", type=Path, default=None)
     ap.add_argument("--seeds", type=str, default="42,1024,2025,3407,4096")
     ap.add_argument("--pinns-shard-out", type=Path, default=None)
     ap.add_argument("--jrdb-shard-out", type=Path, default=None)
@@ -692,7 +756,7 @@ def main() -> None:
     dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     s_list = [int(x) for x in args.seeds.split(",") if x.strip()]
     if args.pinns_shard_out is not None or args.merge_pinns_shards:
-        b = _load_pinns_bundle(args, dev)
+        b = _load_pinns_bundle_w40(args, dev)
         b["gd"]["bbox_h"] = b["bbox"][:, :, 3].to(dev)
         b["gd"]["ank_conf"] = (0.5 * (b["kpts"][:, :, 15, 2] + b["kpts"][:, :, 16, 2])).clamp(0.0, 1.0).to(dev)
     if args.pinns_shard_out is not None:
@@ -705,7 +769,12 @@ def main() -> None:
         p_merged = {k: np.concatenate([s[k] for s in ps], axis=0) for k in ps[0].files}
         js = [np.load(p, allow_pickle=False) for p in args.merge_jrdb_shards]
         j_merged = {k: np.concatenate([s[k] for s in js], axis=0) for k in js[0].files}
-        j_data, _ = load_jrdb_train10_and_blind3(args.repo_root)
+        if args.jrdb_cache_pkl is not None and args.jrdb_cache_pkl.is_file():
+            import pickle
+            with args.jrdb_cache_pkl.open("rb") as f:
+                j_data = pickle.load(f)
+        else:
+            j_data, _ = load_jrdb_train10_and_blind3(args.repo_root)
         pinns_res = summarize_pinns_w40(b, p_merged)
         jrdb_res = summarize_jrdb_w40(j_data, j_merged)
         ext_res = evaluate_zeroshot_imptc_and_dut_selector(b, args.imptc_tar, args.dut_zip, args.epochs, dev, SEEDS)

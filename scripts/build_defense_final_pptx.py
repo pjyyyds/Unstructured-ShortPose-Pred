@@ -98,6 +98,9 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w37_pie = json.loads((res / "wave37_pie_set03_causal_blind_holdout_5seed_verified.json").read_text())
     w38_g = json.loads((res / "wave38_rimm_scpa_ground_benchmarks_5seed_verified.json").read_text())
     w38_d = json.loads((res / "wave38_dashcam_unlabeled_stream_and_fisheye_5seed_verified.json").read_text())
+    w40_m = json.loads((res / "wave40_single_version_master_and_cv_selector_5seed_verified.json").read_text())
+    w40_ns = json.loads((res / "wave40_new_site_preonset_screening_verified.json").read_text())
+    w41_eb = json.loads((res / "wave41_eb_consensus_and_dual_cv_5seed_verified.json").read_text())
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -210,6 +213,12 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"J38(bbox-H) PIE {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_AutoPose17_SWA']['ade_2s']:.4f} "
             f"(同权重NoP {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_NoPose_SWA']['ade_2s']:.4f}, +0.0062; JAAD 0.4164 vs 0.4234)、离线适配 "
             f"{w38_d['dashcam_action_early_warning']['pie_test']['zero_label_unlabeled_stream_aligned']['models']['SPRT_Occ24_Ungated']['Stop']['strict_post_reappear_pre_onset_hits']}/82 Stop(3.51%), Cross 12/60(事件p=.0129, 录像p=.266)"
+        ),
+        "w40_41": (
+            f"同版本主表 Top1: 全集 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}(5Pt {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['FivePt_OLS_CV']['ade1_full_m']:.4f}, 关姿态 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['SameWeight_PoseOff_Top1']['ade1_full_m']:.4f})、"
+            f"74窗四站(美49/日23/意1/泰1) {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f} vs L2 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f}(+1.07cm)；"
+            f"EB-DualCV(W41): PINNS全集 {w41_eb['pinns_4site_loso_eb_shrinkage']['all_1482']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}/118窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['explicit_phys_emergence_118']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}/74窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}、盲测JRDB {w41_eb['jrdb_untouched_blind_eb_shrinkage']['strata']['all_blind_windows']['models_scene_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}；"
+            f"新地点筛查(92.6起步/h): 误报 {w40_ns['jrdb_eye_level_3d_pose_new_sites']['blind_new_sites3_end_to_end_results']['secondary_natural_near_stationary_all']['fpr_05pct']['motion_baseline_with_slope_dir']['non_starter_false_alarm_rate']['rate']*100:.2f}%->{w40_ns['jrdb_eye_level_3d_pose_new_sites']['blind_new_sites3_end_to_end_results']['secondary_natural_near_stationary_all']['fpr_05pct']['pose5f_model_with_pose_equiv_dir']['non_starter_false_alarm_rate']['rate']*100:.2f}%，早报+<=45°为 0/3 与 3/24(12.5%)"
         ),
     }
 
@@ -360,20 +369,20 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                     "JRDB >=1 m/s 快速行人 90% 覆盖率由 75.06% 跃升至 89.51%（历史重训经验覆盖单独区分）"],
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
-    # Slide 14: Waves 26-38 Same-Model Dual-Weighting Emergence, Fixed-Predictor Pose Trust & One-Shot Blind Holdout (with Fig 23)
-    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–38 遮挡初现、何时相信姿态与独立盲测对账",
-                   "86 份 SHA-256 归档：两站 61 转向窗、固定预测器门控与盲测",
+    # Slide 14: Waves 26-41 Same-Model Dual-Weighting Emergence, Single-Version Master, EB-DualCV & New-Site Screening (with Fig 24)
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–41 同版本主表、经验贝叶斯收缩与新地点筛查",
+                   "同版本主表对账、EB-DualCV 收缩与新地点起步筛查",
                    [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；两站 61 转向窗（美57/日4）UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（较径向 {m['scpa_74']}）",
                     f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}；{m['np_fpr']}",
                     f"Vis-SPRT 停步：{m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹 {m['j28_953']}；JRDB {m['jrdb_ekr']}，ETH {m['eth_pcr']}，PCR6 {m['pcr6_lat']}",
                     f"盲测与审计校准：JRDB {m['w36_jr_all']}（{m['w36_jr_bound']}）；PIE {m['w36_pie']}；{m['w37_ft']}；{m['w38_opt']}"],
-                   "fig23_wave26_31_ray_cpa_and_deocclusion.png")
+                   "fig24_wave40_41_single_version_and_preonset.png")
 
     # Slides 15-20: Outcomes, Thanks, & 4 Appendix Slides
     for pg, sec, ttl, h1, b1, h2, b2 in [
         (15, "04 研究计划与预期成果", "预期成果达成情况与实测硬件帕累托",
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
-         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–13、图 10–23）", "IEEE T-ITS 双栏英文手稿（摘要 242 词）及 Overleaf 即传 IEEEtran LaTeX 源码包"]),
+         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–14、图 10–24）", "IEEE T-ITS 双栏英文手稿（摘要 242 词，Tables I–X、Figs. 1–8）及 Overleaf LaTeX 源码包", f"{m['w40_41']}"]),
         (16, "致谢", "总结与致谢",
          "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体、较宽初现与独立盲测改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，118 初现窗 0.5689 -> 0.5294 / 0.5300 m，两站 61 转向窗姿态 -0.92 / -0.76 cm；盲测 JRDB 0.2396 vs CV 0.2552 / Official_ST 0.2653 m（无邻转向 -1.40 cm），盲测 PIE 严格首报 Cross 11/60 vs 去姿态 2/60 (p=0.0225) / PedGT 1/60 (p=0.00635)", "检出与极低位移边界分列：JAAD 停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)，盲测 PIE 锁定 Stop 7/82 vs 3/82 (p=0.125；同5.08%诊断 20/82)；PINNS 74 窗（池化 0.5178->0.5369 vs 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m）与盲测 JRDB 76 窗（0.3552 m）匀速均未破"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),

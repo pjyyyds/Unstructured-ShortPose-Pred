@@ -118,8 +118,16 @@ class TestIeeeLatexSubmission(unittest.TestCase):
                 names = set(zf.namelist())
                 self.assertIn("main.tex", names)
                 self.assertIn("references.bib", names)
-                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 7)
+                self.assertEqual(len([n for n in names if n.startswith("figures/")]), 8)
                 self.assertIn("figures/fig23_wave26_31_ray_cpa_and_deocclusion.png", names)
+                self.assertIn("figures/fig24_wave40_41_single_version_and_preonset.png", names)
+
+        w40 = json.loads((res / "wave40_single_version_master_and_cv_selector_5seed_verified.json").read_text())
+        w41 = json.loads((res / "wave41_eb_consensus_and_dual_cv_5seed_verified.json").read_text())
+        p_top1 = w40["pinns_4site_loso_single_version_and_selector"]["strata"]["all_1482"]["models_group_equal"]["Primary_Top1_CondMedoid"]
+        eb_all = w41["pinns_4site_loso_eb_shrinkage"]["all_1482"]["models_group_equal"]["EB_DualCV_Top1"]
+        self.assertIn(f"{p_top1['ade1_full_m']:.4f} / {p_top1['fde1_full_m']:.4f}", tex)
+        self.assertIn(f"{eb_all['ade1_full_m']:.4f} / {eb_all['fde1_full_m']:.4f}", tex)
 
     def test_ieee_abstract_word_count_and_no_codenames(self) -> None:
         root = Path(__file__).resolve().parents[1]
