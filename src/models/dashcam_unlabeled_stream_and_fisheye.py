@@ -74,28 +74,95 @@ def calibrate_unlabeled_camera_stream_thresholds(
     src_masks = _observable_steady_masks(kin_src_val, cam_vis_src_val)
     src_stats = [_robust_loc_scale(z_src_val[src_masks[c], c]) for c in range(3)]
     k_src = [(float(src_val_locked_thr[c]) - src_stats[c][0]) / src_stats[c][1] for c in range(3)]
+    p_ex_src = [float(np.clip((z_src_val[src_masks[c], c] >= float(src_val_locked_thr[c])).mean(), 0.015, 0.20)) for c in range(3)]
 
-    tgt_masks = _observable_steady_masks(kin_tgt_all, cam_vis_tgt_all)
     vids = np.asarray(vid_tgt_all)
     uniq_v = sorted(set(vids.tolist()))
     thr_per_sample = np.repeat(np.asarray(src_val_locked_thr, dtype=np.float64)[None, :], len(z_tgt_all), axis=0)
 
     for v in uniq_v:
         cur = vids == v
-        oth = ~cur
+        oth_idx = np.flatnonzero(~cur)
+        if len(oth_idx) == 0:
+            continue
+        oth_masks = _observable_steady_masks(kin_tgt_all[oth_idx], cam_vis_tgt_all[oth_idx])
+        z_oth = z_tgt_all[oth_idx]
         for c in range(3):
-            src_v = z_src_val[src_masks[c], c]
-            p_exceed = float(np.clip((src_v >= float(src_val_locked_thr[c])).mean(), 0.015, 0.20))
-            pool = oth & tgt_masks[c]
-            if int(pool.sum()) < 30:
-                pool = oth
-            tgt_v = z_tgt_all[pool, c]
-            q_aligned = float(np.quantile(tgt_v, 1.0 - p_exceed))
+            m_c = oth_masks[c]
+            tgt_v = z_oth[m_c, c] if int(m_c.sum()) >= 30 else z_oth[:, c]
+            q_aligned = float(np.quantile(tgt_v, 1.0 - p_ex_src[c]))
             mu_t, sd_t = _robust_loc_scale(tgt_v)
-            ls_aligned = mu_t + k_src[c] * sd_t
-            aligned_t = 0.80 * q_aligned + 0.20 * ls_aligned
+            aligned_t = 0.80 * q_aligned + 0.20 * (mu_t + k_src[c] * sd_t)
             thr_per_sample[cur, c] = (1.0 - float(blend_strength)) * float(src_val_locked_thr[c]) + float(blend_strength) * aligned_t
     return thr_per_sample
+
+
+def calibrate_causal_online_past5f_thresholds(
+    z_src_val: np.ndarray,
+    src_val_locked_thr: np.ndarray,
+    kin_src_val: np.ndarray,
+    cam_vis_src_val: np.ndarray,
+    z_stream: np.ndarray,
+    kin_stream: np.ndarray,
+    cam_vis_stream: np.ndarray,
+    vid_stream: np.ndarray,
+    t0_stream: np.ndarray,
+    vid_eval: np.ndarray,
+    t0_eval: np.ndarray,
+    max_blend: float = 0.85,
+) -> np.ndarray:
+    """Strictly causal single-video online threshold adaptation using ONLY past 5-frame windows (t_stream <= t_eval) of the SAME video."""
+    src_masks = _observable_steady_masks(kin_src_val, cam_vis_src_val)
+    src_stats = [_robust_loc_scale(z_src_val[src_masks[c], c]) for c in range(3)]
+    k_src = [(float(src_val_locked_thr[c]) - src_stats[c][0]) / src_stats[c][1] for c in range(3)]
+    p_ex_src = [float(np.clip((z_src_val[src_masks[c], c] >= float(src_val_locked_thr[c])).mean(), 0.015, 0.20)) for c in range(3)]
+
+    thr_out = np.repeat(np.asarray(src_val_locked_thr, dtype=np.float64)[None, :], len(vid_eval), axis=0)
+    vs_s, vs_e = np.asarray(vid_stream), np.asarray(vid_eval)
+    ts_s, ts_e = np.asarray(t0_stream, dtype=np.int64), np.asarray(t0_eval, dtype=np.int64)
+    for v in sorted(set(vs_e.tolist())):
+        s_idx = np.flatnonzero(vs_s == v)
+        e_idx = np.flatnonzero(vs_e == v)
+        if len(s_idx) < 15:
+            continue
+        for ut in sorted(set(ts_e[e_idx].tolist())):
+            past = s_idx[ts_s[s_idx] <= ut]
+            q_rows = e_idx[ts_e[e_idx] == ut]
+            if len(past) < 15:
+                continue
+            p_masks = _observable_steady_masks(kin_stream[past], cam_vis_stream[past])
+            zp = z_stream[past]
+            for c in range(3):
+                tv = zp[p_masks[c], c] if int(p_masks[c].sum()) >= 15 else zp[:, c]
+                w_b = min(float(len(tv)) / 45.0, 1.0) * float(max_blend)
+                q_al = float(np.quantile(tv, 1.0 - p_ex_src[c]))
+                mu_t, sd_t = _robust_loc_scale(tv)
+                al = 0.80 * q_al + 0.20 * (mu_t + k_src[c] * sd_t)
+                thr_out[q_rows, c] = (1.0 - w_b) * float(src_val_locked_thr[c]) + w_b * al
+    return thr_out
+
+
+def exact_video_signflip_two_sided_p(vid_arr: np.ndarray, hit_base: np.ndarray, hit_alt: np.ndarray) -> dict[str, float | int]:
+    """Video-clustered paired sign-flip test (exact 2^K for K <= 20 non-zero video diffs)."""
+    import itertools
+
+    vids = sorted(set(np.asarray(vid_arr).tolist()))
+    hb, ha = np.asarray(hit_base, dtype=np.int64), np.asarray(hit_alt, dtype=np.int64)
+    va = np.asarray(vid_arr)
+    diffs = np.array([int((ha[va == v] - hb[va == v]).sum()) for v in vids], dtype=np.float64)
+    nz = diffs[diffs != 0]
+    k_nz = len(nz)
+    if k_nz == 0:
+        return {"n_videos": len(vids), "n_nonzero_videos": 0, "video_signflip_two_sided_p": 1.0}
+    obs = abs(float(nz.sum()))
+    if k_nz <= 20:
+        signs = np.array(list(itertools.product((-1.0, 1.0), repeat=k_nz)), dtype=np.float64)
+        pval = float((np.abs(signs @ nz) >= obs - 1e-12).mean())
+    else:
+        rng = np.random.default_rng(20261202)
+        signs = rng.choice((-1.0, 1.0), size=(50000, k_nz))
+        pval = float((np.abs(signs @ nz) >= obs - 1e-12).mean())
+    return {"n_videos": len(vids), "n_nonzero_videos": k_nz, "video_signflip_two_sided_p": pval}
 
 
 class JAADFisheyeSafeScaleRayNet(torch.nn.Module):
