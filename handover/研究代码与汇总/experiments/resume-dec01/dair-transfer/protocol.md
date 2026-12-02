@@ -1,0 +1,9 @@
+# PINNS to Beijing roadside transfer
+
+Freeze before generating any Beijing predictions for this model. These windows have previously been evaluated with other models. This is an exploratory, out-of-training-dataset transfer test, on a previously known cohort.
+
+Train once on the four PINNS sites together, with equal total weight per site. Reuse the source study's five-point velocity anchor, ridge penalty, feature extraction, horizon basis and local ground frame unchanged. Use 5 frames for every arm and 30 future steps. No road-site labels, boxes after the observation cutoff, or test targets participate in fitting. Use the released native decision-frame ground axes and source nominal 10 Hz model. Predict once on all 54 pre-enrolled third-cohort V2X-Seq-SPD windows, with actual measured image poses and released historical pedestrian boxes. No thresholds, coordinate rotations or exclusions chosen using external errors.
+
+Primary contrast is mean per-window 3-second ADE of motion + detection quality + pose geometry minus motion regression. Secondary comparisons are the added geometry over quality alone, the last-two-point nominal CV and a last-two-point CV evaluated at actual sensor timestamps. Report terminal FDE, mean by pedestrian within sequence and by intersection, and all intersection contributions. Summarize the observed-history path-length <0.5 m subgroup descriptively; no matching visual-emergence label is established on these external records.
+
+Report paired bootstrap percentile intervals with 10,000 sequence-resampling draws within intersection. The intervals condition on the observed intersections and the fitted source model. Persist the source and input hashes and the per-window predictions separately from the aggregate. Cross-check the reconstructed future offsets and both CV paths against the original, frozen cloud archive.

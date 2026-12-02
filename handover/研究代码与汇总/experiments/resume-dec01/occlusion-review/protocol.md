@@ -1,0 +1,9 @@
+# Beijing observation-window occlusion audit
+
+Use the 54 previously enrolled third-cohort windows in the published order. Before scoring the new candidate selector, define a transition from source-annotated occlusion to visible as any positive occluded_state among the first three observed frames, followed by grade zero in each of the last two. Count a low-displacement transition only when the sum of the four observed ground displacements is below 0.5 metres. Count all-clear (five zeros), all-occluded (five positive grades) and other patterns separately. Use the camera-exposure labels of the target pedestrian and verify the source member hashes. No future images, poses, grades or forecast errors define a subset.
+
+As a secondary context measure, where the same track is present and the source labels exist, count windows whose last two frames are clear and whose preceding one second contains an annotated occlusion. Mark missing observations separately. Do not infer why the view was occluded, when the pedestrian first appeared, or human-rated physical emergence from these codes. The grades are used only at evaluation.
+
+For all supported subsets report sample, sequence, sequence-local identity and intersection counts, and the already frozen forecasts' paired ADEs. Report exact counts and descriptive means on tiny subsets. These are exploratory evaluations inside the same 54 known windows.
+
+For a fresh, out-of-training-cohort check, fix enrollment to all sequences in the official DAIR-V2X-Seq-SPD validation split excluding the prior example/pilot sequence 0058. Exclude physical camera/time overlap with previously scored imagery. Use the earlier 35-consecutive-frame, nonoverlapping, nearest nominal 10 Hz window enrollment. Do not count a sequence as evaluated until its actual labels, inputs and predictions have been verified.

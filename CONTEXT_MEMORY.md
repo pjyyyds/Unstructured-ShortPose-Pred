@@ -46,9 +46,10 @@
 - `paper/ShortPose_Unstructured_Pedestrian_Paper.md` & `paper/IEEE_TITS_ShortPose_Manuscript.md`: 中英文双语完整手稿（中文表 1–13、图 10–23；英文 Tables I–IX、Figs. 1–7，摘要 `242` 词）。
 - `paper/ieee_tits_latex/main.tex`, `paper/thuthesis_latex/main.tex` & `scripts/build_overleaf_bundle.py`: 英文双栏 `IEEEtran` 与中文 `XeLaTeX` 双套 Overleaf 即传源码包。
 - `paper/PPT_20Slides_Defense_Evidence_Map.md` & `scripts/build_defense_final_pptx.py`: 严格对齐原始 Slide 01–20 标题的证据链映射与 20 页结题答辩 PPTX 生成器。
+- `handover/`: 2026-12-01 近静止起步/方向专题、人工盲评流程、新路段入组标准、5 页交接 Word 与 Kaggle V9–V14 官方输出逐字段核验回执（`376701965`、`376702940`）。
 
 ## 5. 最近交互提要 (Recent Interactions)
-- `Turn 10`: 根据 `3d6ca03` 审查全面修订停步检出（`6/10`）与严格可见早报（`3/10, p=0.25`）区分、分网络共形误报（横穿分母 `29`）、两站 `61` 转向初现窗与核心 `74` 窗固定首选回退记录（`75ef16a`）。
 - `Turn 11`: 收束中英文稿件“短时姿态条件性收益与边界”主线，压缩 IEEE T-ITS 摘要至 `<= 250` 词，补充 `PedGT`（IEEE IV 2025）文献对比（`bd1e617`）。
 - `Turn 12`: 完成预注册锁定协议（`a00c2bc0...`）与未触碰 `JRDB` 3 段（`#81` `376040748`）及 `PIE set03` 19 段长视频（`#82` `376040167`）一次性云端独立盲测（`d2a6337`）。
-- `Turn 13`: 通过 Kaggle 顶层导入页 `kaggle.com/code?import=true` 跑通并双层 SHA-256 归档 Wave 37 双作业（`#83` `376191605` 固定预测器 `FootTurn` 与 `#84` `376191907` `PIE` 纯历史车速+原生观察期首次报警），完成全部 6 份核心文档、图 23、Overleaf 包、20 页 PPTX 与全量单测闭环。
+- `Turn 13`: 跑通并双层 SHA-256 归档 Wave 37 双作业（`#83` `376191605` 固定预测器 `FootTurn` 与 `#84` `376191907` `PIE` 纯历史车速+原生观察期首次报警），同步全部论文/图 23/Overleaf 包/20 页 PPTX（`92beed9`）。
+- `Turn 14`: 取回并逐字段核验 Kaggle V13（`376701965`，2,418 项最大差 `2.22e-16`）与 V14（`376702940`，321 项最大差 `1.11e-16`）官方输出，将脱敏项目交接与后续实验手册归入公开仓 `handover/`，并将完整 3.9 GB 实验工作区与匿名盲评图板备份至独立 GitHub 私有仓库及分卷 Release 后清理本地副本。

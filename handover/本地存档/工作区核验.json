@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "contents": [
+    "outputs",
+    "work"
+  ],
+  "sha256_checked_for_all_regular_files": true,
+  "entries": {
+    "file": 20611,
+    "link": 24,
+    "dir": 1119
+  },
+  "uncompressed_file_bytes": 4847980752,
+  "archive_bytes": 4141718106,
+  "symlinks": "internal targets converted to relative paths in the archive only",
+  "restore_extracted_in_empty_directory": true,
+  "restored_file_hashes_and_permissions_checked": true,
+  "restored_symlinks_resolve_within_restored_workspace": true,
+  "original_file_hashes_rechecked": true,
+  "restored_analysis_jsons_independently_reproduced": 7,
+  "official_main_bundle_cloned_offline": "92beed92937161eeb7dd8cd9d44c26f768edc6d0"
+}

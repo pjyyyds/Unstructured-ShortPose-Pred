@@ -1,0 +1,270 @@
+{
+  "description": "Aggregate counts. TP denotes correctly triggered starts and FP denotes triggers on nonstarts. Direction statistics are conditional on an actual measurable start.",
+  "PINNS_original_frozen_source_budget_percent": {
+    "1": {
+      "starts": 91,
+      "nonstarts": 101,
+      "motion": {
+        "tp": 0,
+        "fp": 0
+      },
+      "pose": {
+        "tp": 4,
+        "fp": 0
+      }
+    },
+    "3": {
+      "starts": 91,
+      "nonstarts": 101,
+      "motion": {
+        "tp": 19,
+        "fp": 6
+      },
+      "pose": {
+        "tp": 13,
+        "fp": 1
+      }
+    },
+    "5": {
+      "starts": 91,
+      "nonstarts": 101,
+      "motion": {
+        "tp": 25,
+        "fp": 10
+      },
+      "pose": {
+        "tp": 16,
+        "fp": 3
+      }
+    }
+  },
+  "five_percent_uniform_preprocessing_fit_calibration_experiment": {
+    "fit_original_cal_original": {
+      "motion": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 22,
+          "fp": 10
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 4,
+          "fp": 4
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 4,
+          "fp": 7
+        }
+      },
+      "pose": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 18,
+          "fp": 4
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 3,
+          "fp": 3
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 0,
+          "fp": 2
+        }
+      }
+    },
+    "fit_original_cal_extended": {
+      "motion": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 14,
+          "fp": 6
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 0,
+          "fp": 1
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 2,
+          "fp": 3
+        }
+      },
+      "pose": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 5,
+          "fp": 0
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 1,
+          "fp": 0
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 0,
+          "fp": 2
+        }
+      }
+    },
+    "fit_extended_cal_original": {
+      "motion": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 56,
+          "fp": 36
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 3,
+          "fp": 3
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 6,
+          "fp": 9
+        }
+      },
+      "pose": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 25,
+          "fp": 7
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 4,
+          "fp": 6
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 5,
+          "fp": 6
+        }
+      }
+    },
+    "fit_extended_cal_extended": {
+      "motion": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 23,
+          "fp": 6
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 1,
+          "fp": 0
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 5,
+          "fp": 7
+        }
+      },
+      "pose": {
+        "PINNS_natural_history": {
+          "starts": 91,
+          "nonstarts": 101,
+          "tp": 8,
+          "fp": 3
+        },
+        "PINNS_natural_history_excluding_US": {
+          "starts": 18,
+          "nonstarts": 45,
+          "tp": 3,
+          "fp": 3
+        },
+        "Beijing_outcome_selected_panel": {
+          "starts": 7,
+          "nonstarts": 13,
+          "tp": 5,
+          "fp": 5
+        }
+      }
+    }
+  },
+  "PINNS_direction_natural_history": {
+    "motion": {
+      "targets": 82,
+      "covered": 72,
+      "abstain": 10,
+      "within45": 28,
+      "over90": 25
+    },
+    "pose": {
+      "targets": 82,
+      "covered": 79,
+      "abstain": 3,
+      "within45": 9,
+      "over90": 50
+    },
+    "motion_then_pose": {
+      "targets": 82,
+      "covered": 80,
+      "abstain": 2,
+      "within45": 30,
+      "over90": 31
+    },
+    "extra_pose_only": {
+      "targets": 8,
+      "covered": 8,
+      "abstain": 0,
+      "within45": 2,
+      "over90": 6
+    }
+  },
+  "Tianjin_SinD_smoothed_track_diagnostic": {
+    "windows": 55,
+    "starts": 9,
+    "nonstarts": 46,
+    "original": {
+      "speed": {
+        "tp": 4,
+        "fp": 24,
+        "score_auc": 0.41304347826086957
+      },
+      "motion": {
+        "tp": 0,
+        "fp": 1,
+        "score_auc": 0.48792270531400966
+      }
+    },
+    "extended": {
+      "speed": {
+        "tp": 1,
+        "fp": 4,
+        "score_auc": 0.41304347826086957
+      },
+      "motion": {
+        "tp": 0,
+        "fp": 2,
+        "score_auc": 0.5289855072463768
+      }
+    }
+  }
+}

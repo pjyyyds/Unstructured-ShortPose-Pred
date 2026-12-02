@@ -1,0 +1,119 @@
+10.6s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.6s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.6s 3 0.00s - to python to disable frozen modules.
+10.6s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.4s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.4s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.4s 7 0.00s - to python to disable frozen modules.
+11.4s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+14.5s 9 eligible_178 1 all {'tp': 0, 'fp': 1} {'tp': 2, 'fp': 0} no-US {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0}
+14.5s 10 eligible_178 3 all {'tp': 6, 'fp': 3} {'tp': 3, 'fp': 0} no-US {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0}
+14.5s 11 all 49 129 {'tp': 6, 'fp': 3} {'tp': 3, 'fp': 0} {'both': {'starts': 3, 'nonstarts': 0}, 'motion_only': {'starts': 3, 'nonstarts': 3}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 43, 'nonstarts': 126}}
+14.5s 12 without_america 22 71 {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 1}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 22, 'nonstarts': 70}}
+14.5s 13 america_crossroad 27 58 {'tp': 6, 'fp': 2} {'tp': 3, 'fp': 0} {'both': {'starts': 3, 'nonstarts': 0}, 'motion_only': {'starts': 3, 'nonstarts': 2}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 21, 'nonstarts': 56}}
+14.5s 14 italy_park 8 8 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 8, 'nonstarts': 8}}
+14.5s 15 japan_crossroad 12 57 {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 1}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 12, 'nonstarts': 56}}
+14.5s 16 thailand_street 2 6 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 2, 'nonstarts': 6}}
+14.5s 17 eligible_178 5 all {'tp': 7, 'fp': 5} {'tp': 3, 'fp': 0} no-US {'tp': 1, 'fp': 2} {'tp': 0, 'fp': 0}
+14.5s 18 history_192 1 all {'tp': 0, 'fp': 0} {'tp': 4, 'fp': 0} no-US {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0}
+14.5s 19 history_192 3 all {'tp': 19, 'fp': 6} {'tp': 13, 'fp': 1} no-US {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0}
+14.5s 20 all 91 101 {'tp': 19, 'fp': 6} {'tp': 13, 'fp': 1} {'both': {'starts': 10, 'nonstarts': 0}, 'motion_only': {'starts': 9, 'nonstarts': 6}, 'pose_only': {'starts': 3, 'nonstarts': 1}, 'neither': {'starts': 69, 'nonstarts': 94}}
+14.5s 21 without_america 18 45 {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 15, 'nonstarts': 45}}
+14.5s 22 america_crossroad 73 56 {'tp': 17, 'fp': 6} {'tp': 10, 'fp': 1} {'both': {'starts': 8, 'nonstarts': 0}, 'motion_only': {'starts': 9, 'nonstarts': 6}, 'pose_only': {'starts': 2, 'nonstarts': 1}, 'neither': {'starts': 54, 'nonstarts': 49}}
+14.5s 23 italy_park 5 8 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 5, 'nonstarts': 8}}
+14.5s 24 japan_crossroad 9 32 {'tp': 2, 'fp': 0} {'tp': 2, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 7, 'nonstarts': 32}}
+14.5s 25 thailand_street 4 5 {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 3, 'nonstarts': 5}}
+14.5s 26 history_192 5 all {'tp': 25, 'fp': 10} {'tp': 16, 'fp': 3} no-US {'tp': 4, 'fp': 4} {'tp': 4, 'fp': 2}
+14.5s 27 decision_141 1 all {'tp': 0, 'fp': 0} {'tp': 4, 'fp': 0} no-US {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0}
+14.5s 28 decision_141 3 all {'tp': 17, 'fp': 6} {'tp': 12, 'fp': 1} no-US {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0}
+14.5s 29 all 80 61 {'tp': 17, 'fp': 6} {'tp': 12, 'fp': 1} {'both': {'starts': 9, 'nonstarts': 0}, 'motion_only': {'starts': 8, 'nonstarts': 6}, 'pose_only': {'starts': 3, 'nonstarts': 1}, 'neither': {'starts': 60, 'nonstarts': 54}}
+14.5s 30 without_america 12 23 {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 9, 'nonstarts': 23}}
+14.5s 31 america_crossroad 68 38 {'tp': 15, 'fp': 6} {'tp': 9, 'fp': 1} {'both': {'starts': 7, 'nonstarts': 0}, 'motion_only': {'starts': 8, 'nonstarts': 6}, 'pose_only': {'starts': 2, 'nonstarts': 1}, 'neither': {'starts': 51, 'nonstarts': 31}}
+14.5s 32 italy_park 3 5 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 3, 'nonstarts': 5}}
+14.5s 33 japan_crossroad 7 15 {'tp': 2, 'fp': 0} {'tp': 2, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 5, 'nonstarts': 15}}
+14.5s 34 thailand_street 2 3 {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 1, 'nonstarts': 3}}
+14.5s 35 decision_141 5 all {'tp': 22, 'fp': 9} {'tp': 15, 'fp': 2} no-US {'tp': 3, 'fp': 3} {'tp': 4, 'fp': 1}
+14.7s 36 eligible_178 1 all {'tp': 0, 'fp': 1} {'tp': 2, 'fp': 0} no-US {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0}
+14.7s 37 eligible_178 3 all {'tp': 6, 'fp': 3} {'tp': 3, 'fp': 0} no-US {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0}
+14.7s 38 all 49 129 {'tp': 6, 'fp': 3} {'tp': 3, 'fp': 0} {'both': {'starts': 3, 'nonstarts': 0}, 'motion_only': {'starts': 3, 'nonstarts': 3}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 43, 'nonstarts': 126}}
+14.7s 39 without_america 22 71 {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 1}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 22, 'nonstarts': 70}}
+14.7s 40 america_crossroad 27 58 {'tp': 6, 'fp': 2} {'tp': 3, 'fp': 0} {'both': {'starts': 3, 'nonstarts': 0}, 'motion_only': {'starts': 3, 'nonstarts': 2}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 21, 'nonstarts': 56}}
+14.7s 41 italy_park 8 8 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 8, 'nonstarts': 8}}
+14.7s 42 japan_crossroad 12 57 {'tp': 0, 'fp': 1} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 1}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 12, 'nonstarts': 56}}
+14.7s 43 thailand_street 2 6 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 2, 'nonstarts': 6}}
+14.7s 44 eligible_178 5 all {'tp': 7, 'fp': 5} {'tp': 3, 'fp': 0} no-US {'tp': 1, 'fp': 2} {'tp': 0, 'fp': 0}
+14.7s 45 history_192 1 all {'tp': 0, 'fp': 0} {'tp': 4, 'fp': 0} no-US {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0}
+14.7s 46 history_192 3 all {'tp': 19, 'fp': 6} {'tp': 13, 'fp': 1} no-US {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0}
+14.7s 47 all 91 101 {'tp': 19, 'fp': 6} {'tp': 13, 'fp': 1} {'both': {'starts': 10, 'nonstarts': 0}, 'motion_only': {'starts': 9, 'nonstarts': 6}, 'pose_only': {'starts': 3, 'nonstarts': 1}, 'neither': {'starts': 69, 'nonstarts': 94}}
+14.7s 48 without_america 18 45 {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 15, 'nonstarts': 45}}
+14.7s 49 america_crossroad 73 56 {'tp': 17, 'fp': 6} {'tp': 10, 'fp': 1} {'both': {'starts': 8, 'nonstarts': 0}, 'motion_only': {'starts': 9, 'nonstarts': 6}, 'pose_only': {'starts': 2, 'nonstarts': 1}, 'neither': {'starts': 54, 'nonstarts': 49}}
+14.7s 50 italy_park 5 8 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 5, 'nonstarts': 8}}
+14.7s 51 japan_crossroad 9 32 {'tp': 2, 'fp': 0} {'tp': 2, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 7, 'nonstarts': 32}}
+14.7s 52 thailand_street 4 5 {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 3, 'nonstarts': 5}}
+14.7s 53 history_192 5 all {'tp': 25, 'fp': 10} {'tp': 16, 'fp': 3} no-US {'tp': 4, 'fp': 4} {'tp': 4, 'fp': 2}
+14.7s 54 decision_141 1 all {'tp': 0, 'fp': 0} {'tp': 4, 'fp': 0} no-US {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0}
+14.7s 55 decision_141 3 all {'tp': 17, 'fp': 6} {'tp': 12, 'fp': 1} no-US {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0}
+14.7s 56 all 80 61 {'tp': 17, 'fp': 6} {'tp': 12, 'fp': 1} {'both': {'starts': 9, 'nonstarts': 0}, 'motion_only': {'starts': 8, 'nonstarts': 6}, 'pose_only': {'starts': 3, 'nonstarts': 1}, 'neither': {'starts': 60, 'nonstarts': 54}}
+14.7s 57 without_america 12 23 {'tp': 2, 'fp': 0} {'tp': 3, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 9, 'nonstarts': 23}}
+14.7s 58 america_crossroad 68 38 {'tp': 15, 'fp': 6} {'tp': 9, 'fp': 1} {'both': {'starts': 7, 'nonstarts': 0}, 'motion_only': {'starts': 8, 'nonstarts': 6}, 'pose_only': {'starts': 2, 'nonstarts': 1}, 'neither': {'starts': 51, 'nonstarts': 31}}
+14.7s 59 italy_park 3 5 {'tp': 0, 'fp': 0} {'tp': 0, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 3, 'nonstarts': 5}}
+14.7s 60 japan_crossroad 7 15 {'tp': 2, 'fp': 0} {'tp': 2, 'fp': 0} {'both': {'starts': 2, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 0, 'nonstarts': 0}, 'neither': {'starts': 5, 'nonstarts': 15}}
+14.7s 61 thailand_street 2 3 {'tp': 0, 'fp': 0} {'tp': 1, 'fp': 0} {'both': {'starts': 0, 'nonstarts': 0}, 'motion_only': {'starts': 0, 'nonstarts': 0}, 'pose_only': {'starts': 1, 'nonstarts': 0}, 'neither': {'starts': 1, 'nonstarts': 3}}
+14.7s 62 decision_141 5 all {'tp': 22, 'fp': 9} {'tp': 15, 'fp': 2} no-US {'tp': 3, 'fp': 3} {'tp': 4, 'fp': 1}
+14.7s 63 ROW_CHECK source-budgets 916
+14.9s 64 original178 {'start': {'both': 3, 'pose_only': 0, 'motion_only': 4, 'neither': 42}, 'nonstart': {'both': 0, 'pose_only': 0, 'motion_only': 5, 'neither': 124}, 'decisions': {'motion': {'tp': 7, 'fp': 5}, 'pose': {'tp': 3, 'fp': 0}, 'parallel_either': {'tp': 7, 'fp': 5}, 'serial_both': {'tp': 3, 'fp': 0}}}
+14.9s 65 main192 {'start': {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 63}, 'nonstart': {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 89}, 'decisions': {'motion': {'tp': 25, 'fp': 10}, 'pose': {'tp': 16, 'fp': 3}, 'parallel_either': {'tp': 28, 'fp': 12}, 'serial_both': {'tp': 13, 'fp': 1}}}
+14.9s 66 america_crossroad {'both': 11, 'pose_only': 1, 'motion_only': 10, 'neither': 51} {'both': 0, 'pose_only': 1, 'motion_only': 6, 'neither': 49}
+14.9s 67 italy_park {'both': 0, 'pose_only': 1, 'motion_only': 1, 'neither': 3} {'both': 0, 'pose_only': 0, 'motion_only': 2, 'neither': 6}
+14.9s 68 japan_crossroad {'both': 2, 'pose_only': 0, 'motion_only': 1, 'neither': 6} {'both': 1, 'pose_only': 1, 'motion_only': 1, 'neither': 29}
+14.9s 69 thailand_street {'both': 0, 'pose_only': 1, 'motion_only': 0, 'neither': 3} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 5}
+14.9s 70 all {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 63} {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 89}
+14.9s 71 history_exactly_stationary {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 1} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 21}
+14.9s 72 history_some_motion {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 62} {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 68}
+14.9s 73 scoreable_direction_given_start {'both': 13, 'pose_only': 3, 'motion_only': 11, 'neither': 55} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+14.9s 74 start_direction_unscoreable {'both': 0, 'pose_only': 0, 'motion_only': 1, 'neither': 8} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+14.9s 75 true_start_second_1 {'both': 8, 'pose_only': 2, 'motion_only': 6, 'neither': 24} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+14.9s 76 true_start_second_2 {'both': 4, 'pose_only': 1, 'motion_only': 5, 'neither': 22} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+14.9s 77 true_start_second_3 {'both': 1, 'pose_only': 0, 'motion_only': 1, 'neither': 17} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+14.9s 78 new_decisions141 {'start': {'both': 12, 'pose_only': 3, 'motion_only': 10, 'neither': 55}, 'nonstart': {'both': 0, 'pose_only': 2, 'motion_only': 9, 'neither': 50}, 'decisions': {'motion': {'tp': 22, 'fp': 9}, 'pose': {'tp': 15, 'fp': 2}, 'parallel_either': {'tp': 25, 'fp': 11}, 'serial_both': {'tp': 12, 'fp': 0}}}
+14.9s 79 outside_america {'start': {'both': 2, 'pose_only': 2, 'motion_only': 2, 'neither': 12}, 'nonstart': {'both': 1, 'pose_only': 1, 'motion_only': 3, 'neither': 40}, 'decisions': {'motion': {'tp': 4, 'fp': 4}, 'pose': {'tp': 4, 'fp': 2}, 'parallel_either': {'tp': 6, 'fp': 5}, 'serial_both': {'tp': 2, 'fp': 1}}}
+15.0s 80 original178 {'start': {'both': 3, 'pose_only': 0, 'motion_only': 4, 'neither': 42}, 'nonstart': {'both': 0, 'pose_only': 0, 'motion_only': 5, 'neither': 124}, 'decisions': {'motion': {'tp': 7, 'fp': 5}, 'pose': {'tp': 3, 'fp': 0}, 'parallel_either': {'tp': 7, 'fp': 5}, 'serial_both': {'tp': 3, 'fp': 0}}}
+15.0s 81 main192 {'start': {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 63}, 'nonstart': {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 89}, 'decisions': {'motion': {'tp': 25, 'fp': 10}, 'pose': {'tp': 16, 'fp': 3}, 'parallel_either': {'tp': 28, 'fp': 12}, 'serial_both': {'tp': 13, 'fp': 1}}}
+15.0s 82 america_crossroad {'both': 11, 'pose_only': 1, 'motion_only': 10, 'neither': 51} {'both': 0, 'pose_only': 1, 'motion_only': 6, 'neither': 49}
+15.0s 83 italy_park {'both': 0, 'pose_only': 1, 'motion_only': 1, 'neither': 3} {'both': 0, 'pose_only': 0, 'motion_only': 2, 'neither': 6}
+15.0s 84 japan_crossroad {'both': 2, 'pose_only': 0, 'motion_only': 1, 'neither': 6} {'both': 1, 'pose_only': 1, 'motion_only': 1, 'neither': 29}
+15.0s 85 thailand_street {'both': 0, 'pose_only': 1, 'motion_only': 0, 'neither': 3} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 5}
+15.0s 86 all {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 63} {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 89}
+15.0s 87 history_exactly_stationary {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 1} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 21}
+15.0s 88 history_some_motion {'both': 13, 'pose_only': 3, 'motion_only': 12, 'neither': 62} {'both': 1, 'pose_only': 2, 'motion_only': 9, 'neither': 68}
+15.0s 89 scoreable_direction_given_start {'both': 13, 'pose_only': 3, 'motion_only': 11, 'neither': 55} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+15.0s 90 start_direction_unscoreable {'both': 0, 'pose_only': 0, 'motion_only': 1, 'neither': 8} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+15.0s 91 true_start_second_1 {'both': 8, 'pose_only': 2, 'motion_only': 6, 'neither': 24} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+15.0s 92 true_start_second_2 {'both': 4, 'pose_only': 1, 'motion_only': 5, 'neither': 22} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+15.0s 93 true_start_second_3 {'both': 1, 'pose_only': 0, 'motion_only': 1, 'neither': 17} {'both': 0, 'pose_only': 0, 'motion_only': 0, 'neither': 0}
+15.0s 94 new_decisions141 {'start': {'both': 12, 'pose_only': 3, 'motion_only': 10, 'neither': 55}, 'nonstart': {'both': 0, 'pose_only': 2, 'motion_only': 9, 'neither': 50}, 'decisions': {'motion': {'tp': 22, 'fp': 9}, 'pose': {'tp': 15, 'fp': 2}, 'parallel_either': {'tp': 25, 'fp': 11}, 'serial_both': {'tp': 12, 'fp': 0}}}
+15.0s 95 outside_america {'start': {'both': 2, 'pose_only': 2, 'motion_only': 2, 'neither': 12}, 'nonstart': {'both': 1, 'pose_only': 1, 'motion_only': 3, 'neither': 40}, 'decisions': {'motion': {'tp': 4, 'fp': 4}, 'pose': {'tp': 4, 'fp': 2}, 'parallel_either': {'tp': 6, 'fp': 5}, 'serial_both': {'tp': 2, 'fp': 1}}}
+15.0s 96 ROW_CHECK error-overlap 755
+15.6s 97 {'motion_3s_training': ({'positive': 40, 'negative': 152, 'tp': 15, 'fp': 18, 'fp_later_start': 10, 'fp_no_three_second_start': 8}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 3, 'fp_later_start': 1, 'fp_no_three_second_start': 2}), 'motion_1s_training': ({'positive': 40, 'negative': 152, 'tp': 33, 'fp': 82, 'fp_later_start': 37, 'fp_no_three_second_start': 45}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 14, 'fp_later_start': 4, 'fp_no_three_second_start': 10}), 'pose_3s_training': ({'positive': 40, 'negative': 152, 'tp': 10, 'fp': 6, 'fp_later_start': 5, 'fp_no_three_second_start': 1}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 1, 'fp_later_start': 1, 'fp_no_three_second_start': 0}), 'pose_1s_training': ({'positive': 40, 'negative': 152, 'tp': 23, 'fp': 45, 'fp_later_start': 19, 'fp_no_three_second_start': 26}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 6, 'fp_later_start': 2, 'fp_no_three_second_start': 4})}
+15.7s 98 {'motion_3s_training': ({'positive': 40, 'negative': 152, 'tp': 15, 'fp': 18, 'fp_later_start': 10, 'fp_no_three_second_start': 8}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 3, 'fp_later_start': 1, 'fp_no_three_second_start': 2}), 'motion_1s_training': ({'positive': 40, 'negative': 152, 'tp': 33, 'fp': 82, 'fp_later_start': 37, 'fp_no_three_second_start': 45}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 14, 'fp_later_start': 4, 'fp_no_three_second_start': 10}), 'pose_3s_training': ({'positive': 40, 'negative': 152, 'tp': 10, 'fp': 6, 'fp_later_start': 5, 'fp_no_three_second_start': 1}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 1, 'fp_later_start': 1, 'fp_no_three_second_start': 0}), 'pose_1s_training': ({'positive': 40, 'negative': 152, 'tp': 23, 'fp': 45, 'fp_later_start': 19, 'fp_no_three_second_start': 26}, {'positive': 7, 'negative': 56, 'tp': 2, 'fp': 6, 'fp_later_start': 2, 'fp_no_three_second_start': 4})}
+15.7s 99 ROW_CHECK lead-time 208
+16.4s 100 EPISODE_TRAIN archived original {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 25, 'fp': 10, 'auc': 0.6543357632466543}, 'pose': {'tp': 16, 'fp': 3, 'auc': 0.6287672723316288}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 4, 'fp': 4, 'auc': 0.682716049382716}, 'pose': {'tp': 4, 'fp': 2, 'auc': 0.6518518518518519}}
+16.4s 101 EPISODE_TRAIN archived extended {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 23, 'fp': 6, 'auc': 0.6801218583396801}, 'pose': {'tp': 7, 'fp': 2, 'auc': 0.6360570122946361}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 1, 'fp': 0, 'auc': 0.6123456790123457}, 'pose': {'tp': 3, 'fp': 2, 'auc': 0.5345679012345679}}
+16.4s 102 EPISODE_TRAIN uniform original {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 22, 'fp': 10, 'auc': 0.6546621695136546}, 'pose': {'tp': 18, 'fp': 4, 'auc': 0.6232183657926232}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 4, 'fp': 4, 'auc': 0.6814814814814815}, 'pose': {'tp': 3, 'fp': 3, 'auc': 0.6469135802469136}}
+16.4s 103 EPISODE_TRAIN uniform extended {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 23, 'fp': 6, 'auc': 0.6796866499836797}, 'pose': {'tp': 8, 'fp': 3, 'auc': 0.6393210749646393}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 1, 'fp': 0, 'auc': 0.6111111111111112}, 'pose': {'tp': 3, 'fp': 3, 'auc': 0.5358024691358024}}
+16.4s 104 EPISODE_TRAIN_COMPLETE
+16.5s 105 EPISODE_TRAIN archived original {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 25, 'fp': 10, 'auc': 0.6543357632466543}, 'pose': {'tp': 16, 'fp': 3, 'auc': 0.6287672723316288}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 4, 'fp': 4, 'auc': 0.682716049382716}, 'pose': {'tp': 4, 'fp': 2, 'auc': 0.6518518518518519}}
+16.5s 106 EPISODE_TRAIN archived extended {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 23, 'fp': 6, 'auc': 0.6801218583396801}, 'pose': {'tp': 7, 'fp': 2, 'auc': 0.6360570122946361}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 1, 'fp': 0, 'auc': 0.6123456790123457}, 'pose': {'tp': 3, 'fp': 2, 'auc': 0.5345679012345679}}
+16.5s 107 EPISODE_TRAIN uniform original {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 22, 'fp': 10, 'auc': 0.6546621695136546}, 'pose': {'tp': 18, 'fp': 4, 'auc': 0.6232183657926232}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 4, 'fp': 4, 'auc': 0.6814814814814815}, 'pose': {'tp': 3, 'fp': 3, 'auc': 0.6469135802469136}}
+16.5s 108 EPISODE_TRAIN uniform extended {'n': 192, 'starts': 91, 'negatives': 101, 'motion': {'tp': 23, 'fp': 6, 'auc': 0.6796866499836797}, 'pose': {'tp': 8, 'fp': 3, 'auc': 0.6393210749646393}} {'n': 63, 'starts': 18, 'negatives': 45, 'motion': {'tp': 1, 'fp': 0, 'auc': 0.6111111111111112}, 'pose': {'tp': 3, 'fp': 3, 'auc': 0.5358024691358024}}
+16.5s 109 EPISODE_TRAIN_COMPLETE
+16.5s 110 ROW_CHECK episode-training 539
+16.5s 111 ONSET_SOURCE_ROWS_COMPLETE
+20.0s 112 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+20.0s 113 cells[i][c] = re.sub('\\\\\|', '|', cell)
+20.2s 114 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+20.2s 115 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+21.1s 116 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+21.2s 117 [NbConvertApp] Writing 489390 bytes to __notebook__.ipynb
+24.5s 118 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+25.1s 119 [NbConvertApp] Writing 773600 bytes to __results__.html

@@ -1,0 +1,319 @@
+{
+  "beijing_onset": {
+    "version": 9,
+    "script_version_id": 376575403,
+    "status": "Successful",
+    "runtime_seconds": 23.9,
+    "displayed_output_size": "5.52 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376575403",
+    "log_file": "beijing-onset-v9-376575403.log",
+    "log_sha256": "636ee2740e8856689b5838797347dd58ac3ab95cfc35819dd32945a3abd51a4c",
+    "output_archive": "beijing-onset-v9-376575403.zip",
+    "output_archive_sha256": "8387ebc24e051608097f456902f024a26aac1ccbffa0c0027034a07de34cb4fc",
+    "source_notebook_file": "beijing/kaggle/beijing-emergence-start-direction.ipynb",
+    "source_notebook_sha256": "1d679480283327f72381f70dad71ca7424e8f0d277d6a56a6c3aad476b679c8d",
+    "official_draft_code_sha256": "df08f2d85ca7173d448b69e4a313eccaf5cdb4a1f940b8167a9b6fc76ceec961",
+    "draft_normalization": "Official draft removes only the terminal LF from the single source cell.",
+    "completion_marker": "BEIJING_ONSET_COMPLETE",
+    "log_comparison": {
+      "unique_rows": 6,
+      "numeric_values": 87,
+      "other_values": 3,
+      "maximum_absolute_difference": 1.7763568394002505e-15
+    },
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "beijing-onset/results.json": {
+        "local_path": "beijing/local/results.json",
+        "local_sha256": "3499fe22dea5ec76645b9a4d31bc307e85a467261af851110623283da4b0187b",
+        "kaggle_sha256": "7bfd593efcaaeec3452f595b8d6696fe30586ee01080ad3965bfde6366f35384",
+        "byte_equal": false,
+        "numeric_values": 107,
+        "other_values": 11,
+        "maximum_absolute_difference": 1.7763568394002505e-15
+      },
+      "beijing-onset/scores.npz": {
+        "local_path": "beijing/local/scores.npz",
+        "local_sha256": "362dcdbb3b6643f3767a2b58c089a7617102f9f21a897792b6bd2920acfd1c5a",
+        "kaggle_sha256": "5863faada465df68808810aeb0af8893fbf1db0af8b261e69d1edbf8de540ca3",
+        "byte_equal": false,
+        "numeric_values": 72,
+        "other_values": 0,
+        "maximum_absolute_difference": 2.220446049250313e-16,
+        "array_count": 4,
+        "boolean_elements": 72,
+        "matching_nan_elements": 0
+      }
+    }
+  },
+  "paired_direction": {
+    "version": 10,
+    "script_version_id": 376576927,
+    "status": "Successful",
+    "runtime_seconds": 17.6,
+    "displayed_output_size": "320.6 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376576927",
+    "log_file": "paired-direction-v10-376576927.log",
+    "log_sha256": "007673988d6b8d85a91b0371bea68e5b7eb4cc6fb36aa316925a1e4dcd9e92d1",
+    "output_archive": "paired-direction-v10-376576927.zip",
+    "output_archive_sha256": "143f572bb60cee320cf3f7febdcc3edaf0f65ad7164bf432e156dd6270516568",
+    "source_notebook_file": "paired/kaggle/matched-onset-direction.ipynb",
+    "source_notebook_sha256": "3033bd9fdb970a1e9489bc04daf06d30da20c03079bfa02f83b97560f1c98ff8",
+    "official_draft_code_sha256": "5828be1cfc85ae01250bca49f5ca6c48a22c45dda364ea28c0c73cd6ef7b9883",
+    "draft_normalization": "Official draft removes only the terminal LF from the single source cell.",
+    "completion_marker": "ONSET_DIRECTION_COMPLETE",
+    "log_comparison": {
+      "unique_rows": 18,
+      "numeric_values": 389,
+      "other_values": 25,
+      "maximum_absolute_difference": 7.105427357601002e-14
+    },
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "onset-direction/original.json": {
+        "local_path": "paired/local/original.json",
+        "local_sha256": "13d02e2c279db8c02aefa0e18866227cbb3298ee7d3abd37b9ef3d43ab181728",
+        "kaggle_sha256": "becdb5457807df388fb6e4baeea9f02f97684878aaaefa7a451fb1213b313ddb",
+        "byte_equal": false,
+        "numeric_values": 1338,
+        "other_values": 220,
+        "maximum_absolute_difference": 2.842170943040401e-14
+      },
+      "onset-direction/original.npz": {
+        "local_path": "paired/local/original.npz",
+        "local_sha256": "e8d0083bce82b263c1b99f55b4d77adcb1e5a7798e06f790a195602209ac7011",
+        "kaggle_sha256": "1824324153ac9dfa05d20340e3e429ff3a9a002346e7b30e907db372de7e5631",
+        "byte_equal": false,
+        "numeric_values": 1424,
+        "other_values": 0,
+        "maximum_absolute_difference": 1.27675647831893e-15,
+        "array_count": 7,
+        "boolean_elements": 356,
+        "matching_nan_elements": 0
+      },
+      "onset-direction/phase.json": {
+        "local_path": "paired/local/phase.json",
+        "local_sha256": "303fc442c8587af49c9b04f88c040cba3afd77580d3b244e752504942b65a4ca",
+        "kaggle_sha256": "cf928ad6047a5b66a608dac764dde83941e26409114f5949d47a9127149b24c1",
+        "byte_equal": false,
+        "numeric_values": 1364,
+        "other_values": 220,
+        "maximum_absolute_difference": 9.947598300641403e-14
+      },
+      "onset-direction/phase.npz": {
+        "local_path": "paired/local/phase.npz",
+        "local_sha256": "75dd8d7e3c748e34ad50533d0a3f92837364354121f997b5d808a8141f8d3f3c",
+        "kaggle_sha256": "aa6bb3e50315ce79a85fa5dd9f9584329dfa22068cb60d6108be568e968fd939",
+        "byte_equal": false,
+        "numeric_values": 2072,
+        "other_values": 0,
+        "maximum_absolute_difference": 1.9984014443252818e-15,
+        "array_count": 7,
+        "boolean_elements": 518,
+        "matching_nan_elements": 0
+      },
+      "onset-direction/transfer.json": {
+        "local_path": "paired/local/transfer.json",
+        "local_sha256": "9cdec7933d7037be5d52a5baa24d068febfbdbd877606d7356e6f243a78d66f3",
+        "kaggle_sha256": "fde7417e9866f51df0a7e85973d375061e297991122cdcc63d4ed130156d33c9",
+        "byte_equal": false,
+        "numeric_values": 3147,
+        "other_values": 543,
+        "maximum_absolute_difference": 1.7053025658242404e-13
+      },
+      "onset-direction/transfer.npz": {
+        "local_path": "paired/local/transfer.npz",
+        "local_sha256": "4c71aa0f8e1446bbfe57b85c5cda6750453ac748cee29dca1f581599c88aaa72",
+        "kaggle_sha256": "98018249a02d27ca2ec7c2a3ab1d7436bab9742aa5f7f38708f53a556e762b75",
+        "byte_equal": false,
+        "numeric_values": 2072,
+        "other_values": 0,
+        "maximum_absolute_difference": 1.9984014443252818e-15,
+        "array_count": 7,
+        "boolean_elements": 518,
+        "matching_nan_elements": 0
+      },
+      "onset-direction/weights.npz": {
+        "local_path": "paired/local/weights.npz",
+        "local_sha256": "6de994a20927865515e71fe62d29903398b18727ab8898da369d90518cf7b6d8",
+        "kaggle_sha256": "3a3f86e68fdfe3ab0144510e51544b957a62068d4ec245849260d2aae16a98a4",
+        "byte_equal": false,
+        "numeric_values": 736,
+        "other_values": 0,
+        "maximum_absolute_difference": 8.881784197001252e-16,
+        "array_count": 56,
+        "boolean_elements": 8,
+        "matching_nan_elements": 0
+      }
+    }
+  },
+  "beijing_calibrated_heading": {
+    "version": 11,
+    "script_version_id": 376578891,
+    "status": "Successful",
+    "runtime_seconds": 25.7,
+    "displayed_output_size": "2.59 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376578891",
+    "log_file": "beijing-calibrated-heading-v11-376578891.log",
+    "log_sha256": "f0d21737cbe21d7af83cfb369dbd128d22faf6ff77216b8139eeefe0481cfe31",
+    "output_archive": "beijing-calibrated-heading-v11-376578891.zip",
+    "output_archive_sha256": "c123b50c6ed88c775462b2359b85e8c42c2ebd11422fb96af3446eb5f58bb723",
+    "source_notebook_file": "beijing/kaggle/beijing-calibrated-heading.ipynb",
+    "source_notebook_sha256": "8909e80b39f0af6bb7804ac543cc2a9ceb6cc04314ce0ca19e40ce6b3a60a2b1",
+    "official_draft_code_sha256": "8351c2de624acebd82e2678b43423b1b184174a0aea93bf4918f0f1d98395676",
+    "draft_normalization": "Official draft removes only the terminal LF from the single source cell.",
+    "completion_marker": "BEIJING_HEADING_COMPLETE",
+    "log_comparison": {
+      "unique_rows": 2,
+      "numeric_values": 74,
+      "other_values": 13,
+      "maximum_absolute_difference": 2.0676793610618915e-12
+    },
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "beijing-heading/heading.json": {
+        "local_path": "beijing/local/heading.json",
+        "local_sha256": "1430cdaec0bd5b2bdea1ab0dfa58447b89f7ad1da1f945d116d107a6449df0fe",
+        "kaggle_sha256": "1016b6fe2f7cebbd91d122bf7a28cf5f1719d3a51297d5c75ea516676d8a8e8a",
+        "byte_equal": false,
+        "numeric_values": 74,
+        "other_values": 13,
+        "maximum_absolute_difference": 2.0676793610618915e-12
+      }
+    }
+  },
+  "ranking_and_direction_fallback": {
+    "version": 12,
+    "script_version_id": 376580761,
+    "status": "Successful",
+    "runtime_seconds": 19.4,
+    "displayed_output_size": "46.16 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376580761",
+    "log_file": "onset-extension-v12-376580761.log",
+    "log_sha256": "bc3f196b90fd7abe4c6b3cebd86523486b23e22f08139081fe41ca9c9ea5971f",
+    "output_archive": "onset-extension-v12-376580761.zip",
+    "output_archive_sha256": "83d62f4cdade357d538daf485821c1acea0d0ad2d4db00bec7587fa2d8d28e56",
+    "source_notebook_file": "paired/kaggle/onset-ranking-and-heading-fallback.ipynb",
+    "source_notebook_sha256": "6a35d9059838096b24a5aecb560a47f44cff965deb56af56808b11dbb6317170",
+    "official_draft_code_sha256": "58449bd145baa0c3e076f33ba35768d6cb2d27ea8bd1579767abff6648829559",
+    "draft_normalization": "Official draft removes only the terminal LF from the single source cell.",
+    "completion_marker": "ONSET_EXTENSIONS_COMPLETE",
+    "log_comparison": {
+      "official_self_check_leaf_counts": {
+        "equal-fp": 731,
+        "direction-fallback": 320
+      }
+    },
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "onset-extensions/direction-fallback.json": {
+        "local_path": "paired/direction-fallback/results.json",
+        "local_sha256": "98dbe48373812ca1a588c65eb948f3d8eca01b3d5d670b5d2b1a31fc6753b0f0",
+        "kaggle_sha256": "98dbe48373812ca1a588c65eb948f3d8eca01b3d5d670b5d2b1a31fc6753b0f0",
+        "byte_equal": true,
+        "numeric_values": 317,
+        "other_values": 3,
+        "maximum_absolute_difference": 0.0
+      },
+      "onset-extensions/equal-fp.json": {
+        "local_path": "paired/equal-fp/results.json",
+        "local_sha256": "f2ab75788a98af4c181e7b977353ff4028ab748f54ce231e534222b418c4cd50",
+        "kaggle_sha256": "f2ab75788a98af4c181e7b977353ff4028ab748f54ce231e534222b418c4cd50",
+        "byte_equal": true,
+        "numeric_values": 724,
+        "other_values": 7,
+        "maximum_absolute_difference": 0.0
+      }
+    },
+    "recomputed_with_downloaded_v10_weights_and_predictions": {
+      "equal-fp": {
+        "scientific_and_unchanged_provenance_fields": {
+          "numeric_values": 724,
+          "other_values": 4,
+          "maximum_absolute_difference": 1.1102230246251565e-16
+        },
+        "separately_verified_input_hashes": {
+          "local/weights.npz": {
+            "kaggle_v10": "3a3f86e68fdfe3ab0144510e51544b957a62068d4ec245849260d2aae16a98a4",
+            "local_used_in_v12": "6de994a20927865515e71fe62d29903398b18727ab8898da369d90518cf7b6d8"
+          },
+          "local/original.npz": {
+            "kaggle_v10": "1824324153ac9dfa05d20340e3e429ff3a9a002346e7b30e907db372de7e5631",
+            "local_used_in_v12": "e8d0083bce82b263c1b99f55b4d77adcb1e5a7798e06f790a195602209ac7011"
+          },
+          "local/transfer.npz": {
+            "kaggle_v10": "98018249a02d27ca2ec7c2a3ab1d7436bab9742aa5f7f38708f53a556e762b75",
+            "local_used_in_v12": "4c71aa0f8e1446bbfe57b85c5cda6750453ac748cee29dca1f581599c88aaa72"
+          }
+        }
+      },
+      "direction-fallback": {
+        "scientific_and_unchanged_provenance_fields": {
+          "numeric_values": 317,
+          "other_values": 3,
+          "maximum_absolute_difference": 8.526512829121202e-14
+        },
+        "separately_verified_input_hashes": {}
+      }
+    }
+  },
+  "source_enrollment_and_lead_time": {
+    "version": 13,
+    "script_version_id": 376701965,
+    "status": "Successful",
+    "runtime_seconds": 26.2,
+    "displayed_output_size": "108.64 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376701965",
+    "log_file": "source-enrollment-v13-376701965.log",
+    "log_sha256": "29ce97c5b569f81d11002e49ddb23584bfee71dbbda43a546afa6fdeebf6b572",
+    "output_archive": "source-enrollment-v13-376701965.zip",
+    "output_archive_sha256": "66cf206f4e6354e5891a566481a8c5b500a54c016d7985b238f54e347c05f708",
+    "source_notebook_file": "episode-training/source-enrollment-and-lead-time.ipynb",
+    "source_notebook_sha256": "5c1bec29283c9b88f49d6f68b4722a8ccc03c7ecdd22b5bd23fc06f0f738e11a",
+    "completion_marker": "ONSET_SOURCE_ROWS_COMPLETE",
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "source-enrollment/source-budgets.json": {"local_path": "source-budgets/results.json", "local_sha256": "d000b066375900bbebfc95d683e9158bc9d54ac19c90126a86f2ae213174d6a6", "kaggle_sha256": "2b3d291e07a9429107efadd8307f094e00a60d4e6fa03119a71bdb113753d6c3", "byte_equal": false, "numeric_values": 896, "other_values": 20, "maximum_absolute_difference": 1.1102230246251565e-16},
+      "source-enrollment/error-overlap.json": {"local_path": "error-overlap/results.json", "local_sha256": "5500e572d1dec0f9bebe337ca0e7987be00b6f3b328df3bb91a84db67691a90f", "kaggle_sha256": "5500e572d1dec0f9bebe337ca0e7987be00b6f3b328df3bb91a84db67691a90f", "byte_equal": true, "numeric_values": 752, "other_values": 3, "maximum_absolute_difference": 0.0},
+      "source-enrollment/lead-time.json": {"local_path": "lead-time/one-second.json", "local_sha256": "27215d2b957933b16c4916629bd6636a8c03be86f273d712b805a1f0b0a109ce", "kaggle_sha256": "7aa74954c9634b9001b52ee1dca87db2ed4d5fe6df5e25a70372157e07853cf2", "byte_equal": false, "numeric_values": 208, "other_values": 0, "maximum_absolute_difference": 2.220446049250313e-16},
+      "source-enrollment/episode-training.json": {"local_path": "episode-training/results.json", "local_sha256": "166b568c84b844d0825273b1b37d4bbe7f015e869c9e78c67203103e282f7c69", "kaggle_sha256": "e2273f03e3d173b55b2cb863559d29b53b322323f231e9a994c4353db4e04e73", "byte_equal": false, "numeric_values": 538, "other_values": 1, "maximum_absolute_difference": 1.1102230246251565e-16}
+    }
+  },
+  "calibration_split_and_beijing": {
+    "version": 14,
+    "script_version_id": 376702940,
+    "status": "Successful",
+    "runtime_seconds": 24.1,
+    "displayed_output_size": "12.62 kB",
+    "internet": false,
+    "accelerator": "None",
+    "private": true,
+    "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376702940",
+    "log_file": "calibration-split-v14-376702940.log",
+    "log_sha256": "5bffb76dee73b7bc89e5bd5b1a4450c042222d81c85a34178539232580d0ec50",
+    "output_archive": "calibration-split-v14-376702940.zip",
+    "output_archive_sha256": "c3a7ce717171dd3fe7a49d6e403b741e658956790b51f2bc0b24d36bf1dba76d",
+    "source_notebook_file": "episode-training/calibration-split-beijing.ipynb",
+    "source_notebook_sha256": "c99389f96aef35443edd93187fe880e1c1d98fa55c50ede8b85a88be83a60be5",
+    "completion_marker": "ONSET_CALIBRATION_SPLIT_COMPLETE",
+    "absolute_tolerance": 1e-08,
+    "output_files": {
+      "source-enrollment/episode-training-calibration-split.json": {"local_path": "episode-training/calibration-split/results.json", "local_sha256": "3b1bcbaf4f984f24dba831d6333aa0f37212bf3bea6e6af12b44634aa8f0231b", "kaggle_sha256": "2151f1d1fce55bc0dbd130acb3a49f8d7ba34e66e20f1ef8401fb95ab1d67380", "byte_equal": false, "numeric_values": 320, "other_values": 1, "maximum_absolute_difference": 1.1102230246251565e-16}
+    }
+  }
+}

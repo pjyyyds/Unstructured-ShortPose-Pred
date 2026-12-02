@@ -1,0 +1,41 @@
+{
+  "kaggle_notebook": "pengjy25/five-frame-fixed-candidate-pose-ranking",
+  "version_number": 14,
+  "commit_name": "Calibration split and Beijing transfer",
+  "notebook_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking",
+  "immutable_url": "https://www.kaggle.com/code/pengjy25/five-frame-fixed-candidate-pose-ranking/log?scriptVersionId=376702940",
+  "status_observed": "Successful",
+  "runtime_seconds": 24.1,
+  "displayed_output_size": "12.62 kB",
+  "observed_at": "2026-12-02T00:07:30+08:00",
+  "submission_mode": "Save & Run All (Commit)",
+  "hardware": "CPU",
+  "internet": false,
+  "submitted_notebook_local": "outputs/dec01-onset/episode-training/calibration-split-beijing.ipynb",
+  "local_notebook_sha256": "c99389f96aef35443edd93187fe880e1c1d98fa55c50ede8b85a88be83a60be5",
+  "local_submitted_cell_sha256": "83a65b73b366f3d7e4a46d7dddb9fa147e404c5b40e806a3fbd04c261e6ab048",
+  "script_version_id": 376702940,
+  "official_log_file": "calibration-split-v14-376702940.log",
+  "official_log_sha256": "5bffb76dee73b7bc89e5bd5b1a4450c042222d81c85a34178539232580d0ec50",
+  "official_output_zip": "calibration-split-v14-376702940.zip",
+  "official_output_zip_sha256": "c3a7ce717171dd3fe7a49d6e403b741e658956790b51f2bc0b24d36bf1dba76d",
+  "official_output_vs_local_verified": true,
+  "expected_final_log_marker": "ONSET_CALIBRATION_SPLIT_COMPLETE",
+  "final_log_marker_verified": true,
+  "absolute_tolerance": 1e-08,
+  "maximum_absolute_difference_all_files": 1.1102230246251565e-16,
+  "local_reference_fields": [
+    {
+      "kaggle_zip_member": "source-enrollment/episode-training-calibration-split.json",
+      "relative_to_dec01_onset": "episode-training/calibration-split/results.json",
+      "sha256": "3b1bcbaf4f984f24dba831d6333aa0f37212bf3bea6e6af12b44634aa8f0231b",
+      "kaggle_sha256": "2151f1d1fce55bc0dbd130acb3a49f8d7ba34e66e20f1ef8401fb95ab1d67380",
+      "byte_equal": false,
+      "numeric_values": 320,
+      "other_values": 1,
+      "leaf_count": 321,
+      "maximum_absolute_difference": 1.1102230246251565e-16
+    }
+  ],
+  "local_reference_fields_total": 321
+}
