@@ -96,6 +96,8 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w36_pie = json.loads((res / "wave36_pie_set03_blind_holdout_5seed_verified.json").read_text())
     w37_pt = json.loads((res / "wave37_pose_trust_same_predictor_5seed_verified.json").read_text())
     w37_pie = json.loads((res / "wave37_pie_set03_causal_blind_holdout_5seed_verified.json").read_text())
+    w38_g = json.loads((res / "wave38_rimm_scpa_ground_benchmarks_5seed_verified.json").read_text())
+    w38_d = json.loads((res / "wave38_dashcam_unlabeled_stream_and_fisheye_5seed_verified.json").read_text())
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -202,6 +204,13 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"{w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_AlwaysPose']*100:.2f}->{w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_FootTurn_PoseTrust']*100:.2f} cm "
             f"(JRDB转向 {w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_turn_active_maneuvers']['models_scene_equal']['SamePred_FootTurn_PoseTrust']['ade1_full_m']:.4f} m，74窗仅 {w37_pt['pinns_4site_loso_same_predictor']['strata']['core_74_true_standing']['n_windows']}/74 站立)"
         ),
+        "w38_opt": (
+            f"RIMM-SCPA 118窗 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_118']['models_group_equal']['RIMM_SCPA_Top1_CondMedoid']['ade1_full_m']:.4f} m、"
+            f"55转向 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_turn_only']['models_group_equal']['RIMM_SCPA_FootTurn_Slot0']['ade1_full_m']:.4f} m；"
+            f"J38 抗鱼眼 PIE {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_AutoPose17_SWA']['ade_2s']:.4f} "
+            f"(NoP {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_NoPose_SWA']['ade_2s']:.4f})、零标签流 "
+            f"{w38_d['dashcam_action_early_warning']['pie_test']['zero_label_unlabeled_stream_aligned']['models']['SPRT_Occ24_Ungated']['Stop']['strict_post_reappear_pre_onset_hits']}/82 Stop(3.51%)"
+        ),
     }
 
 
@@ -237,7 +246,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     p3 = tf.add_paragraph()
     p3.text = (
         "答辩人：彭嘉钰    指导教师：姚丹亚 教授\n"
-        f"清华大学自动化系  |  84 份 SHA-256 归档 · 全集 CondMedoid {m['cm_p']} (T4 {m['cm_t4']})、AID-SCPA {m['scpa_all']}；盲测 JRDB {m['w36_jr_all']}\n"
+        f"清华大学自动化系  |  86 份 SHA-256 归档 · 全集 CondMedoid {m['cm_p']} (T4 {m['cm_t4']})、AID-SCPA {m['scpa_all']}；盲测 JRDB {m['w36_jr_all']}\n"
         f"核心初现同组 86 窗对 CV 差距 2.30->0.58 cm ({m['scpa_86']})；74 窗 {m['scpa_74_dual']}（PCR6 {m['pcr6_74']} vs 匀速 {m['core74_cv']}；323 窗 {m['tmr6_323']}）"
     )
     p3.font.size = Pt(14.5)
@@ -256,7 +265,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                f"内容三：解耦五动作校准重排（PINNS 最优 {m['dec_p']}）与零重训共形"])
     _add_card(s2, 6.8, 4.1, 5.9, 2.6, "04 预期成果达成与附录原理（Slides 14–20）",
               [f"Tesla T4 实测 B=12 P50/P95 延迟 {m['t4_lat']}（20.7k–28.0k 参数）",
-               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 167 项单测全绿"])
+               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 171 项单测全绿"])
 
     # Slides 03-06
     for pg, sec, ttl, c1_h, c1_b, c2_h, c2_b in [
@@ -299,10 +308,10 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
          [f"研究内容一：结构单调质量门控 M1_mono_q、>=50 px 可用阈值与 <0.5 m 匀速边界",
           "研究内容二：20 m 被动折线负向检验（2.36% 穿线）与 10 m 因果径向冲突门控",
           f"研究内容三：解耦五动作 Platt 校准重排（PINNS {m['dec_p']}）与零重训分裂共形"],
-         "跨场景留一与独立盲测验证规模（84 份 SHA-256 归档）",
+         "跨场景留一与独立盲测验证规模（86 份 SHA-256 归档）",
          ["PINNS 四国跨站留一（1,482 窗）+ JRDB 九地留一（5,836 窗）及未触碰 3 段盲测（1,124 窗）",
           f"DUT（3,066 窗）与 IMPTC（564 窗）冻结权重零样本迁移共形覆盖 {m['dut_cf']} / {m['imp_cf']}",
-          "同步覆盖 JAAD 2.0、未触碰 PIE set03（19 段纯因果车速与首报核验）、JTA 与 DAIR-V2X，固定五种子"]),
+          f"同步覆盖 JAAD 2.0、未触碰 PIE set03（19 段纯因果车速与首报核验）、JTA 与 DAIR-V2X；{m['w38_opt']}"]),
     ]:
         sl = _add_chrome(prs, "03 主要研究内容", ttl, pg)
         _add_card(sl, 0.6, 1.35, 5.95, 5.3, h1, b1)
@@ -351,9 +360,9 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                     "JRDB >=1 m/s 快速行人 90% 覆盖率由 75.06% 跃升至 89.51%（历史重训经验覆盖单独区分）"],
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
-    # Slide 14: Waves 26-37 Same-Model Dual-Weighting Emergence, Fixed-Predictor Pose Trust & One-Shot Blind Holdout (with Fig 23)
-    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–37 遮挡初现、何时相信姿态与独立盲测对账",
-                   "84 份 SHA-256 归档：两站 61 转向窗、固定预测器门控与盲测",
+    # Slide 14: Waves 26-38 Same-Model Dual-Weighting Emergence, Fixed-Predictor Pose Trust & One-Shot Blind Holdout (with Fig 23)
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–38 遮挡初现、何时相信姿态与独立盲测对账",
+                   "86 份 SHA-256 归档：两站 61 转向窗、固定预测器门控与盲测",
                    [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；两站 61 转向窗（美57/日4）UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（较径向 {m['scpa_74']}）",
                     f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}；{m['np_fpr']}",
                     f"Vis-SPRT 停步：{m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹 {m['j28_953']}；JRDB {m['jrdb_ekr']}，ETH {m['eth_pcr']}，PCR6 {m['pcr6_lat']}",

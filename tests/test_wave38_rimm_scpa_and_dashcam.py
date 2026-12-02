@@ -210,6 +210,52 @@ class TestWave38RIMMSCPAAndDashcam(unittest.TestCase):
         ares = evaluate_dashcam_alarms_wave38(slide_ds, [42], torch.device("cpu"))
         self.assertIn("zero_label_unlabeled_stream_aligned", ares["pie_test"])
 
+    def test_wave38_verified_archives_and_manuscript_reconciliation(self) -> None:
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        j85 = json.loads((root / "results/wave38_rimm_scpa_ground_benchmarks_5seed_verified.json").read_text())
+        j86 = json.loads((root / "results/wave38_dashcam_unlabeled_stream_and_fisheye_5seed_verified.json").read_text())
+
+        self.assertEqual(j85["provenance"]["kaggle_script_version_id"], "377024796")
+        self.assertEqual(len(j85["provenance"]["outer_zip_sha256"]), 64)
+        self.assertEqual(j86["provenance"]["kaggle_script_version_id"], "377025369")
+        self.assertEqual(len(j86["provenance"]["outer_zip_sha256"]), 64)
+
+        e118 = j85["pinns_4site_loso"]["strata"]["explicit_phys_emergence_118"]["models_group_equal"]["RIMM_SCPA_Top1_CondMedoid"]["ade1_full_m"]
+        trn = j85["pinns_4site_loso"]["strata"]["explicit_phys_emergence_turn_only"]["models_group_equal"]["RIMM_SCPA_FootTurn_Slot0"]["ade1_full_m"]
+        jr76 = j85["jrdb_untouched_blind"]["strata"]["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["VN_RIMM_Kinematic"]["ade1_full_m"]
+        self.assertAlmostEqual(e118, 0.5210, places=4)
+        self.assertAlmostEqual(trn, 0.9852, places=4)
+        self.assertAlmostEqual(jr76, 0.3507, places=4)
+        self.assertLess(j85["imptc_zeroshot_and_o2"]["max_5axis_o2_swing_m"], 1e-12)
+
+        pie_tr = j86["dashcam_scale_ray_trajectory"]["domains"]["pie_test"]["strata"]["all_windows"]["models"]
+        jaad_tr = j86["dashcam_scale_ray_trajectory"]["domains"]["jaad_test"]["strata"]["all_windows"]["models"]
+        self.assertAlmostEqual(pie_tr["J38_FisheyeSafe_NoPose_SWA"]["ade_2s"], 0.2999, places=4)
+        self.assertAlmostEqual(pie_tr["J38_FisheyeSafe_AutoPose17_SWA"]["ade_2s"], 0.3050, places=4)
+        self.assertAlmostEqual(jaad_tr["J38_FisheyeSafe_AutoPose17_SWA"]["ade_2s"], 0.4164, places=4)
+
+        pie_zl = j86["dashcam_action_early_warning"]["pie_test"]["zero_label_unlabeled_stream_aligned"]["models"]["SPRT_Occ24_Ungated"]
+        self.assertEqual(pie_zl["Stop"]["strict_post_reappear_pre_onset_hits"], 18)
+        self.assertEqual(pie_zl["Cross"]["strict_post_reappear_pre_onset_hits"], 15)
+        self.assertLess(pie_zl["Stop"]["realized_test_fpr"], 0.05)
+        self.assertLess(pie_zl["Cross"]["realized_test_fpr"], 0.05)
+
+        docs = [
+            "paper/IEEE_TITS_ShortPose_Manuscript.md",
+            "paper/ieee_tits_latex/main.tex",
+            "paper/ShortPose_Unstructured_Pedestrian_Paper.md",
+            "paper/thuthesis_latex/main.tex",
+            "paper/PPT_20Slides_Defense_Evidence_Map.md",
+            "reviews/PROJECT_REVIEW_SUMMARY.md",
+        ]
+        for rel in docs:
+            txt = (root / rel).read_text(encoding="utf-8")
+            for tok in ("0.5210", "0.9852", "0.3507", "0.2999", "0.3050", "0.4164", "18/82", "15/60"):
+                self.assertIn(tok, txt, f"Missing Wave 38 token {tok!r} in {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

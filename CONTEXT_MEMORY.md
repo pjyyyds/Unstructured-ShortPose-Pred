@@ -7,7 +7,7 @@
 
 ## 1. 核心目标与项目背景 (Objective & Background)
 - **项目定位**: 严格对标《彭嘉钰答辩.pptx》全部 20 页设定，面向无标线混合交通场景，在因果短时历史（主设定 10 Hz 五帧 $0.4\text{ s}$，扩展 $T \in \{2, 5, 8, 10, 20\}$）与可变质量 2D/3D 姿态下，联合预测未来 $3.0\text{ s}$（`JRDB` $2.8\text{ s}$、`JTA` $4.8\text{ s}$）$K=6$ 多模态地面轨迹与五类可观测动态动作（`Start, Stop, Turn-Left, Turn-Right, Maintain`）。
-- **当前阶段状态**: 已完成 **Waves 1–37 共 84 项成功云端实验归档**的双层 SHA-256 核验（覆盖四项含姿态基准 `PINNS, JAAD 2.0, JRDB, JTA-228*`、三项零姿态对照基准 `ETH/UCY, DUT, IMPTC` + `DAIR-V2X`、未触碰新视频**预注册一次性独立盲测** `JRDB` 3 段独立录像与 `PIE set03` 全部 19 段长视频［含纯历史因果车速与原生观察期首次报警核验 `#84`］，以及固定同一预测器“何时相信姿态”解耦实验 `#83`，云端 `0 Active Events`）、**十四幅 300-DPI 出版级核心图表（含终版 `fig23`）**、中文学位论文（`paper/ShortPose_Unstructured_Pedestrian_Paper.md`）、**IEEE T-ITS 英文投稿手稿**（`paper/IEEE_TITS_ShortPose_Manuscript.md`，摘要严格 `242 <= 250` 词且零内部代号）、**双套 Overleaf 即传源码包**（`paper/ieee_tits_latex/` 纯 ASCII 双栏 `IEEEtran` + `paper/thuthesis_latex/` 中文 `XeLaTeX`）及 **20 页答辩 PPT 映射表与动态生成 PPTX**（`paper/PPT_20Slides_Defense_Evidence_Map.md` + `scripts/build_defense_final_pptx.py`）。
+- **当前阶段状态**: 已完成 **Waves 1–38 共 86 项成功云端实验归档**的双层 SHA-256 核验（覆盖四项含姿态基准 `PINNS, JAAD 2.0, JRDB, JTA-228*`、三项零姿态对照基准 `ETH/UCY, DUT, IMPTC` + `DAIR-V2X`、未触碰新视频**预注册一次性独立盲测** `JRDB` 3 段独立录像与 `PIE set03` 全部 19 段长视频［含纯历史因果车速与原生观察期首次报警核验 `#84`］、固定同一预测器“何时相信姿态”解耦实验 `#83`，以及冯·诺依曼粗糙度四结自适应时域网络 `RIMM-SCPA` `#85` 与车载零标签均匀相机流校准/抗鱼眼 `LayerNorm` 解耦网络 `J38` `#86`，云端 `0 Active Events`）、**十四幅 300-DPI 出版级核心图表（含终版 `fig23`）**、中文学位论文（`paper/ShortPose_Unstructured_Pedestrian_Paper.md`）、**IEEE T-ITS 英文投稿手稿**（`paper/IEEE_TITS_ShortPose_Manuscript.md`，摘要严格 `242 <= 250` 词且零内部代号）、**双套 Overleaf 即传源码包**（`paper/ieee_tits_latex/` 纯 ASCII 双栏 `IEEEtran` + `paper/thuthesis_latex/` 中文 `XeLaTeX`）及 **20 页答辩 PPT 映射表与动态生成 PPTX**（`paper/PPT_20Slides_Defense_Evidence_Map.md` + `scripts/build_defense_final_pptx.py`）。
 
 ---
 
@@ -38,18 +38,22 @@
   - **未触碰 `PIE set03` 19 段视频（`48/82/60` 初现、`827` 负例，报警 `use_veh=False`，严格先取观察期全局首次报警 $f_{\text{first}}$ 再判 $f_{\text{reappear}}\le f_{\text{first}}<f_{\text{onset}}$）**: GPU ONNX（`#82`）锁定阈值命中 **`6/48, 7/82, 11/60`**（`Cross 11/60 [0.36%]` 显著胜去姿态 `2/60` $p=0.0225$ 与 `PedGT 1/60` $p=0.00635$，同 `5.08%` 诊断 `13/48, 20/82, 20/60`）；纯历史因果车速 $[t-0.5\text{ s},t]$ 与原生首报端到端重跑（`#84` `376191907`，CPU ONNX）锁定命中 **`7/48, 8/82`（vs `M0 2/82` $p=0.03125$）、`7/60`（`0.24%` FPR）**，同 `5.08%` 诊断达 **`12/48, 30/82`（$p=1.49\times 10^{-8}$）、`22/60`（$p=3.81\times 10^{-6}$）**，鱼眼轨迹变化 `<0.01 cm`（去姿态 **`0.3055`** vs 二维姿态 **`0.3207`**，修正前 `0.3206`）。
   - **固定同一预测器“何时相信姿态”解耦（`#83` `376191605`，仅训练站标定 `DispOnly` vs `FootTurn`，$O(2)$ 摆动 `0.0 m`）**: 真站立（`GT<0.25m`）上 `FootTurn` 下调姿态权重 `1.000->0.8947->0.8464`，压低站立虚假位移 **`9.55->9.32->9.21 cm`**（`PINNS n=114`）与 **`2.09->1.98->1.96 cm`**（盲测 `JRDB n=604`，池化 `ADE_1` 较 `DispOnly` 降 `−0.011 cm` `[−0.019, −0.003] cm`），并保住转向收益（盲测 `JRDB 47` 窗 **`0.8645 m`**，较去姿态降 **`−0.254 cm` `[−0.487, 0.000] cm`**）；查明 `PINNS core_74` 仅 **`1/74`（`1.35%`）** 为真站立（其余 `73/74` 缓步移动约 `1.11 m`），故 `FootTurn`（`0.3665 m`）仍未破匀速（`0.3599 m`）。
 
+- [x] **冯·诺依曼粗糙度自适应时域网络（`RIMM-SCPA`）与车载零标签流校准/抗鱼眼解耦（`J38`）（Wave 38，新增 `#85` `377024796`、`#86` `377025369`，累计 86 份归档）**:
+  - **地面 `RIMM-SCPA`（`#85` `377024796`）**: 匀加速理论 $R_{\text{rough}}=3/10$ 锚定 + 四结 SWA 解锁残差（零样本 `IMPTC` 564 窗 $O(2)$ 摆动 `2.39e-15 m`、运动学 `0.2120` vs `CV 0.2199 m`），将 `PINNS explicit_118` 四地 `Top-1` 推进至 **`0.5210 / 1.1095 m`**（池化 **`1.0746 m`**），将 `55` 个初现转向窗首破 `1.0 m` 达 **`0.9852 m`**（单因素姿态 **`−1.56 cm` 两站 / `−2.49 cm` 池化**），`5 cm` 观测抖动压测 `1.5981 ->` **`1.3674 m`**；盲测 `JRDB` `47` 转向压至 **`0.8540 / 0.8574 m`**，零神经 `VN_RIMM_Kinematic` 在 `76` 个 `<0.5m` 初现窗达 **`0.3507 m < CV 0.3552 m`**（`PINNS core_74` `0.3706` 仍未破 `CV 0.3599 m`）。
+  - **车载 `J38` 抗鱼眼与零标签流对齐（`#86` `377025369`）**: `LayerNorm` 主干与门控姿态解耦消除盲测 `PIE` 鱼眼劣化（`3,007` 窗 **`0.3050`** vs `J28_Pose 0.3206`，`[−0.0220, −0.0148]`；去姿态 SWA **`0.2999`**），在 `JAAD`（`867` 窗）实现显著姿态增益（**`0.4164`** vs `0.4234`，`[−0.0133, −0.0051]`，`Bayes-L1` **`0.3995`**）；留一视频零目标标签均匀相机流对齐将 `SPRT_Occ24_Ungated` 盲测 `PIE` 误报率由 `14.99%/8.71%/1.21%` 拉回 **`6.77%/3.51%/2.18%`**，严格早报 **`9/48, 18/82, 15/60`**（`TrainCamGate Cross` **`12/60 [0.73%]`** $p=0.0129$）。
+
 ---
 
 ## 4. 核心资产索引 (Core File Index)
-- `src/models/{emergence_kalman_residual_6slot,jaad_full17_reappear_models,ray_kalman_and_cusum,tm_ray_rkr6,passivity_ray_pcr6,cpa_tube_pcr6,aid_vccpa_pcr6,deocc_usable_scpa,jaad_occ_aware_alarms,pedgt_baseline,pose_trust_gate}.py`: Waves 26–37 核心模型、`PedGT` 基线与固定预测器姿态信任门控。
-- `scripts/run_wave36_{jrdb_untouched_blind_holdout,pie_set03_blind_holdout}.py`, `scripts/run_wave37_pose_trust_same_predictor.py` & `data/annotations/wave36_blind_holdout_preregistration.json`: 预注册独立盲测与固定预测器消融管线。
+- `src/models/{emergence_kalman_residual_6slot,jaad_full17_reappear_models,ray_kalman_and_cusum,tm_ray_rkr6,passivity_ray_pcr6,cpa_tube_pcr6,aid_vccpa_pcr6,deocc_usable_scpa,jaad_occ_aware_alarms,pedgt_baseline,pose_trust_gate,rimm_ah_scpa,dashcam_unlabeled_stream_and_fisheye}.py`: Waves 26–38 核心模型、`PedGT` 基线、姿态信任门控、`RIMM-SCPA` 与零标签抗鱼眼模块。
+- `scripts/run_wave36_{jrdb_untouched_blind_holdout,pie_set03_blind_holdout}.py`, `scripts/run_wave37_pose_trust_same_predictor.py`, `scripts/run_wave38_{rimm_scpa_ground_benchmarks,dashcam_unlabeled_stream_and_fisheye}.py` & `data/annotations/wave36_blind_holdout_preregistration.json`: 预注册独立盲测、固定预测器门控与 Wave 38 地面/车载精度优化管线。
 - `paper/ShortPose_Unstructured_Pedestrian_Paper.md` & `paper/IEEE_TITS_ShortPose_Manuscript.md`: 中英文双语完整手稿（中文表 1–13、图 10–23；英文 Tables I–IX、Figs. 1–7，摘要 `242` 词）。
 - `paper/ieee_tits_latex/main.tex`, `paper/thuthesis_latex/main.tex` & `scripts/build_overleaf_bundle.py`: 英文双栏 `IEEEtran` 与中文 `XeLaTeX` 双套 Overleaf 即传源码包。
 - `paper/PPT_20Slides_Defense_Evidence_Map.md` & `scripts/build_defense_final_pptx.py`: 严格对齐原始 Slide 01–20 标题的证据链映射与 20 页结题答辩 PPTX 生成器。
 - `handover/`: 2026-12-01 近静止起步/方向专题、人工盲评流程、新路段入组标准、5 页交接 Word 与 Kaggle V9–V14 官方输出逐字段核验回执（`376701965`、`376702940`）。
 
 ## 5. 最近交互提要 (Recent Interactions)
-- `Turn 11`: 收束中英文稿件“短时姿态条件性收益与边界”主线，压缩 IEEE T-ITS 摘要至 `<= 250` 词，补充 `PedGT`（IEEE IV 2025）文献对比（`bd1e617`）。
 - `Turn 12`: 完成预注册锁定协议（`a00c2bc0...`）与未触碰 `JRDB` 3 段（`#81` `376040748`）及 `PIE set03` 19 段长视频（`#82` `376040167`）一次性云端独立盲测（`d2a6337`）。
 - `Turn 13`: 跑通并双层 SHA-256 归档 Wave 37 双作业（`#83` `376191605` 固定预测器 `FootTurn` 与 `#84` `376191907` `PIE` 纯历史车速+原生观察期首次报警），同步全部论文/图 23/Overleaf 包/20 页 PPTX（`92beed9`）。
-- `Turn 14`: 取回并逐字段核验 Kaggle V13（`376701965`，2,418 项最大差 `2.22e-16`）与 V14（`376702940`，321 项最大差 `1.11e-16`）官方输出，将脱敏项目交接与后续实验手册归入公开仓 `handover/`，并将完整 3.9 GB 实验工作区与匿名盲评图板备份至独立 GitHub 私有仓库及分卷 Release 后清理本地副本。
+- `Turn 14`: 取回并逐字段核验 Kaggle V13（`376701965`）与 V14（`376702940`）官方输出，将脱敏交接手册推入公开仓 `handover/`，并将完整工作区与匿名图板分卷备份至私有仓库 `ShortPose-Project-Handover-Private`（`a4347a0`）后清理 17 GiB 本地副本。
+- `Turn 15`: 完成 Wave 38 云端双 GPU 5 种子优化（`#85` `377024796` `RIMM-SCPA` 将 `PINNS 118` 推进至 `0.5210 m`、`55` 转向破 `1.0 m` 达 `0.9852 m`、盲测 `JRDB 76` 运动学达 `0.3507 m`；`#86` `377025369` `J38` 消除 `PIE` 鱼眼劣化 `0.3050`/`0.2999`、零标签流对齐 `18/82 Stop, 15/60 Cross` @ `<5%` FPR），同步全部手稿/Overleaf/PPTX 并推送到双仓库后清理本地工作目录。
