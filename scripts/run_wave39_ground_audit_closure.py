@@ -404,12 +404,13 @@ def main() -> None:
     ap.add_argument("--causal-map-bin", type=Path, required=True)
     ap.add_argument("--video-cache-dir", type=Path, default=Path("/tmp/w39_vids"))
     ap.add_argument("--explicit-audit-json", type=Path, default=Path("data/annotations/pinns_explicit_241_visual_audit.json"))
-    ap.add_argument("--wave24-labels-json", type=Path, default=Path("data/annotations/pinns_emergence_manual_labels.json"))
-    ap.add_argument("--jrdb-zip-path", type=Path, default=Path("/tmp/jrdb_w39.zip"))
+    ap.add_argument("--wave24-labels-json", type=Path, default=Path("data/annotations/pinns_blind_raw_video_emergence_labels.json"))
+    ap.add_argument("--repo-root", type=Path, default=Path("."))
+    ap.add_argument("--jrdb-zip-path", type=Path, default=None)
     ap.add_argument("--prereg-json", type=Path, default=Path("data/annotations/wave36_blind_holdout_preregistration.json"))
     ap.add_argument("--epochs-w38", type=int, default=36)
     ap.add_argument("--epochs-hist", type=int, default=34)
-    ap.add_argument("--jrdb-epochs", type=int, default=32)
+    ap.add_argument("--jrdb-epochs", type=int, default=30)
     ap.add_argument("--seeds", type=str, default="42,1024,2025,3407,4096")
     ap.add_argument("--shard-out", type=Path, default=None)
     ap.add_argument("--merge-shards", type=Path, nargs="*", default=None)
@@ -419,8 +420,9 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     b_pinns = _load_pinns_bundle(args, device)
-    prereg = json.loads(args.prereg_json.read_text(encoding="utf-8"))
-    j_data = load_jrdb_train10_and_blind3(args.jrdb_zip_path, prereg["jrdb_untouched_blind_holdout"]["selected_scenes_3"])
+    b_pinns["gd"]["bbox_h"] = b_pinns["bbox"][:, :, 3].to(device)
+    b_pinns["gd"]["ank_conf"] = (0.5 * (b_pinns["kpts"][:, :, 15, 2] + b_pinns["kpts"][:, :, 16, 2])).clamp(0.0, 1.0).to(device)
+    j_data, _ = load_jrdb_train10_and_blind3(args.repo_root)
     seed_list = [int(s) for s in args.seeds.split(",") if s.strip()]
 
     if args.shard_out is not None:

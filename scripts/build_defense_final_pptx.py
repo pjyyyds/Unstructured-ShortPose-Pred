@@ -194,22 +194,22 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"<0.5m初现76窗 CV {w36_jr['strata']['blind_deocc_lowdisp_lt0p5m']['models_scene_equal']['Last2_CV']['ade1_full_m']:.4f} vs {w36_jr['strata']['blind_deocc_lowdisp_lt0p5m']['models_scene_equal']['EKR6_Full_Slot0']['ade1_full_m']:.4f} m"
         ),
         "w36_pie": (
-            f"Cross {sum(1 for e in w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Cross']['events'] if (e['f_first_leq_onset_alarm_30hz'] is not None) and (e['f_reappear_30hz'] <= e['f_first_leq_onset_alarm_30hz'] < e['f_onset_30hz']))}/60 "
-            f"(0.36% FPR, vs NoPose 2/60 p=0.0225, PedGT 1/60 p=0.00635)，锁定 Stop "
-            f"{sum(1 for e in w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['events'] if (e['f_first_leq_onset_alarm_30hz'] is not None) and (e['f_reappear_30hz'] <= e['f_first_leq_onset_alarm_30hz'] < e['f_onset_30hz']))}/82 (CPU {w37_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82 p=0.03125；同5.08%诊断 20/82~{w37_pie['blind_action_early_warning']['secondary_diagnostic_retrospective_iso_pie_fpr_0p050']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82)，"
-            f"纯因果车速鱼眼轨迹 {w37_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_SameArch_NoPose_Veh']['ade_2s']:.4f} vs {w37_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f} ({w36_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f})"
+            f"Cross {w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Cross']['strict_post_reappear_pre_onset_hits']}/60 "
+            f"(0.36% FPR, 事件级 p=0.0225/0.00635、录像成组 p=0.375/0.188)，锁定 Stop "
+            f"{w36_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82 (CPU {w37_pie['blind_action_early_warning']['primary_locked_jaad_val_np_thresholds']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82 p=0.03125；同5.08%诊断 20/82~{w37_pie['blind_action_early_warning']['secondary_diagnostic_retrospective_iso_pie_fpr_0p050']['models']['SPRT_Occ24_TrainCamGate']['Stop']['strict_post_reappear_pre_onset_hits']}/82)，"
+            f"纯因果车速鱼眼轨迹(bbox-H) {w37_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_SameArch_NoPose_Veh']['ade_2s']:.4f} vs {w37_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f} ({w36_pie['blind_dashcam_scale_ray_trajectory']['strata']['all_pie_set03_windows']['models']['J28_AutoPose17_ScaleRay_Veh']['ade_2s']:.4f})"
         ),
         "w37_ft": (
             f"固定预测器 FootTurn 压低站立漂移 {w37_pt['pinns_4site_loso_same_predictor']['strata']['true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_AlwaysPose']*100:.2f}->{w37_pt['pinns_4site_loso_same_predictor']['strata']['true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_FootTurn_PoseTrust']*100:.2f} cm / "
             f"{w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_AlwaysPose']*100:.2f}->{w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_true_standing_gt_lt0p25m']['mean_pred_disp_m_pooled']['SamePred_FootTurn_PoseTrust']*100:.2f} cm "
-            f"(JRDB转向 {w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_turn_active_maneuvers']['models_scene_equal']['SamePred_FootTurn_PoseTrust']['ade1_full_m']:.4f} m，74窗仅 {w37_pt['pinns_4site_loso_same_predictor']['strata']['core_74_true_standing']['n_windows']}/74 站立)"
+            f"(JRDB转向 {w37_pt['jrdb_untouched_blind_same_predictor']['strata']['blind_turn_active_maneuvers']['models_scene_equal']['SamePred_FootTurn_PoseTrust']['ade1_full_m']:.4f} m，74窗仅 {w37_pt['pinns_4site_loso_same_predictor']['strata']['core_74_true_standing']['n_windows']}/74 未来3s<0.25m)"
         ),
         "w38_opt": (
-            f"RIMM-SCPA 118窗 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_118']['models_group_equal']['RIMM_SCPA_Top1_CondMedoid']['ade1_full_m']:.4f} m、"
-            f"55转向 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_turn_only']['models_group_equal']['RIMM_SCPA_FootTurn_Slot0']['ade1_full_m']:.4f} m；"
-            f"J38 抗鱼眼 PIE {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_AutoPose17_SWA']['ade_2s']:.4f} "
-            f"(NoP {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_NoPose_SWA']['ade_2s']:.4f})、零标签流 "
-            f"{w38_d['dashcam_action_early_warning']['pie_test']['zero_label_unlabeled_stream_aligned']['models']['SPRT_Occ24_Ungated']['Stop']['strict_post_reappear_pre_onset_hits']}/82 Stop(3.51%)"
+            f"RIMM-SCPA 118窗 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_118']['models_group_equal']['RIMM_SCPA_Top1_CondMedoid']['ade1_full_m']:.4f} m(-4.79cm vs CV)、"
+            f"55转向 {w38_g['pinns_4site_loso']['strata']['explicit_phys_emergence_turn_only']['models_group_equal']['RIMM_SCPA_FootTurn_Slot0']['ade1_full_m']:.4f} m(W29 0.9720 m)；"
+            f"J38(bbox-H) PIE {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_AutoPose17_SWA']['ade_2s']:.4f} "
+            f"(同权重NoP {w38_d['dashcam_scale_ray_trajectory']['domains']['pie_test']['strata']['all_windows']['models']['J38_FisheyeSafe_NoPose_SWA']['ade_2s']:.4f}, +0.0062; JAAD 0.4164 vs 0.4234)、离线适配 "
+            f"{w38_d['dashcam_action_early_warning']['pie_test']['zero_label_unlabeled_stream_aligned']['models']['SPRT_Occ24_Ungated']['Stop']['strict_post_reappear_pre_onset_hits']}/82 Stop(3.51%), Cross 12/60(事件p=.0129, 录像p=.266)"
         ),
     }
 
@@ -265,7 +265,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                f"内容三：解耦五动作校准重排（PINNS 最优 {m['dec_p']}）与零重训共形"])
     _add_card(s2, 6.8, 4.1, 5.9, 2.6, "04 预期成果达成与附录原理（Slides 14–20）",
               [f"Tesla T4 实测 B=12 P50/P95 延迟 {m['t4_lat']}（20.7k–28.0k 参数）",
-               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 171 项单测全绿"])
+               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 自动化单测（meta_env 175 通过/1 跳过 + LaTeX/PPTX 3/3 通过）"])
 
     # Slides 03-06
     for pg, sec, ttl, c1_h, c1_b, c2_h, c2_b in [
@@ -366,7 +366,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                    [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；两站 61 转向窗（美57/日4）UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（较径向 {m['scpa_74']}）",
                     f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}；{m['np_fpr']}",
                     f"Vis-SPRT 停步：{m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹 {m['j28_953']}；JRDB {m['jrdb_ekr']}，ETH {m['eth_pcr']}，PCR6 {m['pcr6_lat']}",
-                    f"盲测与固定预测器：JRDB {m['w36_jr_all']}（{m['w36_jr_bound']}）；PIE {m['w36_pie']}；{m['w37_ft']}"],
+                    f"盲测与审计校准：JRDB {m['w36_jr_all']}（{m['w36_jr_bound']}）；PIE {m['w36_pie']}；{m['w37_ft']}；{m['w38_opt']}"],
                    "fig23_wave26_31_ray_cpa_and_deocclusion.png")
 
     # Slides 15-20: Outcomes, Thanks, & 4 Appendix Slides

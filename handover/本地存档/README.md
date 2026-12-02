@@ -26,4 +26,4 @@ git -C ShortPose-repo rev-parse HEAD
 python3 '项目交接/复核主要结果.py' --root "$PWD"
 ```
 
-预期 Git HEAD 为 `92beed92937161eeb7dd8cd9d44c26f768edc6d0`。历史稿和演示文件记录的是相应写作日期的结果，12 月 1 日的扩源、盲评及天津实验从项目交接清单进入。完整校验清单针对交接时的文件快照；在写新实验时使用单独目录，便于原样复核。
+预期 Git HEAD 为 `92beed92937161eeb7dd8cd9d44c26f768edc6d0`（公开仓最新审计校准版本请拉取 `Unstructured-ShortPose-Pred` 的 `main` 分支）。历史稿和演示文件记录的是相应写作日期的结果，12 月 1 日的扩源、盲评及天津实验从项目交接清单进入。完整校验清单 `交接文件校验.sha256` 已随私有仓最新 Overleaf 包、20 页 PPTX、Wave 38 官方回执包（`kaggle_receipts_wave38_v85_v86_verified.zip`）与脱敏迁入的逐事件完整明细（`逐事件完整明细_w25_w38_unredacted.zip`）同步刷新；上传前已在本地完成 88 个分卷重拼及 20,611 个普通文件逐一校验，并核对远端 88 卷数量、总字节数（`4,141,718,106` 字节）与 Git 对象哈希（尚未在另一台机器从远端全量下载 88 卷执行二次重拼恢复验证，换机时请运行 `RESTORE_WORKSPACE.sh` 实测校验）。

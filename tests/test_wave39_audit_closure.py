@@ -81,6 +81,31 @@ class TestWave39AuditClosure(unittest.TestCase):
         for forbidden in ("video_id", "ped_id", "video_0001", "1_2_3"):
             self.assertNotIn(forbidden, dumped)
 
+    def test_all_audit_corrections_and_public_json_hygiene(self) -> None:
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        for p in sorted((root / "results").glob("*.json")):
+            raw = p.read_text(encoding="utf-8")
+            for k in ("ped_id", "video_id", "event_id"):
+                self.assertNotIn(k, raw, f"Dataset ID field {k!r} leaked in public {p.name}")
+
+        docs = [
+            "paper/IEEE_TITS_ShortPose_Manuscript.md",
+            "paper/ieee_tits_latex/main.tex",
+            "paper/ShortPose_Unstructured_Pedestrian_Paper.md",
+            "paper/thuthesis_latex/main.tex",
+            "paper/PPT_20Slides_Defense_Evidence_Map.md",
+            "reviews/PROJECT_REVIEW_SUMMARY.md",
+        ]
+        retracted = ("首次破", "首破", "首次压破", "首次突破 1.0", "breaks 1.00", "彻底消除广角鱼眼", "完全消除 `PIE` 广角鱼眼", "eliminates wide-angle fisheye", "严格按留一视频")
+        for rel in docs:
+            txt = (root / rel).read_text(encoding="utf-8")
+            for bad in retracted:
+                self.assertNotIn(bad, txt, f"Retracted overclaim {bad!r} still in {rel}")
+            for req in ("0.9720", "0.2656", "bbox-H", "0.0062"):
+                self.assertIn(req, txt, f"Required audit correction {req!r} missing in {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

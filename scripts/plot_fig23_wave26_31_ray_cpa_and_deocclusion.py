@@ -132,8 +132,11 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     ax = axes[1, 0]
     vp35 = w35b["visible_strictly_pre_onset_starts_12"]
     sp_ung = w35b["sprt_visibility_gates_comparison"]["ungated"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]["models"]
-    evs_sp_cam = w35b["sprt_visibility_gates_comparison"]["train_fitted_camera_only_occ_gate"]["event_audit"]["per_event_strict_recovered_log"]["Stop"]
+    sp_cam_sum = w35b["sprt_visibility_gates_comparison"]["train_fitted_camera_only_occ_gate"]["event_audit"]["strict_recovered_summary_by_class"]["Stop"]
     def _cnt_sp_vis_pre(mk: str) -> int:
+        if "strict_visible_pre_onset_hits_by_model" in sp_cam_sum:
+            return int(sp_cam_sum["strict_visible_pre_onset_hits_by_model"][mk])
+        evs_sp_cam = w35b["sprt_visibility_gates_comparison"]["train_fitted_camera_only_occ_gate"]["event_audit"]["per_event_strict_recovered_log"]["Stop"]
         return sum(1 for e in evs_sp_cam if (e["per_model"][mk]["lead_ms_from_first_visible_alarm"] or 0.0) > 0.0)
     np_lead_oof = w35b["conformal_np_fpr_protocols"]["video_oof_plus_val_mondrian_ego"]["Lead_AutoPose_OccAware24"]
     np_cam_val = w35b["sprt_visibility_gates_comparison"]["train_fitted_camera_only_occ_gate"]["conformal_np_protocols"]["val_only_legacy_speed_z"]["Lead_AutoPose_OccAware24"]
@@ -178,7 +181,7 @@ def render_fig23(results_dir: Path, out_png: Path) -> Path:
     pie_lk = w36b["blind_action_early_warning"]["primary_locked_jaad_val_np_thresholds"]["models"]["SPRT_Occ24_TrainCamGate"]
     pie37_iso = w37b["blind_action_early_warning"]["secondary_diagnostic_retrospective_iso_pie_fpr_0p050"]["models"]["SPRT_Occ24_TrainCamGate"]
     def _pie_true_1st(cn: str) -> int:
-        return sum(1 for e in pie_lk[cn]["events"] if (e["f_first_leq_onset_alarm_30hz"] is not None) and (e["f_reappear_30hz"] <= e["f_first_leq_onset_alarm_30hz"] < e["f_onset_30hz"]))
+        return int(pie_lk[cn]["strict_post_reappear_pre_onset_hits"])
     c_note = (
         f"SPRT+TrainCam NP (12/10/29): Val {np_cam_val['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_val['Cross']['conformal_np_test_fpr']*100:.2f}% (8/12,3/10,6/29) | OOF {np_cam_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_cam_oof['Cross']['conformal_np_test_fpr']*100:.2f}%\n"
         f"Separate Ungated Lead-Net OOF-NP: {np_lead_oof['Start']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Stop']['conformal_np_test_fpr']*100:.2f}/{np_lead_oof['Cross']['conformal_np_test_fpr']*100:.2f}% (6/12, 0/10, 4/29); 20D 5/12 own mean=620ms\n"

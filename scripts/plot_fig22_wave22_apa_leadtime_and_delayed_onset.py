@@ -97,7 +97,7 @@ def render_fig22(results_dir: Path, out_png: Path) -> Path:
             ax.scatter([ta], [yi + 0.11], color=col, marker="o", s=42, zorder=5, label=lbl)
 
     ax.axvline(0.0, color="#C0392B", linestyle="--", lw=1.2, label="t_onset = 0 ms (Start begins)")
-    ax.set_yticks(y_pos, [f"{r['video_id'][-4:]}:{r['ped_id'].split('_')[-1]}" for r in ev12], fontsize=7.3)
+    ax.set_yticks(y_pos, [f"Event #{i + 1:02d}" for i in range(len(ev12))], fontsize=7.3)
     ax.invert_yaxis()
     ax.set_xlim(-1550, 120)
     ax.set_xlabel("Time Relative to Start Onset (ms, <= 0 is Pre-Onset)")

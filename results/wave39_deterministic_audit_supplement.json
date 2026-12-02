@@ -1,0 +1,2122 @@
+{
+  "supplement": "wave39_deterministic_audit_supplement",
+  "purpose": "Exact paired 95% CIs for deterministic zero-neural JRDB VN_RIMM_Kinematic vs Last2_CV (audit #3) and exact event-level McNemar vs 2^K video-clustered sign-flip p-values across JAAD 2.0 & PIE set03 (audit #6), containing zero per-event dataset IDs.",
+  "jrdb_untouched_blind_vn_rimm_paired_ci": {
+    "calibrated_source_rimm_params": {
+      "g_acc": 0.0,
+      "tau_acc": 0.45,
+      "tau_rough": 10.0,
+      "w_rough": 0.8,
+      "d_acc_min": 0.52,
+      "sigma_js": 0.065
+    },
+    "strata": {
+      "all_blind_windows": {
+        "n_windows": 1124,
+        "scene_equal_last2_cv_ade_fde_m": [
+          0.25522514315473926,
+          0.5041252439386275
+        ],
+        "scene_equal_vn_rimm_ade_fde_m": [
+          0.2458180357272465,
+          0.4782502856090252
+        ],
+        "pooled_last2_cv_ade_fde_m": [
+          0.251249831534422,
+          0.49116541981747197
+        ],
+        "pooled_vn_rimm_ade_fde_m": [
+          0.2392166394826079,
+          0.45792068868804375
+        ],
+        "paired_ci_vn_rimm_minus_cv": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.009407107427492727,
+              "fde_m": -0.025874958329602155
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01489349383499349,
+                -0.005293861568356941
+              ],
+              "fde_m": [
+                -0.04139245602041478,
+                -0.011922937538180226
+              ]
+            }
+          },
+          "pooled_window_weighted": {
+            "mean": {
+              "ade_m": -0.012033192051814022,
+              "fde_m": -0.03324473112942818
+            },
+            "ci95": {
+              "ade_m": [
+                -0.015132341169072519,
+                -0.008983074645106422
+              ],
+              "fde_m": [
+                -0.03943096575545939,
+                -0.027222460977257328
+              ]
+            },
+            "n_clips": 132
+          }
+        }
+      },
+      "blind_turn_active_maneuvers": {
+        "n_windows": 47,
+        "scene_equal_last2_cv_ade_fde_m": [
+          0.8992750489150009,
+          1.860623120797446
+        ],
+        "scene_equal_vn_rimm_ade_fde_m": [
+          0.8963068117494566,
+          1.849302168989812
+        ],
+        "pooled_last2_cv_ade_fde_m": [
+          0.8492896172509311,
+          1.7000845063760202
+        ],
+        "pooled_vn_rimm_ade_fde_m": [
+          0.8459033863256229,
+          1.686899622258982
+        ],
+        "paired_ci_vn_rimm_minus_cv": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.0029682371655442314,
+              "fde_m": -0.01132095180763424
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0047598130421700096,
+                0.0006112894151208645
+              ],
+              "fde_m": [
+                -0.017252383492093307,
+                -0.003184600107538386
+              ]
+            }
+          },
+          "pooled_window_weighted": {
+            "mean": {
+              "ade_m": -0.003386230925308353,
+              "fde_m": -0.013184884117038144
+            },
+            "ci95": {
+              "ade_m": [
+                -0.007952735275459694,
+                0.0013439827417303454
+              ],
+              "fde_m": [
+                -0.02181797945743074,
+                -0.005095203610526459
+              ]
+            },
+            "n_clips": 33
+          }
+        }
+      },
+      "blind_deocc_lowdisp_lt0p5m": {
+        "n_windows": 76,
+        "scene_equal_last2_cv_ade_fde_m": [
+          0.35515338746614544,
+          0.7132193506350007
+        ],
+        "scene_equal_vn_rimm_ade_fde_m": [
+          0.3507220632001376,
+          0.6964708136802308
+        ],
+        "pooled_last2_cv_ade_fde_m": [
+          0.4025908320168234,
+          0.7532938257421172
+        ],
+        "pooled_vn_rimm_ade_fde_m": [
+          0.3883136570911253,
+          0.717734327897397
+        ],
+        "paired_ci_vn_rimm_minus_cv": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.0044313242660078194,
+              "fde_m": -0.016748536954770053
+            },
+            "ci95": {
+              "ade_m": [
+                -0.017031175796648545,
+                0.0032751174359740586
+              ],
+              "fde_m": [
+                -0.040865034466635725,
+                0.0006082861209574369
+              ]
+            }
+          },
+          "pooled_window_weighted": {
+            "mean": {
+              "ade_m": -0.014277174925698107,
+              "fde_m": -0.03555949784472023
+            },
+            "ci95": {
+              "ade_m": [
+                -0.023948628950118248,
+                -0.0038990094198099088
+              ],
+              "fde_m": [
+                -0.05188092019844652,
+                -0.017646265131687523
+              ]
+            },
+            "n_clips": 65
+          }
+        }
+      },
+      "blind_true_standing_gt_lt0p25m": {
+        "n_windows": 604,
+        "scene_equal_last2_cv_ade_fde_m": [
+          0.06485477690249651,
+          0.12281770000838406
+        ],
+        "scene_equal_vn_rimm_ade_fde_m": [
+          0.051259610938398016,
+          0.08620403927795661
+        ],
+        "pooled_last2_cv_ade_fde_m": [
+          0.0704046074936106,
+          0.13561734030942846
+        ],
+        "pooled_vn_rimm_ade_fde_m": [
+          0.0536490520200022,
+          0.0904388147589043
+        ],
+        "paired_ci_vn_rimm_minus_cv": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.013595165964098502,
+              "fde_m": -0.036613660730427454
+            },
+            "ci95": {
+              "ade_m": [
+                -0.02067083305137316,
+                -0.00519562796837617
+              ],
+              "fde_m": [
+                -0.05485670520408444,
+                -0.018267375741241817
+              ]
+            }
+          },
+          "pooled_window_weighted": {
+            "mean": {
+              "ade_m": -0.016755555473608384,
+              "fde_m": -0.04517852555052413
+            },
+            "ci95": {
+              "ade_m": [
+                -0.02097497580207809,
+                -0.01287122163461872
+              ],
+              "fde_m": [
+                -0.05356402528031465,
+                -0.03736352266832687
+              ]
+            },
+            "n_clips": 86
+          }
+        }
+      }
+    }
+  },
+  "dashcam_event_vs_video_clustered_tests": {
+    "jaad_test": {
+      "locked_jaad_val_np": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              5,
+              30,
+              0.06961
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              24,
+              0.05568
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 4,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 1,
+              "n_both_miss": 5,
+              "n_discordant": 3,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 5,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 0,
+              "n_both_miss": 5,
+              "n_discordant": 2,
+              "exact_two_sided_p": 0.5,
+              "n_videos": 10,
+              "n_nonzero_videos": 2,
+              "video_signflip_two_sided_p": 0.5
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              27,
+              0.06265
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              25,
+              0.058
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 6,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              17,
+              0.03944
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              27,
+              0.06265
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 2,
+              "n_both_miss": 23,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 2,
+              "n_both_miss": 21,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.2890625,
+              "n_videos": 20,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.5
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              26,
+              0.06032
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              24,
+              0.05568
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 0,
+              "n_both_miss": 6,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.03125,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.0625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 0,
+              "n_both_miss": 5,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.015625,
+              "n_videos": 10,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              9,
+              0.02088
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              25,
+              0.058
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 6,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              32,
+              0.07425
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              27,
+              0.06265
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 2,
+              "n_both_miss": 23,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 3,
+              "n_both_miss": 20,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.7265625,
+              "n_videos": 20,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.84375
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              5,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              30,
+              0.06961
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 2,
+              "n_both_miss": 4,
+              "n_discordant": 5,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 4,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 1,
+              "n_both_miss": 2,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.21875,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.3125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              26,
+              0.06032
+            ],
+            "alt_hits_strict_fp_fpr": [
+              2,
+              32,
+              0.07425
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 1,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 0,
+              "n_both_miss": 3,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.03125,
+              "n_videos": 10,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              9,
+              0.02088
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              44,
+              0.10209
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 2,
+              "n_both_miss": 23,
+              "n_discordant": 5,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 2,
+              "n_both_miss": 20,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.453125,
+              "n_videos": 20,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.6875
+            }
+          }
+        }
+      },
+      "zero_label_unlabeled_stream_aligned": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              9,
+              0.02088
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              13,
+              0.03016
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 3,
+              "n_both_miss": 6,
+              "n_discordant": 6,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 2,
+              "n_both_miss": 6,
+              "n_discordant": 4,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              2,
+              15,
+              0.0348
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 0,
+              "n_both_miss": 8,
+              "n_discordant": 2,
+              "exact_two_sided_p": 0.5,
+              "n_videos": 10,
+              "n_nonzero_videos": 2,
+              "video_signflip_two_sided_p": 0.5
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 6,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              6,
+              25,
+              0.058
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              25,
+              0.058
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 4,
+              "n_both_miss": 21,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.75
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 3,
+              "n_both_miss": 20,
+              "n_discordant": 6,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 1.0
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              21,
+              0.04872
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              13,
+              0.03016
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 9,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 8,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              31,
+              0.07193
+            ],
+            "alt_hits_strict_fp_fpr": [
+              2,
+              15,
+              0.0348
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 1,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 1,
+              "n_both_miss": 5,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.625,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.625
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              4,
+              33,
+              0.07657
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              25,
+              0.058
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 4,
+              "n_both_miss": 21,
+              "n_discordant": 8,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 5,
+              "n_both_miss": 18,
+              "n_discordant": 10,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 1.0
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              7,
+              0.01624
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              37,
+              0.08585
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 1,
+              "n_both_miss": 5,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.21875,
+              "n_videos": 10,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.21875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 0,
+              "n_both_miss": 2,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.015625,
+              "n_videos": 10,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              13,
+              0.03016
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              21,
+              0.04872
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 1,
+              "n_both_miss": 6,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.625,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 5,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              6,
+              37,
+              0.08585
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              44,
+              0.10209
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 5,
+              "n_both_miss": 20,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.7265625,
+              "n_videos": 20,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.8125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 6,
+              "n_both_miss": 16,
+              "n_discordant": 11,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 1.0
+            }
+          }
+        }
+      },
+      "retrospective_iso_fpr_0p050": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 1,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 2,
+              "n_both_miss": 5,
+              "n_discordant": 4,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 1.0
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 6,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 2,
+              "n_both_miss": 23,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 3,
+              "n_both_miss": 20,
+              "n_discordant": 9,
+              "exact_two_sided_p": 0.5078125,
+              "n_videos": 20,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.65625
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 8,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 0,
+              "n_both_miss": 7,
+              "n_discordant": 5,
+              "exact_two_sided_p": 0.0625,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.0625
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 7,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 10,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 1,
+              "n_both_miss": 5,
+              "n_discordant": 5,
+              "exact_two_sided_p": 0.375,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.375
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 2,
+              "n_both_miss": 23,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 3,
+              "n_both_miss": 20,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.7265625,
+              "n_videos": 20,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.84375
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              4,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 1,
+              "n_both_miss": 7,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.625,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 2,
+              "n_both_miss": 4,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.6875,
+              "n_videos": 10,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.75
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              2,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 0,
+              "n_both_miss": 8,
+              "n_discordant": 2,
+              "exact_two_sided_p": 0.5,
+              "n_videos": 10,
+              "n_nonzero_videos": 2,
+              "video_signflip_two_sided_p": 0.5
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 0,
+              "n_both_miss": 5,
+              "n_discordant": 5,
+              "exact_two_sided_p": 0.0625,
+              "n_videos": 10,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.0625
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              22,
+              0.05104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              3,
+              22,
+              0.05104
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 2,
+              "n_both_miss": 24,
+              "n_discordant": 5,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 20,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 3,
+              "n_both_miss": 21,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.7265625,
+              "n_videos": 20,
+              "n_nonzero_videos": 7,
+              "video_signflip_two_sided_p": 0.765625
+            }
+          }
+        }
+      }
+    },
+    "pie_test": {
+      "locked_jaad_val_np": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              18,
+              0.02177
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              78,
+              0.09432
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 42,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 17,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 0,
+              "n_both_miss": 41,
+              "n_discordant": 5,
+              "exact_two_sided_p": 0.0625,
+              "n_videos": 17,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.0625
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              37,
+              0.04474
+            ],
+            "alt_hits_strict_fp_fpr": [
+              7,
+              45,
+              0.05441
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 0,
+              "n_both_miss": 75,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 18,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 4,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 0,
+              "n_both_miss": 75,
+              "n_discordant": 3,
+              "exact_two_sided_p": 0.25,
+              "n_videos": 18,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              36,
+              0.04353
+            ],
+            "alt_hits_strict_fp_fpr": [
+              11,
+              3,
+              0.00363
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 11,
+              "n_base_only_hit": 2,
+              "n_both_miss": 47,
+              "n_discordant": 13,
+              "exact_two_sided_p": 0.0224609375,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.375
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 12,
+              "n_base_only_hit": 2,
+              "n_both_miss": 45,
+              "n_discordant": 14,
+              "exact_two_sided_p": 0.012939453125,
+              "n_videos": 17,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 0.375
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              45,
+              0.05441
+            ],
+            "alt_hits_strict_fp_fpr": [
+              6,
+              78,
+              0.09432
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 1,
+              "n_both_miss": 41,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.21875,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.21875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 5,
+              "n_base_only_hit": 1,
+              "n_both_miss": 40,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.21875,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.21875
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              70,
+              0.08464
+            ],
+            "alt_hits_strict_fp_fpr": [
+              7,
+              45,
+              0.05441
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 2,
+              "n_both_miss": 73,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.2890625,
+              "n_videos": 18,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.21875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 4,
+              "n_both_miss": 71,
+              "n_discordant": 10,
+              "exact_two_sided_p": 0.75390625,
+              "n_videos": 18,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.6875
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              101,
+              0.12213
+            ],
+            "alt_hits_strict_fp_fpr": [
+              11,
+              3,
+              0.00363
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 11,
+              "n_base_only_hit": 1,
+              "n_both_miss": 48,
+              "n_discordant": 12,
+              "exact_two_sided_p": 0.00634765625,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.1875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 13,
+              "n_base_only_hit": 2,
+              "n_both_miss": 45,
+              "n_discordant": 15,
+              "exact_two_sided_p": 0.00738525390625,
+              "n_videos": 17,
+              "n_nonzero_videos": 7,
+              "video_signflip_two_sided_p": 0.265625
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              5,
+              72,
+              0.08706
+            ],
+            "alt_hits_strict_fp_fpr": [
+              14,
+              124,
+              0.14994
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 11,
+              "n_base_only_hit": 2,
+              "n_both_miss": 32,
+              "n_discordant": 13,
+              "exact_two_sided_p": 0.0224609375,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.046875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 21,
+              "n_alt_only_hit": 9,
+              "n_base_only_hit": 8,
+              "n_both_miss": 10,
+              "n_discordant": 17,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 1.0
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              78,
+              0.09432
+            ],
+            "alt_hits_strict_fp_fpr": [
+              29,
+              72,
+              0.08706
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 28,
+              "n_base_only_hit": 1,
+              "n_both_miss": 52,
+              "n_discordant": 29,
+              "exact_two_sided_p": 1.1175870895385742e-07,
+              "n_videos": 18,
+              "n_nonzero_videos": 12,
+              "video_signflip_two_sided_p": 0.00048828125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 40,
+              "n_base_only_hit": 1,
+              "n_both_miss": 38,
+              "n_discordant": 41,
+              "exact_two_sided_p": 3.8198777474462986e-11,
+              "n_videos": 18,
+              "n_nonzero_videos": 15,
+              "video_signflip_two_sided_p": 6.103515625e-05
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              12,
+              19,
+              0.02297
+            ],
+            "alt_hits_strict_fp_fpr": [
+              13,
+              10,
+              0.01209
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 6,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 6,
+              "n_both_miss": 41,
+              "n_discordant": 13,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 10,
+              "n_alt_only_hit": 11,
+              "n_base_only_hit": 8,
+              "n_both_miss": 31,
+              "n_discordant": 19,
+              "exact_two_sided_p": 0.6476058959960938,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.53125
+            }
+          }
+        }
+      },
+      "zero_label_unlabeled_stream_aligned": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              7,
+              0.00846
+            ],
+            "alt_hits_strict_fp_fpr": [
+              8,
+              97,
+              0.11729
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 0,
+              "n_both_miss": 40,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.015625,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 0,
+              "n_both_miss": 40,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.015625,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              4,
+              56,
+              0.06771
+            ],
+            "alt_hits_strict_fp_fpr": [
+              7,
+              40,
+              0.04837
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 1,
+              "n_both_miss": 74,
+              "n_discordant": 5,
+              "exact_two_sided_p": 0.375,
+              "n_videos": 18,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 4,
+              "n_alt_only_hit": 3,
+              "n_base_only_hit": 1,
+              "n_both_miss": 74,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.625,
+              "n_videos": 18,
+              "n_nonzero_videos": 2,
+              "video_signflip_two_sided_p": 0.5
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              16,
+              65,
+              0.0786
+            ],
+            "alt_hits_strict_fp_fpr": [
+              12,
+              6,
+              0.00726
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 12,
+              "n_alt_only_hit": 0,
+              "n_base_only_hit": 4,
+              "n_both_miss": 44,
+              "n_discordant": 4,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 17,
+              "n_nonzero_videos": 3,
+              "video_signflip_two_sided_p": 0.25
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 16,
+              "n_alt_only_hit": 0,
+              "n_base_only_hit": 6,
+              "n_both_miss": 38,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.03125,
+              "n_videos": 17,
+              "n_nonzero_videos": 4,
+              "video_signflip_two_sided_p": 0.125
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              39,
+              0.04716
+            ],
+            "alt_hits_strict_fp_fpr": [
+              8,
+              97,
+              0.11729
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 0,
+              "n_both_miss": 40,
+              "n_discordant": 6,
+              "exact_two_sided_p": 0.03125,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 1,
+              "n_both_miss": 39,
+              "n_discordant": 7,
+              "exact_two_sided_p": 0.125,
+              "n_videos": 17,
+              "n_nonzero_videos": 7,
+              "video_signflip_two_sided_p": 0.125
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              6,
+              162,
+              0.19589
+            ],
+            "alt_hits_strict_fp_fpr": [
+              7,
+              40,
+              0.04837
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 3,
+              "n_both_miss": 72,
+              "n_discordant": 7,
+              "exact_two_sided_p": 1.0,
+              "n_videos": 18,
+              "n_nonzero_videos": 5,
+              "video_signflip_two_sided_p": 1.0
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 5,
+              "n_alt_only_hit": 2,
+              "n_base_only_hit": 6,
+              "n_both_miss": 69,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.2890625,
+              "n_videos": 18,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.2890625
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              116,
+              0.14027
+            ],
+            "alt_hits_strict_fp_fpr": [
+              12,
+              6,
+              0.00726
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 12,
+              "n_base_only_hit": 2,
+              "n_both_miss": 46,
+              "n_discordant": 14,
+              "exact_two_sided_p": 0.012939453125,
+              "n_videos": 17,
+              "n_nonzero_videos": 7,
+              "video_signflip_two_sided_p": 0.265625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 16,
+              "n_base_only_hit": 3,
+              "n_both_miss": 41,
+              "n_discordant": 19,
+              "exact_two_sided_p": 0.004425048828125,
+              "n_videos": 17,
+              "n_nonzero_videos": 9,
+              "video_signflip_two_sided_p": 0.28125
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              1,
+              12,
+              0.01451
+            ],
+            "alt_hits_strict_fp_fpr": [
+              9,
+              56,
+              0.06771
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 8,
+              "n_base_only_hit": 0,
+              "n_both_miss": 39,
+              "n_discordant": 8,
+              "exact_two_sided_p": 0.0078125,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 20,
+              "n_base_only_hit": 0,
+              "n_both_miss": 27,
+              "n_discordant": 20,
+              "exact_two_sided_p": 1.9073486328125e-06,
+              "n_videos": 17,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0009765625
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              102,
+              0.12334
+            ],
+            "alt_hits_strict_fp_fpr": [
+              18,
+              29,
+              0.03507
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 18,
+              "n_base_only_hit": 2,
+              "n_both_miss": 62,
+              "n_discordant": 20,
+              "exact_two_sided_p": 0.0004024505615234375,
+              "n_videos": 18,
+              "n_nonzero_videos": 9,
+              "video_signflip_two_sided_p": 0.00390625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 28,
+              "n_base_only_hit": 4,
+              "n_both_miss": 50,
+              "n_discordant": 32,
+              "exact_two_sided_p": 1.9301194697618484e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0009765625
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              20,
+              174,
+              0.2104
+            ],
+            "alt_hits_strict_fp_fpr": [
+              15,
+              18,
+              0.02177
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 11,
+              "n_alt_only_hit": 4,
+              "n_base_only_hit": 9,
+              "n_both_miss": 36,
+              "n_discordant": 13,
+              "exact_two_sided_p": 0.266845703125,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.234375
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 20,
+              "n_alt_only_hit": 9,
+              "n_base_only_hit": 11,
+              "n_both_miss": 20,
+              "n_discordant": 20,
+              "exact_two_sided_p": 0.8238029479980469,
+              "n_videos": 17,
+              "n_nonzero_videos": 9,
+              "video_signflip_two_sided_p": 0.78125
+            }
+          }
+        }
+      },
+      "retrospective_iso_fpr_0p050": {
+        "occ24_camgate_vs_nopose_camgate": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              9,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              13,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 6,
+              "n_alt_only_hit": 7,
+              "n_base_only_hit": 3,
+              "n_both_miss": 32,
+              "n_discordant": 10,
+              "exact_two_sided_p": 0.34375,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.4375
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 16,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 8,
+              "n_both_miss": 18,
+              "n_discordant": 14,
+              "exact_two_sided_p": 0.79052734375,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.84375
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              20,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 18,
+              "n_base_only_hit": 1,
+              "n_both_miss": 61,
+              "n_discordant": 19,
+              "exact_two_sided_p": 7.62939453125e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0009765625
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 20,
+              "n_base_only_hit": 1,
+              "n_both_miss": 58,
+              "n_discordant": 21,
+              "exact_two_sided_p": 2.09808349609375e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 12,
+              "video_signflip_two_sided_p": 0.00048828125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              4,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              20,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 4,
+              "n_alt_only_hit": 16,
+              "n_base_only_hit": 0,
+              "n_both_miss": 40,
+              "n_discordant": 16,
+              "exact_two_sided_p": 3.0517578125e-05,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 5,
+              "n_alt_only_hit": 23,
+              "n_base_only_hit": 0,
+              "n_both_miss": 32,
+              "n_discordant": 23,
+              "exact_two_sided_p": 2.384185791015625e-07,
+              "n_videos": 17,
+              "n_nonzero_videos": 9,
+              "video_signflip_two_sided_p": 0.00390625
+            }
+          }
+        },
+        "occ24_camgate_vs_pedgt": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              4,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              13,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 12,
+              "n_base_only_hit": 3,
+              "n_both_miss": 32,
+              "n_discordant": 15,
+              "exact_two_sided_p": 0.03515625,
+              "n_videos": 17,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.046875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 2,
+              "n_alt_only_hit": 20,
+              "n_base_only_hit": 2,
+              "n_both_miss": 24,
+              "n_discordant": 22,
+              "exact_two_sided_p": 0.00012111663818359375,
+              "n_videos": 17,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0068359375
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              20,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 19,
+              "n_base_only_hit": 1,
+              "n_both_miss": 61,
+              "n_discordant": 20,
+              "exact_two_sided_p": 4.00543212890625e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 12,
+              "video_signflip_two_sided_p": 0.00439453125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 22,
+              "n_base_only_hit": 2,
+              "n_both_miss": 57,
+              "n_discordant": 24,
+              "exact_two_sided_p": 3.5881996154785156e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0009765625
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              0,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              20,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 20,
+              "n_base_only_hit": 0,
+              "n_both_miss": 40,
+              "n_discordant": 20,
+              "exact_two_sided_p": 1.9073486328125e-06,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.0078125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 0,
+              "n_alt_only_hit": 28,
+              "n_base_only_hit": 1,
+              "n_both_miss": 31,
+              "n_discordant": 29,
+              "exact_two_sided_p": 1.1175870895385742e-07,
+              "n_videos": 17,
+              "n_nonzero_videos": 12,
+              "video_signflip_two_sided_p": 0.00390625
+            }
+          }
+        },
+        "occ24_ungated_vs_m0_box": {
+          "Start": {
+            "base_hits_strict_fp_fpr": [
+              3,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              11,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 10,
+              "n_base_only_hit": 2,
+              "n_both_miss": 35,
+              "n_discordant": 12,
+              "exact_two_sided_p": 0.03857421875,
+              "n_videos": 17,
+              "n_nonzero_videos": 8,
+              "video_signflip_two_sided_p": 0.0546875
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 20,
+              "n_alt_only_hit": 6,
+              "n_base_only_hit": 10,
+              "n_both_miss": 12,
+              "n_discordant": 16,
+              "exact_two_sided_p": 0.454498291015625,
+              "n_videos": 17,
+              "n_nonzero_videos": 7,
+              "video_signflip_two_sided_p": 0.515625
+            }
+          },
+          "Stop": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              17,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 16,
+              "n_base_only_hit": 1,
+              "n_both_miss": 64,
+              "n_discordant": 17,
+              "exact_two_sided_p": 0.000274658203125,
+              "n_videos": 18,
+              "n_nonzero_videos": 10,
+              "video_signflip_two_sided_p": 0.001953125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 3,
+              "n_alt_only_hit": 20,
+              "n_base_only_hit": 1,
+              "n_both_miss": 58,
+              "n_discordant": 21,
+              "exact_two_sided_p": 2.09808349609375e-05,
+              "n_videos": 18,
+              "n_nonzero_videos": 12,
+              "video_signflip_two_sided_p": 0.00048828125
+            }
+          },
+          "Cross": {
+            "base_hits_strict_fp_fpr": [
+              2,
+              42,
+              0.05079
+            ],
+            "alt_hits_strict_fp_fpr": [
+              17,
+              42,
+              0.05079
+            ],
+            "strict_post_reappear_pre_onset": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 16,
+              "n_base_only_hit": 1,
+              "n_both_miss": 42,
+              "n_discordant": 17,
+              "exact_two_sided_p": 0.000274658203125,
+              "n_videos": 17,
+              "n_nonzero_videos": 6,
+              "video_signflip_two_sided_p": 0.03125
+            },
+            "up_to_onset_detection": {
+              "n_both_hit": 1,
+              "n_alt_only_hit": 29,
+              "n_base_only_hit": 1,
+              "n_both_miss": 29,
+              "n_discordant": 30,
+              "exact_two_sided_p": 5.774199962615967e-08,
+              "n_videos": 17,
+              "n_nonzero_videos": 11,
+              "video_signflip_two_sided_p": 0.0009765625
+            }
+          }
+        }
+      }
+    }
+  }
+}
