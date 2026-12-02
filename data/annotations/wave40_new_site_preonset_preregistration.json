@@ -1,0 +1,47 @@
+{
+  "protocol_id": "wave40_new_site_preonset_start_and_direction_v1",
+  "locked_before_new_site_unblinding": true,
+  "scientific_question": "When a pedestrian has just emerged from physical/crowd occlusion at t0 and remains near-stationary (causal speed <= 0.20 m/s), does adding 5-frame causal pose to a motion baseline increase pre-onset start recall and joint pre-onset + <=45 deg initial direction accuracy under a pre-locked 5% source non-starter false-alarm budget?",
+  "target_non_development_cohorts": {
+    "jrdb_3d_pose_eye_level_blind3": {
+      "recordings": [
+        "gates-ai-lab-2019-02-08_0",
+        "packard-poster-session-2019-03-20_1",
+        "tressider-2019-03-16_0"
+      ],
+      "source_training_and_calibration_pool": "10 stationary JRDB /train/ recordings across 9 locations (never overlapping blind locations)",
+      "ground_sampling_hz": 2.5,
+      "pose_sampling_hz": 15.0,
+      "pose_offsets_frames": [-6, -5, -3, -2, 0],
+      "history_span_s": 0.40,
+      "future_horizon_s": 2.80
+    },
+    "imptc_intersection_yield_and_motion_external4": {
+      "recordings": ["seq_0", "seq_1", "seq_2", "seq_3"],
+      "purpose": "Outdoor intersection yield-per-hour quantification and zero-shot motion start + <=45 deg bearing check (pose unavailable in public LiDAR+tracker release)",
+      "history_span_s": 0.40,
+      "future_horizon_s": 3.00
+    }
+  },
+  "causal_enrollment_rules_t_le_t0": {
+    "exclude_recording_start_frame": true,
+    "near_stationary_max_causal_speed_mps": 0.20,
+    "post_occlusion_emergence": "Mid-recording emergence not present at clip start with foreground ray occlusion within 20 deg azimuth in [t0-1.2s, t0], track reappearance after occlusion gap, or 5-frame skeleton transition from occluded at H1 to visible torso at H5, within range <= 12.0 m",
+    "per_actor_deduplication": "Strictly non-overlapping (history + future) windows per (recording, actor_id), earliest eligible window retained first",
+    "post_enrollment_attrition_logged": ["enrolled_by_history_t0", "excluded_future_tracking_lost", "evaluable_complete_future"]
+  },
+  "locked_outcome_and_scoring_rules": {
+    "true_start_min_sustained_speed_mps": 0.60,
+    "jrdb_min_consecutive_fast_steps_2p5hz": 2,
+    "imptc_min_consecutive_fast_steps_10hz": 3,
+    "initial_direction_min_displacement_m": 0.30,
+    "initial_direction_window_s_jrdb": 0.80,
+    "initial_direction_window_s_10hz": 0.60,
+    "direction_tolerance_deg": 45.0,
+    "primary_source_nonstarter_fpr_budget": 0.05,
+    "sensitivity_source_nonstarter_fpr_budgets": [0.03, 0.10],
+    "motion_slope_abstention_mps": 0.05,
+    "equivariant_vector_abstention_norm": 0.10,
+    "uncertainty_unit": "Recording-clustered bootstrap 95% confidence interval (10,000 resamples, seed=2026)"
+  }
+}

@@ -1,0 +1,1617 @@
+{
+  "wave": "wave40_new_site_preonset_screening_and_end_to_end_evaluation",
+  "preregistration_path": "data/annotations/wave40_new_site_preonset_preregistration.json",
+  "preregistration_sha256": "68784494159877a341e84bbbcc4c4e69b89f5a6d6193607565020b962218fbb8",
+  "privacy_and_id_redaction": "Contains strictly recording-level attrition and aggregate/clustered statistics; zero individual actor identifiers or per-person coordinates.",
+  "jrdb_eye_level_3d_pose_new_sites": {
+    "locked_thresholds": {
+      "motion_baseline": {
+        "fpr_03pct": 0.7643108619191409,
+        "fpr_05pct": 0.7041071054290238,
+        "fpr_10pct": 0.591492350387725
+      },
+      "pose5f_model": {
+        "fpr_03pct": 0.7592425534887848,
+        "fpr_05pct": 0.7092055807375937,
+        "fpr_10pct": 0.5882987716621765
+      }
+    },
+    "locked_direction_basis_weights": {
+      "motion_ridge": [
+        0.20379498397166662,
+        0.20379498397166654,
+        0.0,
+        0.0
+      ],
+      "pose_equivariant": [
+        0.19443808305850316,
+        0.19443808305850319,
+        0.243814667182378,
+        -0.05235517949366099
+      ]
+    },
+    "yield_per_hour_source_train10": {
+      "n_recordings": 10,
+      "total_duration_s": 804.27,
+      "total_duration_hours": 0.22341,
+      "per_recording_attrition": {
+        "bytes-cafe-2019-02-07_0": {
+          "duration_s": 115.133,
+          "n_actors_raw": 37,
+          "n_track_runs": 39,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 16,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 16,
+          "enrolled_t0_natural_near_stat": 603,
+          "excluded_future_lost_natural_near_stat": 11,
+          "evaluable_natural_near_stat": 592
+        },
+        "gates-basement-elevators-2019-01-17_1": {
+          "duration_s": 67.333,
+          "n_actors_raw": 35,
+          "n_track_runs": 35,
+          "excluded_insufficient_history_lt2": 1,
+          "enrolled_t0_post_occ_near_stat": 11,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 11,
+          "enrolled_t0_natural_near_stat": 169,
+          "excluded_future_lost_natural_near_stat": 14,
+          "evaluable_natural_near_stat": 155
+        },
+        "hewlett-packard-intersection-2019-01-24_0": {
+          "duration_s": 115.267,
+          "n_actors_raw": 80,
+          "n_track_runs": 80,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 16,
+          "excluded_future_lost_post_occ_near_stat": 1,
+          "evaluable_post_occ_near_stat": 15,
+          "enrolled_t0_natural_near_stat": 209,
+          "excluded_future_lost_natural_near_stat": 4,
+          "evaluable_natural_near_stat": 205
+        },
+        "huang-lane-2019-02-12_0": {
+          "duration_s": 48.267,
+          "n_actors_raw": 70,
+          "n_track_runs": 70,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 0,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 0,
+          "enrolled_t0_natural_near_stat": 43,
+          "excluded_future_lost_natural_near_stat": 5,
+          "evaluable_natural_near_stat": 38
+        },
+        "jordan-hall-2019-04-22_0": {
+          "duration_s": 101.533,
+          "n_actors_raw": 127,
+          "n_track_runs": 129,
+          "excluded_insufficient_history_lt2": 3,
+          "enrolled_t0_post_occ_near_stat": 13,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 13,
+          "enrolled_t0_natural_near_stat": 170,
+          "excluded_future_lost_natural_near_stat": 12,
+          "evaluable_natural_near_stat": 158
+        },
+        "packard-poster-session-2019-03-20_2": {
+          "duration_s": 91.467,
+          "n_actors_raw": 81,
+          "n_track_runs": 81,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 24,
+          "excluded_future_lost_post_occ_near_stat": 1,
+          "evaluable_post_occ_near_stat": 23,
+          "enrolled_t0_natural_near_stat": 1355,
+          "excluded_future_lost_natural_near_stat": 50,
+          "evaluable_natural_near_stat": 1305
+        },
+        "stlc-111-2019-04-19_0": {
+          "duration_s": 115.733,
+          "n_actors_raw": 111,
+          "n_track_runs": 111,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 28,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 28,
+          "enrolled_t0_natural_near_stat": 541,
+          "excluded_future_lost_natural_near_stat": 20,
+          "evaluable_natural_near_stat": 521
+        },
+        "svl-meeting-gates-2-2019-04-08_0": {
+          "duration_s": 57.8,
+          "n_actors_raw": 18,
+          "n_track_runs": 18,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 9,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 9,
+          "enrolled_t0_natural_near_stat": 170,
+          "excluded_future_lost_natural_near_stat": 9,
+          "evaluable_natural_near_stat": 161
+        },
+        "svl-meeting-gates-2-2019-04-08_1": {
+          "duration_s": 58.133,
+          "n_actors_raw": 30,
+          "n_track_runs": 30,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 9,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 9,
+          "enrolled_t0_natural_near_stat": 147,
+          "excluded_future_lost_natural_near_stat": 10,
+          "evaluable_natural_near_stat": 137
+        },
+        "tressider-2019-03-16_1": {
+          "duration_s": 33.6,
+          "n_actors_raw": 33,
+          "n_track_runs": 33,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 0,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 0,
+          "enrolled_t0_natural_near_stat": 88,
+          "excluded_future_lost_natural_near_stat": 11,
+          "evaluable_natural_near_stat": 77
+        }
+      },
+      "post_occlusion_near_stationary": {
+        "enrolled_by_history_t0": 126,
+        "excluded_future_lost": 2,
+        "evaluable_episodes": 124,
+        "true_starts": 7,
+        "non_starters": 117,
+        "evaluable_episodes_per_hour": 555.04,
+        "true_starts_per_hour": 31.33,
+        "hours_needed_for_30_starts_feasibility": 0.96,
+        "hours_needed_for_96_starts_confirmatory": 3.06
+      },
+      "natural_near_stationary_all": {
+        "enrolled_by_history_t0": 3495,
+        "excluded_future_lost": 146,
+        "evaluable_episodes": 3349,
+        "true_starts": 73,
+        "non_starters": 3276,
+        "evaluable_episodes_per_hour": 14990.56,
+        "true_starts_per_hour": 326.76
+      }
+    },
+    "yield_per_hour_blind_new_sites3": {
+      "n_recordings": 3,
+      "total_duration_s": 116.6,
+      "total_duration_hours": 0.03239,
+      "per_recording_attrition": {
+        "gates-ai-lab-2019-02-08_0": {
+          "duration_s": 31.067,
+          "n_actors_raw": 25,
+          "n_track_runs": 25,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 4,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 4,
+          "enrolled_t0_natural_near_stat": 168,
+          "excluded_future_lost_natural_near_stat": 14,
+          "evaluable_natural_near_stat": 154
+        },
+        "packard-poster-session-2019-03-20_1": {
+          "duration_s": 56.8,
+          "n_actors_raw": 82,
+          "n_track_runs": 83,
+          "excluded_insufficient_history_lt2": 1,
+          "enrolled_t0_post_occ_near_stat": 17,
+          "excluded_future_lost_post_occ_near_stat": 1,
+          "evaluable_post_occ_near_stat": 16,
+          "enrolled_t0_natural_near_stat": 582,
+          "excluded_future_lost_natural_near_stat": 39,
+          "evaluable_natural_near_stat": 543
+        },
+        "tressider-2019-03-16_0": {
+          "duration_s": 28.733,
+          "n_actors_raw": 34,
+          "n_track_runs": 34,
+          "excluded_insufficient_history_lt2": 0,
+          "enrolled_t0_post_occ_near_stat": 0,
+          "excluded_future_lost_post_occ_near_stat": 0,
+          "evaluable_post_occ_near_stat": 0,
+          "enrolled_t0_natural_near_stat": 74,
+          "excluded_future_lost_natural_near_stat": 5,
+          "evaluable_natural_near_stat": 69
+        }
+      },
+      "post_occlusion_near_stationary": {
+        "enrolled_by_history_t0": 21,
+        "excluded_future_lost": 1,
+        "evaluable_episodes": 20,
+        "true_starts": 3,
+        "non_starters": 17,
+        "evaluable_episodes_per_hour": 617.5,
+        "true_starts_per_hour": 92.62,
+        "hours_needed_for_30_starts_feasibility": 0.32,
+        "hours_needed_for_96_starts_confirmatory": 1.04
+      },
+      "natural_near_stationary_all": {
+        "enrolled_by_history_t0": 824,
+        "excluded_future_lost": 58,
+        "evaluable_episodes": 766,
+        "true_starts": 24,
+        "non_starters": 742,
+        "evaluable_episodes_per_hour": 23650.09,
+        "true_starts_per_hour": 740.99
+      }
+    },
+    "blind_new_sites3_end_to_end_results": {
+      "primary_post_occlusion_near_stationary": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 3,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 97.17869588796823,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 98.8190512468969,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 17,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 3,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 97.17869588796823,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 98.8190512468969,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 17,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": [
+                0.0,
+                1.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 3,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": [
+                0.0,
+                1.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 97.17869588796823,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 20,
+            "n_recordings": 2,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 17,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": [
+                0.0,
+                1.0
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 17,
+              "rate": 0.058823529411764705,
+              "ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 98.8190512468969,
+              "median_ang_err_deg_when_answered": 103.15912393650885
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 17,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "secondary_natural_near_stationary_all": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 8,
+              "den": 24,
+              "rate": 0.3333333333333333,
+              "ci95": [
+                0.2,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 78,
+              "den": 742,
+              "rate": 0.10512129380053908,
+              "ci95": [
+                0.059602649006622516,
+                0.11954459203036052
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 8,
+              "mean_ms": 1600.0000000000002,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 23,
+              "within_45deg_over_measurable": {
+                "num": 9,
+                "den": 24,
+                "rate": 0.375,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 77.17074578937216,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 8,
+              "den": 24,
+              "rate": 0.3333333333333333,
+              "ci95": [
+                0.2,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 67,
+              "den": 742,
+              "rate": 0.09029649595687332,
+              "ci95": [
+                0.052980132450331126,
+                0.10436432637571158
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 8,
+              "mean_ms": 1600.0000000000002,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 10,
+              "mean_ang_err_deg_when_answered": 79.0710618039994,
+              "median_ang_err_deg_when_answered": 62.41634472134061
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 8,
+              "den": 24,
+              "rate": 0.3333333333333333,
+              "ci95": [
+                0.2,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 67,
+              "den": 742,
+              "rate": 0.09029649595687332,
+              "ci95": [
+                0.052980132450331126,
+                0.10436432637571158
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 8,
+              "mean_ms": 1600.0000000000002,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 75.52960380904298,
+              "median_ang_err_deg_when_answered": 61.9456303580339
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 742,
+              "diff_rate": -0.014824797843665768,
+              "ci95": [
+                -0.03125,
+                -0.006622516556291391
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 7,
+              "den": 24,
+              "rate": 0.2916666666666667,
+              "ci95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 34,
+              "den": 742,
+              "rate": 0.04582210242587601,
+              "ci95": [
+                0.03125,
+                0.051233396584440226
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 7,
+              "mean_ms": 1542.857142857143,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 23,
+              "within_45deg_over_measurable": {
+                "num": 9,
+                "den": 24,
+                "rate": 0.375,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 77.17074578937216,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 7,
+              "den": 24,
+              "rate": 0.2916666666666667,
+              "ci95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 36,
+              "den": 742,
+              "rate": 0.04851752021563342,
+              "ci95": [
+                0.03125,
+                0.05502846299810247
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 7,
+              "mean_ms": 1542.857142857143,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 10,
+              "mean_ang_err_deg_when_answered": 79.0710618039994,
+              "median_ang_err_deg_when_answered": 62.41634472134061
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 7,
+              "den": 24,
+              "rate": 0.2916666666666667,
+              "ci95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 36,
+              "den": 742,
+              "rate": 0.04851752021563342,
+              "ci95": [
+                0.03125,
+                0.05502846299810247
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 7,
+              "mean_ms": 1542.857142857143,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 75.52960380904298,
+              "median_ang_err_deg_when_answered": 61.9456303580339
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 3,
+              "den": 24,
+              "rate": 0.125,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 742,
+              "diff_rate": 0.0026954177897574125,
+              "ci95": [
+                0.0,
+                0.003795066413662239
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 13,
+              "den": 24,
+              "rate": 0.5416666666666666,
+              "ci95": [
+                0.2,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 127,
+              "den": 742,
+              "rate": 0.1711590296495957,
+              "ci95": [
+                0.10596026490066225,
+                0.18975332068311196
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 13,
+              "mean_ms": 1753.846153846154,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 23,
+              "within_45deg_over_measurable": {
+                "num": 9,
+                "den": 24,
+                "rate": 0.375,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 77.17074578937216,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 5,
+              "den": 24,
+              "rate": 0.20833333333333334,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 5,
+              "den": 24,
+              "rate": 0.20833333333333334,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 14,
+              "den": 24,
+              "rate": 0.5833333333333334,
+              "ci95": [
+                0.4,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 125,
+              "den": 742,
+              "rate": 0.16846361185983827,
+              "ci95": [
+                0.09933774834437085,
+                0.18975332068311196
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 14,
+              "mean_ms": 1742.8571428571431,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 10,
+              "mean_ang_err_deg_when_answered": 79.0710618039994,
+              "median_ang_err_deg_when_answered": 62.41634472134061
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 6,
+              "den": 24,
+              "rate": 0.25,
+              "ci95": [
+                0.2,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 6,
+              "den": 24,
+              "rate": 0.25,
+              "ci95": [
+                0.2,
+                0.3333333333333333
+              ]
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 766,
+            "n_recordings": 3,
+            "n_true_starts": 24,
+            "n_measurable_dir_starts": 24,
+            "n_non_starters": 742,
+            "pre_onset_start_recall": {
+              "num": 14,
+              "den": 24,
+              "rate": 0.5833333333333334,
+              "ci95": [
+                0.4,
+                0.6666666666666666
+              ]
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 125,
+              "den": 742,
+              "rate": 0.16846361185983827,
+              "ci95": [
+                0.09933774834437085,
+                0.18975332068311196
+              ]
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 14,
+              "mean_ms": 1742.8571428571431,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 24,
+              "within_45deg_over_measurable": {
+                "num": 10,
+                "den": 24,
+                "rate": 0.4166666666666667,
+                "ci95": [
+                  0.2,
+                  0.6666666666666666
+                ]
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 75.52960380904298,
+              "median_ang_err_deg_when_answered": 61.9456303580339
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 6,
+              "den": 24,
+              "rate": 0.25,
+              "ci95": [
+                0.2,
+                0.3333333333333333
+              ]
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 6,
+              "den": 24,
+              "rate": 0.25,
+              "ci95": [
+                0.2,
+                0.3333333333333333
+              ]
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 24,
+              "diff_rate": 0.041666666666666664,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 742,
+              "diff_rate": -0.0026954177897574125,
+              "ci95": [
+                -0.015625,
+                0.0
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.041666666666666664,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 24,
+              "diff_rate": 0.041666666666666664,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "imptc_outdoor_intersection_yield_and_motion": {
+    "n_sequences": 4,
+    "total_window_span_s": 425.4,
+    "total_window_span_hours": 0.11817,
+    "n_non_overlapping_actor_windows": 564,
+    "near_stationary_le_0p20_mps": {
+      "evaluable_episodes": 244,
+      "true_starts": 12,
+      "measurable_dir_starts": 9,
+      "non_starters": 232,
+      "evaluable_episodes_per_hour": 2064.88,
+      "true_starts_per_hour": 101.55,
+      "five_point_slope_answered_on_measurable": 7,
+      "five_point_slope_within_45deg": 2
+    }
+  },
+  "elapsed_s": 584.61
+}
