@@ -1,9 +1,51 @@
 {
-  "wave": "wave40_new_site_preonset_screening_and_end_to_end_evaluation",
+  "wave": "wave40_heldout3_start_screening_and_end_to_end_evaluation",
   "preregistration_path": "data/annotations/wave40_new_site_preonset_preregistration.json",
-  "preregistration_sha256": "68784494159877a341e84bbbcc4c4e69b89f5a6d6193607565020b962218fbb8",
+  "preregistration_sha256": "1bdae3992474fc1e663c5c031184322c280633bb1385965d5ddda45e2633277c",
+  "original_v1_preregistration_sha256": "68784494159877a341e84bbbcc4c4e69b89f5a6d6193607565020b962218fbb8",
+  "evaluation_scope_disclosure": "New start-screening evaluation on the 3 existing JRDB holdout recordings (2 same-location/same-date split segments as train10, 1 distinct location gates-ai-lab-2019-02-08_0) plus 4 external IMPTC intersection sequences; NOT a blind validation on three brand-new sites.",
   "privacy_and_id_redaction": "Contains strictly recording-level attrition and aggregate/clustered statistics; zero individual actor identifiers or per-person coordinates.",
   "jrdb_eye_level_3d_pose_new_sites": {
+    "location_overlap_and_proxy_audit": {
+      "source_train10_locations": [
+        "bytes-cafe",
+        "gates-basement-elevators",
+        "hewlett-packard-intersection",
+        "huang-lane",
+        "jordan-hall",
+        "packard-poster-session",
+        "stlc-111",
+        "svl-meeting-gates-2",
+        "tressider"
+      ],
+      "heldout3_recordings": [
+        "gates-ai-lab-2019-02-08_0",
+        "packard-poster-session-2019-03-20_1",
+        "tressider-2019-03-16_0"
+      ],
+      "overlapping_train10_location_and_date_recordings": [
+        "packard-poster-session-2019-03-20_1",
+        "tressider-2019-03-16_0"
+      ],
+      "distinct_non_train10_location_recordings": [
+        "gates-ai-lab-2019-02-08_0"
+      ],
+      "prior_trajectory_holdout_disclosure": "All 3 held-out recordings were previously evaluated as trajectory holdouts in Waves 36-41; 2 of 3 (packard-poster-session-2019-03-20_1 and tressider-2019-03-16_0) share physical location and date with train10 split segments (_2 and _1). Only gates-ai-lab-2019-02-08_0 is a distinct location.",
+      "strict_20_proxy_enrollment_breakdown": {
+        "evaluable_total": 20,
+        "from_overlapping_train_locations": 16,
+        "from_distinct_location_gates_ai_lab": 4,
+        "proxy_foreground_ray_within_20deg": 3,
+        "proxy_track_reappearance_after_gap": 0,
+        "proxy_missing_early_blazepose_joints_visible_t0_torso": 17,
+        "human_verified_physical_occlusion": false
+      },
+      "natural_766_breakdown": {
+        "evaluable_total": 766,
+        "from_overlapping_train_locations": 612,
+        "from_distinct_location_gates_ai_lab": 154
+      }
+    },
     "locked_thresholds": {
       "motion_baseline": {
         "fpr_03pct": 0.7643108619191409,
@@ -256,7 +298,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -265,7 +313,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -281,7 +335,13 @@
                 "ci95": [
                   0.0,
                   0.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.7075982261787133
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 129.3369077396094,
@@ -294,7 +354,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -303,7 +369,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -319,7 +391,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -328,7 +406,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -344,7 +428,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 97.17869588796823,
@@ -357,7 +447,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -366,7 +462,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -382,7 +484,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -391,7 +499,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -407,7 +521,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 98.8190512468969,
@@ -420,7 +540,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -429,7 +555,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -481,7 +613,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -490,7 +628,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -506,7 +650,13 @@
                 "ci95": [
                   0.0,
                   0.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.7075982261787133
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 129.3369077396094,
@@ -519,7 +669,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -528,7 +684,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -544,7 +706,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -553,7 +721,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -569,7 +743,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 97.17869588796823,
@@ -582,7 +762,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -591,7 +777,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -607,7 +799,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -616,7 +814,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 0,
@@ -632,7 +836,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 98.8190512468969,
@@ -645,7 +855,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -654,7 +870,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -706,7 +928,13 @@
               "ci95": [
                 0.0,
                 1.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -715,7 +943,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 2,
@@ -731,7 +965,13 @@
                 "ci95": [
                   0.0,
                   0.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.7075982261787133
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 129.3369077396094,
@@ -744,7 +984,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -753,7 +999,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -769,7 +1021,13 @@
               "ci95": [
                 0.0,
                 1.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -778,7 +1036,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 2,
@@ -794,7 +1058,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 97.17869588796823,
@@ -807,7 +1077,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -816,7 +1092,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -832,7 +1114,13 @@
               "ci95": [
                 0.0,
                 1.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 1,
@@ -841,7 +1129,13 @@
               "ci95": [
                 0.0,
                 0.07142857142857142
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.001488174391266632,
+                0.2868893966672208
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 2,
@@ -857,7 +1151,13 @@
                 "ci95": [
                   0.0,
                   1.0
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 2,
               "mean_ang_err_deg_when_answered": 98.8190512468969,
@@ -870,7 +1170,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 0,
@@ -879,7 +1185,13 @@
               "ci95": [
                 0.0,
                 0.0
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -933,7 +1245,13 @@
               "ci95": [
                 0.2,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1563022857091365,
+                0.5532196156596481
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 78,
@@ -942,7 +1260,13 @@
               "ci95": [
                 0.059602649006622516,
                 0.11954459203036052
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.08398405088946392,
+                0.12945538290384412
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 8,
@@ -958,7 +1282,13 @@
                 "ci95": [
                   0.2,
                   0.4375
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.1879929281960035,
+                  0.594063615992056
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 77.17074578937216,
@@ -971,7 +1301,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -980,7 +1316,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -996,7 +1338,13 @@
               "ci95": [
                 0.2,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1563022857091365,
+                0.5532196156596481
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 67,
@@ -1005,7 +1353,13 @@
               "ci95": [
                 0.052980132450331126,
                 0.10436432637571158
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0706629173373354,
+                0.11325562303206446
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 8,
@@ -1021,7 +1375,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 10,
               "mean_ang_err_deg_when_answered": 79.0710618039994,
@@ -1034,7 +1394,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -1043,7 +1409,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -1059,7 +1431,13 @@
               "ci95": [
                 0.2,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1563022857091365,
+                0.5532196156596481
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 67,
@@ -1068,7 +1446,13 @@
               "ci95": [
                 0.052980132450331126,
                 0.10436432637571158
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.0706629173373354,
+                0.11325562303206446
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 8,
@@ -1084,7 +1468,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 75.52960380904298,
@@ -1097,7 +1487,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -1106,7 +1502,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -1158,7 +1560,13 @@
               "ci95": [
                 0.0,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.12615208852369186,
+                0.5109478138578329
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 34,
@@ -1167,7 +1575,13 @@
               "ci95": [
                 0.03125,
                 0.051233396584440226
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.03193864245693424,
+                0.06344589623624189
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 7,
@@ -1183,7 +1597,13 @@
                 "ci95": [
                   0.2,
                   0.4375
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.1879929281960035,
+                  0.594063615992056
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 77.17074578937216,
@@ -1196,7 +1616,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -1205,7 +1631,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -1221,7 +1653,13 @@
               "ci95": [
                 0.0,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.12615208852369186,
+                0.5109478138578329
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 36,
@@ -1230,7 +1668,13 @@
               "ci95": [
                 0.03125,
                 0.05502846299810247
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.034209064457117126,
+                0.06653886436362416
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 7,
@@ -1246,7 +1690,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 10,
               "mean_ang_err_deg_when_answered": 79.0710618039994,
@@ -1259,7 +1709,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -1268,7 +1724,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -1284,7 +1746,13 @@
               "ci95": [
                 0.0,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.12615208852369186,
+                0.5109478138578329
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 36,
@@ -1293,7 +1761,13 @@
               "ci95": [
                 0.03125,
                 0.05502846299810247
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.034209064457117126,
+                0.06653886436362416
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 7,
@@ -1309,7 +1783,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 75.52960380904298,
@@ -1322,7 +1802,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 3,
@@ -1331,7 +1817,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.026559314986248465,
+                0.323611358188833
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -1383,7 +1875,13 @@
               "ci95": [
                 0.2,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.32820807569517785,
+                0.7444697980052537
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 127,
@@ -1392,7 +1890,13 @@
               "ci95": [
                 0.10596026490066225,
                 0.18975332068311196
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1447350139746113,
+                0.20022669952060185
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 13,
@@ -1408,7 +1912,13 @@
                 "ci95": [
                   0.2,
                   0.4375
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.1879929281960035,
+                  0.594063615992056
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 77.17074578937216,
@@ -1421,7 +1931,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.07131861719805421,
+                0.4215128436372527
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 5,
@@ -1430,7 +1946,13 @@
               "ci95": [
                 0.0,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.07131861719805421,
+                0.4215128436372527
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_pose_equiv_dir": {
@@ -1446,7 +1968,13 @@
               "ci95": [
                 0.4,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.3664306456563622,
+                0.7789030946533215
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 125,
@@ -1455,7 +1983,13 @@
               "ci95": [
                 0.09933774834437085,
                 0.18975332068311196
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1422205582919041,
+                0.19737251100078312
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 14,
@@ -1471,7 +2005,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 10,
               "mean_ang_err_deg_when_answered": 79.0710618039994,
@@ -1484,7 +2024,13 @@
               "ci95": [
                 0.2,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09773040947453282,
+                0.4671128024226694
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 6,
@@ -1493,7 +2039,13 @@
               "ci95": [
                 0.2,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09773040947453282,
+                0.4671128024226694
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "pose5f_model_with_slope_then_pose_fallback_dir": {
@@ -1509,7 +2061,13 @@
               "ci95": [
                 0.4,
                 0.6666666666666666
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.3664306456563622,
+                0.7789030946533215
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "non_starter_false_alarm_rate": {
               "num": 125,
@@ -1518,7 +2076,13 @@
               "ci95": [
                 0.09933774834437085,
                 0.18975332068311196
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.1422205582919041,
+                0.19737251100078312
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "lead_time_on_hits_ms": {
               "n_hits": 14,
@@ -1534,7 +2098,13 @@
                 "ci95": [
                   0.2,
                   0.6666666666666666
-                ]
+                ],
+                "exact_binomial_ci95": [
+                  0.22109690534667958,
+                  0.6335693543436376
+                ],
+                "n_contributing_recordings": 3,
+                "cluster_boot_degenerate_small_clusters": true
               },
               "gt_90deg_count": 9,
               "mean_ang_err_deg_when_answered": 75.52960380904298,
@@ -1547,7 +2117,13 @@
               "ci95": [
                 0.2,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09773040947453282,
+                0.4671128024226694
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             },
             "joint_pre_onset_and_within_45deg_over_measurable_starts": {
               "num": 6,
@@ -1556,7 +2132,13 @@
               "ci95": [
                 0.2,
                 0.3333333333333333
-              ]
+              ],
+              "exact_binomial_ci95": [
+                0.09773040947453282,
+                0.4671128024226694
+              ],
+              "n_contributing_recordings": 3,
+              "cluster_boot_degenerate_small_clusters": true
             }
           },
           "paired_pose_minus_motion_clustered_ci": {
@@ -1594,6 +2176,3281 @@
             }
           }
         }
+      },
+      "distinct_location_only_gates_ai_lab_proxy_emergence": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 0,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 1,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.9750000000000001
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": null,
+              "median_ang_err_deg_when_answered": null
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 0,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 1,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.9750000000000001
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": null,
+              "median_ang_err_deg_when_answered": null
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 0,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 1,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.9750000000000001
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": null,
+              "median_ang_err_deg_when_answered": null
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 4,
+            "n_recordings": 1,
+            "n_true_starts": 1,
+            "n_measurable_dir_starts": 1,
+            "n_non_starters": 3,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 0,
+              "den": 3,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.7075982261787133
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 1,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 1,
+                "rate": 1.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.02499999999999996,
+                  1.0
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 0,
+              "mean_ang_err_deg_when_answered": 37.783338261471904,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 1,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.9750000000000001
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 1,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        }
+      },
+      "distinct_location_only_gates_ai_lab_natural_near_stationary": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 9,
+              "den": 151,
+              "rate": 0.059602649006622516,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.027613416278258383,
+                0.11012750558415885
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 74.1525310098106,
+              "median_ang_err_deg_when_answered": 74.1525310098106
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 8,
+              "den": 151,
+              "rate": 0.052980132450331126,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.023147608809971236,
+                0.10172158769264786
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 67.06951207401828,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 8,
+              "den": 151,
+              "rate": 0.052980132450331126,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.023147608809971236,
+                0.10172158769264786
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 62.029466760364365,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 151,
+              "diff_rate": -0.006622516556291391,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 5,
+              "den": 151,
+              "rate": 0.033112582781456956,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.010837353592046801,
+                0.07557974408042761
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 74.1525310098106,
+              "median_ang_err_deg_when_answered": 74.1525310098106
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 5,
+              "den": 151,
+              "rate": 0.033112582781456956,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.010837353592046801,
+                0.07557974408042761
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 67.06951207401828,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 5,
+              "den": 151,
+              "rate": 0.033112582781456956,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.010837353592046801,
+                0.07557974408042761
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 62.029466760364365,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 151,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 16,
+              "den": 151,
+              "rate": 0.10596026490066225,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.061790060092623465,
+                0.16636569193661416
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 1,
+                "den": 3,
+                "rate": 0.3333333333333333,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.008403758659612619,
+                  0.9057006759497539
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 74.1525310098106,
+              "median_ang_err_deg_when_answered": 74.1525310098106
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 15,
+              "den": 151,
+              "rate": 0.09933774834437085,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.05667211836872225,
+                0.15854655042061533
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 67.06951207401828,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 154,
+            "n_recordings": 1,
+            "n_true_starts": 3,
+            "n_measurable_dir_starts": 3,
+            "n_non_starters": 151,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 3,
+              "rate": 0.6666666666666666,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.09429932405024616,
+                0.9915962413403874
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 15,
+              "den": 151,
+              "rate": 0.09933774834437085,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.05667211836872225,
+                0.15854655042061533
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 1800.0000000000005,
+              "median_ms": 1800.0000000000005
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 3,
+              "within_45deg_over_measurable": {
+                "num": 2,
+                "den": 3,
+                "rate": 0.6666666666666666,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.09429932405024616,
+                  0.9915962413403874
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 1,
+              "mean_ang_err_deg_when_answered": 62.029466760364365,
+              "median_ang_err_deg_when_answered": 37.783338261471904
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 1,
+              "den": 3,
+              "rate": 0.3333333333333333,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.008403758659612619,
+                0.9057006759497539
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 151,
+              "diff_rate": -0.006622516556291391,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 3,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        }
+      },
+      "train_site_overlap_2recordings_proxy_emergence": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 126.8763747012164,
+              "median_ang_err_deg_when_answered": 126.8763747012164
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 14,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 126.8763747012164,
+              "median_ang_err_deg_when_answered": 126.8763747012164
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 0,
+              "mean_ms": null,
+              "median_ms": null
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 14,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 2,
+              "rate": 1.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.15811388300841855,
+                1.0
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 2,
+              "rate": 1.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.15811388300841855,
+                1.0
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 126.8763747012164,
+              "median_ang_err_deg_when_answered": 126.8763747012164
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 16,
+            "n_recordings": 1,
+            "n_true_starts": 2,
+            "n_measurable_dir_starts": 2,
+            "n_non_starters": 14,
+            "pre_onset_start_recall": {
+              "num": 2,
+              "den": 2,
+              "rate": 1.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.15811388300841855,
+                1.0
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 1,
+              "den": 14,
+              "rate": 0.07142857142857142,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0018067806591253802,
+                0.33868448993182143
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 2,
+              "mean_ms": 2200.0,
+              "median_ms": 2200.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 2,
+              "within_45deg_over_measurable": {
+                "num": 0,
+                "den": 2,
+                "rate": 0.0,
+                "ci95": null,
+                "exact_binomial_ci95": [
+                  0.0,
+                  0.841886116991581
+                ],
+                "n_contributing_recordings": 1,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 2,
+              "mean_ang_err_deg_when_answered": 129.3369077396094,
+              "median_ang_err_deg_when_answered": 129.3369077396094
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 0,
+              "den": 2,
+              "rate": 0.0,
+              "ci95": null,
+              "exact_binomial_ci95": [
+                0.0,
+                0.841886116991581
+              ],
+              "n_contributing_recordings": 1,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 14,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 2,
+              "diff_rate": 0.0,
+              "ci95": null
+            }
+          }
+        }
+      },
+      "train_site_overlap_2recordings_natural_near_stationary": {
+        "fpr_05pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 6,
+              "den": 21,
+              "rate": 0.2857142857142857,
+              "ci95": [
+                0.2,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.11280940392194072,
+                0.5217511182471137
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 69,
+              "den": 591,
+              "rate": 0.116751269035533,
+              "ci95": [
+                0.09375,
+                0.11954459203036052
+              ],
+              "exact_binomial_ci95": [
+                0.09198421324786207,
+                0.1454220162180379
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 6,
+              "mean_ms": 1533.3333333333333,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 6,
+              "den": 21,
+              "rate": 0.2857142857142857,
+              "ci95": [
+                0.2,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.11280940392194072,
+                0.5217511182471137
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 59,
+              "den": 591,
+              "rate": 0.09983079526226735,
+              "ci95": [
+                0.0625,
+                0.10436432637571158
+              ],
+              "exact_binomial_ci95": [
+                0.07686663899909402,
+                0.12688251278166396
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 6,
+              "mean_ms": 1533.3333333333333,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 80.78556890828241,
+              "median_ang_err_deg_when_answered": 70.74156305521365
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 6,
+              "den": 21,
+              "rate": 0.2857142857142857,
+              "ci95": [
+                0.2,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.11280940392194072,
+                0.5217511182471137
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 59,
+              "den": 591,
+              "rate": 0.09983079526226735,
+              "ci95": [
+                0.0625,
+                0.10436432637571158
+              ],
+              "exact_binomial_ci95": [
+                0.07686663899909402,
+                0.12688251278166396
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 6,
+              "mean_ms": 1533.3333333333333,
+              "median_ms": 1400.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 591,
+              "diff_rate": -0.01692047377326565,
+              "ci95": [
+                -0.03125,
+                -0.015180265654648957
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_03pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 29,
+              "den": 591,
+              "rate": 0.049069373942470386,
+              "ci95": [
+                0.03125,
+                0.051233396584440226
+              ],
+              "exact_binomial_ci95": [
+                0.0331053347851303,
+                0.06971416245798487
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 5,
+              "mean_ms": 1440.0,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 31,
+              "den": 591,
+              "rate": 0.05245346869712352,
+              "ci95": [
+                0.03125,
+                0.05502846299810247
+              ],
+              "exact_binomial_ci95": [
+                0.03591422944942144,
+                0.07363017833201527
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 5,
+              "mean_ms": 1440.0,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 80.78556890828241,
+              "median_ang_err_deg_when_answered": 70.74156305521365
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.0,
+                0.3125
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 31,
+              "den": 591,
+              "rate": 0.05245346869712352,
+              "ci95": [
+                0.03125,
+                0.05502846299810247
+              ],
+              "exact_binomial_ci95": [
+                0.03591422944942144,
+                0.07363017833201527
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 5,
+              "mean_ms": 1440.0,
+              "median_ms": 1200.0000000000002
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 2,
+              "den": 21,
+              "rate": 0.09523809523809523,
+              "ci95": [
+                0.0,
+                0.125
+              ],
+              "exact_binomial_ci95": [
+                0.01174931788444581,
+                0.3037744069139241
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 591,
+              "diff_rate": 0.00338409475465313,
+              "ci95": [
+                0.0,
+                0.003795066413662239
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "fpr_10pct": {
+          "motion_baseline_with_slope_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 11,
+              "den": 21,
+              "rate": 0.5238095238095238,
+              "ci95": [
+                0.2,
+                0.625
+              ],
+              "exact_binomial_ci95": [
+                0.2978068387836452,
+                0.7428693735935932
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 111,
+              "den": 591,
+              "rate": 0.18781725888324874,
+              "ci95": [
+                0.171875,
+                0.18975332068311196
+              ],
+              "exact_binomial_ci95": [
+                0.1571081172634376,
+                0.22168364096110948
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 11,
+              "mean_ms": 1745.4545454545455,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 4,
+              "den": 21,
+              "rate": 0.19047619047619047,
+              "ci95": [
+                0.0,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.0544635681784064,
+                0.4190660411835281
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 4,
+              "den": 21,
+              "rate": 0.19047619047619047,
+              "ci95": [
+                0.0,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.0544635681784064,
+                0.4190660411835281
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_pose_equiv_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 12,
+              "den": 21,
+              "rate": 0.5714285714285714,
+              "ci95": [
+                0.4,
+                0.625
+              ],
+              "exact_binomial_ci95": [
+                0.3402063092802773,
+                0.7818031431148698
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 110,
+              "den": 591,
+              "rate": 0.18612521150592218,
+              "ci95": [
+                0.15625,
+                0.18975332068311196
+              ],
+              "exact_binomial_ci95": [
+                0.15553379457622396,
+                0.21989134951364592
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 12,
+              "mean_ms": 1733.3333333333333,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 9,
+              "mean_ang_err_deg_when_answered": 80.78556890828241,
+              "median_ang_err_deg_when_answered": 70.74156305521365
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.2,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.2,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "pose5f_model_with_slope_then_pose_fallback_dir": {
+            "n_episodes": 612,
+            "n_recordings": 2,
+            "n_true_starts": 21,
+            "n_measurable_dir_starts": 21,
+            "n_non_starters": 591,
+            "pre_onset_start_recall": {
+              "num": 12,
+              "den": 21,
+              "rate": 0.5714285714285714,
+              "ci95": [
+                0.4,
+                0.625
+              ],
+              "exact_binomial_ci95": [
+                0.3402063092802773,
+                0.7818031431148698
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "non_starter_false_alarm_rate": {
+              "num": 110,
+              "den": 591,
+              "rate": 0.18612521150592218,
+              "ci95": [
+                0.15625,
+                0.18975332068311196
+              ],
+              "exact_binomial_ci95": [
+                0.15553379457622396,
+                0.21989134951364592
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "lead_time_on_hits_ms": {
+              "n_hits": 12,
+              "mean_ms": 1733.3333333333333,
+              "median_ms": 1600.0
+            },
+            "direction_only_on_measurable_starts": {
+              "answered_count": 21,
+              "within_45deg_over_measurable": {
+                "num": 8,
+                "den": 21,
+                "rate": 0.38095238095238093,
+                "ci95": [
+                  0.2,
+                  0.4375
+                ],
+                "exact_binomial_ci95": [
+                  0.18107162554017453,
+                  0.6156456096213541
+                ],
+                "n_contributing_recordings": 2,
+                "cluster_boot_degenerate_small_clusters": true
+              },
+              "gt_90deg_count": 8,
+              "mean_ang_err_deg_when_answered": 77.45819481599708,
+              "median_ang_err_deg_when_answered": 69.80013432860025
+            },
+            "joint_pre_onset_and_within_45deg_over_all_starts": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.2,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            },
+            "joint_pre_onset_and_within_45deg_over_measurable_starts": {
+              "num": 5,
+              "den": 21,
+              "rate": 0.23809523809523808,
+              "ci95": [
+                0.2,
+                0.25
+              ],
+              "exact_binomial_ci95": [
+                0.08217587559302181,
+                0.47165982765462144
+              ],
+              "n_contributing_recordings": 2,
+              "cluster_boot_degenerate_small_clusters": true
+            }
+          },
+          "paired_pose_minus_motion_clustered_ci": {
+            "pose_minus_motion_pre_onset_recall": {
+              "den": 21,
+              "diff_rate": 0.047619047619047616,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "pose_minus_motion_nonstarter_fpr": {
+              "den": 591,
+              "diff_rate": -0.001692047377326565,
+              "ci95": [
+                -0.015625,
+                0.0
+              ]
+            },
+            "pose_equiv_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.047619047619047616,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "pose_fallback_minus_motion_joint_early_and_45deg": {
+              "den": 21,
+              "diff_rate": 0.047619047619047616,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            }
+          }
+        }
       }
     }
   },
@@ -1613,5 +5470,5 @@
       "five_point_slope_within_45deg": 2
     }
   },
-  "elapsed_s": 584.61
+  "elapsed_s": 368.26
 }

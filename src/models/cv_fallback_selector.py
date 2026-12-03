@@ -95,10 +95,12 @@ def compute_three_observable_cv_signals(
     s_joint = np.clip(mp * q_core * (0.45 + 0.55 * pt_obs["s_foot"]), 0.0, 1.0)
 
     s_veh = np.zeros(n, dtype=np.float64)
+    true_car_ttc_le4s = np.zeros(n, dtype=bool)
     if edges is not None and nbr_mask is not None:
         ed = np.asarray(edges, dtype=np.float64)
         nm = np.asarray(nbr_mask, dtype=np.float64) > 0.5
-        ic = np.zeros_like(nm, dtype=np.float64) if is_car is None else (np.asarray(is_car, dtype=np.float64) > 0.5).astype(np.float64)
+        ic_bool = np.zeros_like(nm, dtype=bool) if is_car is None else (np.asarray(is_car, dtype=np.float64) > 0.5)
+        ic = ic_bool.astype(np.float64)
         rp, rv = ed[:, :, 0:2], ed[:, :, 2:4]
         dist = np.linalg.norm(rp, axis=-1)
         v_rad = -(rp * rv).sum(axis=-1) / np.maximum(dist, 1e-4)
@@ -109,6 +111,7 @@ def compute_three_observable_cv_signals(
         w_type = 0.35 + 0.65 * ic
         cand = np.where(nm & (v_rad > 0.25), w_type * np.exp(-ttc / 4.0) * np.exp(-d_cpa / 2.5), 0.0)
         s_veh = cand.max(axis=1).clip(0.0, 1.0)
+        true_car_ttc_le4s = (nm & ic_bool & (v_rad > 0.0) & (dist / np.maximum(v_rad, 1e-6) <= 4.0)).any(axis=1)
 
     return {
         "s_vel_cons": s_vel_cons.astype(np.float64),
@@ -118,6 +121,7 @@ def compute_three_observable_cv_signals(
         "s_joint": s_joint.astype(np.float64),
         "c_turn": pt_obs["c_turn"].astype(np.float64),
         "s_veh": s_veh.astype(np.float64),
+        "true_car_ttc_le4s": true_car_ttc_le4s,
     }
 
 

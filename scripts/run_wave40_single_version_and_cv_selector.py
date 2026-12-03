@@ -301,7 +301,8 @@ def summarize_pinns_w40(b: dict, merged: dict[str, np.ndarray]) -> dict:
     gt_disp3s = np.linalg.norm(b["truth"] - b["hist"][:, -1:, :], axis=-1).max(axis=-1)
     strata = {
         **b["strata"],
-        "vehicle_approaching_ttc4s": sig_all["s_veh"] >= 0.08,
+        "composite_neighbor_closing_ge0p08": sig_all["s_veh"] >= 0.08,
+        "true_car_ttc_le4s": sig_all["true_car_ttc_le4s"],
         "true_standing_gt_lt0p25m": gt_disp3s < 0.25,
     }
     em = {nm: merged[f"perr__{nm}"].mean(axis=0) for nm in W40_ARMS}
@@ -661,8 +662,14 @@ def evaluate_zeroshot_imptc_and_dut_selector(
         }
         errs = {k: np.column_stack((np.linalg.norm(p - ext["truth"], axis=-1).mean(1), np.linalg.norm(p[:, -1] - ext["truth"][:, -1], axis=-1))) for k, p in preds.items()}
         d_hist = sig_e["d_hist_m"]
-        car_app = sig_e["s_veh"] >= 0.08
-        ext_strata = {"all_windows": np.ones(ne, bool), "lowdisp_lt0p5m": d_hist < 0.50, "vehicle_approaching": car_app}
+        comp_app = sig_e["s_veh"] >= 0.08
+        car_ttc4 = sig_e["true_car_ttc_le4s"]
+        ext_strata = {
+            "all_windows": np.ones(ne, bool),
+            "lowdisp_lt0p5m": d_hist < 0.50,
+            "composite_neighbor_closing_ge0p08": comp_app,
+            "true_car_ttc_le4s": car_ttc4,
+        }
         grp = ext["group"]
         res_s = {}
         for snm, sm in ext_strata.items():
@@ -762,7 +769,12 @@ def main() -> None:
     if args.pinns_shard_out is not None:
         np.savez_compressed(args.pinns_shard_out, **run_pinns_w40_shard(b, s_list, args.epochs, args.epochs_w29, dev))
     if args.jrdb_shard_out is not None:
-        j_data, _ = load_jrdb_train10_and_blind3(args.repo_root)
+        if args.jrdb_cache_pkl is not None and args.jrdb_cache_pkl.is_file():
+            import pickle
+            with args.jrdb_cache_pkl.open("rb") as f:
+                j_data = pickle.load(f)
+        else:
+            j_data, _ = load_jrdb_train10_and_blind3(args.repo_root)
         np.savez_compressed(args.jrdb_shard_out, **run_jrdb_w40_shard(j_data, s_list, args.jrdb_epochs, dev))
     if args.merge_pinns_shards and args.merge_jrdb_shards:
         ps = [np.load(p, allow_pickle=False) for p in args.merge_pinns_shards]

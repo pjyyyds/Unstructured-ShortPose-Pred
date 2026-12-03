@@ -86,6 +86,52 @@ class TestWave41EBResidualGate(unittest.TestCase):
         self.assertLess(low_after, low_before - 0.02)
         self.assertLess(man_after, 0.003)
 
+    def test_wave41_runner_separates_dualcv_and_vnrimm_weights_and_jrdb_cis(self) -> None:
+        import torch
+        from scripts.run_wave41_eb_consensus_and_dual_cv import (
+            run_jrdb_w41_shard,
+            summarize_jrdb_w41,
+        )
+
+        rng = np.random.default_rng(410)
+        n = 20
+        jh = rng.normal(scale=0.15, size=(n, 2, 2))
+        jh[:, -1] = 0.0
+        jt = np.cumsum(rng.normal(scale=0.08, size=(n, 7, 2)), axis=1)
+        ya = rng.uniform(size=(n, 5)) > 0.6
+        va = np.ones((n, 5), dtype=bool)
+        onset = np.where(ya, 2, -1).astype(np.int64)
+        jdata = {
+            "history": torch.from_numpy(jh),
+            "truth": torch.from_numpy(jt),
+            "boxes_2d": np.full((n, 2, 4), 75.0, dtype=np.float32),
+            "bio_even": torch.randn(n, 5, 11),
+            "pose_vec_world": torch.randn(n, 5, 2, 2) * 0.1,
+            "signed_knee": torch.randn(n, 5, 1),
+            "quality": torch.rand(n, 4),
+            "m_pose": torch.ones(n),
+            "edges": torch.randn(n, 12, 9),
+            "is_car": torch.zeros(n, 12),
+            "nbr_mask": torch.ones(n, 12),
+            "y_act": ya,
+            "valid_act": va,
+            "onset": onset,
+            "scene": np.array(["s0"] * 6 + ["s1"] * 6 + ["b0"] * 4 + ["b1"] * 4),
+            "location": np.array(["l0"] * 6 + ["l1"] * 6 + ["bl0"] * 4 + ["bl1"] * 4),
+            "actors": np.array([f"a{i}" for i in range(n)]),
+            "is_blind": np.array([False] * 12 + [True] * 8),
+            "e_true": np.ones(n, dtype=bool),
+        }
+        sh = run_jrdb_w41_shard(jdata, [42], epochs=1, device=torch.device("cpu"))
+        self.assertIn("j_alpha_dual", sh)
+        self.assertIn("j_alpha", sh)
+        jsum = summarize_jrdb_w41(jdata, sh)
+        all_b = jsum["strata"]["all_blind_windows"]
+        self.assertIn("mean_eb_dualcv_neural_weight", all_b)
+        self.assertIn("mean_eb_vnrimm_neural_weight", all_b)
+        self.assertIn("eb_dualcv_minus_last2_cv", all_b["paired_ci"])
+        self.assertIn("eb_dualcv_minus_primary_top1", all_b["paired_ci"])
+
 
 if __name__ == "__main__":
     unittest.main()

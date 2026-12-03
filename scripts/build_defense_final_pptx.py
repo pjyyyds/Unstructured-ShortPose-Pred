@@ -215,10 +215,11 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"{w38_d['dashcam_action_early_warning']['pie_test']['zero_label_unlabeled_stream_aligned']['models']['SPRT_Occ24_Ungated']['Stop']['strict_post_reappear_pre_onset_hits']}/82 Stop(3.51%), Cross 12/60(事件p=.0129, 录像p=.266)"
         ),
         "w40_41": (
-            f"同版本主表 Top1: 全集 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}(5Pt {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['FivePt_OLS_CV']['ade1_full_m']:.4f}, 关姿态 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['SameWeight_PoseOff_Top1']['ade1_full_m']:.4f})、"
-            f"74窗四站(美49/日23/意1/泰1) {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f} vs L2 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Last2_CV']['ade1_full_m']:.4f}(+1.07cm)；"
-            f"EB-DualCV(W41): PINNS全集 {w41_eb['pinns_4site_loso_eb_shrinkage']['all_1482']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}/118窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['explicit_phys_emergence_118']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}/74窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}、盲测JRDB {w41_eb['jrdb_untouched_blind_eb_shrinkage']['strata']['all_blind_windows']['models_scene_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}；"
-            f"新地点筛查(92.6起步/h): 误报 {w40_ns['jrdb_eye_level_3d_pose_new_sites']['blind_new_sites3_end_to_end_results']['secondary_natural_near_stationary_all']['fpr_05pct']['motion_baseline_with_slope_dir']['non_starter_false_alarm_rate']['rate']*100:.2f}%->{w40_ns['jrdb_eye_level_3d_pose_new_sites']['blind_new_sites3_end_to_end_results']['secondary_natural_near_stationary_all']['fpr_05pct']['pose5f_model_with_pose_equiv_dir']['non_starter_false_alarm_rate']['rate']*100:.2f}%，早报+<=45°为 0/3 与 3/24(12.5%)"
+            f"同版本主表 Top1: 全集 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['all_1482']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}、"
+            f"118窗 {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['explicit_phys_emergence_118']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}(同权重开姿态+2.32mm vs {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['explicit_phys_emergence_118']['models_group_equal']['SameWeight_PoseOff_Top1']['ade1_full_m']:.4f})、"
+            f"真车TTC<=4s(99) {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['true_car_ttc_le4s']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f} / 综合逼近(644) {w40_m['pinns_4site_loso_single_version_and_selector']['strata']['composite_neighbor_closing_ge0p08']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}；"
+            f"同轮 EB-DualCV(W41): 74窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}->{w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}(仍高于CV+0.73cm)、55转向 +3.54mm、留出JRDB {w41_eb['jrdb_untouched_blind_eb_shrinkage']['strata']['all_blind_windows']['models_scene_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}(权重0.528/0.744/0.798)；"
+            f"既有3段留出JRDB(2重合+1独立)起步: 代理0/3[0-70.8%]、自然8/24(误报78->67/742，早报+<=45°同为3/24；全新道路起步预警待验证)"
         ),
     }
 
@@ -274,7 +275,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                f"内容三：解耦五动作校准重排（PINNS 最优 {m['dec_p']}）与零重训共形"])
     _add_card(s2, 6.8, 4.1, 5.9, 2.6, "04 预期成果达成与附录原理（Slides 14–20）",
               [f"Tesla T4 实测 B=12 P50/P95 延迟 {m['t4_lat']}（20.7k–28.0k 参数）",
-               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 自动化单测（meta_env 175 通过/1 跳过 + LaTeX/PPTX 3/3 通过）"])
+               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 全量单测（meta_env 184 通过/1 跳过 + 系统 Python LaTeX/PPTX 6/6 通过）"])
 
     # Slides 03-06
     for pg, sec, ttl, c1_h, c1_b, c2_h, c2_b in [
@@ -317,8 +318,8 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
          [f"研究内容一：结构单调质量门控 M1_mono_q、>=50 px 可用阈值与 <0.5 m 匀速边界",
           "研究内容二：20 m 被动折线负向检验（2.36% 穿线）与 10 m 因果径向冲突门控",
           f"研究内容三：解耦五动作 Platt 校准重排（PINNS {m['dec_p']}）与零重训分裂共形"],
-         "跨场景留一与独立盲测验证规模（86 份 SHA-256 归档）",
-         ["PINNS 四国跨站留一（1,482 窗）+ JRDB 九地留一（5,836 窗）及未触碰 3 段盲测（1,124 窗）",
+         "跨场景留一与留出录像验证规模（86 份 SHA-256 归档）",
+         ["PINNS 四国跨站留一（1,482 窗）+ JRDB 九地留一（5,836 窗）及 3 段留出录像（1,124 窗：含 2 同地点分段、1 独立点）",
           f"DUT（3,066 窗）与 IMPTC（564 窗）冻结权重零样本迁移共形覆盖 {m['dut_cf']} / {m['imp_cf']}",
           f"同步覆盖 JAAD 2.0、未触碰 PIE set03（19 段纯因果车速与首报核验）、JTA 与 DAIR-V2X；{m['w38_opt']}"]),
     ]:
@@ -369,9 +370,9 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                     "JRDB >=1 m/s 快速行人 90% 覆盖率由 75.06% 跃升至 89.51%（历史重训经验覆盖单独区分）"],
                    "fig17_ppt_mainline_conformal_and_short_disp.png")
 
-    # Slide 14: Waves 26-41 Same-Model Dual-Weighting Emergence, Single-Version Master, EB-DualCV & New-Site Screening (with Fig 24)
-    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–41 同版本主表、经验贝叶斯收缩与新地点筛查",
-                   "同版本主表对账、EB-DualCV 收缩与新地点起步筛查",
+    # Slide 14: Waves 26-41 Same-Model Dual-Weighting Emergence, Single-Version Master, EB-DualCV & Held-Out Start Audit (with Fig 24)
+    _add_fig_slide(14, "04 研究计划与预期成果", "Waves 26–41 同版本主表、经验贝叶斯权衡与既有留出录像筛查",
+                   "同版本主表对账、EB-DualCV 权衡与既有留出录像起步筛查",
                    [f"同组 86 窗差距 2.30->0.58 cm ({m['scpa_86']})；两站 61 转向窗（美57/日4）UD 姿态 {m['ud_pose61']}，74 窗 RKR6 {m['pose_74']}（较径向 {m['scpa_74']}）",
                     f"JAAD 22/431=5.10% 同误报率：前序 {m['auto_rec']}；同构 {m['f17_st']}；{m['np_fpr']}",
                     f"Vis-SPRT 停步：{m['sprt_sp']}；共同命中早 {m['com_lead']}；轨迹 {m['j28_953']}；JRDB {m['jrdb_ekr']}，ETH {m['eth_pcr']}，PCR6 {m['pcr6_lat']}",
@@ -382,7 +383,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     for pg, sec, ttl, h1, b1, h2, b2 in [
         (15, "04 研究计划与预期成果", "预期成果达成情况与实测硬件帕累托",
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
-         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–14、图 10–24）", "IEEE T-ITS 双栏英文手稿（摘要 242 词，Tables I–X、Figs. 1–8）及 Overleaf LaTeX 源码包", f"{m['w40_41']}"]),
+         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–14、图 10–24）", "IEEE T-ITS 双栏英文手稿（摘要 243 词，Tables I–X、Figs. 1–8）及 Overleaf LaTeX 源码包", f"{m['w40_41']}"]),
         (16, "致谢", "总结与致谢",
          "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体、较宽初现与独立盲测改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，118 初现窗 0.5689 -> 0.5294 / 0.5300 m，两站 61 转向窗姿态 -0.92 / -0.76 cm；盲测 JRDB 0.2396 vs CV 0.2552 / Official_ST 0.2653 m（无邻转向 -1.40 cm），盲测 PIE 严格首报 Cross 11/60 vs 去姿态 2/60 (p=0.0225) / PedGT 1/60 (p=0.00635)", "检出与极低位移边界分列：JAAD 停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)，盲测 PIE 锁定 Stop 7/82 vs 3/82 (p=0.125；同5.08%诊断 20/82)；PINNS 74 窗（池化 0.5178->0.5369 vs 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m）与盲测 JRDB 76 窗（0.3552 m）匀速均未破"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),

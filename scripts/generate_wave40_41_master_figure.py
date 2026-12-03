@@ -1,4 +1,4 @@
-"""Generate 300-DPI 4-panel master figure for Waves 40-41 (Single-Version, Core-74 Per-Site, EB-RIMM, & New-Site Pre-Onset)."""
+"""Generate 300-DPI 4-panel master figure for Waves 40-41 (Single-Version, Core-74 Per-Site, EB-DualCV, & Held-Out Start Screening)."""
 from __future__ import annotations
 
 import argparse
@@ -28,14 +28,17 @@ def _setup_style() -> None:
 def _plot_panel_a_single_version(ax: plt.Axes, w40: dict) -> None:
     p = w40["pinns_4site_loso_single_version_and_selector"]["strata"]
     j = w40["jrdb_untouched_blind_single_version_and_selector"]["strata"]
+    n_car = int(p["true_car_ttc_le4s"]["n_windows"])
+    n_cmp = int(p["composite_neighbor_closing_ge0p08"]["n_windows"])
     rows = [
         ("PINNS All (1,482)", p["all_1482"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
         ("PINNS Emerg. (118)", p["explicit_phys_emergence_118"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
         ("PINNS Turn (55)", p["explicit_phys_emergence_turn_only"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
-        ("PINNS Veh TTC<=4s (644)", p["vehicle_approaching_ttc4s"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
+        (f"PINNS Car TTC<=4s ({n_car})", p["true_car_ttc_le4s"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
+        (f"PINNS Closing s>=.08 ({n_cmp})", p["composite_neighbor_closing_ge0p08"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
         ("PINNS Core-74 (<0.5m)", p["core_explicit_short_phys_lt0p5m"]["paired_ci"]["primary_top1_minus_last2_cv"]["group_equal"]),
-        ("Blind JRDB All (1,124)", j["all_blind_windows"]["paired_ci"]["primary_top1_minus_last2_cv"]["scene_equal"]),
-        ("Blind JRDB <0.5m (76)", j["blind_deocc_lowdisp_lt0p5m"]["paired_ci"]["primary_top1_minus_last2_cv"]["scene_equal"]),
+        ("Held-Out JRDB All (1,124)", j["all_blind_windows"]["paired_ci"]["primary_top1_minus_last2_cv"]["scene_equal"]),
+        ("Held-Out JRDB <0.5m (76)", j["blind_deocc_lowdisp_lt0p5m"]["paired_ci"]["primary_top1_minus_last2_cv"]["scene_equal"]),
     ]
     labels = [r[0] for r in rows][::-1]
     means = [float(r[1]["mean"]["ade_m"]) * 100.0 for r in rows][::-1]
@@ -105,8 +108,8 @@ def _plot_panel_c_selector_and_eb(ax: plt.Axes, w40: dict, w41: dict) -> None:
     p41 = w41["pinns_4site_loso_eb_shrinkage"]
     j41 = w41["jrdb_untouched_blind_eb_shrinkage"]["strata"]
 
-    cats = ["PINNS\nCore-74", "Blind JRDB\n<0.5m (76)", "PINNS\nEmerg-118", "PINNS\nTurn-55", "Blind JRDB\nTurn-47"]
-    d_full = [
+    cats = ["PINNS\nCore-74", "Held-Out JRDB\n<0.5m (76)", "PINNS\nEmerg-118", "PINNS\nTurn-55", "Held-Out JRDB\nTurn-47"]
+    d_w40 = [
         (p40["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - p40["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
         (j40["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - j40["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
         (p40["explicit_phys_emergence_118"]["models_group_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - p40["explicit_phys_emergence_118"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
@@ -120,6 +123,13 @@ def _plot_panel_c_selector_and_eb(ax: plt.Axes, w40: dict, w41: dict) -> None:
         (p40["explicit_phys_emergence_turn_only"]["models_group_equal"]["Selector_5Frame_Last2CV"]["ade1_full_m"] - p40["explicit_phys_emergence_turn_only"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
         (j40["blind_turn_active_maneuvers"]["models_scene_equal"]["Selector_5Frame_Last2CV"]["ade1_full_m"] - j40["blind_turn_active_maneuvers"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
     ]
+    d_w41_base = [
+        (p41["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - p41["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
+        (j41["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - j41["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
+        (p41["explicit_phys_emergence_118"]["models_group_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - p41["explicit_phys_emergence_118"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
+        (p41["explicit_phys_emergence_turn_only"]["models_group_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - p41["explicit_phys_emergence_turn_only"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
+        (j41["blind_turn_active_maneuvers"]["models_scene_equal"]["Primary_Top1_CondMedoid"]["ade1_full_m"] - j41["blind_turn_active_maneuvers"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
+    ]
     d_eb = [
         (p41["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["EB_DualCV_Top1"]["ade1_full_m"] - p41["core_explicit_short_phys_lt0p5m"]["models_group_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
         (j41["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["EB_DualCV_Top1"]["ade1_full_m"] - j41["blind_deocc_lowdisp_lt0p5m"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
@@ -128,16 +138,17 @@ def _plot_panel_c_selector_and_eb(ax: plt.Axes, w40: dict, w41: dict) -> None:
         (j41["blind_turn_active_maneuvers"]["models_scene_equal"]["EB_DualCV_Top1"]["ade1_full_m"] - j41["blind_turn_active_maneuvers"]["models_scene_equal"]["Last2_CV"]["ade1_full_m"]) * 100,
     ]
     x = np.arange(len(cats))
-    w = 0.25
+    w = 0.20
     ax.axhline(0.0, color="#555555", linestyle="--", linewidth=1.0)
-    ax.bar(x - w, d_full, width=w, label="Always Full Model", color="#d95f02", alpha=0.88)
-    ax.bar(x, d_sel, width=w, label="5-Frame Selector (W40)", color="#2b8cbe", alpha=0.90)
-    ax.bar(x + w, d_eb, width=w, label="EB-DualCV Gate (W41)", color="#1b7837", alpha=0.90)
+    ax.bar(x - 1.5 * w, d_w40, width=w, label="W40 Primary Top-1", color="#d95f02", alpha=0.88)
+    ax.bar(x - 0.5 * w, d_sel, width=w, label="5-Frame Selector (W40)", color="#2b8cbe", alpha=0.90)
+    ax.bar(x + 0.5 * w, d_w41_base, width=w, label="W41 Same-Run Top-1", color="#e6ab02", alpha=0.88)
+    ax.bar(x + 1.5 * w, d_eb, width=w, label="EB-DualCV (W41)", color="#1b7837", alpha=0.90)
     ax.set_xticks(x)
     ax.set_xticklabels(cats)
     ax.set_ylabel("ADE Diff vs. Last-2 CV (cm, <0 Wins)")
-    ax.set_title("(c) Learning When to Trust Model vs. CV (Zero Retraining)", fontweight="bold")
-    ax.legend(loc="lower left", frameon=False)
+    ax.set_title("(c) Selective CV Retention: 5-Frame Selector & Same-Run EB-DualCV", fontweight="bold")
+    ax.legend(loc="lower left", frameon=False, fontsize=7.0)
     ax.grid(axis="y", alpha=0.25)
 
 
@@ -153,7 +164,7 @@ def _plot_panel_d_new_site_preonset(ax: plt.Axes, ns: dict) -> None:
         "Pre-Onset\nRecall (24)",
         "Cond. Dir\n<=45° (24)",
         "Joint Early &\n<=45° (24)",
-        "Post-Occ Joint\nEarly&<=45° (3)",
+        "Proxy Emerg.\nEarly&<=45° (3)",
     ]
     mot_v = [
         m_sec["non_starter_false_alarm_rate"]["rate"] * 100.0,
@@ -180,7 +191,7 @@ def _plot_panel_d_new_site_preonset(ax: plt.Axes, ns: dict) -> None:
     ax.set_xticks(x)
     ax.set_xticklabels(cats)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("(d) Locked New-Site Pre-Onset Start + <=45° Heading (92.6-101.6 Starts/h)", fontweight="bold")
+    ax.set_title("(d) Held-Out 3 JRDB Recs (2 Train-Site Overlap, 1 Distinct): Start + <=45°", fontweight="bold")
     ax.legend(loc="upper right", frameon=False)
     ax.grid(axis="y", alpha=0.25)
 

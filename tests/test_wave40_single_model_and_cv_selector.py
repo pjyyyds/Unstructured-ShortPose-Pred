@@ -204,6 +204,38 @@ class TestWave40CVSelector(unittest.TestCase):
         j_sum = summarize_jrdb_w40(jdata, j_sh)
         verd = build_retention_verdict(p_sum, j_sum, {})
         self.assertIn("retain_selector_on_prospective_blind_rule", verd)
+        self.assertIn("composite_neighbor_closing_ge0p08", p_sum["strata"])
+        self.assertIn("true_car_ttc_le4s", p_sum["strata"])
+
+    def test_exact_clopper_pearson_and_true_car_ttc_separation(self) -> None:
+        from src.models.new_site_start_direction import _cluster_boot_rate_ci, _exact_clopper_pearson_ci
+
+        ci03 = _exact_clopper_pearson_ci(0, 3)
+        self.assertIsNotNone(ci03)
+        self.assertAlmostEqual(ci03[0], 0.0, places=12)
+        self.assertAlmostEqual(ci03[1], 1.0 - 0.025 ** (1.0 / 3.0), places=10)
+        deg = _cluster_boot_rate_ci(
+            np.array([False, False, False]),
+            np.array([True, True, True]),
+            np.array(["r0", "r1", "r1"]),
+        )
+        self.assertEqual(deg["ci95"], [0.0, 0.0])
+        self.assertTrue(deg["cluster_boot_degenerate_small_clusters"])
+        self.assertAlmostEqual(deg["exact_binomial_ci95"][1], ci03[1], places=10)
+
+        # Pedestrian closing fast within 2 m gives s_veh >= 0.08 (0.35 weight) but MUST NOT trigger true_car_ttc_le4s
+        hist = np.zeros((2, 5, 2), dtype=np.float64)
+        obs_dt = np.full((2, 4), 0.1, dtype=np.float64)
+        fut_s = np.arange(1, 6, dtype=np.float64)[None, :] * 0.1
+        ed = np.zeros((2, 2, 9), dtype=np.float64)
+        ed[:, 0, 0] = 2.0
+        ed[:, 0, 2] = -1.5  # closing at 1.5 m/s => TTC = 1.33 s <= 4.0 s
+        is_car = np.array([[0.0, 0.0], [1.0, 0.0]], dtype=np.float64)
+        nbr_m = np.array([[1.0, 0.0], [1.0, 0.0]], dtype=np.float64)
+        sig = compute_three_observable_cv_signals(hist, obs_dt, fut_s, None, None, None, None, ed, is_car, nbr_m)
+        self.assertGreaterEqual(float(sig["s_veh"][0]), 0.08)
+        self.assertFalse(bool(sig["true_car_ttc_le4s"][0]))
+        self.assertTrue(bool(sig["true_car_ttc_le4s"][1]))
 
 
 if __name__ == "__main__":

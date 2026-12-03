@@ -1,13 +1,15 @@
-"""Wave 40: Locked new-site causal screening & end-to-end pre-onset start + <=45 deg direction evaluation.
+"""Wave 40: Locked causal start-screening & end-to-end pre-onset start + <=45 deg direction evaluation.
 
-Implements strict two-stage separation:
-  1. History-only enrollment (t <= t0): physical/crowd de-occlusion + causal speed <= 0.20 m/s,
+Implements strict two-stage separation on held-out JRDB recordings:
+  1. History-only enrollment (t <= t0): proxy reappearance / missing-joint / foreground-ray emergence + causal speed <= 0.20 m/s,
      with per-actor non-overlapping bout deduplication and yield-per-hour accounting.
-  2. Source-only fitting & 5% non-starter OOF FPR calibration, evaluated once on held-out sites
-     with recording-clustered bootstrap 95% confidence intervals.
+  2. Source-only fitting & 5% non-starter OOF FPR calibration, evaluated on the 3 held-out JRDB recordings
+     (both pooled and stratified by train-location overlap vs. distinct location) with exact Clopper-Pearson
+     binomial 95% CIs alongside recording-clustered bootstrap intervals.
 """
 from __future__ import annotations
 
+import math
 import numpy as np
 
 
@@ -287,18 +289,72 @@ def predict_start_directions(
     }
 
 
+def _binom_cdf_le(k: int, n: int, p: float) -> float:
+    if p <= 0.0:
+        return 1.0
+    if p >= 1.0:
+        return 1.0 if k >= n else 0.0
+    lp = math.log(p)
+    lq = math.log1p(-p)
+    lg_n = math.lgamma(n + 1)
+    tot = 0.0
+    for j in range(0, k + 1):
+        tot += math.exp(lg_n - math.lgamma(j + 1) - math.lgamma(n - j + 1) + j * lp + (n - j) * lq)
+    return min(max(tot, 0.0), 1.0)
+
+
+def _exact_clopper_pearson_ci(num_n: int, den_n: int, alpha: float = 0.05) -> list[float] | None:
+    """Exact two-sided Clopper-Pearson binomial (1 - alpha) confidence interval."""
+    if den_n <= 0:
+        return None
+    half = 0.5 * alpha
+    if num_n <= 0:
+        lo = 0.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(56):
+            mid = 0.5 * (a + b)
+            if 1.0 - _binom_cdf_le(num_n - 1, den_n, mid) < half:
+                a = mid
+            else:
+                b = mid
+        lo = 0.5 * (a + b)
+    if num_n >= den_n:
+        hi = 1.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(56):
+            mid = 0.5 * (a + b)
+            if _binom_cdf_le(num_n, den_n, mid) > half:
+                a = mid
+            else:
+                b = mid
+        hi = 0.5 * (a + b)
+    return [float(lo), float(hi)]
+
+
 def _cluster_boot_rate_ci(
     num_mask: np.ndarray, den_mask: np.ndarray, rec_ids: np.ndarray, n_boot: int = 10000, seed: int = 2026
-) -> dict[str, float | int | None]:
+) -> dict[str, float | int | bool | list[float] | None]:
     den_n = int(den_mask.sum())
     num_n = int((num_mask & den_mask).sum())
     if den_n == 0:
-        return {"num": 0, "den": 0, "rate": None, "ci95": None}
+        return {
+            "num": 0, "den": 0, "rate": None, "ci95": None,
+            "exact_binomial_ci95": None, "n_contributing_recordings": 0,
+            "cluster_boot_degenerate_small_clusters": True,
+        }
     pt = float(num_n) / float(den_n)
+    exact_ci = _exact_clopper_pearson_ci(num_n, den_n)
     urecs = sorted(set(rec_ids.tolist()))
-    if len(urecs) < 2:
-        return {"num": num_n, "den": den_n, "rate": pt, "ci95": None}
     by_r = [(int((num_mask & den_mask & (rec_ids == r)).sum()), int((den_mask & (rec_ids == r)).sum())) for r in urecs]
+    n_contrib = int(sum(1 for _, d in by_r if d > 0))
+    if len(urecs) < 2 or n_contrib < 2:
+        return {
+            "num": num_n, "den": den_n, "rate": pt, "ci95": None,
+            "exact_binomial_ci95": exact_ci, "n_contributing_recordings": n_contrib,
+            "cluster_boot_degenerate_small_clusters": True,
+        }
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(urecs), size=(n_boot, len(urecs)))
     arr = np.asarray(by_r, dtype=np.float64)
@@ -306,9 +362,22 @@ def _cluster_boot_rate_ci(
     dens = arr[idx, 1].sum(axis=1)
     valid = dens > 0
     if not valid.any():
-        return {"num": num_n, "den": den_n, "rate": pt, "ci95": None}
+        return {
+            "num": num_n, "den": den_n, "rate": pt, "ci95": None,
+            "exact_binomial_ci95": exact_ci, "n_contributing_recordings": n_contrib,
+            "cluster_boot_degenerate_small_clusters": True,
+        }
     vals = nums[valid] / dens[valid]
-    return {"num": num_n, "den": den_n, "rate": pt, "ci95": [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]}
+    c_lo, c_hi = float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
+    return {
+        "num": num_n,
+        "den": den_n,
+        "rate": pt,
+        "ci95": [c_lo, c_hi],
+        "exact_binomial_ci95": exact_ci,
+        "n_contributing_recordings": n_contrib,
+        "cluster_boot_degenerate_small_clusters": bool(n_contrib < 4 or (c_lo == c_hi)),
+    }
 
 
 def _cluster_boot_paired_diff_ci(

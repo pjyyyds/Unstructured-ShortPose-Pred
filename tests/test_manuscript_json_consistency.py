@@ -148,6 +148,44 @@ class TestManuscriptJsonConsistency(unittest.TestCase):
             self.assertIn("fig21_wave21_true_emergence_6slot_and_7dataset_precursors.png", txt)
             self.assertIn("fig22_wave22_apa_leadtime_and_delayed_onset.png", txt)
 
+    def test_wave40_41_post_audit_candor_and_json_alignment(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        res = root / "results"
+        zh = (root / "paper/ShortPose_Unstructured_Pedestrian_Paper.md").read_text(encoding="utf-8")
+        en = (root / "paper/IEEE_TITS_ShortPose_Manuscript.md").read_text(encoding="utf-8")
+        ieee_tex = (root / "paper/ieee_tits_latex/main.tex").read_text(encoding="utf-8")
+        thu_tex = (root / "paper/thuthesis_latex/main.tex").read_text(encoding="utf-8")
+        ppt_map = (root / "paper/PPT_20Slides_Defense_Evidence_Map.md").read_text(encoding="utf-8")
+        rev = (root / "reviews/PROJECT_REVIEW_SUMMARY.md").read_text(encoding="utf-8")
+
+        w40 = json.loads((res / "wave40_single_version_master_and_cv_selector_5seed_verified.json").read_text())
+        w41 = json.loads((res / "wave41_eb_consensus_and_dual_cv_5seed_verified.json").read_text())
+        ns = json.loads((res / "wave40_new_site_preonset_screening_verified.json").read_text())
+
+        audit = ns["jrdb_eye_level_3d_pose_new_sites"]["location_overlap_and_proxy_audit"]
+        self.assertEqual(audit["strict_20_proxy_enrollment_breakdown"]["from_overlapping_train_locations"], 16)
+        self.assertEqual(audit["strict_20_proxy_enrollment_breakdown"]["from_distinct_location_gates_ai_lab"], 4)
+        self.assertFalse(audit["strict_20_proxy_enrollment_breakdown"]["human_verified_physical_occlusion"])
+
+        p40 = w40["pinns_4site_loso_single_version_and_selector"]["strata"]
+        self.assertEqual(p40["true_car_ttc_le4s"]["n_windows"], 99)
+        self.assertEqual(p40["composite_neighbor_closing_ge0p08"]["n_windows"], 644)
+        pose_pen_mm = p40["explicit_phys_emergence_118"]["paired_ci"]["primary_top1_minus_sameweight_poseoff"]["group_equal"]["mean"]["ade_m"] * 1000.0
+        self.assertAlmostEqual(pose_pen_mm, 2.321, places=2)
+
+        j41 = w41["jrdb_untouched_blind_eb_shrinkage"]["strata"]
+        w_st = j41["blind_true_standing_gt_lt0p25m"]["mean_eb_dualcv_neural_weight"]
+        w_76 = j41["blind_deocc_lowdisp_lt0p5m"]["mean_eb_dualcv_neural_weight"]
+        w_47 = j41["blind_turn_active_maneuvers"]["mean_eb_dualcv_neural_weight"]
+        self.assertAlmostEqual(w_st, 0.5278, places=3)
+
+        for label, doc in (("zh", zh), ("en", en), ("ieee_tex", ieee_tex), ("thu_tex", thu_tex), ("ppt_map", ppt_map), ("rev", rev)):
+            for banned in ("three brand-new", "3 new JRDB sites", "3 blind new JRDB", "三个全新地点", "3 新地点", "3 新景"):
+                self.assertNotIn(banned, doc, f"Banned overclaim {banned!r} found in {label}")
+            self.assertIsNone(re.search(r"(?<!并非)全线改善", doc), f"Positive overclaim 全线改善 found in {label}")
+            for req in ("2.32", "0.5605", "3.54", f"{w_st:.3f}", f"{w_76:.3f}", f"{w_47:.3f}", "70.8"):
+                self.assertIn(req, doc, f"Missing post-audit metric {req!r} in {label}")
+
 
 if __name__ == "__main__":
     unittest.main()

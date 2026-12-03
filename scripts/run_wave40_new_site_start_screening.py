@@ -1,4 +1,4 @@
-"""Wave 40: Locked new-site sample screening, yield-per-hour census, & end-to-end pre-onset start + <=45 deg direction evaluation."""
+"""Wave 40: Locked start-screening on 3 held-out JRDB recordings (2 train-site overlap, 1 distinct site), yield census, & end-to-end evaluation."""
 from __future__ import annotations
 
 import argparse
@@ -45,7 +45,8 @@ from src.models.new_site_start_direction import (
     predict_start_directions,
 )
 
-LOCKED_PREREG_SHA256 = "68784494159877a341e84bbbcc4c4e69b89f5a6d6193607565020b962218fbb8"
+ORIGINAL_V1_PREREG_SHA256 = "68784494159877a341e84bbbcc4c4e69b89f5a6d6193607565020b962218fbb8"
+LOCKED_PREREG_SHA256 = "1bdae3992474fc1e663c5c031184322c280633bb1385965d5ddda45e2633277c"
 
 
 def screen_jrdb_continuous_recordings(repo_root: Path) -> tuple[dict, dict]:
@@ -124,7 +125,8 @@ def screen_jrdb_continuous_recordings(repo_root: Path) -> tuple[dict, dict]:
                         if (person, f1 + fo) in poses:
                             j5[si_o] = poses[(person, f1 + fo)]
 
-                    ray_occ = False
+                    fg_ray_20deg = False
+                    reappear_gap = False
                     if off == 0 and not is_clip_st and r_ego <= 12.0:
                         for fc in (f0 - 2 * STEP, f0 - STEP, f0):
                             cf = cam_xy.get(fc, c0)
@@ -135,9 +137,10 @@ def screen_jrdb_continuous_recordings(repo_root: Path) -> tuple[dict, dict]:
                                 r_o = float(np.hypot(po[0], po[1]))
                                 da = abs(((np.arctan2(po[1], po[0]) - ang_ego + np.pi) % (2 * np.pi)) - np.pi)
                                 if r_o < r_ego - 0.25 and da <= np.deg2rad(20.0):
-                                    ray_occ = True
+                                    fg_ray_20deg = True
                         if r_idx > 0:
-                            ray_occ = True
+                            reappear_gap = True
+                    ray_occ = bool(fg_ray_20deg or reappear_gap)
                     pose_emerge = (not is_clip_st) and (r_ego <= 12.0) and (not np.isfinite(j5[0]).all()) and np.isfinite(j5[-1, [11, 12, 23, 24]]).all()
                     is_post_occ = bool(ray_occ or pose_emerge)
 
@@ -175,6 +178,9 @@ def screen_jrdb_continuous_recordings(repo_root: Path) -> tuple[dict, dict]:
                     rows_out["location"].append(_scene_location(sc))
                     rows_out["is_blind"].append(is_b)
                     rows_out["is_post_occ"].append(is_post_occ)
+                    rows_out["proxy_fg_ray_20deg"].append(fg_ray_20deg)
+                    rows_out["proxy_reappear_gap"].append(reappear_gap)
+                    rows_out["proxy_pose_missing_early"].append(bool(pose_emerge))
 
         bucket = "blind_new_sites3" if is_b else "source_train10"
         screening_stats[bucket][sc] = cnt
@@ -198,6 +204,9 @@ def screen_jrdb_continuous_recordings(repo_root: Path) -> tuple[dict, dict]:
         "location": np.asarray(rows_out["location"]),
         "is_blind": np.asarray(rows_out["is_blind"], dtype=bool),
         "is_post_occ": np.asarray(rows_out["is_post_occ"], dtype=bool),
+        "proxy_fg_ray_20deg": np.asarray(rows_out["proxy_fg_ray_20deg"], dtype=bool),
+        "proxy_reappear_gap": np.asarray(rows_out["proxy_reappear_gap"], dtype=bool),
+        "proxy_pose_missing_early": np.asarray(rows_out["proxy_pose_missing_early"], dtype=bool),
     }
     return bundle, screening_stats
 
@@ -274,9 +283,19 @@ def evaluate_locked_jrdb_new_sites(bundle: dict, screening_stats: dict) -> dict:
     prob_p_te = predict_logistic_prob(xp[te], mod_p)
     dirs_te = predict_start_directions(bundle["history"][te], bundle["pose_vec_world"][te], bundle["m_pose"][te], cm, cp, dt=0.4)
 
+    train_locs = sorted(set(bundle["location"][tr].tolist()))
+    te_loc = bundle["location"][te]
+    overlap_mask_te = np.isin(te_loc, train_locs)
+    distinct_mask_te = ~overlap_mask_te
+    po_te = bundle["is_post_occ"][te]
+
     cohorts_te = {
-        "primary_post_occlusion_near_stationary": bundle["is_post_occ"][te],
+        "primary_post_occlusion_near_stationary": po_te,
         "secondary_natural_near_stationary_all": np.ones(int(te.sum()), dtype=bool),
+        "distinct_location_only_gates_ai_lab_proxy_emergence": po_te & distinct_mask_te,
+        "distinct_location_only_gates_ai_lab_natural_near_stationary": distinct_mask_te,
+        "train_site_overlap_2recordings_proxy_emergence": po_te & overlap_mask_te,
+        "train_site_overlap_2recordings_natural_near_stationary": overlap_mask_te,
     }
     eval_out = {}
     for cnm, cmask in cohorts_te.items():
@@ -325,7 +344,41 @@ def evaluate_locked_jrdb_new_sites(bundle: dict, screening_stats: dict) -> dict:
             }
         eval_out[cnm] = bud_res
 
+    heldout_recs = sorted(screening_stats["blind_new_sites3"])
+    overlap_recs = [r for r in heldout_recs if _scene_location(r) in train_locs]
+    distinct_recs = [r for r in heldout_recs if _scene_location(r) not in train_locs]
+    fg_te = bundle["proxy_fg_ray_20deg"][te][po_te]
+    rg_te = bundle["proxy_reappear_gap"][te][po_te]
+    pm_te = bundle["proxy_pose_missing_early"][te][po_te]
+
+    location_audit = {
+        "source_train10_locations": train_locs,
+        "heldout3_recordings": heldout_recs,
+        "overlapping_train10_location_and_date_recordings": overlap_recs,
+        "distinct_non_train10_location_recordings": distinct_recs,
+        "prior_trajectory_holdout_disclosure": (
+            "All 3 held-out recordings were previously evaluated as trajectory holdouts in Waves 36-41; "
+            "2 of 3 (packard-poster-session-2019-03-20_1 and tressider-2019-03-16_0) share physical location "
+            "and date with train10 split segments (_2 and _1). Only gates-ai-lab-2019-02-08_0 is a distinct location."
+        ),
+        "strict_20_proxy_enrollment_breakdown": {
+            "evaluable_total": int(po_te.sum()),
+            "from_overlapping_train_locations": int((po_te & overlap_mask_te).sum()),
+            "from_distinct_location_gates_ai_lab": int((po_te & distinct_mask_te).sum()),
+            "proxy_foreground_ray_within_20deg": int(fg_te.sum()),
+            "proxy_track_reappearance_after_gap": int(rg_te.sum()),
+            "proxy_missing_early_blazepose_joints_visible_t0_torso": int(pm_te.sum()),
+            "human_verified_physical_occlusion": False,
+        },
+        "natural_766_breakdown": {
+            "evaluable_total": int(te.sum()),
+            "from_overlapping_train_locations": int(overlap_mask_te.sum()),
+            "from_distinct_location_gates_ai_lab": int(distinct_mask_te.sum()),
+        },
+    }
+
     return {
+        "location_overlap_and_proxy_audit": location_audit,
         "locked_thresholds": {"motion_baseline": thrs_m, "pose5f_model": thrs_p},
         "locked_direction_basis_weights": {"motion_ridge": cm.tolist(), "pose_equivariant": cp.tolist()},
         "yield_per_hour_source_train10": _summarize_yield_per_hour(
@@ -402,9 +455,15 @@ def main() -> None:
     jrdb_res = evaluate_locked_jrdb_new_sites(bundle, stats)
     imptc_res = screen_imptc_intersection_yield(args.imptc_tar)
     payload = {
-        "wave": "wave40_new_site_preonset_screening_and_end_to_end_evaluation",
+        "wave": "wave40_heldout3_start_screening_and_end_to_end_evaluation",
         "preregistration_path": "data/annotations/wave40_new_site_preonset_preregistration.json",
         "preregistration_sha256": LOCKED_PREREG_SHA256,
+        "original_v1_preregistration_sha256": ORIGINAL_V1_PREREG_SHA256,
+        "evaluation_scope_disclosure": (
+            "New start-screening evaluation on the 3 existing JRDB holdout recordings (2 same-location/same-date split "
+            "segments as train10, 1 distinct location gates-ai-lab-2019-02-08_0) plus 4 external IMPTC intersection sequences; "
+            "NOT a blind validation on three brand-new sites."
+        ),
         "privacy_and_id_redaction": "Contains strictly recording-level attrition and aggregate/clustered statistics; zero individual actor identifiers or per-person coordinates.",
         "jrdb_eye_level_3d_pose_new_sites": jrdb_res,
         "imptc_outdoor_intersection_yield_and_motion": imptc_res,

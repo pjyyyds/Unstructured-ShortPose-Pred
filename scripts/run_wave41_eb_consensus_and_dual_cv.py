@@ -103,6 +103,7 @@ def run_pinns_w41_shard(b: dict, seed_list: list[int], epochs: int, device: torc
         )
 
     err_s = {nm: np.zeros((len(seed_list), n, 6), dtype=np.float64) for nm in W41_ARMS}
+    alpha_dual_s = np.zeros((len(seed_list), n), dtype=np.float64)
     alpha_vn_s = np.zeros((len(seed_list), n), dtype=np.float64)
     t0 = time.perf_counter()
 
@@ -171,7 +172,8 @@ def run_pinns_w41_shard(b: dict, seed_list: list[int], epochs: int, device: torc
             anc_d_te, _ = compute_roughness_dual_cv_anchor(b["hist"][te], obs_dt_np[te], fut_s_np[te], eta_max_5pt=eb_dual["eta_max_5pt"])
             err_s["Roughness_DualCV_Kinematic"][si, te] = horizon_and_post_onset_errors(anc_d_te, b["truth"][te], b["onset"][te], dt=dt)
             cons_d_te = compute_slot_consensus_invariants(p_top1, anc_d_te, fut_s_np[te], paths_k=pwa, logits=lgt)
-            p_eb_d, _ = apply_eb_residual_shrinkage(p_top1, anc_d_te, fut_s_np[te], sig_te, cons_d_te, eb_dual)
+            p_eb_d, alp_d = apply_eb_residual_shrinkage(p_top1, anc_d_te, fut_s_np[te], sig_te, cons_d_te, eb_dual)
+            alpha_dual_s[si, te] = alp_d
             err_s["EB_DualCV_Top1"][si, te] = horizon_and_post_onset_errors(p_eb_d, b["truth"][te], b["onset"][te], dt=dt)
 
             eb_vn = fit_oof_eb_fixed_anchor(oof_top1, pk_tr, fut_s_np[tr], b["truth"][tr], sig_tr, grp_arr[tr], paths_k=oof_a, logits=oof_ml)
@@ -185,7 +187,7 @@ def run_pinns_w41_shard(b: dict, seed_list: list[int], epochs: int, device: torc
             p_eb_s0, _ = apply_eb_residual_shrinkage(p_ft, pk_te, fut_s_np[te], sig_te, cons_s0_te, eb_s0)
             err_s["EB_VNRIMM_Slot0"][si, te] = horizon_and_post_onset_errors(p_eb_s0, b["truth"][te], b["onset"][te], dt=dt)
         print(f"[Wave 41 PINNS Shard] seed={seed} ({si+1}/{len(seed_list)}) elapsed={time.perf_counter()-t0:.1f}s", flush=True)
-    return {**{f"perr__{k}": v for k, v in err_s.items()}, "alpha_vn": alpha_vn_s}
+    return {**{f"perr__{k}": v for k, v in err_s.items()}, "alpha_dual": alpha_dual_s, "alpha_vn": alpha_vn_s}
 
 
 def run_jrdb_w41_shard(data: dict, seed_list: list[int], epochs: int, device: torch.device) -> dict[str, np.ndarray]:
@@ -222,6 +224,7 @@ def run_jrdb_w41_shard(data: dict, seed_list: list[int], epochs: int, device: to
         pk_te = hist_np[te_ids, -1:, :] + compute_von_neumann_rimm_anchor(gd["history"][te_g], gd["obs_dt"][te_g], gd["fut_s"][te_g], **rcfg)["disp_world"].cpu().numpy()
 
     err_s = {nm: np.zeros((len(seed_list), n_te, 6), dtype=np.float64) for nm in W41_ARMS}
+    j_alpha_dual_s = np.zeros((len(seed_list), n_te), dtype=np.float64)
     j_alpha_s = np.zeros((len(seed_list), n_te), dtype=np.float64)
     locs_tr = sorted(set(data["location"][tr_ids].tolist()))
     cor_xy = data["pose_vec_world"][:, -1, 0].numpy()
@@ -284,7 +287,8 @@ def run_jrdb_w41_shard(data: dict, seed_list: list[int], epochs: int, device: to
         anc_d_te, _ = compute_roughness_dual_cv_anchor(hist_np[te_ids], obs_dt_np[te_ids], fut_s_all[te_ids], eta_max_5pt=eb_dual["eta_max_5pt"])
         err_s["Roughness_DualCV_Kinematic"][si] = horizon_and_post_onset_errors(anc_d_te, truth_np[te_ids], on_np[te_ids], dt=0.4)
         cons_d_te = compute_slot_consensus_invariants(p_top1, anc_d_te, fut_s_all[te_ids], paths_k=pwa, logits=lgt)
-        p_eb_d, _ = apply_eb_residual_shrinkage(p_top1, anc_d_te, fut_s_all[te_ids], sig_te, cons_d_te, eb_dual)
+        p_eb_d, j_alp_d = apply_eb_residual_shrinkage(p_top1, anc_d_te, fut_s_all[te_ids], sig_te, cons_d_te, eb_dual)
+        j_alpha_dual_s[si] = j_alp_d
         err_s["EB_DualCV_Top1"][si] = horizon_and_post_onset_errors(p_eb_d, truth_np[te_ids], on_np[te_ids], dt=0.4)
 
         eb_vn = fit_oof_eb_fixed_anchor(oof_top1, pk_tr, fut_s_all[tr_ids], truth_np[tr_ids], sig_tr, data["location"][tr_ids], paths_k=oof_a, logits=oof_ml)
@@ -298,7 +302,7 @@ def run_jrdb_w41_shard(data: dict, seed_list: list[int], epochs: int, device: to
         p_eb_s0, _ = apply_eb_residual_shrinkage(p_ft, pk_te, fut_s_all[te_ids], sig_te, cons_s0_te, eb_s0)
         err_s["EB_VNRIMM_Slot0"][si] = horizon_and_post_onset_errors(p_eb_s0, truth_np[te_ids], on_np[te_ids], dt=0.4)
         print(f"[Wave 41 JRDB Shard] seed={sd} ({si+1}/{len(seed_list)}) done", flush=True)
-    return {**{f"jerr__{k}": v for k, v in err_s.items()}, "j_alpha": j_alpha_s}
+    return {**{f"jerr__{k}": v for k, v in err_s.items()}, "j_alpha_dual": j_alpha_dual_s, "j_alpha": j_alpha_s}
 
 
 def summarize_pinns_w41(b: dict, merged: dict[str, np.ndarray]) -> dict:
@@ -320,10 +324,12 @@ def summarize_pinns_w41(b: dict, merged: dict[str, np.ndarray]) -> dict:
     gt_disp3s = np.linalg.norm(b["truth"] - b["hist"][:, -1:, :], axis=-1).max(axis=-1)
     strata = {
         **b["strata"],
-        "vehicle_approaching_ttc4s": sig_all["s_veh"] >= 0.08,
+        "composite_neighbor_closing_ge0p08": sig_all["s_veh"] >= 0.08,
+        "true_car_ttc_le4s": sig_all["true_car_ttc_le4s"],
         "true_standing_gt_lt0p25m": gt_disp3s < 0.25,
     }
     em = {nm: merged[f"perr__{nm}"].mean(axis=0) for nm in W41_ARMS}
+    alp_d_m = merged["alpha_dual"].mean(axis=0)
     alp_m = merged["alpha_vn"].mean(axis=0)
     all_mods = {"Last2_CV": err_l2, "FivePt_OLS_CV": err_5p, **em}
     k6 = ("ade1_full_m", "fde1_full_m", "ade1_trig_0p5s_m", "ade1_trig_1p0s_m", "ade1_post_onset_0p5s_m", "ade1_post_onset_1p0s_m")
@@ -337,6 +343,7 @@ def summarize_pinns_w41(b: dict, merged: dict[str, np.ndarray]) -> dict:
             continue
         out[snm] = {
             "n_windows": int(msk.sum()),
+            "mean_eb_dualcv_neural_weight": float(alp_d_m[msk].mean()),
             "mean_eb_vnrimm_neural_weight": float(alp_m[msk].mean()),
             "models_group_equal": {mn: _eq(ma, msk) for mn, ma in all_mods.items()},
             "models_pooled_window_weighted": {mn: _pl(ma, msk) for mn, ma in all_mods.items()},
@@ -361,6 +368,7 @@ def summarize_jrdb_w41(data: dict, merged: dict[str, np.ndarray]) -> dict:
     cv_l2, _ = compute_last2_cv(hist_np[te_ids], obs_dt_te, fut_s_te)
     err_l2 = horizon_and_post_onset_errors(cv_l2, truth_np[te_ids], on_np[te_ids], dt=0.4)
     em = {nm: merged[f"jerr__{nm}"].mean(axis=0) for nm in W41_ARMS}
+    j_alp_d = merged["j_alpha_dual"].mean(axis=0)
     j_alp = merged["j_alpha"].mean(axis=0)
     all_mods = {"Last2_CV": err_l2, **em}
     sc_te, act_te = data["scene"][te_ids], data["actors"][te_ids]
@@ -384,10 +392,13 @@ def summarize_jrdb_w41(data: dict, merged: dict[str, np.ndarray]) -> dict:
             continue
         out_s[snm] = {
             "n_windows": int(msk.sum()),
+            "mean_eb_dualcv_neural_weight": float(j_alp_d[msk].mean()),
             "mean_eb_vnrimm_neural_weight": float(j_alp[msk].mean()),
             "models_scene_equal": {mn: _eq(ma, msk) for mn, ma in all_mods.items()},
             "models_pooled_window_weighted": {mn: _pl(ma, msk) for mn, ma in all_mods.items()},
             "paired_ci": {
+                "eb_dualcv_minus_last2_cv": _pr(em["EB_DualCV_Top1"][:, :2] - err_l2[:, :2], msk),
+                "eb_dualcv_minus_primary_top1": _pr(em["EB_DualCV_Top1"][:, :2] - em["Primary_Top1_CondMedoid"][:, :2], msk),
                 "eb_vnrimm_minus_last2_cv": _pr(em["EB_VNRIMM_Top1"][:, :2] - err_l2[:, :2], msk),
                 "eb_vnrimm_minus_primary_top1": _pr(em["EB_VNRIMM_Top1"][:, :2] - em["Primary_Top1_CondMedoid"][:, :2], msk),
                 "eb_vnrimm_slot0_minus_last2_cv": _pr(em["EB_VNRIMM_Slot0"][:, :2] - err_l2[:, :2], msk),
@@ -449,8 +460,14 @@ def main() -> None:
         summary = {
             "wave": "wave41_empirical_bayes_slot_consensus_and_vnrimm_dual_cv_5seed",
             "method": {
-                "frozen_neural_backbone": "RIMM_SCPA_Top1_CondMedoid and RIMM_SCPA_FootTurn_Slot0 (zero neural weight retraining)",
-                "shrinkage_law": "Quartic positive-part Empirical-Bayes / James-Stein horizon-wise residual shrinkage alpha_h = clip(1 - exp(-(r_rate / r_cut)^4), alpha_min, 1.0) using 6-slot predictive dispersion/entropy + 3 causal 5-frame observables (s_vel_cons, s_joint, s_veh), calibrated strictly on source out-of-recording OOF predictions with a <=2.0 mm maneuver/vehicle loss guard.",
+                "neural_backbone_and_same_run_pairing_disclosure": (
+                    "The post-hoc shrinkage step itself introduces zero neural parameters and needs no neural retraining; "
+                    "in this standalone 5-seed benchmark runner, RIMM_SCPA_Top1_CondMedoid and RIMM_SCPA_FootTurn_Slot0 "
+                    "were fitted within the same script using inner OOF seed+17 (PINNS) and seed+29 (JRDB) rather than "
+                    "reusing Wave 40's seed+19 inner OOF cache, so all EB contrasts pair strictly against this script's "
+                    "own same-run Primary_Top1_CondMedoid / Primary_FootTurn_Slot0 predictions."
+                ),
+                "shrinkage_law": "Quartic positive-part Empirical-Bayes / James-Stein horizon-wise residual shrinkage alpha_h = clip(1 - exp(-(r_rate / r_cut)^4), alpha_min, 1.0) using 6-slot predictive dispersion/entropy + 3 causal 5-frame observables (s_vel_cons, s_joint, s_veh), calibrated strictly on source out-of-recording OOF predictions with a <=2.0 mm source-OOF maneuver/vehicle loss guard (held-out PINNS Turn-55 shows a +3.54 mm point-estimate trade-off on EB_DualCV_Top1).",
                 "o2_equivariance": "Exact float64 O(2)-equivariance (<1e-12 rotation and reflection invariance verified).",
             },
             "pinns_4site_loso_eb_shrinkage": summarize_pinns_w41(b, p_merged),
