@@ -186,6 +186,39 @@ class TestManuscriptJsonConsistency(unittest.TestCase):
             for req in ("2.32", "0.5605", "3.54", f"{w_st:.3f}", f"{w_76:.3f}", f"{w_47:.3f}", "70.8"):
                 self.assertIn(req, doc, f"Missing post-audit metric {req!r} in {label}")
 
+    def test_wave42_json_and_candor_consistency(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        res = root / "results"
+        zh = (root / "paper/ShortPose_Unstructured_Pedestrian_Paper.md").read_text(encoding="utf-8")
+        en = (root / "paper/IEEE_TITS_ShortPose_Manuscript.md").read_text(encoding="utf-8")
+        ieee_tex = (root / "paper/ieee_tits_latex/main.tex").read_text(encoding="utf-8")
+        thu_tex = (root / "paper/thuthesis_latex/main.tex").read_text(encoding="utf-8")
+        ppt_map = (root / "paper/PPT_20Slides_Defense_Evidence_Map.md").read_text(encoding="utf-8")
+        rev = (root / "reviews/PROJECT_REVIEW_SUMMARY.md").read_text(encoding="utf-8")
+
+        w42_t = json.loads((res / "wave42_tnt_bodyparts_and_kooij_5seed_verified.json").read_text())
+        w42_s = json.loads((res / "wave42_start_bodyparts_and_multianchor_verified.json").read_text())
+
+        c74_or = w42_t["pinns_4site_loso"]["core_explicit_short_phys_lt0p5m"]["tnt_oracle_diagnostic_uses_future_gt_only"]
+        self.assertTrue(c74_or["oracle_uses_future_gt"])
+        self.assertFalse(w42_s["scientific_candor_disclosure"]["independent_human_annotations_collected"])
+        self.assertFalse(w42_s["pinns_37_hard_cases_audit_and_two_track_kit"]["independent_human_blind_ratings_collected"])
+        self.assertFalse(w42_s["pinns_37_hard_cases_audit_and_two_track_kit"]["independent_human_full_video_anchors_collected"])
+        self.assertTrue((root / "data/annotations/wave42_37cases_track_a_blind_5frame_template.csv").is_file())
+        self.assertTrue((root / "data/annotations/wave42_37cases_track_b_full_video_anchors_template.csv").is_file())
+
+        or_74_ade = c74_or["heldout_site_equal"]["oracle_out_plus_adapted6"]["ade1_full_m"]
+        up_192 = w42_s["pinns_192_natural_low_speed_4site_lolo"]["all_192"]["arms_at_5pct_source_fpr"]["Motion_Plus_UpperHeadShoulderTrunk"]["pre_onset_start_recall"]["num"]
+        lag_ms = w42_s["jrdb_heldout_anatomical_start_and_3d_multianchor"]["source_train10_oof_multi_anchor_summary"]["Motion_Only"]["median_lag_speed_minus_step_ms"]
+        k_veh = w42_t["pinns_4site_loso"]["true_car_ttc_le4s"]["models"]["Kooij_2_MotionPlusVehicle_Slot0"]["site_equal"]["ade1_full_m"]
+        self.assertEqual(up_192, 6)
+        self.assertAlmostEqual(lag_ms, 2333.3, places=1)
+
+        for label, doc in (("zh", zh), ("en", en), ("ieee_tex", ieee_tex), ("thu_tex", thu_tex), ("ppt_map", ppt_map), ("rev", rev)):
+            doc_norm = doc.replace("{,}", ",")
+            for req in (f"{or_74_ade:.4f}", "6/91", f"{lag_ms:,.1f}", f"{k_veh:.4f}"):
+                self.assertIn(req, doc_norm, f"Missing Wave 42 metric {req!r} in {label}")
+
 
 if __name__ == "__main__":
     unittest.main()

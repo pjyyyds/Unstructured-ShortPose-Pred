@@ -101,6 +101,8 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w40_m = json.loads((res / "wave40_single_version_master_and_cv_selector_5seed_verified.json").read_text())
     w40_ns = json.loads((res / "wave40_new_site_preonset_screening_verified.json").read_text())
     w41_eb = json.loads((res / "wave41_eb_consensus_and_dual_cv_5seed_verified.json").read_text())
+    w42_t = json.loads((res / "wave42_tnt_bodyparts_and_kooij_5seed_verified.json").read_text())
+    w42_s = json.loads((res / "wave42_start_bodyparts_and_multianchor_verified.json").read_text())
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -221,6 +223,12 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"同轮 EB-DualCV(W41): 74窗 {w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['Primary_Top1_CondMedoid']['ade1_full_m']:.4f}->{w41_eb['pinns_4site_loso_eb_shrinkage']['core_explicit_short_phys_lt0p5m']['models_group_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}(仍高于CV+0.73cm)、55转向 +3.54mm、留出JRDB {w41_eb['jrdb_untouched_blind_eb_shrinkage']['strata']['all_blind_windows']['models_scene_equal']['EB_DualCV_Top1']['ade1_full_m']:.4f}(权重0.528/0.744/0.798)；"
             f"既有3段留出JRDB(2重合+1独立)起步: 代理0/3[0-70.8%]、自然8/24(误报78->67/742，早报+<=45°同为3/24；全新道路起步预警待验证)"
         ),
+        "w42_syn": (
+            f"W42四机制诊断: TNT后验上界(Core-74 -{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['internal_selection_gap_ade_cm']:.2f} vs +{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['extra_last2cv_gap_ade_cm']:.2f}cm, 因果评分器Turn-55 +4.92/+17.26cm)；"
+            f"头肩躯干Upper: 全集 {w42_t['pinns_4site_loso']['all_1482']['models']['SameWeight_UpperHeadShoulder_Top1']['site_equal']['ade1_full_m']:.4f}m(-1.82mm)、Turn-55 -2.11cm、PINNS-192起步 {w42_s['pinns_192_natural_low_speed_4site_lolo']['all_192']['arms_at_5pct_source_fpr']['Motion_Plus_UpperHeadShoulderTrunk']['pre_onset_start_recall']['num']}/91@3.96%FPR(全身1/91)；"
+            f"多锚点速度滞后抬脚 {w42_s['jrdb_heldout_anatomical_start_and_3d_multianchor']['source_train10_oof_multi_anchor_summary']['Motion_Only']['median_lag_speed_minus_step_ms']:.1f}ms(0/8早于抬脚)+37板双轨模板；"
+            f"Kooij车逼近99窗 +Veh {w42_t['pinns_4site_loso']['true_car_ttc_le4s']['models']['Kooij_2_MotionPlusVehicle_Slot0']['site_equal']['ade1_full_m']:.4f}m(-1.12/-3.27cm, +2D注视+0.14cm)"
+        ),
     }
 
 
@@ -275,7 +283,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                f"内容三：解耦五动作校准重排（PINNS 最优 {m['dec_p']}）与零重训共形"])
     _add_card(s2, 6.8, 4.1, 5.9, 2.6, "04 预期成果达成与附录原理（Slides 14–20）",
               [f"Tesla T4 实测 B=12 P50/P95 延迟 {m['t4_lat']}（20.7k–28.0k 参数）",
-               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 全量单测（meta_env 184 通过/1 跳过 + 系统 Python LaTeX/PPTX 6/6 通过）"])
+               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 全量单测（meta_env 188 通过/1 跳过 + 系统 Python LaTeX/PPTX 9/9 通过）"])
 
     # Slides 03-06
     for pg, sec, ttl, c1_h, c1_b, c2_h, c2_b in [
@@ -383,7 +391,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
     for pg, sec, ttl, h1, b1, h2, b2 in [
         (15, "04 研究计划与预期成果", "预期成果达成情况与实测硬件帕累托",
          "特征前向 Tesla T4 计算效率（不含视频解码/跟踪/骨架提取）", ["参数量 17.1k–38.0k（主干 20,739–24,299，约为主流姿态 Transformer 的 1/18）", f"B=12 P50/P95：O2-M2b {m['t4_lat']}（1.56 MFLOPs，比 HST 低 396 倍），PCR6/SCPA {m['pcr6_lat']}，SPRT 1.51 ms"],
-         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–14、图 10–24）", "IEEE T-ITS 双栏英文手稿（摘要 243 词，Tables I–X、Figs. 1–8）及 Overleaf LaTeX 源码包", f"{m['w40_41']}"]),
+         "学术论文与答辩交付物", ["中文硕士学位论文完整稿 + 清华中文 XeLaTeX Overleaf 源码包（表 1–15、图 10–25）", "IEEE T-ITS 双栏英文手稿（摘要 243 词，Tables I–XI、Figs. 1–9）及 Overleaf LaTeX 源码包", f"{m['w40_41']}", f"{m['w42_syn']}"]),
         (16, "致谢", "总结与致谢",
          "结题实测结论与诚实边界", ["自动姿态增加了小样本中的动作命中，在以转向为主的遮挡初现窗口中降低了轨迹误差；严格恢复后的停步早报、以及极低位移场景中稳定优于匀速，仍待验证。", "跨站总体、较宽初现与独立盲测改善成立：全集 CondMedoid 0.4382 / AID-SCPA 0.4451 m，118 初现窗 0.5689 -> 0.5294 / 0.5300 m，两站 61 转向窗姿态 -0.92 / -0.76 cm；盲测 JRDB 0.2396 vs CV 0.2552 / Official_ST 0.2653 m（无邻转向 -1.40 cm），盲测 PIE 严格首报 Cross 11/60 vs 去姿态 2/60 (p=0.0225) / PedGT 1/60 (p=0.00635)", "检出与极低位移边界分列：JAAD 停步检出 6/10 (p=0.03125) vs 严格可见早报 3/10 (p=0.25)，盲测 PIE 锁定 Stop 7/82 vs 3/82 (p=0.125；同5.08%诊断 20/82)；PINNS 74 窗（池化 0.5178->0.5369 vs 0.5249 m、四站 0.3655->0.3725 vs 0.3599 m）与盲测 JRDB 76 窗（0.3552 m）匀速均未破"],
          "诚挚致谢", ["衷心感谢导师姚丹亚教授的悉心指导与严谨治学要求！", "恳请各位评审专家批评指正！"]),
@@ -396,9 +404,9 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
         (19, "附录 网络原理与参考文献", "附录三：奇偶对称五动作桥接与局部加权共形",
          "解耦五动作校准重排", ["偶对称特征预测 Start/Stop/Maintain，奇偶对偶打分预测 Turn-Left/Turn-Right", "冻结 U_M2b 控制点消除小样本多任务梯度竞争，留一内层 Platt 校准零泄漏"],
          "局部加权零重训分裂共形（Proposition 3）", ["仅在源折折外残差上 NNLS 拟合 sigma(v0, spread) > 0，严格保持校准-测试可交换性"]),
-        (20, "附录 网络原理与参考文献", "附录四：核心参考文献（节选 [1]–[20]）",
-         "轨迹预测、姿态融合与混行交互基准", ["[1] Rasouli & Tsotsos, IEEE T-ITS 2020; [4] Scholler et al., IEEE RA-L 2020 (CV)", "[7] Martin-Martin et al., IEEE TPAMI 2023 (JRDB); [13] Cheng et al., ITSC 2020 (MCENET)", "[14] Salzmann et al., IEEE RA-L 2023 (HST); [15] Saadatnejad et al., ICLR 2024"],
-         "质量退化、安全共形与非结构化数据集", ["[10] Yang et al., IEEE IV 2019 (DUT); [11] Hetzel et al., IEEE IV 2023 (IMPTC)", "[17] Gao et al., 2025 (Social-Pose); [19] Lindemann et al., IEEE RA-L 2023", "[20] Peng et al., arXiv:2605.25947, 2026 (PINNS Multi-Country Benchmark)"]),
+        (20, "附录 网络原理与参考文献", "附录四：核心参考文献（节选 [1]–[27]）",
+         "轨迹预测、姿态融合与混行交互基准", ["[1] Rasouli & Tsotsos, IEEE T-ITS 2020; [4] Scholler et al., IEEE RA-L 2020 (CV)", "[7] Martin-Martin et al., IEEE TPAMI 2023 (JRDB); [13] Cheng et al., ITSC 2020 (MCENET)", "[14] Salzmann et al., IEEE RA-L 2023 (HST); [15] Saadatnejad et al., ICLR 2024; [25] Zhao et al., CoRL 2021 (TNT)"],
+         "质量退化、安全共形、头尾生理与多锚点基准", ["[10] Yang et al., IEEE IV 2019 (DUT); [11] Hetzel et al., IEEE IV 2023 (IMPTC)", "[17] Gao et al., 2025 (Social-Pose); [19] Lindemann et al., IEEE RA-L 2023; [22] Kooij et al., IJCV 2019", "[20] Peng et al., arXiv:2605.25947, 2026; [26] Kalantarov et al., TRF 2018; [27] Wang & Tian, HFES 2025"]),
     ]:
         sl = _add_chrome(prs, sec, ttl, pg)
         _add_card(sl, 0.6, 1.35, 5.95, 5.3, h1, b1)
