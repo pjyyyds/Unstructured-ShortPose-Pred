@@ -202,6 +202,30 @@ def build_tnt_candidate_features(
     return np.concatenate([base_12, extra], axis=-1)
 
 
+def _build_slot_indicator_basis(
+    n: int,
+    m: int,
+    symmetric_turn_pair: tuple[int, int] | None = None,
+) -> np.ndarray:
+    """Build slot-intercept indicators; optionally tie Turn-L & Turn-R intercepts for exact O(2) parity."""
+    if symmetric_turn_pair is None:
+        return np.broadcast_to(np.eye(m, dtype=np.float64)[None, :, :-1], (n, m, m - 1))
+    il, ir = int(symmetric_turn_pair[0]), int(symmetric_turn_pair[1])
+    cols = []
+    for k in range(m - 1):
+        if k == ir:
+            continue
+        v = np.zeros(m, dtype=np.float64)
+        if k == il:
+            v[il] = 1.0
+            v[ir] = 1.0
+        else:
+            v[k] = 1.0
+        cols.append(v)
+    mat = np.stack(cols, axis=-1) if cols else np.zeros((m, 0), dtype=np.float64)
+    return np.broadcast_to(mat[None, :, :], (n, m, mat.shape[-1]))
+
+
 def _fit_softmin_ridge_weights(
     feat: np.ndarray,
     ade_cand: np.ndarray,
@@ -209,14 +233,15 @@ def _fit_softmin_ridge_weights(
     tau: float = 0.08,
     l2_reg: float = 1.0,
     n_iter: int = 35,
-) -> dict[str, np.ndarray | float]:
+    symmetric_turn_pair: tuple[int, int] | None = None,
+) -> dict[str, np.ndarray | float | tuple[int, int] | None]:
     """Fit linear + slot-bias multinomial softmin scorer via damped Newton steps."""
     n, m, d = feat.shape
     xc = feat - feat.mean(axis=1, keepdims=True)
     scale = np.maximum(xc.std(axis=(0, 1)), 0.05)
     xz = np.clip(xc / scale[None, None, :], -4.0, 4.0)
-    eye_m = np.broadcast_to(np.eye(m, dtype=np.float64)[None, :, :-1], (n, m, m - 1))
-    design = np.concatenate([xz, eye_m], axis=-1)  # (N, M, D + M - 1)
+    eye_m = _build_slot_indicator_basis(n, m, symmetric_turn_pair=symmetric_turn_pair)
+    design = np.concatenate([xz, eye_m], axis=-1)
     p_dim = design.shape[-1]
 
     rel_err = ade_cand - ade_cand.min(axis=1, keepdims=True)
@@ -243,7 +268,13 @@ def _fit_softmin_ridge_weights(
         theta = theta - step
         if float(np.max(np.abs(step))) < 1e-6:
             break
-    return {"scale": scale, "theta": theta, "tau": float(tau), "l2_reg": float(l2_reg)}
+    return {
+        "scale": scale,
+        "theta": theta,
+        "tau": float(tau),
+        "l2_reg": float(l2_reg),
+        "symmetric_turn_pair": symmetric_turn_pair,
+    }
 
 
 def predict_tnt_scorer_top1(
@@ -257,7 +288,7 @@ def predict_tnt_scorer_top1(
     scale = np.asarray(model["scale"], dtype=np.float64)
     theta = np.asarray(model["theta"], dtype=np.float64)
     xz = np.clip(xc / scale[None, None, :], -4.0, 4.0)
-    eye_m = np.broadcast_to(np.eye(m, dtype=np.float64)[None, :, :-1], (n, m, m - 1))
+    eye_m = _build_slot_indicator_basis(n, m, symmetric_turn_pair=model.get("symmetric_turn_pair", None))
     design = np.concatenate([xz, eye_m], axis=-1)
     scores = np.einsum("nmp,p->nm", design, theta)
     best_idx = np.argmax(scores, axis=1)
@@ -327,6 +358,7 @@ def fit_oof_tnt_parity_scorer(
     grp_oof: np.ndarray,
     allow_anchor_margin: bool = True,
     cv_slot_idx: int | None = None,
+    symmetric_turn_pair: tuple[int, int] | None = None,
 ) -> dict:
     """Fit parity-pool scorer ({Actual_0} U {Slots 1..6} [U {CV_7}]) via inner LOLO CV on source OOF only."""
     ade_oof, _ = _traj_ade_fde(cand_pool_oof, truth_oof)
@@ -348,7 +380,10 @@ def fit_oof_tnt_parity_scorer(
                 fold_scores = np.zeros((len(truth_oof), cand_pool_oof.shape[1]), dtype=np.float64)
                 for g in ug:
                     va = grp_oof == g
-                    md = _fit_softmin_ridge_weights(feat_oof[~va], ade_oof[~va], w_win[~va], tau=tau, l2_reg=l2)
+                    md = _fit_softmin_ridge_weights(
+                        feat_oof[~va], ade_oof[~va], w_win[~va],
+                        tau=tau, l2_reg=l2, symmetric_turn_pair=symmetric_turn_pair,
+                    )
                     _, _, sc_v = predict_tnt_scorer_top1(feat_oof[va], cand_pool_oof[va], md)
                     fold_scores[va] = sc_v
                 for am in margins:
@@ -364,7 +399,10 @@ def fit_oof_tnt_parity_scorer(
                         if sc + 1e-7 < best_cv:
                             best_cv, best_cfg = sc, (tau, l2, am, cp)
 
-    final_md = _fit_softmin_ridge_weights(feat_oof, ade_oof, w_win, tau=best_cfg[0], l2_reg=best_cfg[1])
+    final_md = _fit_softmin_ridge_weights(
+        feat_oof, ade_oof, w_win,
+        tau=best_cfg[0], l2_reg=best_cfg[1], symmetric_turn_pair=symmetric_turn_pair,
+    )
     final_md["actual_anchor_margin"] = float(best_cfg[2])
     final_md["cv_extra_margin"] = float(best_cfg[3])
     final_md["cv_slot_idx"] = cv_slot_idx

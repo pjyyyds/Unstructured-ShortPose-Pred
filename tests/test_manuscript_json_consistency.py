@@ -253,6 +253,56 @@ class TestManuscriptJsonConsistency(unittest.TestCase):
             for req in (f"{c74_up_mm:.2f}", f"{t55_p7:.4f}", f"{c74_p7:.4f}", f"{jr47_p7:.4f}", f"{veh_only:.4f}", f"{zjit}/91", f"{held_lag:,.1f}"):
                 self.assertIn(req, doc_norm, f"Missing Wave 43 metric {req!r} in {label}")
 
+    def test_wave44_audit_closure_and_errata(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        res = root / "results"
+        zh = (root / "paper/ShortPose_Unstructured_Pedestrian_Paper.md").read_text(encoding="utf-8")
+        en = (root / "paper/IEEE_TITS_ShortPose_Manuscript.md").read_text(encoding="utf-8")
+        ieee_tex = (root / "paper/ieee_tits_latex/main.tex").read_text(encoding="utf-8")
+        thu_tex = (root / "paper/thuthesis_latex/main.tex").read_text(encoding="utf-8")
+        ppt_map = (root / "paper/PPT_20Slides_Defense_Evidence_Map.md").read_text(encoding="utf-8")
+        rev = (root / "reviews/PROJECT_REVIEW_SUMMARY.md").read_text(encoding="utf-8")
+
+        w43 = json.loads((res / "wave43_parity_scorer_vehsplit_and_proxy_audit_verified.json").read_text())
+        w44 = json.loads((res / "wave44_unconfounded_poselr_and_jrdb24_kit_verified.json").read_text())
+
+        self.assertFalse(w44["audit_disclosures"]["independent_human_annotations_collected"])
+        self.assertIn("Primary_Top1_CondMedoid", w44["audit_disclosures"]["primary_trajectory_model_retained"])
+        self.assertTrue(w44["jrdb_24_blind_dual_rater_annotation_kit"]["blinded_to_model_alarms"])
+        self.assertFalse(w44["jrdb_24_blind_dual_rater_annotation_kit"]["independent_human_annotations_collected"])
+        self.assertEqual(
+            w44["pinns_4site_loso_unconfounded_poselr_and_mirror"]["end_to_end_mirror_reflection_audit_no_manual_flip"]["sym_o2_tied_platt_and_tied_turn_slot_max_ade_diff_m"],
+            0.0,
+        )
+        self.assertEqual(
+            w44["jrdb_heldout_3recordings_unconfounded_poselr"]["turn_windows"]["selection_shares_pooled"]["P7_Anchored_FullPkg_CorAxis_ActDiff_BodyPose"]["keep_primary_rate"],
+            1.0,
+        )
+        ank = w44["jrdb_separated_ankle_proxy_audit"]["heldout_3recordings_cohorts"]["all_natural_near_stat_766"]["arms_at_5pct_source_fpr"]["Motion_Only"]["wang_tian_3d_multi_anchor_breakdown"]
+        self.assertEqual(ank["starters_no_3d_pose_baseline_or_future"], 17)
+        self.assertEqual(ank["starters_pose_present_subthreshold_8cm"], 0)
+        self.assertEqual(ank["hits_no_3d_pose_baseline_or_future"], 5)
+        self.assertEqual(ank["hits_pose_present_subthreshold_8cm"], 0)
+
+        for rel in (
+            "data/annotations/wave44_jrdb24_rater1_blind_video_anchors_template.csv",
+            "data/annotations/wave44_jrdb24_rater2_blind_video_anchors_template.csv",
+            "data/annotations/wave44_jrdb24_blind_annotation_protocol.json",
+        ):
+            p = root / rel
+            self.assertTrue(p.is_file(), f"Missing {rel}")
+            txt = p.read_text(encoding="utf-8")
+            self.assertNotIn("pedestrian:", txt)
+
+        s63_veh = w43["pinns_4site_loso_parity_and_neighbor_split"]["true_car_ttc_le4s_head_visible"]["models"]["Kooij_2b_MotionPlusVehicleOnly_Slot0"]["site_equal"]["ade1_full_m"]
+        self.assertAlmostEqual(s63_veh, 0.4347, places=4)
+
+        for label, doc in (("zh", zh), ("en", en), ("ieee_tex", ieee_tex), ("thu_tex", thu_tex), ("ppt_map", ppt_map), ("rev", rev)):
+            for banned in ("0.4539", "头肩清晰", "head-clear", "0.13 cm}` and `+AllNbr"):
+                self.assertNotIn(banned, doc, f"Erratum {banned!r} still present in {label}")
+            for req in ("2.89", f"{s63_veh:.4f}", "0.09", "0.40", "100"):
+                self.assertIn(req, doc, f"Missing Wave 44 audit item {req!r} in {label}")
+
 
 if __name__ == "__main__":
     unittest.main()

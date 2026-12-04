@@ -473,12 +473,14 @@ def extract_causal_5f_pose_lr_cues(
     vis_upper: np.ndarray | None = None,
     act_turn_diff: np.ndarray | None = None,
     return_u_fwd: bool = False,
+    use_coronal_axis_fallback: bool = True,
+    use_body_pose_cues: bool = True,
 ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """Extract 5 strictly O(2)-odd causal t<=t0 left/right body orientation & turn cues (N, 5).
 
     Channels: [coronal_lat, d_coronal_lat, lean_lat, gaze_lat, act_turn_lr_diff].
-    Under any mirror reflection M in O(2)\\SO(2), u_left -> -M u_left and act_turn_lr_diff -> -act_turn_lr_diff,
-    so every channel flips sign; multiplying by candidate lateral displacement yields exact O(2) invariance.
+    Supports independent factor switches (use_coronal_axis_fallback, use_body_pose_cues, act_turn_diff)
+    to isolate pure 5-frame body-pose cues under a fixed reference axis and fixed action probabilities.
     """
     h = np.asarray(hist, dtype=np.float64)
     dt = np.maximum(np.asarray(obs_dt, dtype=np.float64), 1e-4)
@@ -492,23 +494,31 @@ def extract_causal_5f_pose_lr_cues(
     f_cor_last = pv[:, -1, 0, :]
     fc_norm = np.linalg.norm(f_cor_last, axis=-1, keepdims=True)
     u_cor = np.where(fc_norm > 1e-4, f_cor_last / np.maximum(fc_norm, 1e-4), 0.0)
-    u_fwd = np.where(v_spd > 0.08, v_last / np.maximum(v_spd, 1e-4), u_cor)
+    if use_coronal_axis_fallback:
+        u_fwd = np.where(v_spd > 0.08, v_last / np.maximum(v_spd, 1e-4), u_cor)
+    else:
+        u_fwd = np.where(v_spd > 1e-4, v_last / np.maximum(v_spd, 1e-4), 0.0)
     u_left = np.stack([-u_fwd[:, 1], u_fwd[:, 0]], axis=-1)
 
-    cor_lat = np.clip((u_cor * u_left).sum(axis=-1), -1.0, 1.0) * vu
-    f_cor_0 = pv[:, 0, 0, :]
-    fc0_n = np.linalg.norm(f_cor_0, axis=-1, keepdims=True)
-    u_cor0 = np.where(fc0_n > 1e-4, f_cor_0 / np.maximum(fc0_n, 1e-4), u_cor)
-    d_cor_lat = np.clip(((u_cor - u_cor0) * u_left).sum(axis=-1), -1.0, 1.0) * vu
-    f_lean = pv[:, -1, 1, :]
-    lean_lat = np.tanh(((f_lean * u_left).sum(axis=-1)) / 0.25) * vu
-
-    if u_gaze_world is not None and gaze_valid is not None:
-        ug = np.asarray(u_gaze_world[:, -1, :], dtype=np.float64)
-        gv = np.asarray(gaze_valid[:, -1], dtype=np.float64) * vu
-        gaze_lat = np.clip((ug * u_left).sum(axis=-1), -1.0, 1.0) * gv
+    if use_body_pose_cues:
+        cor_lat = np.clip((u_cor * u_left).sum(axis=-1), -1.0, 1.0) * vu
+        f_cor_0 = pv[:, 0, 0, :]
+        fc0_n = np.linalg.norm(f_cor_0, axis=-1, keepdims=True)
+        u_cor0 = np.where(fc0_n > 1e-4, f_cor_0 / np.maximum(fc0_n, 1e-4), u_cor)
+        d_cor_lat = np.clip(((u_cor - u_cor0) * u_left).sum(axis=-1), -1.0, 1.0) * vu
+        f_lean = pv[:, -1, 1, :]
+        lean_lat = np.tanh(((f_lean * u_left).sum(axis=-1)) / 0.25) * vu
+        if u_gaze_world is not None and gaze_valid is not None:
+            ug = np.asarray(u_gaze_world[:, -1, :], dtype=np.float64)
+            gv = np.asarray(gaze_valid[:, -1], dtype=np.float64) * vu
+            gaze_lat = np.clip((ug * u_left).sum(axis=-1), -1.0, 1.0) * gv
+        else:
+            gaze_lat = cor_lat.copy()
     else:
-        gaze_lat = cor_lat.copy()
+        cor_lat = np.zeros(len(h), dtype=np.float64)
+        d_cor_lat = np.zeros(len(h), dtype=np.float64)
+        lean_lat = np.zeros(len(h), dtype=np.float64)
+        gaze_lat = np.zeros(len(h), dtype=np.float64)
 
     td = np.zeros(len(h), dtype=np.float64) if act_turn_diff is None else np.clip(np.asarray(act_turn_diff, dtype=np.float64), -1.0, 1.0)
     cues = np.column_stack([cor_lat, d_cor_lat, lean_lat, gaze_lat, td])

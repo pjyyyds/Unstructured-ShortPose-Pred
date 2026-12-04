@@ -1,0 +1,25 @@
+{
+  "protocol_id": "wave44_jrdb24_blind_dual_rater_video_anchor_protocol",
+  "n_cases": 24,
+  "case_id_range": "J01..J24",
+  "blinded_to_model_alarms": true,
+  "shuffled_case_order": true,
+  "independent_human_annotations_collected": false,
+  "frame_window_15hz": {
+    "rel_frame_min": -6,
+    "rel_frame_t0_decision": 0,
+    "rel_frame_max": 42,
+    "fps": 15.0
+  },
+  "anchor_definitions": {
+    "first_visible_prep_rel_frame": "Integer relative frame in [-6..+42] where sustained upper-body lean, trunk shift, or head/shoulder reorientation toward walking direction first becomes visually discernible; leave blank if occluded or unobservable.",
+    "first_visible_step_rel_frame": "Integer relative frame in [-6..+42] of true physical step initiation (first heel-off / toe-off / swing-foot liftoff or unmistakable stance-to-swing transition); leave blank if lower limbs are occluded or unobservable."
+  },
+  "scoring_and_consensus_rules": {
+    "scorer_entrypoint": "src.models.multi_anchor_onset_benchmark.score_dual_rater_jrdb24_blind_annotations",
+    "frame_agreement_tolerance_frames": 2,
+    "frame_agreement_tolerance_ms_at_15hz": 133.3,
+    "conservative_pre_step_criterion": "A model hit at t0=0 counts as confirmed pre-step ONLY if both blinded raters independently record finite first_visible_step_rel_frame > 0 without anchor-order inversion; prep-seen with step-missing is strictly classified as indeterminate."
+  },
+  "privacy_redaction": "Public templates and protocol contain zero raw recording names, track IDs, or frame timestamps; sealed mapping key is archived exclusively in the private handover repository."
+}

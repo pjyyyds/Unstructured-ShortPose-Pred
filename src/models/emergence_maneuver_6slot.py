@@ -510,3 +510,44 @@ def apply_6slot_selector(
             fire = v_act[:, c_act].astype(bool) & (p_cal[:, c_act] >= sw_thr[c_act])
             idx[fire] = slot_k
     return idx, p_cal, pred_bin
+
+
+def fit_symmetric_lr_platt_pair(
+    oof_act_logits: np.ndarray,
+    oof_y_act: np.ndarray,
+    oof_v_act: np.ndarray,
+) -> tuple[float, float]:
+    """Fit a single shared Platt (a_lr, b_lr) across pooled Turn-Left (2) & Turn-Right (3) OOF logits.
+
+    Guarantees exact antisymmetry under reflection: if logit_L <-> logit_R, then p_L - p_R -> -(p_L - p_R).
+    """
+    lg_pool = np.concatenate([oof_act_logits[:, 2], oof_act_logits[:, 3]], axis=0).astype(np.float32)
+    ya_pool = np.concatenate([oof_y_act[:, 2], oof_y_act[:, 3]], axis=0).astype(bool)
+    va_pool = np.concatenate([oof_v_act[:, 2], oof_v_act[:, 3]], axis=0).astype(bool)
+    if va_pool.sum() < 10 or ya_pool[va_pool].sum() < 2 or (~ya_pool[va_pool]).sum() < 2:
+        return 1.0, 0.0
+    x = torch.from_numpy(lg_pool[va_pool])
+    y = torch.from_numpy(ya_pool[va_pool].astype(np.float32))
+    a = torch.tensor(1.0, requires_grad=True)
+    b = torch.tensor(0.0, requires_grad=True)
+    opt = torch.optim.LBFGS([a, b], lr=0.25, max_iter=40)
+
+    def _closure() -> torch.Tensor:
+        opt.zero_grad()
+        loss = F.binary_cross_entropy_with_logits(a.clamp(0.1, 5.0) * x + b, y) + 1e-3 * ((a - 1.0) ** 2 + b * b)
+        loss.backward()
+        return loss
+
+    opt.step(_closure)
+    return float(a.detach().clamp(0.1, 5.0).item()), float(b.detach().clamp(-8.0, 8.0).item())
+
+
+def compute_symmetric_turn_prob_diff(
+    act_logits: np.ndarray,
+    a_lr: float,
+    b_lr: float,
+) -> np.ndarray:
+    """Compute strictly O(2)-odd calibrated p(Turn-Left) - p(Turn-Right) using shared (a_lr, b_lr)."""
+    lg_lr = np.asarray(act_logits[:, 2:4], dtype=np.float64)
+    p_lr = 1.0 / (1.0 + np.exp(-np.clip(lg_lr * float(a_lr) + float(b_lr), -30.0, 30.0)))
+    return p_lr[:, 0] - p_lr[:, 1]
