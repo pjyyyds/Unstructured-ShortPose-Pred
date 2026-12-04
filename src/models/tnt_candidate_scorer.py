@@ -81,8 +81,11 @@ def build_tnt_candidate_features(
     nbr_mask: np.ndarray | None = None,
     pose_lat_odd: np.ndarray | None = None,
     is_cv_slot_mask: np.ndarray | None = None,
+    pose_lr_cues: np.ndarray | None = None,
+    is_actual_slot_mask: np.ndarray | None = None,
+    u_ref_fwd: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Build strictly causal O(2)-invariant candidate features (N, M, 12) at t0."""
+    """Build strictly causal O(2)-invariant candidate features at t0 (12-D legacy or 19-D with parity + 5f PoseLR)."""
     n, m, tf, _ = cand_pool.shape
     h = np.asarray(hist, dtype=np.float64)
     dt = np.maximum(np.asarray(obs_dt, dtype=np.float64), 1e-4)
@@ -92,7 +95,11 @@ def build_tnt_candidate_features(
     vels = diffs / dt[:, :, None]
     v_last = vels[:, -1]
     v_spd = np.linalg.norm(v_last, axis=-1, keepdims=True)
-    u_fwd = np.where(v_spd > 1e-4, v_last / np.maximum(v_spd, 1e-4), 0.0)
+    u_fwd = (
+        np.where(v_spd > 1e-4, v_last / np.maximum(v_spd, 1e-4), 0.0)
+        if u_ref_fwd is None
+        else np.asarray(u_ref_fwd, dtype=np.float64)
+    )
     u_left = np.stack([-u_fwd[:, 1], u_fwd[:, 0]], axis=-1)
 
     path_len = np.linalg.norm(diffs, axis=-1).sum(axis=1)
@@ -154,7 +161,7 @@ def build_tnt_candidate_features(
     cv_rough = cv_m[None, :] * np.tanh(r_rough[:, None] / 1.5)
     stop_car = (-np.tanh(lon_end / 1.50)) * car_urg[:, None]
 
-    return np.stack(
+    base_12 = np.stack(
         [
             log_pi,
             -div_cv2_ade,
@@ -171,6 +178,28 @@ def build_tnt_candidate_features(
         ],
         axis=-1,
     )
+    if pose_lr_cues is None and is_actual_slot_mask is None:
+        return base_12
+
+    disp_mid = cand_pool[:, :, max(tf // 2 - 1, 0)] - p0
+    lat_mid = np.einsum("nmk,nk->nm", disp_mid, u_left)
+    lr = np.zeros((n, 5), dtype=np.float64) if pose_lr_cues is None else np.asarray(pose_lr_cues, dtype=np.float64)
+    th_end = np.tanh(lat_end / 0.80)
+    th_mid = np.tanh(lat_mid / 0.45)
+    act_m = np.zeros(m, dtype=np.float64) if is_actual_slot_mask is None else np.asarray(is_actual_slot_mask, dtype=np.float64)
+    extra = np.stack(
+        [
+            lr[:, 0:1] * th_end,
+            lr[:, 1:2] * th_mid,
+            lr[:, 2:3] * th_mid,
+            lr[:, 3:4] * th_end,
+            lr[:, 4:5] * th_end,
+            act_m[None, :] * low_env[:, None],
+            np.broadcast_to(act_m[None, :], (n, m)),
+        ],
+        axis=-1,
+    )
+    return np.concatenate([base_12, extra], axis=-1)
 
 
 def _fit_softmin_ridge_weights(
@@ -271,4 +300,73 @@ def fit_oof_tnt_lightweight_scorer(
 
     final_md = _fit_softmin_ridge_weights(feat_oof, ade_oof, w_win, tau=best_cfg[0], l2_reg=best_cfg[1])
     final_md["inner_cv_ade"] = float(best_cv) if np.isfinite(best_cv) else float(ade_oof.min(axis=1).mean())
+    return final_md
+
+
+def predict_tnt_parity_top1(
+    feat: np.ndarray,
+    cand_pool: np.ndarray,
+    model: dict,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Select ONE trajectory from Pool-7 ({Actual} U {6 Slots}) or Pool-8 (+CV) with inner-OOF anchor margin."""
+    _, _, scores = predict_tnt_scorer_top1(feat, cand_pool, model)
+    adj = scores.copy()
+    adj[:, 0] += float(model.get("actual_anchor_margin", 0.0))
+    cv_idx = model.get("cv_slot_idx", None)
+    if cv_idx is not None and 0 <= int(cv_idx) < adj.shape[1]:
+        adj[:, int(cv_idx)] -= float(model.get("cv_extra_margin", 0.0))
+    best_idx = np.argmax(adj, axis=1)
+    sel_traj = cand_pool[np.arange(len(cand_pool)), best_idx]
+    return sel_traj, best_idx, adj
+
+
+def fit_oof_tnt_parity_scorer(
+    feat_oof: np.ndarray,
+    cand_pool_oof: np.ndarray,
+    truth_oof: np.ndarray,
+    grp_oof: np.ndarray,
+    allow_anchor_margin: bool = True,
+    cv_slot_idx: int | None = None,
+) -> dict:
+    """Fit parity-pool scorer ({Actual_0} U {Slots 1..6} [U {CV_7}]) via inner LOLO CV on source OOF only."""
+    ade_oof, _ = _traj_ade_fde(cand_pool_oof, truth_oof)
+    ug = sorted(set(np.asarray(grp_oof).tolist()))
+    w_win = np.ones(len(truth_oof), dtype=np.float64)
+    if len(ug) >= 2:
+        for g in ug:
+            mg = grp_oof == g
+            if np.any(mg):
+                w_win[mg] = len(truth_oof) / (float(len(ug)) * float(mg.sum()))
+
+    margins = (0.0, 0.08, 0.22, 0.50, 1.10, 2.50) if allow_anchor_margin else (0.0,)
+    cv_pens = (0.0, 0.25, 0.80) if (allow_anchor_margin and cv_slot_idx is not None) else (0.0,)
+    best_cfg = (0.08, 2.0, 0.0, 0.0)
+    best_cv = float("inf")
+    if len(ug) >= 2:
+        for tau in (0.04, 0.08, 0.15):
+            for l2 in (0.5, 2.0, 8.0):
+                fold_scores = np.zeros((len(truth_oof), cand_pool_oof.shape[1]), dtype=np.float64)
+                for g in ug:
+                    va = grp_oof == g
+                    md = _fit_softmin_ridge_weights(feat_oof[~va], ade_oof[~va], w_win[~va], tau=tau, l2_reg=l2)
+                    _, _, sc_v = predict_tnt_scorer_top1(feat_oof[va], cand_pool_oof[va], md)
+                    fold_scores[va] = sc_v
+                for am in margins:
+                    for cp in cv_pens:
+                        adj = fold_scores.copy()
+                        adj[:, 0] += am
+                        if cv_slot_idx is not None:
+                            adj[:, int(cv_slot_idx)] -= cp
+                        ix = np.argmax(adj, axis=1)
+                        val_ade = ade_oof[np.arange(len(truth_oof)), ix]
+                        gm = float(np.mean([val_ade[grp_oof == g].mean() for g in ug]))
+                        sc = 0.5 * gm + 0.5 * float(val_ade.mean())
+                        if sc + 1e-7 < best_cv:
+                            best_cv, best_cfg = sc, (tau, l2, am, cp)
+
+    final_md = _fit_softmin_ridge_weights(feat_oof, ade_oof, w_win, tau=best_cfg[0], l2_reg=best_cfg[1])
+    final_md["actual_anchor_margin"] = float(best_cfg[2])
+    final_md["cv_extra_margin"] = float(best_cfg[3])
+    final_md["cv_slot_idx"] = cv_slot_idx
+    final_md["inner_cv_ade"] = float(best_cv) if np.isfinite(best_cv) else float(ade_oof[:, 0].mean())
     return final_md

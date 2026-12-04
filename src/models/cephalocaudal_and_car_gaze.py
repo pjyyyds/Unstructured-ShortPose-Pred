@@ -440,3 +440,76 @@ class O2KooijCarGazeRIMMNet(torch.nn.Module):
         anc5 = 0.55 * anc0_base
         paths_loc = torch.cat((slot0_loc[:, None], torch.stack((anc1, anc2, anc3, anc4, anc5), dim=1) + delta5), dim=1)
         return {"paths": origin.double()[:, None, :, :] + torch.einsum("bkts,bws->bktw", paths_loc, basis.double()), "logits": logits, "act_logits": act_logits, "valid": valid}
+
+
+def mask_neighbors_by_type(gd: dict[str, torch.Tensor], mode: str) -> dict[str, torch.Tensor]:
+    """Filter neighbor graph slots to isolate motor-vehicle vs. pedestrian contributions."""
+    if mode == "all":
+        return gd
+    out = dict(gd)
+    nm = gd["nbr_mask"].float()
+    ic = gd["is_car"].float()
+    if mode == "none":
+        keep = torch.zeros_like(nm)
+    elif mode == "vehicle_only":
+        keep = nm * (ic > 0.5).float()
+    elif mode == "ped_only":
+        keep = nm * (ic <= 0.5).float()
+    else:
+        raise ValueError(f"Unknown neighbor mode: {mode}")
+    out["nbr_mask"] = keep
+    out["is_car"] = ic * keep
+    out["edges"] = gd["edges"] * keep[:, :, None]
+    return out
+
+
+def extract_causal_5f_pose_lr_cues(
+    hist: np.ndarray,
+    obs_dt: np.ndarray,
+    pose_vec_world: np.ndarray,
+    m_pose: np.ndarray,
+    u_gaze_world: np.ndarray | None = None,
+    gaze_valid: np.ndarray | None = None,
+    vis_upper: np.ndarray | None = None,
+    act_turn_diff: np.ndarray | None = None,
+    return_u_fwd: bool = False,
+) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+    """Extract 5 strictly O(2)-odd causal t<=t0 left/right body orientation & turn cues (N, 5).
+
+    Channels: [coronal_lat, d_coronal_lat, lean_lat, gaze_lat, act_turn_lr_diff].
+    Under any mirror reflection M in O(2)\\SO(2), u_left -> -M u_left and act_turn_lr_diff -> -act_turn_lr_diff,
+    so every channel flips sign; multiplying by candidate lateral displacement yields exact O(2) invariance.
+    """
+    h = np.asarray(hist, dtype=np.float64)
+    dt = np.maximum(np.asarray(obs_dt, dtype=np.float64), 1e-4)
+    pv = np.asarray(pose_vec_world, dtype=np.float64)
+    mp = np.clip(np.asarray(m_pose, dtype=np.float64), 0.0, 1.0)
+    vu = mp if vis_upper is None else np.clip(np.asarray(vis_upper, dtype=np.float64), 0.0, 1.0) * mp
+
+    vels = (h[:, 1:] - h[:, :-1]) / dt[:, :, None]
+    v_last = vels[:, -1]
+    v_spd = np.linalg.norm(v_last, axis=-1, keepdims=True)
+    f_cor_last = pv[:, -1, 0, :]
+    fc_norm = np.linalg.norm(f_cor_last, axis=-1, keepdims=True)
+    u_cor = np.where(fc_norm > 1e-4, f_cor_last / np.maximum(fc_norm, 1e-4), 0.0)
+    u_fwd = np.where(v_spd > 0.08, v_last / np.maximum(v_spd, 1e-4), u_cor)
+    u_left = np.stack([-u_fwd[:, 1], u_fwd[:, 0]], axis=-1)
+
+    cor_lat = np.clip((u_cor * u_left).sum(axis=-1), -1.0, 1.0) * vu
+    f_cor_0 = pv[:, 0, 0, :]
+    fc0_n = np.linalg.norm(f_cor_0, axis=-1, keepdims=True)
+    u_cor0 = np.where(fc0_n > 1e-4, f_cor_0 / np.maximum(fc0_n, 1e-4), u_cor)
+    d_cor_lat = np.clip(((u_cor - u_cor0) * u_left).sum(axis=-1), -1.0, 1.0) * vu
+    f_lean = pv[:, -1, 1, :]
+    lean_lat = np.tanh(((f_lean * u_left).sum(axis=-1)) / 0.25) * vu
+
+    if u_gaze_world is not None and gaze_valid is not None:
+        ug = np.asarray(u_gaze_world[:, -1, :], dtype=np.float64)
+        gv = np.asarray(gaze_valid[:, -1], dtype=np.float64) * vu
+        gaze_lat = np.clip((ug * u_left).sum(axis=-1), -1.0, 1.0) * gv
+    else:
+        gaze_lat = cor_lat.copy()
+
+    td = np.zeros(len(h), dtype=np.float64) if act_turn_diff is None else np.clip(np.asarray(act_turn_diff, dtype=np.float64), -1.0, 1.0)
+    cues = np.column_stack([cor_lat, d_cor_lat, lean_lat, gaze_lat, td])
+    return (cues, u_fwd) if return_u_fwd else cues

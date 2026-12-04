@@ -525,6 +525,7 @@ def main() -> None:
         "wave": "wave42_cephalocaudal_start_warning_and_wang_tian_multianchor_benchmark",
         "scientific_candor_disclosure": {
             "3d_pose_anchors_are_automated_proxies": True,
+            "automated_ankle_proxy_measures_foot_liftoff": False,
             "independent_human_annotations_collected": False,
             "jrdb_heldout_location_overlap_note": "2 of 3 held-out JRDB recordings (packard_1, tressider_0) share physical site and date with train10 split segments; only gates-ai-lab_0 is a distinct physical site.",
             "privacy_and_id_redaction": "Zero raw actor IDs, person IDs, or video clip filenames are stored in this public JSON.",

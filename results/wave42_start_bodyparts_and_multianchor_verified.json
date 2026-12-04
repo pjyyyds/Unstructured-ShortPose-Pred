@@ -2,6 +2,7 @@
   "wave": "wave42_cephalocaudal_start_warning_and_wang_tian_multianchor_benchmark",
   "scientific_candor_disclosure": {
     "3d_pose_anchors_are_automated_proxies": true,
+    "automated_ankle_proxy_measures_foot_liftoff": false,
     "independent_human_annotations_collected": false,
     "jrdb_heldout_location_overlap_note": "2 of 3 held-out JRDB recordings (packard_1, tressider_0) share physical site and date with train10 split segments; only gates-ai-lab_0 is a distinct physical site.",
     "privacy_and_id_redaction": "Zero raw actor IDs, person IDs, or video clip filenames are stored in this public JSON."
@@ -5368,7 +5369,12 @@
         "starters_prep_started_step_not_yet_at_t0": 1,
         "starters_step_already_started_before_t0": 26,
         "starters_pose_missing_or_subthreshold": 43,
+        "n_measurable_pre_speed_ankle_proxy": 30,
+        "n_measurable_untruncated_ankle_proxy": 30,
+        "n_ankle_proxy_occurs_after_speed": 0,
         "median_lag_speed_minus_step_ms": 2333.3,
+        "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2333.3,
+        "min_lag_speed_minus_ankle_proxy_untruncated_ms": 600.0,
         "median_lag_step_minus_prep_ms": 0.0
       },
       "Motion_Plus_UpperHeadShoulderTrunk": {
@@ -5382,7 +5388,12 @@
         "starters_prep_started_step_not_yet_at_t0": 1,
         "starters_step_already_started_before_t0": 26,
         "starters_pose_missing_or_subthreshold": 43,
+        "n_measurable_pre_speed_ankle_proxy": 30,
+        "n_measurable_untruncated_ankle_proxy": 30,
+        "n_ankle_proxy_occurs_after_speed": 0,
         "median_lag_speed_minus_step_ms": 2333.3,
+        "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2333.3,
+        "min_lag_speed_minus_ankle_proxy_untruncated_ms": 600.0,
         "median_lag_step_minus_prep_ms": 0.0
       },
       "Motion_Plus_LowerKneeAnkle": {
@@ -5396,7 +5407,12 @@
         "starters_prep_started_step_not_yet_at_t0": 1,
         "starters_step_already_started_before_t0": 26,
         "starters_pose_missing_or_subthreshold": 43,
+        "n_measurable_pre_speed_ankle_proxy": 30,
+        "n_measurable_untruncated_ankle_proxy": 30,
+        "n_ankle_proxy_occurs_after_speed": 0,
         "median_lag_speed_minus_step_ms": 2333.3,
+        "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2333.3,
+        "min_lag_speed_minus_ankle_proxy_untruncated_ms": 600.0,
         "median_lag_step_minus_prep_ms": 0.0
       },
       "Motion_Plus_FullPose": {
@@ -5410,7 +5426,12 @@
         "starters_prep_started_step_not_yet_at_t0": 1,
         "starters_step_already_started_before_t0": 26,
         "starters_pose_missing_or_subthreshold": 43,
+        "n_measurable_pre_speed_ankle_proxy": 30,
+        "n_measurable_untruncated_ankle_proxy": 30,
+        "n_ankle_proxy_occurs_after_speed": 0,
         "median_lag_speed_minus_step_ms": 2333.3,
+        "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2333.3,
+        "min_lag_speed_minus_ankle_proxy_untruncated_ms": 600.0,
         "median_lag_step_minus_prep_ms": 0.0
       }
     },
@@ -5523,7 +5544,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 5,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 7,
+              "n_measurable_untruncated_ankle_proxy": 7,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -5630,7 +5656,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 5,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 7,
+              "n_measurable_untruncated_ankle_proxy": 7,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -5737,7 +5768,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 5,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 7,
+              "n_measurable_untruncated_ankle_proxy": 7,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -5844,7 +5880,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 5,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 7,
+              "n_measurable_untruncated_ankle_proxy": 7,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 0.0
             }
           }
@@ -6036,7 +6077,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2200.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2200.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
               "median_lag_step_minus_prep_ms": -66.7
             }
           },
@@ -6143,7 +6189,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2200.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2200.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
               "median_lag_step_minus_prep_ms": -66.7
             }
           },
@@ -6250,7 +6301,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2200.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2200.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
               "median_lag_step_minus_prep_ms": -66.7
             }
           },
@@ -6357,7 +6413,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2200.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2200.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
               "median_lag_step_minus_prep_ms": -66.7
             }
           }
@@ -6534,7 +6595,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1933.3,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1933.3,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": -600.0
             }
           },
@@ -6626,7 +6692,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1933.3,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1933.3,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": -600.0
             }
           },
@@ -6718,7 +6789,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1933.3,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1933.3,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": -600.0
             }
           },
@@ -6810,7 +6886,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 1,
               "starters_pose_missing_or_subthreshold": 1,
+              "n_measurable_pre_speed_ankle_proxy": 2,
+              "n_measurable_untruncated_ankle_proxy": 2,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1933.3,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1933.3,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": -600.0
             }
           }
@@ -6978,7 +7059,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 4,
               "starters_pose_missing_or_subthreshold": 16,
+              "n_measurable_pre_speed_ankle_proxy": 5,
+              "n_measurable_untruncated_ankle_proxy": 5,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 66.7
             }
           },
@@ -7085,7 +7171,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 4,
               "starters_pose_missing_or_subthreshold": 16,
+              "n_measurable_pre_speed_ankle_proxy": 5,
+              "n_measurable_untruncated_ankle_proxy": 5,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 66.7
             }
           },
@@ -7192,7 +7283,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 4,
               "starters_pose_missing_or_subthreshold": 16,
+              "n_measurable_pre_speed_ankle_proxy": 5,
+              "n_measurable_untruncated_ankle_proxy": 5,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 66.7
             }
           },
@@ -7299,7 +7395,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 4,
               "starters_pose_missing_or_subthreshold": 16,
+              "n_measurable_pre_speed_ankle_proxy": 5,
+              "n_measurable_untruncated_ankle_proxy": 5,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1666.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1666.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 66.7
             }
           }
@@ -7491,7 +7592,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 3,
               "starters_pose_missing_or_subthreshold": 0,
+              "n_measurable_pre_speed_ankle_proxy": 4,
+              "n_measurable_untruncated_ankle_proxy": 4,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1600.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1600.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 133.3
             }
           },
@@ -7598,7 +7704,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 3,
               "starters_pose_missing_or_subthreshold": 0,
+              "n_measurable_pre_speed_ankle_proxy": 4,
+              "n_measurable_untruncated_ankle_proxy": 4,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1600.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1600.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 133.3
             }
           },
@@ -7705,7 +7816,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 3,
               "starters_pose_missing_or_subthreshold": 0,
+              "n_measurable_pre_speed_ankle_proxy": 4,
+              "n_measurable_untruncated_ankle_proxy": 4,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1600.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1600.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 133.3
             }
           },
@@ -7812,7 +7928,12 @@
               "starters_prep_started_step_not_yet_at_t0": 1,
               "starters_step_already_started_before_t0": 3,
               "starters_pose_missing_or_subthreshold": 0,
+              "n_measurable_pre_speed_ankle_proxy": 4,
+              "n_measurable_untruncated_ankle_proxy": 4,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 1600.0,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 1600.0,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1200.0,
               "median_lag_step_minus_prep_ms": 133.3
             }
           }
@@ -8004,7 +8125,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 2,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 3,
+              "n_measurable_untruncated_ankle_proxy": 3,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2066.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -8111,7 +8237,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 2,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 3,
+              "n_measurable_untruncated_ankle_proxy": 3,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2066.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -8218,7 +8349,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 2,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 3,
+              "n_measurable_untruncated_ankle_proxy": 3,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2066.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": 0.0
             }
           },
@@ -8325,7 +8461,12 @@
               "starters_prep_started_step_not_yet_at_t0": 0,
               "starters_step_already_started_before_t0": 2,
               "starters_pose_missing_or_subthreshold": 17,
+              "n_measurable_pre_speed_ankle_proxy": 3,
+              "n_measurable_untruncated_ankle_proxy": 3,
+              "n_ankle_proxy_occurs_after_speed": 0,
               "median_lag_speed_minus_step_ms": 2066.7,
+              "median_lag_speed_minus_ankle_proxy_untruncated_ms": 2066.7,
+              "min_lag_speed_minus_ankle_proxy_untruncated_ms": 1533.3,
               "median_lag_step_minus_prep_ms": 0.0
             }
           }
@@ -8581,5 +8722,5 @@
       "scorer_function": "src.models.multi_anchor_onset_benchmark.score_two_track_human_annotations"
     }
   },
-  "elapsed_s": 153.42
+  "elapsed_s": 255.13
 }

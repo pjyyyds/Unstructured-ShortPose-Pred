@@ -103,6 +103,7 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
     w41_eb = json.loads((res / "wave41_eb_consensus_and_dual_cv_5seed_verified.json").read_text())
     w42_t = json.loads((res / "wave42_tnt_bodyparts_and_kooij_5seed_verified.json").read_text())
     w42_s = json.loads((res / "wave42_start_bodyparts_and_multianchor_verified.json").read_text())
+    w43 = json.loads((res / "wave43_parity_scorer_vehsplit_and_proxy_audit_verified.json").read_text())
 
     m0a = anch["strata"]["all_1482"]["models"]["M0_anchor"]["site_equal"]
     cv323 = anch["strata"]["first_short_323"]["models"]["CV"]["site_equal"]
@@ -224,10 +225,10 @@ def _load_verified_metrics(res: Path) -> dict[str, str]:
             f"既有3段留出JRDB(2重合+1独立)起步: 代理0/3[0-70.8%]、自然8/24(误报78->67/742，早报+<=45°同为3/24；全新道路起步预警待验证)"
         ),
         "w42_syn": (
-            f"W42四机制诊断: TNT后验上界(Core-74 -{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['internal_selection_gap_ade_cm']:.2f} vs +{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['extra_last2cv_gap_ade_cm']:.2f}cm, 因果评分器Turn-55 +4.92/+17.26cm)；"
-            f"头肩躯干Upper: 全集 {w42_t['pinns_4site_loso']['all_1482']['models']['SameWeight_UpperHeadShoulder_Top1']['site_equal']['ade1_full_m']:.4f}m(-1.82mm)、Turn-55 -2.11cm、PINNS-192起步 {w42_s['pinns_192_natural_low_speed_4site_lolo']['all_192']['arms_at_5pct_source_fpr']['Motion_Plus_UpperHeadShoulderTrunk']['pre_onset_start_recall']['num']}/91@3.96%FPR(全身1/91)；"
-            f"多锚点速度滞后抬脚 {w42_s['jrdb_heldout_anatomical_start_and_3d_multianchor']['source_train10_oof_multi_anchor_summary']['Motion_Only']['median_lag_speed_minus_step_ms']:.1f}ms(0/8早于抬脚)+37板双轨模板；"
-            f"Kooij车逼近99窗 +Veh {w42_t['pinns_4site_loso']['true_car_ttc_le4s']['models']['Kooij_2_MotionPlusVehicle_Slot0']['site_equal']['ade1_full_m']:.4f}m(-1.12/-3.27cm, +2D注视+0.14cm)"
+            f"W42-43审计闭环: TNT后验(Core-74 -{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['internal_selection_gap_ade_cm']:.2f} vs +{w42_t['pinns_4site_loso']['core_explicit_short_phys_lt0p5m']['tnt_oracle_diagnostic_uses_future_gt_only']['heldout_site_equal']['extra_last2cv_gap_ade_cm']:.2f}cm)、同池+5fPoseLR Turn-55 {w43['pinns_4site_loso_parity_and_neighbor_split']['explicit_phys_emergence_turn_only']['models']['TNT_Parity7_Anchored_PoseLR_Argmax1']['site_equal']['ade1_full_m']:.4f}m(-1.79cm)/JRDB47 {w43['jrdb_heldout_3recordings_parity_scorer']['turn_windows']['models']['TNT_Parity7_Anchored_PoseLR_Argmax1']['scene_equal']['ade1_full_m']:.4f}m；"
+            f"Upper同权全集{w42_t['pinns_4site_loso']['all_1482']['models']['SameWeight_UpperHeadShoulder_Top1']['site_equal']['ade1_full_m']:.4f}m(-1.82mm)/Core-74 +2.47mm/Turn-55训练差-2.11cm(同权-0.01mm)、起步{w42_s['pinns_192_natural_low_speed_4site_lolo']['all_192']['arms_at_5pct_source_fpr']['Motion_Plus_UpperHeadShoulderTrunk']['pre_onset_start_recall']['num']}/91@4/101FP(置零下肢抖动1/91->{w43['pinns_192_controlled_lower_jitter_test']['arms_at_5pct_source_fpr']['Motion_Plus_FullPose_ZeroLowerTemporalJitter']['pre_onset_start_recall']['num']}/91)；"
+            f"8cm平面踝代理(非抬脚)滞后: 源域{w42_s['jrdb_heldout_anatomical_start_and_3d_multianchor']['source_train10_oof_multi_anchor_summary']['Motion_Only']['median_lag_speed_minus_step_ms']:.1f}ms(30/73)/留出{w43['jrdb_two_sided_ankle_proxy_audit']['heldout_3recordings_cohorts']['all_natural_near_stat_766']['arms_at_5pct_source_fpr']['Motion_Only']['wang_tian_3d_multi_anchor_breakdown']['median_lag_speed_minus_ankle_proxy_untruncated_ms']:.1f}ms(7/24)；"
+            f"车TTC<=4s(99)邻体拆分: PedOnly {w43['pinns_4site_loso_parity_and_neighbor_split']['true_car_ttc_le4s']['models']['Kooij_2a_MotionPlusPedOnly_Slot0']['site_equal']['ade1_full_m']:.4f}/VehOnly {w43['pinns_4site_loso_parity_and_neighbor_split']['true_car_ttc_le4s']['models']['Kooij_2b_MotionPlusVehicleOnly_Slot0']['site_equal']['ade1_full_m']:.4f}/AllNbr {w42_t['pinns_4site_loso']['true_car_ttc_le4s']['models']['Kooij_2_MotionPlusVehicle_Slot0']['site_equal']['ade1_full_m']:.4f}m(-1.12/-3.27cm, +2D注视+0.04/+0.14cm)"
         ),
     }
 
@@ -283,7 +284,7 @@ def build_defense_pptx(out_path: Path | None = None) -> Path:
                f"内容三：解耦五动作校准重排（PINNS 最优 {m['dec_p']}）与零重训共形"])
     _add_card(s2, 6.8, 4.1, 5.9, 2.6, "04 预期成果达成与附录原理（Slides 14–20）",
               [f"Tesla T4 实测 B=12 P50/P95 延迟 {m['t4_lat']}（20.7k–28.0k 参数）",
-               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 全量单测（meta_env 188 通过/1 跳过 + 系统 Python LaTeX/PPTX 9/9 通过）"])
+               "中文学位论文 + IEEE T-ITS 双栏 LaTeX 源码 + 全量单测（meta_env 193 通过/1 跳过 + 系统 Python LaTeX/PPTX 10/10 通过）"])
 
     # Slides 03-06
     for pg, sec, ttl, c1_h, c1_b, c2_h, c2_b in [

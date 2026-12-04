@@ -201,6 +201,7 @@ class TestManuscriptJsonConsistency(unittest.TestCase):
 
         c74_or = w42_t["pinns_4site_loso"]["core_explicit_short_phys_lt0p5m"]["tnt_oracle_diagnostic_uses_future_gt_only"]
         self.assertTrue(c74_or["oracle_uses_future_gt"])
+        self.assertFalse(w42_s["scientific_candor_disclosure"]["automated_ankle_proxy_measures_foot_liftoff"])
         self.assertFalse(w42_s["scientific_candor_disclosure"]["independent_human_annotations_collected"])
         self.assertFalse(w42_s["pinns_37_hard_cases_audit_and_two_track_kit"]["independent_human_blind_ratings_collected"])
         self.assertFalse(w42_s["pinns_37_hard_cases_audit_and_two_track_kit"]["independent_human_full_video_anchors_collected"])
@@ -218,6 +219,39 @@ class TestManuscriptJsonConsistency(unittest.TestCase):
             doc_norm = doc.replace("{,}", ",")
             for req in (f"{or_74_ade:.4f}", "6/91", f"{lag_ms:,.1f}", f"{k_veh:.4f}"):
                 self.assertIn(req, doc_norm, f"Missing Wave 42 metric {req!r} in {label}")
+
+    def test_wave43_audit_closure_and_json_consistency(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        res = root / "results"
+        zh = (root / "paper/ShortPose_Unstructured_Pedestrian_Paper.md").read_text(encoding="utf-8")
+        en = (root / "paper/IEEE_TITS_ShortPose_Manuscript.md").read_text(encoding="utf-8")
+        ieee_tex = (root / "paper/ieee_tits_latex/main.tex").read_text(encoding="utf-8")
+        thu_tex = (root / "paper/thuthesis_latex/main.tex").read_text(encoding="utf-8")
+        ppt_map = (root / "paper/PPT_20Slides_Defense_Evidence_Map.md").read_text(encoding="utf-8")
+        rev = (root / "reviews/PROJECT_REVIEW_SUMMARY.md").read_text(encoding="utf-8")
+
+        w42_t = json.loads((res / "wave42_tnt_bodyparts_and_kooij_5seed_verified.json").read_text())
+        w43 = json.loads((res / "wave43_parity_scorer_vehsplit_and_proxy_audit_verified.json").read_text())
+        self.assertFalse(w43["audit_disclosures"]["independent_human_annotations_collected"])
+
+        c74_up_mm = w42_t["pinns_4site_loso"]["core_explicit_short_phys_lt0p5m"]["paired_ci95"]["sameweight_upper_minus_poseoff_top1"]["group_equal"]["mean"]["ade_m"] * 1000.0
+        t55_p7 = w43["pinns_4site_loso_parity_and_neighbor_split"]["explicit_phys_emergence_turn_only"]["models"]["TNT_Parity7_Anchored_PoseLR_Argmax1"]["site_equal"]["ade1_full_m"]
+        c74_p7 = w43["pinns_4site_loso_parity_and_neighbor_split"]["core_explicit_short_phys_lt0p5m"]["models"]["TNT_Parity7_Anchored_PoseLR_Argmax1"]["site_equal"]["ade1_full_m"]
+        jr47_p7 = w43["jrdb_heldout_3recordings_parity_scorer"]["turn_windows"]["models"]["TNT_Parity7_Anchored_PoseLR_Argmax1"]["scene_equal"]["ade1_full_m"]
+        veh_only = w43["pinns_4site_loso_parity_and_neighbor_split"]["true_car_ttc_le4s"]["models"]["Kooij_2b_MotionPlusVehicleOnly_Slot0"]["site_equal"]["ade1_full_m"]
+        zjit = w43["pinns_192_controlled_lower_jitter_test"]["arms_at_5pct_source_fpr"]["Motion_Plus_FullPose_ZeroLowerTemporalJitter"]["pre_onset_start_recall"]["num"]
+        held_lag = w43["jrdb_two_sided_ankle_proxy_audit"]["heldout_3recordings_cohorts"]["all_natural_near_stat_766"]["arms_at_5pct_source_fpr"]["Motion_Only"]["wang_tian_3d_multi_anchor_breakdown"]["median_lag_speed_minus_ankle_proxy_untruncated_ms"]
+
+        self.assertAlmostEqual(c74_up_mm, 2.472, places=2)
+        self.assertEqual(zjit, 5)
+        self.assertAlmostEqual(held_lag, 1666.7, places=1)
+
+        for label, doc in (("zh", zh), ("en", en), ("ieee_tex", ieee_tex), ("thu_tex", thu_tex), ("ppt_map", ppt_map), ("rev", rev)):
+            doc_norm = doc.replace("{,}", ",")
+            for banned in ("首次抬脚", "first-step swing", "滞后首次抬脚", "lags first foot liftoff"):
+                self.assertNotIn(banned, doc_norm, f"Banned liftoff overclaim {banned!r} in {label}")
+            for req in (f"{c74_up_mm:.2f}", f"{t55_p7:.4f}", f"{c74_p7:.4f}", f"{jr47_p7:.4f}", f"{veh_only:.4f}", f"{zjit}/91", f"{held_lag:,.1f}"):
+                self.assertIn(req, doc_norm, f"Missing Wave 43 metric {req!r} in {label}")
 
 
 if __name__ == "__main__":
