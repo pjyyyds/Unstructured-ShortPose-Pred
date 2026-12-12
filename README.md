@@ -1,5 +1,13 @@
 # Unstructured-ShortPose-Pred
 
+## 实验复核分支 · 2026 年 12 月 12 日
+
+本分支保留旧版主分支的历史稿件以便追溯。本轮结论请以[组合、地点与遮挡边界](reviews/ShortPose_分地点组合与遮挡边界.md)、[复算手册](reviews/ShortPose_补实验复算.md)及[代码审查记录](reviews/ShortPose_代码审查.md)为准。
+
+本轮新增实验代码、必要依赖及汇总结果。未附原始媒体、训练权重、逐窗预测坐标、个体编号或标注答案。少数地点子组仅有一窗，表中展示其汇总误差，不作推断。W104 公开结果用训练顺序摘要代替行号列表，W105 删去单窗示例。W92 旧版 KITTI 分组已撤回，旧地面测试尚待补齐授权输入重算。结果按各自协议解释，不能当作部署保证。
+
+## 主分支历史说明
+
 **Joint Pedestrian Action and Trajectory Prediction on Unstructured Roads under Short-Term Variable-Quality Pose Observation**  
 *短时姿态观测下的非结构化道路行人动作与轨迹联合预测*
 

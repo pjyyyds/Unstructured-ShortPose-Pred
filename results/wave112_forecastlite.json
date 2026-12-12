@@ -1,0 +1,7672 @@
+{
+  "source": "https://github.com/2XUID/ForecastLite/tree/3e03e13258631639e18c5c660016c4f3968406d6",
+  "status": "Public June 2026 research draft and code. Peer review not established.",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2"
+  },
+  "protocol": "Unmodified ForecastLite predictors and selector functions on clean five-frame 10Hz tracks, 30-step single path, adapting the original ETH/UCY 8-to-12 clock. ols_8 automatically uses all 5 available observations. fl_fixed = observed features, fl_threshold = LOSO threshold search, fl_tree = depth-3 tree. Only PINNS source folds are used for fitting. Each PINNS test site is excluded, VRUT uses all PINNS and no VRUT labels. Target scores are masked with zeros during model selection. pure_motion and ForecastLite see only target XY. IP has richer inputs for PINNS, absent on VRUT (head positions). tuned_cv from Wave 108. [ADE, FDE] in cm, seed errors averaged before within-site means. Unadjusted paired 95% percentile intervals, 10,000 resamples of calibration groups within fixed PINNS sites or recording prefixes in VRUT. Reused datasets, exploratory comparisons, small subgroups can be unstable.",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "threshold_settings": {
+    "america_crossroad": {
+      "heldout_scene": "america_crossroad",
+      "low_motion_speed_threshold": 0.6,
+      "low_motion_displacement_threshold": 0.4,
+      "dt_std_threshold": 0.02,
+      "high_residual_threshold": 0.1,
+      "high_speed_std_threshold": 0.14,
+      "medium_residual_threshold": 0.045,
+      "medium_speed_std_threshold": 0.03,
+      "train_mean_ade_m": 0.37414357269106285
+    },
+    "external": {
+      "heldout_scene": "external",
+      "low_motion_speed_threshold": 0.6,
+      "low_motion_displacement_threshold": 0.4,
+      "dt_std_threshold": 0.02,
+      "high_residual_threshold": 0.12,
+      "high_speed_std_threshold": 0.14,
+      "medium_residual_threshold": 0.085,
+      "medium_speed_std_threshold": 0.03,
+      "train_mean_ade_m": 0.7475415578956037
+    },
+    "italy_park": {
+      "heldout_scene": "italy_park",
+      "low_motion_speed_threshold": 0.6,
+      "low_motion_displacement_threshold": 0.4,
+      "dt_std_threshold": 0.02,
+      "high_residual_threshold": 0.12,
+      "high_speed_std_threshold": 0.14,
+      "medium_residual_threshold": 0.085,
+      "medium_speed_std_threshold": 0.03,
+      "train_mean_ade_m": 0.7671546158221277
+    },
+    "japan_crossroad": {
+      "heldout_scene": "japan_crossroad",
+      "low_motion_speed_threshold": 0.6,
+      "low_motion_displacement_threshold": 0.4,
+      "dt_std_threshold": 0.02,
+      "high_residual_threshold": 0.12,
+      "high_speed_std_threshold": 0.14,
+      "medium_residual_threshold": 0.085,
+      "medium_speed_std_threshold": 0.03,
+      "train_mean_ade_m": 0.9045048163660563
+    },
+    "thailand_street": {
+      "heldout_scene": "thailand_street",
+      "low_motion_speed_threshold": 0.6,
+      "low_motion_displacement_threshold": 0.4,
+      "dt_std_threshold": 0.02,
+      "high_residual_threshold": 0.12,
+      "high_speed_std_threshold": 0.14,
+      "medium_residual_threshold": 0.085,
+      "medium_speed_std_threshold": 0.03,
+      "train_mean_ade_m": 0.7885576792657375
+    }
+  },
+  "pinns": {
+    "all_1482": {
+      "n": 1482,
+      "n_groups": 22,
+      "n_sites": 4,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            45.427,
+            101.6654
+          ],
+          "pooled": [
+            61.1614,
+            128.1917
+          ]
+        },
+        "ip": {
+          "macro": [
+            44.191,
+            98.4748
+          ],
+          "pooled": [
+            58.6006,
+            121.3723
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            42.9559,
+            96.3353
+          ],
+          "pooled": [
+            55.981,
+            117.9063
+          ]
+        },
+        "stationary": {
+          "macro": [
+            130.5433,
+            247.3952
+          ],
+          "pooled": [
+            133.775,
+            249.9612
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            48.3874,
+            110.4559
+          ],
+          "pooled": [
+            66.117,
+            141.4915
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            52.8597,
+            116.3961
+          ],
+          "pooled": [
+            74.1157,
+            153.9069
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            56.0542,
+            121.4064
+          ],
+          "pooled": [
+            79.6184,
+            162.9554
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            53.2461,
+            116.9825
+          ],
+          "pooled": [
+            74.791,
+            154.9908
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            56.8867,
+            124.3861
+          ],
+          "pooled": [
+            77.4045,
+            160.4269
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            56.4122,
+            124.1567
+          ],
+          "pooled": [
+            76.7331,
+            159.7249
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            57.2993,
+            123.9849
+          ],
+          "pooled": [
+            77.7396,
+            159.4319
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -85.1164,
+            -145.7298
+          ],
+          "macro95": [
+            [
+              -106.0925,
+              -76.3567
+            ],
+            [
+              -187.4619,
+              -129.2732
+            ]
+          ],
+          "pooled": [
+            -72.6136,
+            -121.7695
+          ],
+          "pooled95": [
+            [
+              -107.8591,
+              -52.4025
+            ],
+            [
+              -192.6961,
+              -79.1776
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -53.292,
+            "italy_park": -81.1751,
+            "japan_crossroad": -93.6474,
+            "thailand_street": -112.3509
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -2.9604,
+            -8.7904
+          ],
+          "macro95": [
+            [
+              -3.9049,
+              -0.2758
+            ],
+            [
+              -11.4382,
+              -1.5952
+            ]
+          ],
+          "pooled": [
+            -4.9556,
+            -13.2998
+          ],
+          "pooled95": [
+            [
+              -8.8794,
+              0.3902
+            ],
+            [
+              -23.1558,
+              -0.0218
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -8.8937,
+            "italy_park": -2.5735,
+            "japan_crossroad": 0.6575,
+            "thailand_street": -1.032
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -7.4327,
+            -14.7307
+          ],
+          "macro95": [
+            [
+              -9.3036,
+              -1.3883
+            ],
+            [
+              -18.6874,
+              -2.0889
+            ]
+          ],
+          "pooled": [
+            -12.9543,
+            -25.7152
+          ],
+          "pooled95": [
+            [
+              -22.033,
+              -0.6566
+            ],
+            [
+              -43.9688,
+              -0.8889
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -22.6423,
+            "italy_park": -5.1851,
+            "japan_crossroad": -0.0036,
+            "thailand_street": -1.9
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -10.6273,
+            -19.741
+          ],
+          "macro95": [
+            [
+              -13.0541,
+              -2.5242
+            ],
+            [
+              -24.532,
+              -3.6093
+            ]
+          ],
+          "pooled": [
+            -18.4569,
+            -34.7637
+          ],
+          "pooled95": [
+            [
+              -30.5263,
+              -1.9227
+            ],
+            [
+              -57.8006,
+              -2.6737
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -31.4221,
+            "italy_park": -6.3895,
+            "japan_crossroad": -1.6715,
+            "thailand_street": -3.0259
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -7.8192,
+            -15.3171
+          ],
+          "macro95": [
+            [
+              -9.7606,
+              -1.5053
+            ],
+            [
+              -19.3807,
+              -2.2276
+            ]
+          ],
+          "pooled": [
+            -13.6296,
+            -26.7991
+          ],
+          "pooled95": [
+            [
+              -23.1048,
+              -0.7889
+            ],
+            [
+              -45.6872,
+              -1.0636
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -23.7563,
+            "italy_park": -5.3713,
+            "japan_crossroad": -0.1429,
+            "thailand_street": -2.0063
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -11.4598,
+            -22.7207
+          ],
+          "macro95": [
+            [
+              -13.5173,
+              -5.6386
+            ],
+            [
+              -26.8411,
+              -10.2782
+            ]
+          ],
+          "pooled": [
+            -16.2431,
+            -32.2352
+          ],
+          "pooled95": [
+            [
+              -24.037,
+              -5.2133
+            ],
+            [
+              -48.2755,
+              -9.3501
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -24.0779,
+            "italy_park": -8.6955,
+            "japan_crossroad": -6.1502,
+            "thailand_street": -6.9155
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -10.9853,
+            -22.4913
+          ],
+          "macro95": [
+            [
+              -13.105,
+              -5.3758
+            ],
+            [
+              -26.7085,
+              -10.4011
+            ]
+          ],
+          "pooled": [
+            -15.5717,
+            -31.5332
+          ],
+          "pooled95": [
+            [
+              -22.5354,
+              -5.106
+            ],
+            [
+              -45.7265,
+              -9.6913
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -22.7296,
+            "italy_park": -7.6517,
+            "japan_crossroad": -6.5716,
+            "thailand_street": -6.9881
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -11.8723,
+            -22.3195
+          ],
+          "macro95": [
+            [
+              -14.3906,
+              -5.3602
+            ],
+            [
+              -27.3319,
+              -9.095
+            ]
+          ],
+          "pooled": [
+            -16.5781,
+            -31.2402
+          ],
+          "pooled95": [
+            [
+              -25.1985,
+              -4.4297
+            ],
+            [
+              -48.2354,
+              -6.9731
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -26.4407,
+            "italy_park": -12.9608,
+            "japan_crossroad": -2.4513,
+            "thailand_street": -5.6364
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            2.4711,
+            5.3301
+          ],
+          "macro95": [
+            [
+              0.1743,
+              3.3432
+            ],
+            [
+              1.4385,
+              7.2731
+            ]
+          ],
+          "pooled": [
+            5.1805,
+            10.2855
+          ],
+          "pooled95": [
+            [
+              0.272,
+              8.8107
+            ],
+            [
+              1.7842,
+              16.8167
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 9.085,
+            "italy_park": 0.4437,
+            "japan_crossroad": 0.6152,
+            "thailand_street": -0.2595
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -86.3523,
+            -148.9204
+          ],
+          "macro95": [
+            [
+              -106.6802,
+              -77.754
+            ],
+            [
+              -189.6284,
+              -132.8771
+            ]
+          ],
+          "pooled": [
+            -75.1744,
+            -128.5889
+          ],
+          "pooled95": [
+            [
+              -108.965,
+              -56.1483
+            ],
+            [
+              -195.3103,
+              -89.4802
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -57.2777,
+            "italy_park": -81.7581,
+            "japan_crossroad": -95.1994,
+            "thailand_street": -111.174
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -4.1964,
+            -11.9811
+          ],
+          "macro95": [
+            [
+              -5.343,
+              -0.8826
+            ],
+            [
+              -15.1276,
+              -3.2961
+            ]
+          ],
+          "pooled": [
+            -7.5165,
+            -20.1192
+          ],
+          "pooled95": [
+            [
+              -12.6449,
+              -0.7505
+            ],
+            [
+              -33.3424,
+              -2.8114
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -12.8795,
+            "italy_park": -3.1565,
+            "japan_crossroad": -0.8944,
+            "thailand_street": 0.1449
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -8.6687,
+            -17.9213
+          ],
+          "macro95": [
+            [
+              -10.8152,
+              -1.8866
+            ],
+            [
+              -22.3628,
+              -3.6547
+            ]
+          ],
+          "pooled": [
+            -15.5152,
+            -32.5346
+          ],
+          "pooled95": [
+            [
+              -25.8159,
+              -1.7993
+            ],
+            [
+              -54.1495,
+              -3.6789
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -26.6281,
+            "italy_park": -5.7682,
+            "japan_crossroad": -1.5555,
+            "thailand_street": -0.723
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -11.8632,
+            -22.9316
+          ],
+          "macro95": [
+            [
+              -14.541,
+              -3.0822
+            ],
+            [
+              -28.2796,
+              -5.1986
+            ]
+          ],
+          "pooled": [
+            -21.0178,
+            -41.5831
+          ],
+          "pooled95": [
+            [
+              -34.3238,
+              -3.0411
+            ],
+            [
+              -68.0273,
+              -5.3763
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -35.4079,
+            "italy_park": -6.9725,
+            "japan_crossroad": -3.2234,
+            "thailand_street": -1.849
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -9.0551,
+            -18.5077
+          ],
+          "macro95": [
+            [
+              -11.263,
+              -2.0198
+            ],
+            [
+              -23.0595,
+              -3.789
+            ]
+          ],
+          "pooled": [
+            -16.1904,
+            -33.6185
+          ],
+          "pooled95": [
+            [
+              -26.881,
+              -1.9337
+            ],
+            [
+              -55.8424,
+              -3.8412
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -27.7421,
+            "italy_park": -5.9543,
+            "japan_crossroad": -1.6948,
+            "thailand_street": -0.8293
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -12.6957,
+            -25.9114
+          ],
+          "macro95": [
+            [
+              -15.0851,
+              -6.2123
+            ],
+            [
+              -30.9037,
+              -11.8689
+            ]
+          ],
+          "pooled": [
+            -18.804,
+            -39.0546
+          ],
+          "pooled95": [
+            [
+              -27.8468,
+              -6.2472
+            ],
+            [
+              -58.5189,
+              -11.9613
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -28.0637,
+            "italy_park": -9.2786,
+            "japan_crossroad": -7.7021,
+            "thailand_street": -5.7385
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -12.2212,
+            -25.6819
+          ],
+          "macro95": [
+            [
+              -14.6151,
+              -5.9742
+            ],
+            [
+              -30.7742,
+              -12.064
+            ]
+          ],
+          "pooled": [
+            -18.1326,
+            -38.3526
+          ],
+          "pooled95": [
+            [
+              -26.3291,
+              -6.1128
+            ],
+            [
+              -55.8796,
+              -12.3053
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -26.7153,
+            "italy_park": -8.2348,
+            "japan_crossroad": -8.1235,
+            "thailand_street": -5.8112
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -13.1083,
+            -25.5101
+          ],
+          "macro95": [
+            [
+              -15.929,
+              -5.9314
+            ],
+            [
+              -31.1795,
+              -10.651
+            ]
+          ],
+          "pooled": [
+            -19.139,
+            -38.0596
+          ],
+          "pooled95": [
+            [
+              -28.9091,
+              -5.5485
+            ],
+            [
+              -58.2944,
+              -9.5979
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -30.4265,
+            "italy_park": -13.5439,
+            "japan_crossroad": -4.0033,
+            "thailand_street": -4.4595
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            1.2352,
+            2.1395
+          ],
+          "macro95": [
+            [
+              -0.6161,
+              2.292
+            ],
+            [
+              -0.8738,
+              4.6486
+            ]
+          ],
+          "pooled": [
+            2.6196,
+            3.4661
+          ],
+          "pooled95": [
+            [
+              -0.8506,
+              5.0855
+            ],
+            [
+              -1.0642,
+              6.7005
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 5.0993,
+            "italy_park": -0.1394,
+            "japan_crossroad": -0.9367,
+            "thailand_street": 0.9175
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 341,
+          "last_step_cv": 979,
+          "ols_4": 149,
+          "ols_8": 13,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 341,
+          "last_step_cv": 1067,
+          "ols_4": 50,
+          "ols_8": 24,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 243,
+          "last_step_cv": 0,
+          "ols_4": 490,
+          "ols_8": 520,
+          "kalman_cv": 229
+        }
+      }
+    },
+    "explicit_118": {
+      "n": 118,
+      "n_groups": 12,
+      "n_sites": 4,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            54.7774,
+            118.3381
+          ],
+          "pooled": [
+            114.0646,
+            213.5837
+          ]
+        },
+        "ip": {
+          "macro": [
+            51.6026,
+            109.5402
+          ],
+          "pooled": [
+            107.7029,
+            196.5782
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            49.8332,
+            108.4971
+          ],
+          "pooled": [
+            101.9019,
+            192.7778
+          ]
+        },
+        "stationary": {
+          "macro": [
+            126.0251,
+            248.2042
+          ],
+          "pooled": [
+            145.2093,
+            260.1587
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            56.8901,
+            121.9945
+          ],
+          "pooled": [
+            125.4145,
+            239.5157
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            71.4341,
+            149.6971
+          ],
+          "pooled": [
+            170.4675,
+            324.8878
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            80.5725,
+            166.7241
+          ],
+          "pooled": [
+            198.8925,
+            377.7299
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            72.6014,
+            151.8432
+          ],
+          "pooled": [
+            174.0944,
+            331.5389
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            77.4498,
+            159.5339
+          ],
+          "pooled": [
+            184.1211,
+            351.1824
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            76.7339,
+            158.0706
+          ],
+          "pooled": [
+            181.8641,
+            346.5694
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            73.237,
+            152.9124
+          ],
+          "pooled": [
+            174.0182,
+            330.9678
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -71.2477,
+            -129.8661
+          ],
+          "macro95": [
+            [
+              -94.5411,
+              -54.9233
+            ],
+            [
+              -172.451,
+              -94.315
+            ]
+          ],
+          "pooled": [
+            -31.1447,
+            -46.5749
+          ],
+          "pooled95": [
+            [
+              -108.5624,
+              2.0848
+            ],
+            [
+              -194.3169,
+              27.4225
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -9.1708,
+            "italy_park": 5.5742,
+            "japan_crossroad": -115.7446,
+            "thailand_street": -165.6496
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -2.1126,
+            -3.6564
+          ],
+          "macro95": [
+            [
+              -2.7383,
+              1.3781
+            ],
+            [
+              -5.4906,
+              4.9038
+            ]
+          ],
+          "pooled": [
+            -11.3499,
+            -25.932
+          ],
+          "pooled95": [
+            [
+              -14.4857,
+              0.5581
+            ],
+            [
+              -33.3396,
+              2.6386
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -14.8132,
+            "italy_park": 2.4708,
+            "japan_crossroad": 1.4536,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -16.6566,
+            -31.3589
+          ],
+          "macro95": [
+            [
+              -19.2959,
+              1.0708
+            ],
+            [
+              -36.7848,
+              4.1828
+            ]
+          ],
+          "pooled": [
+            -56.4029,
+            -111.304
+          ],
+          "pooled95": [
+            [
+              -73.6311,
+              -0.0649
+            ],
+            [
+              -145.6401,
+              1.0282
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -71.7136,
+            "italy_park": 2.5119,
+            "japan_crossroad": 0.397,
+            "thailand_street": 2.1781
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -25.7951,
+            -48.386
+          ],
+          "macro95": [
+            [
+              -30.0541,
+              0.9171
+            ],
+            [
+              -56.8241,
+              3.873
+            ]
+          ],
+          "pooled": [
+            -84.8279,
+            -164.1462
+          ],
+          "pooled95": [
+            [
+              -111.6641,
+              -0.3441
+            ],
+            [
+              -216.42,
+              0.5405
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -107.6565,
+            "italy_park": 2.5322,
+            "japan_crossroad": -0.0963,
+            "thailand_street": 2.0401
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -17.824,
+            -33.5051
+          ],
+          "macro95": [
+            [
+              -20.6643,
+              1.0491
+            ],
+            [
+              -39.2913,
+              4.1219
+            ]
+          ],
+          "pooled": [
+            -60.0298,
+            -117.9551
+          ],
+          "pooled95": [
+            [
+              -78.4514,
+              -0.1103
+            ],
+            [
+              -154.496,
+              0.9807
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -76.2982,
+            "italy_park": 2.5146,
+            "japan_crossroad": 0.3275,
+            "thailand_street": 2.1601
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -22.6724,
+            -41.1957
+          ],
+          "macro95": [
+            [
+              -27.8857,
+              -0.7047
+            ],
+            [
+              -51.3305,
+              2.3157
+            ]
+          ],
+          "pooled": [
+            -70.0565,
+            -137.5987
+          ],
+          "pooled95": [
+            [
+              -88.7954,
+              -5.5353
+            ],
+            [
+              -174.9846,
+              -9.4401
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -85.779,
+            "italy_park": 5.5742,
+            "japan_crossroad": -12.9229,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -21.9564,
+            -39.7324
+          ],
+          "macro95": [
+            [
+              -27.0089,
+              -0.7047
+            ],
+            [
+              -49.3645,
+              2.3157
+            ]
+          ],
+          "pooled": [
+            -67.7995,
+            -132.9857
+          ],
+          "pooled95": [
+            [
+              -85.137,
+              -5.5353
+            ],
+            [
+              -167.4692,
+              -9.4401
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -82.9154,
+            "italy_park": 5.5742,
+            "japan_crossroad": -12.9229,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -18.4596,
+            -34.5742
+          ],
+          "macro95": [
+            [
+              -21.3578,
+              -2.5086
+            ],
+            [
+              -40.8432,
+              -1.1749
+            ]
+          ],
+          "pooled": [
+            -59.9536,
+            -117.384
+          ],
+          "pooled95": [
+            [
+              -77.1145,
+              -5.7003
+            ],
+            [
+              -153.307,
+              -7.952
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -75.3729,
+            "italy_park": 2.5119,
+            "japan_crossroad": -3.0176,
+            "thailand_street": 2.0401
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            4.9442,
+            9.841
+          ],
+          "macro95": [
+            [
+              1.0247,
+              12.8905
+            ],
+            [
+              3.6233,
+              25.4952
+            ]
+          ],
+          "pooled": [
+            12.1627,
+            20.8059
+          ],
+          "pooled95": [
+            [
+              0.2083,
+              31.9364
+            ],
+            [
+              1.6858,
+              60.223
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 15.2496,
+            "italy_park": 3.4236,
+            "japan_crossroad": 0.5662,
+            "thailand_street": 0.5376
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -74.4225,
+            -138.664
+          ],
+          "macro95": [
+            [
+              -96.309,
+              -58.1067
+            ],
+            [
+              -178.3281,
+              -103.2236
+            ]
+          ],
+          "pooled": [
+            -37.5064,
+            -63.5805
+          ],
+          "pooled95": [
+            [
+              -109.951,
+              -4.6844
+            ],
+            [
+              -198.1459,
+              10.9587
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -16.9266,
+            "italy_park": 2.9882,
+            "japan_crossroad": -116.8555,
+            "thailand_street": -166.8961
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -5.2875,
+            -12.4543
+          ],
+          "macro95": [
+            [
+              -6.0116,
+              -0.4418
+            ],
+            [
+              -14.4655,
+              -0.6312
+            ]
+          ],
+          "pooled": [
+            -17.7116,
+            -42.9375
+          ],
+          "pooled95": [
+            [
+              -22.2091,
+              -1.0002
+            ],
+            [
+              -53.9813,
+              -1.9687
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -22.5691,
+            "italy_park": -0.1152,
+            "japan_crossroad": 0.3426,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -19.8315,
+            -40.1569
+          ],
+          "macro95": [
+            [
+              -22.5853,
+              -0.7446
+            ],
+            [
+              -45.8177,
+              -1.3441
+            ]
+          ],
+          "pooled": [
+            -62.7646,
+            -128.3095
+          ],
+          "pooled95": [
+            [
+              -81.3307,
+              -1.6282
+            ],
+            [
+              -166.2266,
+              -3.3492
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -79.4694,
+            "italy_park": -0.074,
+            "japan_crossroad": -0.714,
+            "thailand_street": 0.9316
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -28.9699,
+            -57.1839
+          ],
+          "macro95": [
+            [
+              -33.3186,
+              -0.8886
+            ],
+            [
+              -65.8525,
+              -1.665
+            ]
+          ],
+          "pooled": [
+            -91.1896,
+            -181.1517
+          ],
+          "pooled95": [
+            [
+              -119.3012,
+              -1.9222
+            ],
+            [
+              -236.9795,
+              -3.8866
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -115.4123,
+            "italy_park": -0.0537,
+            "japan_crossroad": -1.2072,
+            "thailand_street": 0.7936
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -20.9988,
+            -42.303
+          ],
+          "macro95": [
+            [
+              -23.9478,
+              -0.7639
+            ],
+            [
+              -48.3326,
+              -1.4104
+            ]
+          ],
+          "pooled": [
+            -66.3915,
+            -134.9606
+          ],
+          "pooled95": [
+            [
+              -86.1367,
+              -1.6699
+            ],
+            [
+              -175.0971,
+              -3.4253
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -84.054,
+            "italy_park": -0.0714,
+            "japan_crossroad": -0.7835,
+            "thailand_street": 0.9136
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -25.8472,
+            -49.9937
+          ],
+          "macro95": [
+            [
+              -31.1888,
+              -2.4098
+            ],
+            [
+              -60.4023,
+              -3.0682
+            ]
+          ],
+          "pooled": [
+            -76.4182,
+            -154.6042
+          ],
+          "pooled95": [
+            [
+              -96.5016,
+              -7.4961
+            ],
+            [
+              -195.6574,
+              -14.7522
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -93.5349,
+            "italy_park": 2.9882,
+            "japan_crossroad": -14.0338,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -25.1313,
+            -48.5304
+          ],
+          "macro95": [
+            [
+              -30.3016,
+              -2.4098
+            ],
+            [
+              -58.5298,
+              -3.0682
+            ]
+          ],
+          "pooled": [
+            -74.1612,
+            -149.9912
+          ],
+          "pooled95": [
+            [
+              -92.7981,
+              -7.4961
+            ],
+            [
+              -188.0563,
+              -14.7522
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -90.6713,
+            "italy_park": 2.9882,
+            "japan_crossroad": -14.0338,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -21.6344,
+            -43.3722
+          ],
+          "macro95": [
+            [
+              -24.643,
+              -4.2949
+            ],
+            [
+              -49.8898,
+              -6.6764
+            ]
+          ],
+          "pooled": [
+            -66.3153,
+            -134.3895
+          ],
+          "pooled95": [
+            [
+              -84.8195,
+              -7.2425
+            ],
+            [
+              -173.8911,
+              -11.9719
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -83.1287,
+            "italy_park": -0.074,
+            "japan_crossroad": -4.1286,
+            "thailand_street": 0.7936
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            1.7694,
+            1.0431
+          ],
+          "macro95": [
+            [
+              -0.6973,
+              9.6185
+            ],
+            [
+              -3.2604,
+              16.4921
+            ]
+          ],
+          "pooled": [
+            5.801,
+            3.8004
+          ],
+          "pooled95": [
+            [
+              -1.3299,
+              25.997
+            ],
+            [
+              -10.1783,
+              44.5571
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 7.4937,
+            "italy_park": 0.8376,
+            "japan_crossroad": -0.5448,
+            "thailand_street": -0.7089
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 19,
+          "last_step_cv": 62,
+          "ols_4": 31,
+          "ols_8": 6,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 19,
+          "last_step_cv": 77,
+          "ols_4": 13,
+          "ols_8": 9,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 23,
+          "last_step_cv": 0,
+          "ols_4": 64,
+          "ols_8": 21,
+          "kalman_cv": 10
+        }
+      }
+    },
+    "core_74": {
+      "n": 74,
+      "n_groups": 11,
+      "n_sites": 4,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            37.9104,
+            90.4618
+          ],
+          "pooled": [
+            53.879,
+            113.229
+          ]
+        },
+        "ip": {
+          "macro": [
+            36.3497,
+            85.7615
+          ],
+          "pooled": [
+            52.6215,
+            109.3756
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            36.4176,
+            86.2308
+          ],
+          "pooled": [
+            52.6934,
+            110.2298
+          ]
+        },
+        "stationary": {
+          "macro": [
+            118.5974,
+            238.2477
+          ],
+          "pooled": [
+            123.0909,
+            232.8605
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            35.9904,
+            84.9646
+          ],
+          "pooled": [
+            52.4887,
+            110.1088
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            39.5219,
+            90.9094
+          ],
+          "pooled": [
+            61.3291,
+            124.5556
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            42.0069,
+            95.2557
+          ],
+          "pooled": [
+            67.6611,
+            135.5008
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            39.8268,
+            91.4406
+          ],
+          "pooled": [
+            62.1023,
+            125.8855
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            42.1784,
+            94.6049
+          ],
+          "pooled": [
+            65.8402,
+            134.0676
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            40.8683,
+            92.4459
+          ],
+          "pooled": [
+            62.3704,
+            128.3491
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            42.1407,
+            95.4978
+          ],
+          "pooled": [
+            66.976,
+            134.229
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -80.687,
+            -147.7858
+          ],
+          "macro95": [
+            [
+              -95.2845,
+              -75.481
+            ],
+            [
+              -176.5693,
+              -137.9012
+            ]
+          ],
+          "pooled": [
+            -69.2119,
+            -119.6315
+          ],
+          "pooled95": [
+            [
+              -109.4215,
+              -54.9288
+            ],
+            [
+              -200.0781,
+              -90.0748
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -46.9282,
+            "italy_park": 5.5742,
+            "japan_crossroad": -115.7446,
+            "thailand_street": -165.6496
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            1.92,
+            5.4972
+          ],
+          "macro95": [
+            [
+              1.5357,
+              2.8945
+            ],
+            [
+              4.1119,
+              8.9406
+            ]
+          ],
+          "pooled": [
+            1.3904,
+            3.1202
+          ],
+          "pooled95": [
+            [
+              0.8781,
+              2.485
+            ],
+            [
+              1.164,
+              7.7673
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 1.3173,
+            "italy_park": 2.4708,
+            "japan_crossroad": 1.4536,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -1.6115,
+            -0.4476
+          ],
+          "macro95": [
+            [
+              -2.8446,
+              2.2807
+            ],
+            [
+              -2.6806,
+              7.3048
+            ]
+          ],
+          "pooled": [
+            -7.45,
+            -11.3266
+          ],
+          "pooled95": [
+            [
+              -11.0584,
+              1.5645
+            ],
+            [
+              -17.5667,
+              5.1773
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -11.5331,
+            "italy_park": 2.5119,
+            "japan_crossroad": 0.397,
+            "thailand_street": 2.1781
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -4.0965,
+            -4.7939
+          ],
+          "macro95": [
+            [
+              -5.7452,
+              2.1794
+            ],
+            [
+              -7.7613,
+              7.0471
+            ]
+          ],
+          "pooled": [
+            -13.7821,
+            -22.2719
+          ],
+          "pooled95": [
+            [
+              -19.7515,
+              1.3829
+            ],
+            [
+              -32.4593,
+              4.8346
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -20.8619,
+            "italy_park": 2.5322,
+            "japan_crossroad": -0.0963,
+            "thailand_street": 2.0401
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -1.9164,
+            -0.9788
+          ],
+          "macro95": [
+            [
+              -3.2144,
+              2.2617
+            ],
+            [
+              -3.2952,
+              7.2348
+            ]
+          ],
+          "pooled": [
+            -8.2232,
+            -12.6565
+          ],
+          "pooled95": [
+            [
+              -12.1318,
+              1.5301
+            ],
+            [
+              -19.3936,
+              5.1291
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -12.6679,
+            "italy_park": 2.5146,
+            "japan_crossroad": 0.3275,
+            "thailand_street": 2.1601
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -4.268,
+            -4.1431
+          ],
+          "macro95": [
+            [
+              -7.6935,
+              0.712
+            ],
+            [
+              -10.5122,
+              6.6483
+            ]
+          ],
+          "pooled": [
+            -11.9611,
+            -20.8386
+          ],
+          "pooled95": [
+            [
+              -18.2171,
+              -3.0676
+            ],
+            [
+              -32.546,
+              -2.2976
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -12.1615,
+            "italy_park": 5.5742,
+            "japan_crossroad": -12.9229,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -2.9579,
+            -1.984
+          ],
+          "macro95": [
+            [
+              -6.8773,
+              1.4258
+            ],
+            [
+              -9.1084,
+              7.7131
+            ]
+          ],
+          "pooled": [
+            -8.4913,
+            -15.1201
+          ],
+          "pooled95": [
+            [
+              -16.9316,
+              -2.2548
+            ],
+            [
+              -29.5818,
+              -2.2976
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -6.9213,
+            "italy_park": 5.5742,
+            "japan_crossroad": -12.9229,
+            "thailand_street": 2.4383
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -4.2303,
+            -5.036
+          ],
+          "macro95": [
+            [
+              -5.6942,
+              -1.1114
+            ],
+            [
+              -8.0606,
+              3.4177
+            ]
+          ],
+          "pooled": [
+            -13.097,
+            -21.0001
+          ],
+          "pooled95": [
+            [
+              -17.0569,
+              -3.8594
+            ],
+            [
+              -31.0446,
+              -1.2877
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -18.4556,
+            "italy_park": 2.5119,
+            "japan_crossroad": -3.0176,
+            "thailand_street": 2.0401
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            1.4928,
+            4.231
+          ],
+          "macro95": [
+            [
+              1.2292,
+              1.8534
+            ],
+            [
+              3.549,
+              6.561
+            ]
+          ],
+          "pooled": [
+            1.1857,
+            2.9991
+          ],
+          "pooled95": [
+            [
+              0.5507,
+              1.5895
+            ],
+            [
+              1.8595,
+              5.7708
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 1.444,
+            "italy_park": 3.4236,
+            "japan_crossroad": 0.5662,
+            "thailand_street": 0.5376
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -82.2477,
+            -152.4862
+          ],
+          "macro95": [
+            [
+              -97.0102,
+              -76.8579
+            ],
+            [
+              -181.5783,
+              -141.7303
+            ]
+          ],
+          "pooled": [
+            -70.4694,
+            -123.4849
+          ],
+          "pooled95": [
+            [
+              -110.6939,
+              -56.1531
+            ],
+            [
+              -203.3426,
+              -93.89
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -48.2276,
+            "italy_park": 2.9882,
+            "japan_crossroad": -116.8555,
+            "thailand_street": -166.8961
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            0.3593,
+            0.7969
+          ],
+          "macro95": [
+            [
+              0.0236,
+              1.0201
+            ],
+            [
+              -0.5282,
+              3.267
+            ]
+          ],
+          "pooled": [
+            0.1329,
+            -0.7332
+          ],
+          "pooled95": [
+            [
+              -0.4221,
+              1.2413
+            ],
+            [
+              -3.4195,
+              4.1218
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 0.0179,
+            "italy_park": -0.1152,
+            "japan_crossroad": 0.3426,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -3.1722,
+            -5.1479
+          ],
+          "macro95": [
+            [
+              -4.1803,
+              0.6094
+            ],
+            [
+              -6.726,
+              2.0988
+            ]
+          ],
+          "pooled": [
+            -8.7075,
+            -15.18
+          ],
+          "pooled95": [
+            [
+              -12.2957,
+              0.254
+            ],
+            [
+              -21.581,
+              1.3209
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -12.8325,
+            "italy_park": -0.074,
+            "japan_crossroad": -0.714,
+            "thailand_street": 0.9316
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -5.6572,
+            -9.4942
+          ],
+          "macro95": [
+            [
+              -7.1115,
+              0.5486
+            ],
+            [
+              -11.8042,
+              1.9094
+            ]
+          ],
+          "pooled": [
+            -15.0396,
+            -26.1253
+          ],
+          "pooled95": [
+            [
+              -21.1448,
+              0.0996
+            ],
+            [
+              -36.9053,
+              0.928
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -22.1613,
+            "italy_park": -0.0537,
+            "japan_crossroad": -1.2072,
+            "thailand_street": 0.7936
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -3.4771,
+            -5.6791
+          ],
+          "macro95": [
+            [
+              -4.5586,
+              0.6052
+            ],
+            [
+              -7.3635,
+              2.0647
+            ]
+          ],
+          "pooled": [
+            -9.4807,
+            -16.5099
+          ],
+          "pooled95": [
+            [
+              -13.3754,
+              0.2142
+            ],
+            [
+              -23.4501,
+              1.2627
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -13.9672,
+            "italy_park": -0.0714,
+            "japan_crossroad": -0.7835,
+            "thailand_street": 0.9136
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -5.8287,
+            -8.8434
+          ],
+          "macro95": [
+            [
+              -9.2303,
+              -1.0272
+            ],
+            [
+              -15.3181,
+              1.1619
+            ]
+          ],
+          "pooled": [
+            -13.2186,
+            -24.692
+          ],
+          "pooled95": [
+            [
+              -19.3398,
+              -4.21
+            ],
+            [
+              -35.7159,
+              -6.1689
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -13.4608,
+            "italy_park": 2.9882,
+            "japan_crossroad": -14.0338,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -4.5186,
+            -6.6844
+          ],
+          "macro95": [
+            [
+              -8.3488,
+              -0.4681
+            ],
+            [
+              -13.6744,
+              1.5637
+            ]
+          ],
+          "pooled": [
+            -9.7488,
+            -18.9735
+          ],
+          "pooled95": [
+            [
+              -17.9144,
+              -3.8588
+            ],
+            [
+              -32.5938,
+              -6.1689
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -8.2207,
+            "italy_park": 2.9882,
+            "japan_crossroad": -14.0338,
+            "thailand_street": 1.1918
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -5.791,
+            -9.7364
+          ],
+          "macro95": [
+            [
+              -7.2252,
+              -2.6827
+            ],
+            [
+              -12.8666,
+              -1.5502
+            ]
+          ],
+          "pooled": [
+            -14.3545,
+            -24.8534
+          ],
+          "pooled95": [
+            [
+              -18.5889,
+              -5.1016
+            ],
+            [
+              -36.0576,
+              -4.8756
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -19.755,
+            "italy_park": -0.074,
+            "japan_crossroad": -4.1286,
+            "thailand_street": 0.7936
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -0.0679,
+            -0.4693
+          ],
+          "macro95": [
+            [
+              -0.3291,
+              0.2023
+            ],
+            [
+              -1.2366,
+              1.0494
+            ]
+          ],
+          "pooled": [
+            -0.0718,
+            -0.8542
+          ],
+          "pooled95": [
+            [
+              -0.5455,
+              0.4265
+            ],
+            [
+              -2.7306,
+              2.2719
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 0.1446,
+            "italy_park": 0.8376,
+            "japan_crossroad": -0.5448,
+            "thailand_street": -0.7089
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 19,
+          "last_step_cv": 47,
+          "ols_4": 8,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 19,
+          "last_step_cv": 54,
+          "ols_4": 1,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 23,
+          "last_step_cv": 0,
+          "ols_4": 24,
+          "ols_8": 18,
+          "kalman_cv": 9
+        }
+      }
+    },
+    "car_99": {
+      "n": 99,
+      "n_groups": 18,
+      "n_sites": 4,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            57.5152,
+            128.3242
+          ],
+          "pooled": [
+            65.4407,
+            142.4279
+          ]
+        },
+        "ip": {
+          "macro": [
+            55.8616,
+            123.6943
+          ],
+          "pooled": [
+            63.0565,
+            135.3228
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            56.3111,
+            122.6926
+          ],
+          "pooled": [
+            63.6405,
+            134.4374
+          ]
+        },
+        "stationary": {
+          "macro": [
+            145.2607,
+            274.0656
+          ],
+          "pooled": [
+            155.4745,
+            292.0068
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            64.1206,
+            144.8726
+          ],
+          "pooled": [
+            72.9256,
+            160.7566
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            73.1947,
+            157.3899
+          ],
+          "pooled": [
+            86.0931,
+            179.1319
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            80.0488,
+            167.8028
+          ],
+          "pooled": [
+            95.8507,
+            194.1853
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            74.0388,
+            158.6652
+          ],
+          "pooled": [
+            87.3091,
+            181.0029
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            81.8123,
+            171.0978
+          ],
+          "pooled": [
+            94.7291,
+            193.7505
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            82.4412,
+            173.102
+          ],
+          "pooled": [
+            95.4766,
+            196.3305
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            75.0685,
+            160.4766
+          ],
+          "pooled": [
+            88.5511,
+            183.4825
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -87.7454,
+            -145.7414
+          ],
+          "macro95": [
+            [
+              -110.5455,
+              -69.6947
+            ],
+            [
+              -196.1848,
+              -110.129
+            ]
+          ],
+          "pooled": [
+            -90.0338,
+            -149.5789
+          ],
+          "pooled95": [
+            [
+              -114.1409,
+              -70.0572
+            ],
+            [
+              -205.7995,
+              -99.2223
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -81.1998,
+            "italy_park": -74.0045,
+            "japan_crossroad": -106.2426,
+            "thailand_street": -89.5348
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -6.6054,
+            -16.5484
+          ],
+          "macro95": [
+            [
+              -10.646,
+              1.191
+            ],
+            [
+              -26.5223,
+              2.6051
+            ]
+          ],
+          "pooled": [
+            -7.4849,
+            -18.3287
+          ],
+          "pooled95": [
+            [
+              -14.1296,
+              0.2845
+            ],
+            [
+              -35.3942,
+              0.9566
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -15.1914,
+            "italy_park": -8.6179,
+            "japan_crossroad": -2.3546,
+            "thailand_street": -0.2578
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -15.6795,
+            -29.0657
+          ],
+          "macro95": [
+            [
+              -25.4828,
+              2.2728
+            ],
+            [
+              -46.6179,
+              4.2711
+            ]
+          ],
+          "pooled": [
+            -20.6524,
+            -36.704
+          ],
+          "pooled95": [
+            [
+              -47.0477,
+              2.5109
+            ],
+            [
+              -81.2765,
+              3.5051
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -56.1694,
+            "italy_park": -9.3348,
+            "japan_crossroad": 3.2185,
+            "thailand_street": -0.4322
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -22.5336,
+            -39.4786
+          ],
+          "macro95": [
+            [
+              -36.3236,
+              2.0594
+            ],
+            [
+              -63.6141,
+              4.5271
+            ]
+          ],
+          "pooled": [
+            -30.41,
+            -51.7574
+          ],
+          "pooled95": [
+            [
+              -69.1612,
+              2.4307
+            ],
+            [
+              -116.2588,
+              4.2476
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -82.6362,
+            "italy_park": -10.1602,
+            "japan_crossroad": 3.1962,
+            "thailand_street": -0.5342
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -16.5236,
+            -30.341
+          ],
+          "macro95": [
+            [
+              -26.8364,
+              2.2839
+            ],
+            [
+              -48.7387,
+              4.3808
+            ]
+          ],
+          "pooled": [
+            -21.8684,
+            -38.575
+          ],
+          "pooled95": [
+            [
+              -49.8519,
+              2.5562
+            ],
+            [
+              -85.765,
+              3.788
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -59.5809,
+            "italy_park": -9.3877,
+            "japan_crossroad": 3.3198,
+            "thailand_street": -0.4457
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -24.2971,
+            -42.7736
+          ],
+          "macro95": [
+            [
+              -35.0025,
+              -5.4383
+            ],
+            [
+              -64.1216,
+              -5.5051
+            ]
+          ],
+          "pooled": [
+            -29.2884,
+            -51.3226
+          ],
+          "pooled95": [
+            [
+              -56.9766,
+              -5.0087
+            ],
+            [
+              -100.331,
+              -6.4361
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -65.1057,
+            "italy_park": -16.3259,
+            "japan_crossroad": -4.7276,
+            "thailand_street": -11.0293
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -24.926,
+            -44.7778
+          ],
+          "macro95": [
+            [
+              -35.384,
+              -6.1389
+            ],
+            [
+              -65.9498,
+              -7.3834
+            ]
+          ],
+          "pooled": [
+            -30.0359,
+            -53.9027
+          ],
+          "pooled95": [
+            [
+              -55.8086,
+              -5.7567
+            ],
+            [
+              -100.4398,
+              -7.8897
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -62.1016,
+            "italy_park": -16.3259,
+            "japan_crossroad": -10.2473,
+            "thailand_street": -11.0293
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -17.5533,
+            -32.1525
+          ],
+          "macro95": [
+            [
+              -26.5892,
+              0.9344
+            ],
+            [
+              -48.6495,
+              2.6935
+            ]
+          ],
+          "pooled": [
+            -23.1104,
+            -41.0546
+          ],
+          "pooled95": [
+            [
+              -48.1045,
+              -0.1617
+            ],
+            [
+              -83.169,
+              -0.8136
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -58.8912,
+            "italy_park": -9.8568,
+            "japan_crossroad": -0.925,
+            "thailand_street": -0.5402
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            1.2041,
+            5.6316
+          ],
+          "macro95": [
+            [
+              -1.2196,
+              2.8423
+            ],
+            [
+              0.6026,
+              8.6338
+            ]
+          ],
+          "pooled": [
+            1.8002,
+            7.9905
+          ],
+          "pooled95": [
+            [
+              -1.452,
+              4.7505
+            ],
+            [
+              0.768,
+              15.879
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 4.9851,
+            "italy_park": -0.1102,
+            "japan_crossroad": 0.0739,
+            "thailand_street": -0.1324
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -89.3991,
+            -150.3713
+          ],
+          "macro95": [
+            [
+              -110.8631,
+              -72.2376
+            ],
+            [
+              -197.4788,
+              -117.2836
+            ]
+          ],
+          "pooled": [
+            -92.4181,
+            -156.684
+          ],
+          "pooled95": [
+            [
+              -114.157,
+              -74.715
+            ],
+            [
+              -207.3134,
+              -113.1472
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -87.1375,
+            "italy_park": -73.7074,
+            "japan_crossroad": -106.8417,
+            "thailand_street": -89.9099
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -8.2591,
+            -21.1783
+          ],
+          "macro95": [
+            [
+              -12.5316,
+              -0.0769
+            ],
+            [
+              -32.1371,
+              -0.237
+            ]
+          ],
+          "pooled": [
+            -9.8692,
+            -25.4338
+          ],
+          "pooled95": [
+            [
+              -19.0604,
+              -0.7549
+            ],
+            [
+              -49.7469,
+              -2.0593
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -21.1291,
+            "italy_park": -8.3208,
+            "japan_crossroad": -2.9536,
+            "thailand_street": -0.6328
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -17.3331,
+            -33.6956
+          ],
+          "macro95": [
+            [
+              -27.8326,
+              1.4025
+            ],
+            [
+              -52.9639,
+              2.0081
+            ]
+          ],
+          "pooled": [
+            -23.0366,
+            -43.8091
+          ],
+          "pooled95": [
+            [
+              -52.1316,
+              2.2749
+            ],
+            [
+              -96.162,
+              2.4503
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -62.1071,
+            "italy_park": -9.0377,
+            "japan_crossroad": 2.6194,
+            "thailand_street": -0.8072
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -24.1873,
+            -44.1085
+          ],
+          "macro95": [
+            [
+              -38.707,
+              1.309
+            ],
+            [
+              -70.0818,
+              2.5335
+            ]
+          ],
+          "pooled": [
+            -32.7942,
+            -58.8625
+          ],
+          "pooled95": [
+            [
+              -74.3184,
+              2.2441
+            ],
+            [
+              -131.0244,
+              3.296
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -88.5739,
+            "italy_park": -9.8631,
+            "japan_crossroad": 2.5972,
+            "thailand_street": -0.9092
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -18.1773,
+            -34.9709
+          ],
+          "macro95": [
+            [
+              -29.2154,
+              1.4446
+            ],
+            [
+              -55.1515,
+              2.2216
+            ]
+          ],
+          "pooled": [
+            -24.2527,
+            -45.6801
+          ],
+          "pooled95": [
+            [
+              -54.9795,
+              2.3402
+            ],
+            [
+              -100.6483,
+              2.7835
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -65.5186,
+            "italy_park": -9.0907,
+            "japan_crossroad": 2.7208,
+            "thailand_street": -0.8207
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -25.9508,
+            -47.4035
+          ],
+          "macro95": [
+            [
+              -37.4096,
+              -6.0239
+            ],
+            [
+              -70.3058,
+              -7.8886
+            ]
+          ],
+          "pooled": [
+            -31.6726,
+            -58.4277
+          ],
+          "pooled95": [
+            [
+              -62.2278,
+              -5.3154
+            ],
+            [
+              -114.8164,
+              -8.1817
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -71.0434,
+            "italy_park": -16.0288,
+            "japan_crossroad": -5.3266,
+            "thailand_street": -11.4044
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -26.5797,
+            -49.4077
+          ],
+          "macro95": [
+            [
+              -37.7625,
+              -6.8335
+            ],
+            [
+              -72.0147,
+              -9.787
+            ]
+          ],
+          "pooled": [
+            -32.4201,
+            -61.0078
+          ],
+          "pooled95": [
+            [
+              -60.8318,
+              -6.333
+            ],
+            [
+              -114.7759,
+              -10.3185
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -68.0393,
+            "italy_park": -16.0288,
+            "japan_crossroad": -10.8463,
+            "thailand_street": -11.4044
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -19.207,
+            -36.7824
+          ],
+          "macro95": [
+            [
+              -29.0025,
+              -0.3425
+            ],
+            [
+              -54.9096,
+              -0.072
+            ]
+          ],
+          "pooled": [
+            -25.4946,
+            -48.1597
+          ],
+          "pooled95": [
+            [
+              -53.1954,
+              -1.1175
+            ],
+            [
+              -97.7491,
+              -3.0307
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -64.8289,
+            "italy_park": -9.5597,
+            "japan_crossroad": -1.5241,
+            "thailand_street": -0.9152
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -0.4496,
+            1.0016
+          ],
+          "macro95": [
+            [
+              -1.7898,
+              1.0666
+            ],
+            [
+              -1.2063,
+              4.5684
+            ]
+          ],
+          "pooled": [
+            -0.584,
+            0.8854
+          ],
+          "pooled95": [
+            [
+              -2.3364,
+              1.0656
+            ],
+            [
+              -1.5721,
+              3.1115
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -0.9526,
+            "italy_park": 0.1869,
+            "japan_crossroad": -0.5251,
+            "thailand_street": -0.5075
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 20,
+          "last_step_cv": 63,
+          "ols_4": 15,
+          "ols_8": 1,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 20,
+          "last_step_cv": 71,
+          "ols_4": 5,
+          "ols_8": 3,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 3,
+          "last_step_cv": 0,
+          "ols_4": 30,
+          "ols_8": 45,
+          "kalman_cv": 21
+        }
+      }
+    },
+    "turn_55": {
+      "n": 55,
+      "n_groups": 7,
+      "n_sites": 2,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            106.6689,
+            209.7412
+          ],
+          "pooled": [
+            165.6195,
+            305.9442
+          ]
+        },
+        "ip": {
+          "macro": [
+            98.6902,
+            188.5521
+          ],
+          "pooled": [
+            153.8913,
+            274.979
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            100.0934,
+            198.5048
+          ],
+          "pooled": [
+            155.4721,
+            291.8994
+          ]
+        },
+        "stationary": {
+          "macro": [
+            146.5045,
+            260.7829
+          ],
+          "pooled": [
+            166.3845,
+            285.9383
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            115.9496,
+            230.4465
+          ],
+          "pooled": [
+            184.9015,
+            350.5861
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            156.7275,
+            309.7405
+          ],
+          "pooled": [
+            255.6487,
+            485.7877
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            182.3248,
+            357.6184
+          ],
+          "pooled": [
+            300.8776,
+            569.9508
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            160.0028,
+            315.7969
+          ],
+          "pooled": [
+            261.4057,
+            496.3653
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            174.2634,
+            343.1097
+          ],
+          "pooled": [
+            271.6526,
+            516.765
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            172.0957,
+            338.3359
+          ],
+          "pooled": [
+            267.6324,
+            507.9119
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            168.6686,
+            331.9206
+          ],
+          "pooled": [
+            261.1732,
+            495.9222
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -39.8357,
+            -51.0417
+          ],
+          "macro95": [
+            [
+              -54.7087,
+              -20.2364
+            ],
+            [
+              -70.762,
+              10.7245
+            ]
+          ],
+          "pooled": [
+            -0.765,
+            20.0059
+          ],
+          "pooled95": [
+            [
+              -45.0001,
+              24.1299
+            ],
+            [
+              -46.3133,
+              105.6219
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 5.8854,
+            "japan_crossroad": -85.5567
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -9.2808,
+            -20.7054
+          ],
+          "macro95": [
+            [
+              -12.5151,
+              -4.7589
+            ],
+            [
+              -31.2041,
+              -6.8217
+            ]
+          ],
+          "pooled": [
+            -19.282,
+            -44.642
+          ],
+          "pooled95": [
+            [
+              -21.4637,
+              -9.3646
+            ],
+            [
+              -52.2348,
+              -23.9206
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -20.9843,
+            "japan_crossroad": 2.4228
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -50.0586,
+            -99.9993
+          ],
+          "macro95": [
+            [
+              -58.0479,
+              -9.6215
+            ],
+            [
+              -114.5185,
+              -23.2005
+            ]
+          ],
+          "pooled": [
+            -90.0292,
+            -179.8436
+          ],
+          "pooled95": [
+            [
+              -107.0712,
+              -11.5253
+            ],
+            [
+              -212.3516,
+              -28.366
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -96.8327,
+            "japan_crossroad": -3.2845
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -75.656,
+            -147.8772
+          ],
+          "macro95": [
+            [
+              -89.7775,
+              -10.3504
+            ],
+            [
+              -174.3195,
+              -26.466
+            ]
+          ],
+          "pooled": [
+            -135.2582,
+            -264.0066
+          ],
+          "pooled95": [
+            [
+              -163.4805,
+              -12.2107
+            ],
+            [
+              -317.3387,
+              -30.6852
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -145.4032,
+            "japan_crossroad": -5.9087
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -53.3339,
+            -106.0558
+          ],
+          "macro95": [
+            [
+              -62.1448,
+              -9.8066
+            ],
+            [
+              -122.1799,
+              -23.749
+            ]
+          ],
+          "pooled": [
+            -95.7862,
+            -190.4211
+          ],
+          "pooled95": [
+            [
+              -114.1928,
+              -11.7518
+            ],
+            [
+              -225.4257,
+              -28.8294
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -103.0121,
+            "japan_crossroad": -3.6557
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -67.5946,
+            -133.3685
+          ],
+          "macro95": [
+            [
+              -95.8316,
+              -15.7179
+            ],
+            [
+              -185.6157,
+              -35.1451
+            ]
+          ],
+          "pooled": [
+            -106.0331,
+            -210.8208
+          ],
+          "pooled95": [
+            [
+              -127.3397,
+              -16.1246
+            ],
+            [
+              -250.9231,
+              -37.3436
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -112.5758,
+            "japan_crossroad": -22.6133
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -65.4268,
+            -128.5947
+          ],
+          "macro95": [
+            [
+              -92.6362,
+              -16.2062
+            ],
+            [
+              -178.6672,
+              -36.7178
+            ]
+          ],
+          "pooled": [
+            -102.0129,
+            -201.9677
+          ],
+          "pooled95": [
+            [
+              -121.2508,
+              -16.1246
+            ],
+            [
+              -238.0308,
+              -37.3436
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -108.2403,
+            "japan_crossroad": -22.6133
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -61.9998,
+            -122.1794
+          ],
+          "macro95": [
+            [
+              -86.8345,
+              -24.7786
+            ],
+            [
+              -168.9515,
+              -45.6537
+            ]
+          ],
+          "pooled": [
+            -95.5537,
+            -189.978
+          ],
+          "pooled95": [
+            [
+              -110.2936,
+              -28.2551
+            ],
+            [
+              -219.3319,
+              -48.8715
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -101.265,
+            "japan_crossroad": -22.7345
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            6.5754,
+            11.2364
+          ],
+          "macro95": [
+            [
+              0.4003,
+              9.6966
+            ],
+            [
+              -1.3394,
+              22.5331
+            ]
+          ],
+          "pooled": [
+            10.1474,
+            14.0448
+          ],
+          "pooled95": [
+            [
+              0.0944,
+              11.4387
+            ],
+            [
+              -2.7302,
+              16.2664
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": 10.7553,
+            "japan_crossroad": 2.3955
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -47.8143,
+            -72.2308
+          ],
+          "macro95": [
+            [
+              -57.3665,
+              -30.6642
+            ],
+            [
+              -91.3776,
+              -14.5508
+            ]
+          ],
+          "pooled": [
+            -12.4932,
+            -10.9593
+          ],
+          "pooled95": [
+            [
+              -46.6131,
+              8.9242
+            ],
+            [
+              -54.9715,
+              68.818
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -6.4811,
+            "japan_crossroad": -89.1475
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -17.2594,
+            -41.8945
+          ],
+          "macro95": [
+            [
+              -22.5724,
+              -9.1085
+            ],
+            [
+              -54.955,
+              -24.3143
+            ]
+          ],
+          "pooled": [
+            -31.0102,
+            -75.6072
+          ],
+          "pooled95": [
+            [
+              -37.1936,
+              -11.6202
+            ],
+            [
+              -89.9899,
+              -31.1313
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -33.3507,
+            "japan_crossroad": -1.1681
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -58.0373,
+            -121.1884
+          ],
+          "macro95": [
+            [
+              -66.5886,
+              -11.6839
+            ],
+            [
+              -137.0509,
+              -31.6327
+            ]
+          ],
+          "pooled": [
+            -101.7574,
+            -210.8088
+          ],
+          "pooled95": [
+            [
+              -119.395,
+              -13.3876
+            ],
+            [
+              -244.9398,
+              -36.227
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -109.1991,
+            "japan_crossroad": -6.8754
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -83.6346,
+            -169.0663
+          ],
+          "macro95": [
+            [
+              -98.2336,
+              -12.8162
+            ],
+            [
+              -196.8035,
+              -33.1209
+            ]
+          ],
+          "pooled": [
+            -146.9864,
+            -294.9718
+          ],
+          "pooled95": [
+            [
+              -175.3844,
+              -14.1203
+            ],
+            [
+              -349.5606,
+              -36.9172
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -157.7696,
+            "japan_crossroad": -9.4995
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -61.3126,
+            -127.2449
+          ],
+          "macro95": [
+            [
+              -70.6465,
+              -11.8433
+            ],
+            [
+              -144.7123,
+              -31.7518
+            ]
+          ],
+          "pooled": [
+            -107.5144,
+            -221.3863
+          ],
+          "pooled95": [
+            [
+              -126.5366,
+              -13.412
+            ],
+            [
+              -258.2378,
+              -36.3721
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -115.3786,
+            "japan_crossroad": -7.2466
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -75.5732,
+            -154.5576
+          ],
+          "macro95": [
+            [
+              -104.6496,
+              -20.6206
+            ],
+            [
+              -208.6597,
+              -47.1996
+            ]
+          ],
+          "pooled": [
+            -117.7613,
+            -241.786
+          ],
+          "pooled95": [
+            [
+              -139.3182,
+              -18.4992
+            ],
+            [
+              -283.0143,
+              -44.9359
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -124.9422,
+            "japan_crossroad": -26.2042
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -73.4055,
+            -149.7838
+          ],
+          "macro95": [
+            [
+              -101.4542,
+              -20.6206
+            ],
+            [
+              -201.7111,
+              -47.1996
+            ]
+          ],
+          "pooled": [
+            -113.7411,
+            -232.9329
+          ],
+          "pooled95": [
+            [
+              -133.181,
+              -18.4992
+            ],
+            [
+              -269.8309,
+              -44.9359
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -120.6067,
+            "japan_crossroad": -26.2042
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -69.9784,
+            -143.3685
+          ],
+          "macro95": [
+            [
+              -95.6524,
+              -29.5461
+            ],
+            [
+              -191.9954,
+              -54.7987
+            ]
+          ],
+          "pooled": [
+            -107.2819,
+            -220.9432
+          ],
+          "pooled95": [
+            [
+              -122.289,
+              -30.1903
+            ],
+            [
+              -251.3423,
+              -56.8515
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -113.6315,
+            "japan_crossroad": -26.3253
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -1.4032,
+            -9.9527
+          ],
+          "macro95": [
+            [
+              -3.9157,
+              0.0518
+            ],
+            [
+              -16.5146,
+              -2.911
+            ]
+          ],
+          "pooled": [
+            -1.5809,
+            -16.9204
+          ],
+          "pooled95": [
+            [
+              -5.2367,
+              -0.7301
+            ],
+            [
+              -23.7954,
+              -9.3633
+            ]
+          ],
+          "site_ade": {
+            "america_crossroad": -1.6111,
+            "japan_crossroad": -1.1953
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 2,
+          "last_step_cv": 24,
+          "ols_4": 25,
+          "ols_8": 4,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 2,
+          "last_step_cv": 37,
+          "ols_4": 9,
+          "ols_8": 7,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 5,
+          "last_step_cv": 0,
+          "ols_4": 44,
+          "ols_8": 5,
+          "kalman_cv": 1
+        }
+      }
+    }
+  },
+  "vrut": {
+    "waiting": {
+      "n": 247,
+      "n_groups": 152,
+      "n_sites": 1,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            6.0267,
+            9.6015
+          ],
+          "pooled": [
+            6.0267,
+            9.6015
+          ]
+        },
+        "ip": {
+          "macro": [
+            7.0998,
+            11.7066
+          ],
+          "pooled": [
+            7.0998,
+            11.7066
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            15.2389,
+            29.401
+          ],
+          "pooled": [
+            15.2389,
+            29.401
+          ]
+        },
+        "stationary": {
+          "macro": [
+            4.1684,
+            5.5089
+          ],
+          "pooled": [
+            4.1684,
+            5.5089
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            15.6078,
+            30.1388
+          ],
+          "pooled": [
+            15.6078,
+            30.1388
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            12.426,
+            23.0488
+          ],
+          "pooled": [
+            12.426,
+            23.0488
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            12.5556,
+            23.0098
+          ],
+          "pooled": [
+            12.5556,
+            23.0098
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            12.4026,
+            22.939
+          ],
+          "pooled": [
+            12.4026,
+            22.939
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            4.1684,
+            5.5089
+          ],
+          "pooled": [
+            4.1684,
+            5.5089
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            4.1684,
+            5.5089
+          ],
+          "pooled": [
+            4.1684,
+            5.5089
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            4.6649,
+            6.6293
+          ],
+          "pooled": [
+            4.6649,
+            6.6293
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            1.8583,
+            4.0926
+          ],
+          "macro95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "pooled": [
+            1.8583,
+            4.0926
+          ],
+          "pooled95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "site_ade": {
+            "external": 1.8583
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -9.5812,
+            -20.5373
+          ],
+          "macro95": [
+            [
+              -11.0511,
+              -8.1782
+            ],
+            [
+              -23.4339,
+              -17.7721
+            ]
+          ],
+          "pooled": [
+            -9.5812,
+            -20.5373
+          ],
+          "pooled95": [
+            [
+              -11.0511,
+              -8.1782
+            ],
+            [
+              -23.4339,
+              -17.7721
+            ]
+          ],
+          "site_ade": {
+            "external": -9.5812
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -6.3993,
+            -13.4473
+          ],
+          "macro95": [
+            [
+              -7.2691,
+              -5.5837
+            ],
+            [
+              -15.2514,
+              -11.7626
+            ]
+          ],
+          "pooled": [
+            -6.3993,
+            -13.4473
+          ],
+          "pooled95": [
+            [
+              -7.2691,
+              -5.5837
+            ],
+            [
+              -15.2514,
+              -11.7626
+            ]
+          ],
+          "site_ade": {
+            "external": -6.3993
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -6.5289,
+            -13.4083
+          ],
+          "macro95": [
+            [
+              -7.3506,
+              -5.6598
+            ],
+            [
+              -14.9895,
+              -11.7559
+            ]
+          ],
+          "pooled": [
+            -6.5289,
+            -13.4083
+          ],
+          "pooled95": [
+            [
+              -7.3506,
+              -5.6598
+            ],
+            [
+              -14.9895,
+              -11.7559
+            ]
+          ],
+          "site_ade": {
+            "external": -6.5289
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -6.3759,
+            -13.3375
+          ],
+          "macro95": [
+            [
+              -7.224,
+              -5.5787
+            ],
+            [
+              -15.0779,
+              -11.7106
+            ]
+          ],
+          "pooled": [
+            -6.3759,
+            -13.3375
+          ],
+          "pooled95": [
+            [
+              -7.224,
+              -5.5787
+            ],
+            [
+              -15.0779,
+              -11.7106
+            ]
+          ],
+          "site_ade": {
+            "external": -6.3759
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            1.8583,
+            4.0926
+          ],
+          "macro95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "pooled": [
+            1.8583,
+            4.0926
+          ],
+          "pooled95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "site_ade": {
+            "external": 1.8583
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            1.8583,
+            4.0926
+          ],
+          "macro95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "pooled": [
+            1.8583,
+            4.0926
+          ],
+          "pooled95": [
+            [
+              1.0691,
+              2.7967
+            ],
+            [
+              2.4302,
+              6.067
+            ]
+          ],
+          "site_ade": {
+            "external": 1.8583
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            1.3618,
+            2.9722
+          ],
+          "macro95": [
+            [
+              0.5222,
+              2.3331
+            ],
+            [
+              1.1946,
+              5.0307
+            ]
+          ],
+          "pooled": [
+            1.3618,
+            2.9722
+          ],
+          "pooled95": [
+            [
+              0.5222,
+              2.3331
+            ],
+            [
+              1.1946,
+              5.0307
+            ]
+          ],
+          "site_ade": {
+            "external": 1.3618
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            -9.2122,
+            -19.7994
+          ],
+          "macro95": [
+            [
+              -10.6446,
+              -7.8436
+            ],
+            [
+              -22.6336,
+              -17.097
+            ]
+          ],
+          "pooled": [
+            -9.2122,
+            -19.7994
+          ],
+          "pooled95": [
+            [
+              -10.6446,
+              -7.8436
+            ],
+            [
+              -22.6336,
+              -17.097
+            ]
+          ],
+          "site_ade": {
+            "external": -9.2122
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            2.9314,
+            6.1978
+          ],
+          "macro95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "pooled": [
+            2.9314,
+            6.1978
+          ],
+          "pooled95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "site_ade": {
+            "external": 2.9314
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -8.508,
+            -18.4322
+          ],
+          "macro95": [
+            [
+              -9.977,
+              -7.1118
+            ],
+            [
+              -21.3852,
+              -15.6565
+            ]
+          ],
+          "pooled": [
+            -8.508,
+            -18.4322
+          ],
+          "pooled95": [
+            [
+              -9.977,
+              -7.1118
+            ],
+            [
+              -21.3852,
+              -15.6565
+            ]
+          ],
+          "site_ade": {
+            "external": -8.508
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -5.3262,
+            -11.3422
+          ],
+          "macro95": [
+            [
+              -6.2267,
+              -4.4405
+            ],
+            [
+              -13.111,
+              -9.6323
+            ]
+          ],
+          "pooled": [
+            -5.3262,
+            -11.3422
+          ],
+          "pooled95": [
+            [
+              -6.2267,
+              -4.4405
+            ],
+            [
+              -13.111,
+              -9.6323
+            ]
+          ],
+          "site_ade": {
+            "external": -5.3262
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -5.4558,
+            -11.3031
+          ],
+          "macro95": [
+            [
+              -6.4011,
+              -4.3993
+            ],
+            [
+              -13.0778,
+              -9.3388
+            ]
+          ],
+          "pooled": [
+            -5.4558,
+            -11.3031
+          ],
+          "pooled95": [
+            [
+              -6.4011,
+              -4.3993
+            ],
+            [
+              -13.0778,
+              -9.3388
+            ]
+          ],
+          "site_ade": {
+            "external": -5.4558
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -5.3028,
+            -11.2323
+          ],
+          "macro95": [
+            [
+              -6.1776,
+              -4.4114
+            ],
+            [
+              -12.9476,
+              -9.5371
+            ]
+          ],
+          "pooled": [
+            -5.3028,
+            -11.2323
+          ],
+          "pooled95": [
+            [
+              -6.1776,
+              -4.4114
+            ],
+            [
+              -12.9476,
+              -9.5371
+            ]
+          ],
+          "site_ade": {
+            "external": -5.3028
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            2.9314,
+            6.1978
+          ],
+          "macro95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "pooled": [
+            2.9314,
+            6.1978
+          ],
+          "pooled95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "site_ade": {
+            "external": 2.9314
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            2.9314,
+            6.1978
+          ],
+          "macro95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "pooled": [
+            2.9314,
+            6.1978
+          ],
+          "pooled95": [
+            [
+              1.9137,
+              4.1422
+            ],
+            [
+              4.0901,
+              8.6748
+            ]
+          ],
+          "site_ade": {
+            "external": 2.9314
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            2.4349,
+            5.0774
+          ],
+          "macro95": [
+            [
+              1.3994,
+              3.632
+            ],
+            [
+              2.9387,
+              7.5559
+            ]
+          ],
+          "pooled": [
+            2.4349,
+            5.0774
+          ],
+          "pooled95": [
+            [
+              1.3994,
+              3.632
+            ],
+            [
+              2.9387,
+              7.5559
+            ]
+          ],
+          "site_ade": {
+            "external": 2.4349
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -8.139,
+            -17.6943
+          ],
+          "macro95": [
+            [
+              -9.5734,
+              -6.7704
+            ],
+            [
+              -20.5915,
+              -14.9706
+            ]
+          ],
+          "pooled": [
+            -8.139,
+            -17.6943
+          ],
+          "pooled95": [
+            [
+              -9.5734,
+              -6.7704
+            ],
+            [
+              -20.5915,
+              -14.9706
+            ]
+          ],
+          "site_ade": {
+            "external": -8.139
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 247,
+          "last_step_cv": 0,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 247,
+          "last_step_cv": 0,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 233,
+          "last_step_cv": 0,
+          "ols_4": 14,
+          "ols_8": 0,
+          "kalman_cv": 0
+        }
+      }
+    },
+    "starting": {
+      "n": 321,
+      "n_groups": 271,
+      "n_sites": 1,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            20.8113,
+            55.2869
+          ],
+          "pooled": [
+            20.8113,
+            55.2869
+          ]
+        },
+        "ip": {
+          "macro": [
+            22.1712,
+            57.5153
+          ],
+          "pooled": [
+            22.1712,
+            57.5153
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            25.6418,
+            62.2476
+          ],
+          "pooled": [
+            25.6418,
+            62.2476
+          ]
+        },
+        "stationary": {
+          "macro": [
+            17.4227,
+            45.6392
+          ],
+          "pooled": [
+            17.4227,
+            45.6392
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            26.3114,
+            63.5264
+          ],
+          "pooled": [
+            26.3114,
+            63.5264
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            25.2846,
+            60.3383
+          ],
+          "pooled": [
+            25.2846,
+            60.3383
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            25.1817,
+            59.9764
+          ],
+          "pooled": [
+            25.1817,
+            59.9764
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            25.2614,
+            60.2412
+          ],
+          "pooled": [
+            25.2614,
+            60.2412
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            18.3143,
+            50.3182
+          ],
+          "pooled": [
+            18.3143,
+            50.3182
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            18.3143,
+            50.3182
+          ],
+          "pooled": [
+            18.3143,
+            50.3182
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            19.5632,
+            52.0685
+          ],
+          "pooled": [
+            19.5632,
+            52.0685
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            3.3886,
+            9.6477
+          ],
+          "macro95": [
+            [
+              1.4099,
+              5.3221
+            ],
+            [
+              6.0956,
+              13.392
+            ]
+          ],
+          "pooled": [
+            3.3886,
+            9.6477
+          ],
+          "pooled95": [
+            [
+              1.4099,
+              5.3221
+            ],
+            [
+              6.0956,
+              13.392
+            ]
+          ],
+          "site_ade": {
+            "external": 3.3886
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -5.5001,
+            -8.2395
+          ],
+          "macro95": [
+            [
+              -6.4123,
+              -4.6618
+            ],
+            [
+              -10.3012,
+              -6.2893
+            ]
+          ],
+          "pooled": [
+            -5.5001,
+            -8.2395
+          ],
+          "pooled95": [
+            [
+              -6.4123,
+              -4.6618
+            ],
+            [
+              -10.3012,
+              -6.2893
+            ]
+          ],
+          "site_ade": {
+            "external": -5.5001
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -4.4733,
+            -5.0514
+          ],
+          "macro95": [
+            [
+              -5.4275,
+              -3.5346
+            ],
+            [
+              -7.2636,
+              -2.881
+            ]
+          ],
+          "pooled": [
+            -4.4733,
+            -5.0514
+          ],
+          "pooled95": [
+            [
+              -5.4275,
+              -3.5346
+            ],
+            [
+              -7.2636,
+              -2.881
+            ]
+          ],
+          "site_ade": {
+            "external": -4.4733
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -4.3704,
+            -4.6895
+          ],
+          "macro95": [
+            [
+              -5.468,
+              -3.2707
+            ],
+            [
+              -7.1527,
+              -2.2313
+            ]
+          ],
+          "pooled": [
+            -4.3704,
+            -4.6895
+          ],
+          "pooled95": [
+            [
+              -5.468,
+              -3.2707
+            ],
+            [
+              -7.1527,
+              -2.2313
+            ]
+          ],
+          "site_ade": {
+            "external": -4.3704
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -4.4501,
+            -4.9543
+          ],
+          "macro95": [
+            [
+              -5.4223,
+              -3.4883
+            ],
+            [
+              -7.2096,
+              -2.7455
+            ]
+          ],
+          "pooled": [
+            -4.4501,
+            -4.9543
+          ],
+          "pooled95": [
+            [
+              -5.4223,
+              -3.4883
+            ],
+            [
+              -7.2096,
+              -2.7455
+            ]
+          ],
+          "site_ade": {
+            "external": -4.4501
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            2.497,
+            4.9687
+          ],
+          "macro95": [
+            [
+              1.0468,
+              3.946
+            ],
+            [
+              1.9691,
+              7.948
+            ]
+          ],
+          "pooled": [
+            2.497,
+            4.9687
+          ],
+          "pooled95": [
+            [
+              1.0468,
+              3.946
+            ],
+            [
+              1.9691,
+              7.948
+            ]
+          ],
+          "site_ade": {
+            "external": 2.497
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            2.497,
+            4.9687
+          ],
+          "macro95": [
+            [
+              1.0468,
+              3.946
+            ],
+            [
+              1.9691,
+              7.948
+            ]
+          ],
+          "pooled": [
+            2.497,
+            4.9687
+          ],
+          "pooled95": [
+            [
+              1.0468,
+              3.946
+            ],
+            [
+              1.9691,
+              7.948
+            ]
+          ],
+          "site_ade": {
+            "external": 2.497
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            1.2481,
+            3.2184
+          ],
+          "macro95": [
+            [
+              -0.0561,
+              2.5866
+            ],
+            [
+              0.4813,
+              6.0444
+            ]
+          ],
+          "pooled": [
+            1.2481,
+            3.2184
+          ],
+          "pooled95": [
+            [
+              -0.0561,
+              2.5866
+            ],
+            [
+              0.4813,
+              6.0444
+            ]
+          ],
+          "site_ade": {
+            "external": 1.2481
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            -4.8305,
+            -6.9608
+          ],
+          "macro95": [
+            [
+              -5.6579,
+              -4.0661
+            ],
+            [
+              -8.7385,
+              -5.2498
+            ]
+          ],
+          "pooled": [
+            -4.8305,
+            -6.9608
+          ],
+          "pooled95": [
+            [
+              -5.6579,
+              -4.0661
+            ],
+            [
+              -8.7385,
+              -5.2498
+            ]
+          ],
+          "site_ade": {
+            "external": -4.8305
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            4.7485,
+            11.8761
+          ],
+          "macro95": [
+            [
+              2.6831,
+              6.7757
+            ],
+            [
+              7.9353,
+              16.0538
+            ]
+          ],
+          "pooled": [
+            4.7485,
+            11.8761
+          ],
+          "pooled95": [
+            [
+              2.6831,
+              6.7757
+            ],
+            [
+              7.9353,
+              16.0538
+            ]
+          ],
+          "site_ade": {
+            "external": 4.7485
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -4.1402,
+            -6.011
+          ],
+          "macro95": [
+            [
+              -4.9465,
+              -3.407
+            ],
+            [
+              -7.6466,
+              -4.4811
+            ]
+          ],
+          "pooled": [
+            -4.1402,
+            -6.011
+          ],
+          "pooled95": [
+            [
+              -4.9465,
+              -3.407
+            ],
+            [
+              -7.6466,
+              -4.4811
+            ]
+          ],
+          "site_ade": {
+            "external": -4.1402
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -3.1134,
+            -2.8229
+          ],
+          "macro95": [
+            [
+              -4.0113,
+              -2.206
+            ],
+            [
+              -4.7303,
+              -0.9396
+            ]
+          ],
+          "pooled": [
+            -3.1134,
+            -2.8229
+          ],
+          "pooled95": [
+            [
+              -4.0113,
+              -2.206
+            ],
+            [
+              -4.7303,
+              -0.9396
+            ]
+          ],
+          "site_ade": {
+            "external": -3.1134
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -3.0105,
+            -2.461
+          ],
+          "macro95": [
+            [
+              -4.1113,
+              -1.9102
+            ],
+            [
+              -4.7464,
+              -0.1795
+            ]
+          ],
+          "pooled": [
+            -3.0105,
+            -2.461
+          ],
+          "pooled95": [
+            [
+              -4.1113,
+              -1.9102
+            ],
+            [
+              -4.7464,
+              -0.1795
+            ]
+          ],
+          "site_ade": {
+            "external": -3.0105
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -3.0902,
+            -2.7258
+          ],
+          "macro95": [
+            [
+              -4.0166,
+              -2.1555
+            ],
+            [
+              -4.6699,
+              -0.7862
+            ]
+          ],
+          "pooled": [
+            -3.0902,
+            -2.7258
+          ],
+          "pooled95": [
+            [
+              -4.0166,
+              -2.1555
+            ],
+            [
+              -4.6699,
+              -0.7862
+            ]
+          ],
+          "site_ade": {
+            "external": -3.0902
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            3.8569,
+            7.1972
+          ],
+          "macro95": [
+            [
+              2.4082,
+              5.3331
+            ],
+            [
+              4.3372,
+              10.161
+            ]
+          ],
+          "pooled": [
+            3.8569,
+            7.1972
+          ],
+          "pooled95": [
+            [
+              2.4082,
+              5.3331
+            ],
+            [
+              4.3372,
+              10.161
+            ]
+          ],
+          "site_ade": {
+            "external": 3.8569
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            3.8569,
+            7.1972
+          ],
+          "macro95": [
+            [
+              2.4082,
+              5.3331
+            ],
+            [
+              4.3372,
+              10.161
+            ]
+          ],
+          "pooled": [
+            3.8569,
+            7.1972
+          ],
+          "pooled95": [
+            [
+              2.4082,
+              5.3331
+            ],
+            [
+              4.3372,
+              10.161
+            ]
+          ],
+          "site_ade": {
+            "external": 3.8569
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            2.608,
+            5.4468
+          ],
+          "macro95": [
+            [
+              1.2771,
+              3.9907
+            ],
+            [
+              2.764,
+              8.2607
+            ]
+          ],
+          "pooled": [
+            2.608,
+            5.4468
+          ],
+          "pooled95": [
+            [
+              1.2771,
+              3.9907
+            ],
+            [
+              2.764,
+              8.2607
+            ]
+          ],
+          "site_ade": {
+            "external": 2.608
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -3.4706,
+            -4.7323
+          ],
+          "macro95": [
+            [
+              -4.2685,
+              -2.6999
+            ],
+            [
+              -6.3323,
+              -3.2262
+            ]
+          ],
+          "pooled": [
+            -3.4706,
+            -4.7323
+          ],
+          "pooled95": [
+            [
+              -4.2685,
+              -2.6999
+            ],
+            [
+              -6.3323,
+              -3.2262
+            ]
+          ],
+          "site_ade": {
+            "external": -3.4706
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 307,
+          "last_step_cv": 14,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 307,
+          "last_step_cv": 14,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 285,
+          "last_step_cv": 0,
+          "ols_4": 36,
+          "ols_8": 0,
+          "kalman_cv": 0
+        }
+      }
+    },
+    "moving": {
+      "n": 260,
+      "n_groups": 213,
+      "n_sites": 1,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            66.7207,
+            151.5146
+          ],
+          "pooled": [
+            66.7207,
+            151.5146
+          ]
+        },
+        "ip": {
+          "macro": [
+            59.0953,
+            131.9366
+          ],
+          "pooled": [
+            59.0953,
+            131.9366
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            60.7719,
+            135.573
+          ],
+          "pooled": [
+            60.7719,
+            135.573
+          ]
+        },
+        "stationary": {
+          "macro": [
+            210.7845,
+            404.0825
+          ],
+          "pooled": [
+            210.7845,
+            404.0825
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            59.3809,
+            134.455
+          ],
+          "pooled": [
+            59.3809,
+            134.455
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            55.4838,
+            126.7739
+          ],
+          "pooled": [
+            55.4838,
+            126.7739
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            53.5005,
+            122.9467
+          ],
+          "pooled": [
+            53.5005,
+            122.9467
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            55.2401,
+            126.3002
+          ],
+          "pooled": [
+            55.2401,
+            126.3002
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            56.6863,
+            129.3933
+          ],
+          "pooled": [
+            56.6863,
+            129.3933
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            59.3809,
+            134.455
+          ],
+          "pooled": [
+            59.3809,
+            134.455
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            80.2526,
+            171.9353
+          ],
+          "pooled": [
+            80.2526,
+            171.9353
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -144.0638,
+            -252.5679
+          ],
+          "macro95": [
+            [
+              -149.9597,
+              -138.0759
+            ],
+            [
+              -265.5864,
+              -238.8013
+            ]
+          ],
+          "pooled": [
+            -144.0638,
+            -252.5679
+          ],
+          "pooled95": [
+            [
+              -149.9597,
+              -138.0759
+            ],
+            [
+              -265.5864,
+              -238.8013
+            ]
+          ],
+          "site_ade": {
+            "external": -144.0638
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            7.3398,
+            17.0596
+          ],
+          "macro95": [
+            [
+              4.4571,
+              10.3772
+            ],
+            [
+              9.9212,
+              24.3015
+            ]
+          ],
+          "pooled": [
+            7.3398,
+            17.0596
+          ],
+          "pooled95": [
+            [
+              4.4571,
+              10.3772
+            ],
+            [
+              9.9212,
+              24.3015
+            ]
+          ],
+          "site_ade": {
+            "external": 7.3398
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            11.2369,
+            24.7407
+          ],
+          "macro95": [
+            [
+              7.1,
+              15.744
+            ],
+            [
+              15.922,
+              34.2155
+            ]
+          ],
+          "pooled": [
+            11.2369,
+            24.7407
+          ],
+          "pooled95": [
+            [
+              7.1,
+              15.744
+            ],
+            [
+              15.922,
+              34.2155
+            ]
+          ],
+          "site_ade": {
+            "external": 11.2369
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            13.2202,
+            28.5679
+          ],
+          "macro95": [
+            [
+              8.8876,
+              17.9435
+            ],
+            [
+              19.319,
+              38.568
+            ]
+          ],
+          "pooled": [
+            13.2202,
+            28.5679
+          ],
+          "pooled95": [
+            [
+              8.8876,
+              17.9435
+            ],
+            [
+              19.319,
+              38.568
+            ]
+          ],
+          "site_ade": {
+            "external": 13.2202
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            11.4806,
+            25.2144
+          ],
+          "macro95": [
+            [
+              7.2967,
+              16.0344
+            ],
+            [
+              16.3273,
+              34.7768
+            ]
+          ],
+          "pooled": [
+            11.4806,
+            25.2144
+          ],
+          "pooled95": [
+            [
+              7.2967,
+              16.0344
+            ],
+            [
+              16.3273,
+              34.7768
+            ]
+          ],
+          "site_ade": {
+            "external": 11.4806
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            10.0344,
+            22.1213
+          ],
+          "macro95": [
+            [
+              6.4768,
+              13.8474
+            ],
+            [
+              14.0688,
+              30.5706
+            ]
+          ],
+          "pooled": [
+            10.0344,
+            22.1213
+          ],
+          "pooled95": [
+            [
+              6.4768,
+              13.8474
+            ],
+            [
+              14.0688,
+              30.5706
+            ]
+          ],
+          "site_ade": {
+            "external": 10.0344
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            7.3398,
+            17.0596
+          ],
+          "macro95": [
+            [
+              4.4571,
+              10.3772
+            ],
+            [
+              9.9212,
+              24.3015
+            ]
+          ],
+          "pooled": [
+            7.3398,
+            17.0596
+          ],
+          "pooled95": [
+            [
+              4.4571,
+              10.3772
+            ],
+            [
+              9.9212,
+              24.3015
+            ]
+          ],
+          "site_ade": {
+            "external": 7.3398
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -13.5318,
+            -20.4207
+          ],
+          "macro95": [
+            [
+              -20.2477,
+              -6.8851
+            ],
+            [
+              -33.3129,
+              -7.439
+            ]
+          ],
+          "pooled": [
+            -13.5318,
+            -20.4207
+          ],
+          "pooled95": [
+            [
+              -20.2477,
+              -6.8851
+            ],
+            [
+              -33.3129,
+              -7.439
+            ]
+          ],
+          "site_ade": {
+            "external": -13.5318
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            5.9489,
+            15.9416
+          ],
+          "macro95": [
+            [
+              4.0552,
+              8.0235
+            ],
+            [
+              11.0196,
+              21.1069
+            ]
+          ],
+          "pooled": [
+            5.9489,
+            15.9416
+          ],
+          "pooled95": [
+            [
+              4.0552,
+              8.0235
+            ],
+            [
+              11.0196,
+              21.1069
+            ]
+          ],
+          "site_ade": {
+            "external": 5.9489
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -151.6891,
+            -272.1458
+          ],
+          "macro95": [
+            [
+              -158.6289,
+              -144.5467
+            ],
+            [
+              -287.9733,
+              -255.6467
+            ]
+          ],
+          "pooled": [
+            -151.6891,
+            -272.1458
+          ],
+          "pooled95": [
+            [
+              -158.6289,
+              -144.5467
+            ],
+            [
+              -287.9733,
+              -255.6467
+            ]
+          ],
+          "site_ade": {
+            "external": -151.6891
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -0.2855,
+            -2.5184
+          ],
+          "macro95": [
+            [
+              -1.8937,
+              1.3309
+            ],
+            [
+              -6.3215,
+              1.2534
+            ]
+          ],
+          "pooled": [
+            -0.2855,
+            -2.5184
+          ],
+          "pooled95": [
+            [
+              -1.8937,
+              1.3309
+            ],
+            [
+              -6.3215,
+              1.2534
+            ]
+          ],
+          "site_ade": {
+            "external": -0.2855
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            3.6115,
+            5.1627
+          ],
+          "macro95": [
+            [
+              -0.0242,
+              7.6316
+            ],
+            [
+              -1.836,
+              13.0713
+            ]
+          ],
+          "pooled": [
+            3.6115,
+            5.1627
+          ],
+          "pooled95": [
+            [
+              -0.0242,
+              7.6316
+            ],
+            [
+              -1.836,
+              13.0713
+            ]
+          ],
+          "site_ade": {
+            "external": 3.6115
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            5.5948,
+            8.9899
+          ],
+          "macro95": [
+            [
+              1.7423,
+              9.8755
+            ],
+            [
+              1.3329,
+              17.4467
+            ]
+          ],
+          "pooled": [
+            5.5948,
+            8.9899
+          ],
+          "pooled95": [
+            [
+              1.7423,
+              9.8755
+            ],
+            [
+              1.3329,
+              17.4467
+            ]
+          ],
+          "site_ade": {
+            "external": 5.5948
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            3.8553,
+            5.6365
+          ],
+          "macro95": [
+            [
+              0.1838,
+              7.9382
+            ],
+            [
+              -1.4487,
+              13.687
+            ]
+          ],
+          "pooled": [
+            3.8553,
+            5.6365
+          ],
+          "pooled95": [
+            [
+              0.1838,
+              7.9382
+            ],
+            [
+              -1.4487,
+              13.687
+            ]
+          ],
+          "site_ade": {
+            "external": 3.8553
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            2.409,
+            2.5433
+          ],
+          "macro95": [
+            [
+              -0.3926,
+              5.596
+            ],
+            [
+              -3.1897,
+              8.6933
+            ]
+          ],
+          "pooled": [
+            2.409,
+            2.5433
+          ],
+          "pooled95": [
+            [
+              -0.3926,
+              5.596
+            ],
+            [
+              -3.1897,
+              8.6933
+            ]
+          ],
+          "site_ade": {
+            "external": 2.409
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -0.2855,
+            -2.5184
+          ],
+          "macro95": [
+            [
+              -1.8937,
+              1.3309
+            ],
+            [
+              -6.3215,
+              1.2534
+            ]
+          ],
+          "pooled": [
+            -0.2855,
+            -2.5184
+          ],
+          "pooled95": [
+            [
+              -1.8937,
+              1.3309
+            ],
+            [
+              -6.3215,
+              1.2534
+            ]
+          ],
+          "site_ade": {
+            "external": -0.2855
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -21.1572,
+            -39.9986
+          ],
+          "macro95": [
+            [
+              -27.5993,
+              -14.8332
+            ],
+            [
+              -52.1913,
+              -27.876
+            ]
+          ],
+          "pooled": [
+            -21.1572,
+            -39.9986
+          ],
+          "pooled95": [
+            [
+              -27.5993,
+              -14.8332
+            ],
+            [
+              -52.1913,
+              -27.876
+            ]
+          ],
+          "site_ade": {
+            "external": -21.1572
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -1.6765,
+            -3.6363
+          ],
+          "macro95": [
+            [
+              -3.2001,
+              -0.195
+            ],
+            [
+              -6.1852,
+              -1.1519
+            ]
+          ],
+          "pooled": [
+            -1.6765,
+            -3.6363
+          ],
+          "pooled95": [
+            [
+              -3.2001,
+              -0.195
+            ],
+            [
+              -6.1852,
+              -1.1519
+            ]
+          ],
+          "site_ade": {
+            "external": -1.6765
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 0,
+          "last_step_cv": 232,
+          "ols_4": 28,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 0,
+          "last_step_cv": 260,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 45,
+          "last_step_cv": 0,
+          "ols_4": 215,
+          "ols_8": 0,
+          "kalman_cv": 0
+        }
+      }
+    },
+    "stopping": {
+      "n": 160,
+      "n_groups": 141,
+      "n_sites": 1,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            58.3903,
+            127.9471
+          ],
+          "pooled": [
+            58.3903,
+            127.9471
+          ]
+        },
+        "ip": {
+          "macro": [
+            61.0353,
+            140.5461
+          ],
+          "pooled": [
+            61.0353,
+            140.5461
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            58.3456,
+            137.377
+          ],
+          "pooled": [
+            58.3456,
+            137.377
+          ]
+        },
+        "stationary": {
+          "macro": [
+            173.8063,
+            307.4749
+          ],
+          "pooled": [
+            173.8063,
+            307.4749
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            68.2816,
+            163.3121
+          ],
+          "pooled": [
+            68.2816,
+            163.3121
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            64.0197,
+            155.8658
+          ],
+          "pooled": [
+            64.0197,
+            155.8658
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            63.7547,
+            156.2577
+          ],
+          "pooled": [
+            63.7547,
+            156.2577
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            63.899,
+            155.7865
+          ],
+          "pooled": [
+            63.899,
+            155.7865
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            66.4064,
+            160.0663
+          ],
+          "pooled": [
+            66.4064,
+            160.0663
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            68.3669,
+            163.9653
+          ],
+          "pooled": [
+            68.3669,
+            163.9653
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            79.6997,
+            177.5395
+          ],
+          "pooled": [
+            79.6997,
+            177.5395
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -115.416,
+            -179.5278
+          ],
+          "macro95": [
+            [
+              -124.0189,
+              -106.3978
+            ],
+            [
+              -199.1826,
+              -158.7452
+            ]
+          ],
+          "pooled": [
+            -115.416,
+            -179.5278
+          ],
+          "pooled95": [
+            [
+              -124.0189,
+              -106.3978
+            ],
+            [
+              -199.1826,
+              -158.7452
+            ]
+          ],
+          "site_ade": {
+            "external": -115.416
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -9.8913,
+            -35.365
+          ],
+          "macro95": [
+            [
+              -13.987,
+              -5.9603
+            ],
+            [
+              -45.248,
+              -25.7176
+            ]
+          ],
+          "pooled": [
+            -9.8913,
+            -35.365
+          ],
+          "pooled95": [
+            [
+              -13.987,
+              -5.9603
+            ],
+            [
+              -45.248,
+              -25.7176
+            ]
+          ],
+          "site_ade": {
+            "external": -9.8913
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -5.6295,
+            -27.9187
+          ],
+          "macro95": [
+            [
+              -10.8273,
+              -0.6588
+            ],
+            [
+              -39.0955,
+              -17.2238
+            ]
+          ],
+          "pooled": [
+            -5.6295,
+            -27.9187
+          ],
+          "pooled95": [
+            [
+              -10.8273,
+              -0.6588
+            ],
+            [
+              -39.0955,
+              -17.2238
+            ]
+          ],
+          "site_ade": {
+            "external": -5.6295
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -5.3644,
+            -28.3106
+          ],
+          "macro95": [
+            [
+              -11.03,
+              -0.0127
+            ],
+            [
+              -40.1777,
+              -17.1244
+            ]
+          ],
+          "pooled": [
+            -5.3644,
+            -28.3106
+          ],
+          "pooled95": [
+            [
+              -11.03,
+              -0.0127
+            ],
+            [
+              -40.1777,
+              -17.1244
+            ]
+          ],
+          "site_ade": {
+            "external": -5.3644
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -5.5087,
+            -27.8395
+          ],
+          "macro95": [
+            [
+              -10.7686,
+              -0.4489
+            ],
+            [
+              -39.0517,
+              -17.0858
+            ]
+          ],
+          "pooled": [
+            -5.5087,
+            -27.8395
+          ],
+          "pooled95": [
+            [
+              -10.7686,
+              -0.4489
+            ],
+            [
+              -39.0517,
+              -17.0858
+            ]
+          ],
+          "site_ade": {
+            "external": -5.5087
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            -8.0162,
+            -32.1192
+          ],
+          "macro95": [
+            [
+              -12.217,
+              -3.8254
+            ],
+            [
+              -41.8745,
+              -22.5434
+            ]
+          ],
+          "pooled": [
+            -8.0162,
+            -32.1192
+          ],
+          "pooled95": [
+            [
+              -12.217,
+              -3.8254
+            ],
+            [
+              -41.8745,
+              -22.5434
+            ]
+          ],
+          "site_ade": {
+            "external": -8.0162
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            -9.9767,
+            -36.0182
+          ],
+          "macro95": [
+            [
+              -14.0696,
+              -6.0544
+            ],
+            [
+              -45.9418,
+              -26.4428
+            ]
+          ],
+          "pooled": [
+            -9.9767,
+            -36.0182
+          ],
+          "pooled95": [
+            [
+              -14.0696,
+              -6.0544
+            ],
+            [
+              -45.9418,
+              -26.4428
+            ]
+          ],
+          "site_ade": {
+            "external": -9.9767
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -21.3094,
+            -49.5924
+          ],
+          "macro95": [
+            [
+              -28.5246,
+              -14.4654
+            ],
+            [
+              -63.8153,
+              -36.0029
+            ]
+          ],
+          "pooled": [
+            -21.3094,
+            -49.5924
+          ],
+          "pooled95": [
+            [
+              -28.5246,
+              -14.4654
+            ],
+            [
+              -63.8153,
+              -36.0029
+            ]
+          ],
+          "site_ade": {
+            "external": -21.3094
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            0.0447,
+            -9.43
+          ],
+          "macro95": [
+            [
+              -2.3664,
+              2.6362
+            ],
+            [
+              -15.2269,
+              -3.304
+            ]
+          ],
+          "pooled": [
+            0.0447,
+            -9.43
+          ],
+          "pooled95": [
+            [
+              -2.3664,
+              2.6362
+            ],
+            [
+              -15.2269,
+              -3.304
+            ]
+          ],
+          "site_ade": {
+            "external": 0.0447
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -112.771,
+            -166.9288
+          ],
+          "macro95": [
+            [
+              -122.5565,
+              -102.8267
+            ],
+            [
+              -189.5957,
+              -143.9672
+            ]
+          ],
+          "pooled": [
+            -112.771,
+            -166.9288
+          ],
+          "pooled95": [
+            [
+              -122.5565,
+              -102.8267
+            ],
+            [
+              -189.5957,
+              -143.9672
+            ]
+          ],
+          "site_ade": {
+            "external": -112.771
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -7.2463,
+            -22.766
+          ],
+          "macro95": [
+            [
+              -9.4127,
+              -5.1931
+            ],
+            [
+              -27.8773,
+              -17.9067
+            ]
+          ],
+          "pooled": [
+            -7.2463,
+            -22.766
+          ],
+          "pooled95": [
+            [
+              -9.4127,
+              -5.1931
+            ],
+            [
+              -27.8773,
+              -17.9067
+            ]
+          ],
+          "site_ade": {
+            "external": -7.2463
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -2.9845,
+            -15.3197
+          ],
+          "macro95": [
+            [
+              -7.0232,
+              0.9372
+            ],
+            [
+              -23.3808,
+              -7.6011
+            ]
+          ],
+          "pooled": [
+            -2.9845,
+            -15.3197
+          ],
+          "pooled95": [
+            [
+              -7.0232,
+              0.9372
+            ],
+            [
+              -23.3808,
+              -7.6011
+            ]
+          ],
+          "site_ade": {
+            "external": -2.9845
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -2.7194,
+            -15.7116
+          ],
+          "macro95": [
+            [
+              -7.399,
+              1.8166
+            ],
+            [
+              -25.0088,
+              -6.8049
+            ]
+          ],
+          "pooled": [
+            -2.7194,
+            -15.7116
+          ],
+          "pooled95": [
+            [
+              -7.399,
+              1.8166
+            ],
+            [
+              -25.0088,
+              -6.8049
+            ]
+          ],
+          "site_ade": {
+            "external": -2.7194
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -2.8637,
+            -15.2404
+          ],
+          "macro95": [
+            [
+              -7.0292,
+              1.1514
+            ],
+            [
+              -23.446,
+              -7.3153
+            ]
+          ],
+          "pooled": [
+            -2.8637,
+            -15.2404
+          ],
+          "pooled95": [
+            [
+              -7.0292,
+              1.1514
+            ],
+            [
+              -23.446,
+              -7.3153
+            ]
+          ],
+          "site_ade": {
+            "external": -2.8637
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            -5.3712,
+            -19.5201
+          ],
+          "macro95": [
+            [
+              -7.9466,
+              -2.7658
+            ],
+            [
+              -24.8791,
+              -14.2971
+            ]
+          ],
+          "pooled": [
+            -5.3712,
+            -19.5201
+          ],
+          "pooled95": [
+            [
+              -7.9466,
+              -2.7658
+            ],
+            [
+              -24.8791,
+              -14.2971
+            ]
+          ],
+          "site_ade": {
+            "external": -5.3712
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            -7.3316,
+            -23.4191
+          ],
+          "macro95": [
+            [
+              -9.5103,
+              -5.2643
+            ],
+            [
+              -28.5967,
+              -18.4948
+            ]
+          ],
+          "pooled": [
+            -7.3316,
+            -23.4191
+          ],
+          "pooled95": [
+            [
+              -9.5103,
+              -5.2643
+            ],
+            [
+              -28.5967,
+              -18.4948
+            ]
+          ],
+          "site_ade": {
+            "external": -7.3316
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -18.6644,
+            -36.9934
+          ],
+          "macro95": [
+            [
+              -25.9768,
+              -11.9698
+            ],
+            [
+              -50.7608,
+              -23.9476
+            ]
+          ],
+          "pooled": [
+            -18.6644,
+            -36.9934
+          ],
+          "pooled95": [
+            [
+              -25.9768,
+              -11.9698
+            ],
+            [
+              -50.7608,
+              -23.9476
+            ]
+          ],
+          "site_ade": {
+            "external": -18.6644
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            2.6897,
+            3.1691
+          ],
+          "macro95": [
+            [
+              1.1444,
+              4.3808
+            ],
+            [
+              -0.1631,
+              6.7396
+            ]
+          ],
+          "pooled": [
+            2.6897,
+            3.1691
+          ],
+          "pooled95": [
+            [
+              1.1444,
+              4.3808
+            ],
+            [
+              -0.1631,
+              6.7396
+            ]
+          ],
+          "site_ade": {
+            "external": 2.6897
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 2,
+          "last_step_cv": 145,
+          "ols_4": 13,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 2,
+          "last_step_cv": 158,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 27,
+          "last_step_cv": 0,
+          "ols_4": 133,
+          "ols_8": 0,
+          "kalman_cv": 0
+        }
+      }
+    },
+    "all": {
+      "n": 988,
+      "n_groups": 498,
+      "n_sites": 1,
+      "scores_cm": {
+        "pure_motion": {
+          "macro": [
+            35.2822,
+            80.9555
+          ],
+          "pooled": [
+            35.2822,
+            80.9555
+          ]
+        },
+        "ip": {
+          "macro": [
+            34.414,
+            79.094
+          ],
+          "pooled": [
+            34.414,
+            79.094
+          ]
+        },
+        "tuned_cv": {
+          "macro": [
+            37.582,
+            85.4988
+          ],
+          "pooled": [
+            37.582,
+            85.4988
+          ]
+        },
+        "stationary": {
+          "macro": [
+            90.3191,
+            172.3363
+          ],
+          "pooled": [
+            90.3191,
+            172.3363
+          ]
+        },
+        "last_step_cv": {
+          "macro": [
+            39.1348,
+            90.0046
+          ],
+          "pooled": [
+            39.1348,
+            90.0046
+          ]
+        },
+        "ols_4": {
+          "macro": [
+            36.29,
+            83.969
+          ],
+          "pooled": [
+            36.29,
+            83.969
+          ]
+        },
+        "ols_8": {
+          "macro": [
+            35.7241,
+            82.898
+          ],
+          "pooled": [
+            35.7241,
+            82.898
+          ]
+        },
+        "kalman_cv": {
+          "macro": [
+            36.1929,
+            83.7725
+          ],
+          "pooled": [
+            36.1929,
+            83.7725
+          ]
+        },
+        "fl_fixed": {
+          "macro": [
+            32.6639,
+            77.6981
+          ],
+          "pooled": [
+            32.6639,
+            77.6981
+          ]
+        },
+        "fl_threshold": {
+          "macro": [
+            33.6905,
+            79.6615
+          ],
+          "pooled": [
+            33.6905,
+            79.6615
+          ]
+        },
+        "fl_tree": {
+          "macro": [
+            41.5482,
+            92.5718
+          ],
+          "pooled": [
+            41.5482,
+            92.5718
+          ]
+        }
+      },
+      "differences_cm": {
+        "pure_motion_minus_stationary": {
+          "macro": [
+            -55.0368,
+            -91.3809
+          ],
+          "macro95": [
+            [
+              -59.6753,
+              -50.4892
+            ],
+            [
+              -99.9902,
+              -83.0919
+            ]
+          ],
+          "pooled": [
+            -55.0368,
+            -91.3809
+          ],
+          "pooled95": [
+            [
+              -59.6753,
+              -50.4892
+            ],
+            [
+              -99.9902,
+              -83.0919
+            ]
+          ],
+          "site_ade": {
+            "external": -55.0368
+          }
+        },
+        "pure_motion_minus_last_step_cv": {
+          "macro": [
+            -3.8526,
+            -9.0491
+          ],
+          "macro95": [
+            [
+              -4.9951,
+              -2.7039
+            ],
+            [
+              -11.7844,
+              -6.3077
+            ]
+          ],
+          "pooled": [
+            -3.8526,
+            -9.0491
+          ],
+          "pooled95": [
+            [
+              -4.9951,
+              -2.7039
+            ],
+            [
+              -11.7844,
+              -6.3077
+            ]
+          ],
+          "site_ade": {
+            "external": -3.8526
+          }
+        },
+        "pure_motion_minus_ols_4": {
+          "macro": [
+            -1.0078,
+            -3.0136
+          ],
+          "macro95": [
+            [
+              -2.4766,
+              0.4922
+            ],
+            [
+              -6.2484,
+              0.2192
+            ]
+          ],
+          "pooled": [
+            -1.0078,
+            -3.0136
+          ],
+          "pooled95": [
+            [
+              -2.4766,
+              0.4922
+            ],
+            [
+              -6.2484,
+              0.2192
+            ]
+          ],
+          "site_ade": {
+            "external": -1.0078
+          }
+        },
+        "pure_motion_minus_ols_8": {
+          "macro": [
+            -0.4419,
+            -1.9425
+          ],
+          "macro95": [
+            [
+              -2.0115,
+              1.1829
+            ],
+            [
+              -5.2883,
+              1.4991
+            ]
+          ],
+          "pooled": [
+            -0.4419,
+            -1.9425
+          ],
+          "pooled95": [
+            [
+              -2.0115,
+              1.1829
+            ],
+            [
+              -5.2883,
+              1.4991
+            ]
+          ],
+          "site_ade": {
+            "external": -0.4419
+          }
+        },
+        "pure_motion_minus_kalman_cv": {
+          "macro": [
+            -0.9107,
+            -2.817
+          ],
+          "macro95": [
+            [
+              -2.395,
+              0.6025
+            ],
+            [
+              -6.0639,
+              0.4281
+            ]
+          ],
+          "pooled": [
+            -0.9107,
+            -2.817
+          ],
+          "pooled95": [
+            [
+              -2.395,
+              0.6025
+            ],
+            [
+              -6.0639,
+              0.4281
+            ]
+          ],
+          "site_ade": {
+            "external": -0.9107
+          }
+        },
+        "pure_motion_minus_fl_fixed": {
+          "macro": [
+            2.6183,
+            3.2574
+          ],
+          "macro95": [
+            [
+              1.3391,
+              3.9176
+            ],
+            [
+              0.2959,
+              6.206
+            ]
+          ],
+          "pooled": [
+            2.6183,
+            3.2574
+          ],
+          "pooled95": [
+            [
+              1.3391,
+              3.9176
+            ],
+            [
+              0.2959,
+              6.206
+            ]
+          ],
+          "site_ade": {
+            "external": 2.6183
+          }
+        },
+        "pure_motion_minus_fl_threshold": {
+          "macro": [
+            1.5917,
+            1.2939
+          ],
+          "macro95": [
+            [
+              0.4135,
+              2.7481
+            ],
+            [
+              -1.542,
+              4.0698
+            ]
+          ],
+          "pooled": [
+            1.5917,
+            1.2939
+          ],
+          "pooled95": [
+            [
+              0.4135,
+              2.7481
+            ],
+            [
+              -1.542,
+              4.0698
+            ]
+          ],
+          "site_ade": {
+            "external": 1.5917
+          }
+        },
+        "pure_motion_minus_fl_tree": {
+          "macro": [
+            -6.266,
+            -11.6163
+          ],
+          "macro95": [
+            [
+              -8.4557,
+              -4.118
+            ],
+            [
+              -15.8957,
+              -7.374
+            ]
+          ],
+          "pooled": [
+            -6.266,
+            -11.6163
+          ],
+          "pooled95": [
+            [
+              -8.4557,
+              -4.118
+            ],
+            [
+              -15.8957,
+              -7.374
+            ]
+          ],
+          "site_ade": {
+            "external": -6.266
+          }
+        },
+        "pure_motion_minus_tuned_cv": {
+          "macro": [
+            -2.2998,
+            -4.5434
+          ],
+          "macro95": [
+            [
+              -3.1682,
+              -1.4164
+            ],
+            [
+              -6.5035,
+              -2.567
+            ]
+          ],
+          "pooled": [
+            -2.2998,
+            -4.5434
+          ],
+          "pooled95": [
+            [
+              -3.1682,
+              -1.4164
+            ],
+            [
+              -6.5035,
+              -2.567
+            ]
+          ],
+          "site_ade": {
+            "external": -2.2998
+          }
+        },
+        "ip_minus_stationary": {
+          "macro": [
+            -55.9051,
+            -93.2423
+          ],
+          "macro95": [
+            [
+              -60.7718,
+              -51.1239
+            ],
+            [
+              -102.532,
+              -84.1412
+            ]
+          ],
+          "pooled": [
+            -55.9051,
+            -93.2423
+          ],
+          "pooled95": [
+            [
+              -60.7718,
+              -51.1239
+            ],
+            [
+              -102.532,
+              -84.1412
+            ]
+          ],
+          "site_ade": {
+            "external": -55.9051
+          }
+        },
+        "ip_minus_last_step_cv": {
+          "macro": [
+            -4.7208,
+            -10.9106
+          ],
+          "macro95": [
+            [
+              -5.4435,
+              -4.0034
+            ],
+            [
+              -12.5095,
+              -9.3171
+            ]
+          ],
+          "pooled": [
+            -4.7208,
+            -10.9106
+          ],
+          "pooled95": [
+            [
+              -5.4435,
+              -4.0034
+            ],
+            [
+              -12.5095,
+              -9.3171
+            ]
+          ],
+          "site_ade": {
+            "external": -4.7208
+          }
+        },
+        "ip_minus_ols_4": {
+          "macro": [
+            -1.876,
+            -4.875
+          ],
+          "macro95": [
+            [
+              -3.1098,
+              -0.5878
+            ],
+            [
+              -7.3293,
+              -2.3541
+            ]
+          ],
+          "pooled": [
+            -1.876,
+            -4.875
+          ],
+          "pooled95": [
+            [
+              -3.1098,
+              -0.5878
+            ],
+            [
+              -7.3293,
+              -2.3541
+            ]
+          ],
+          "site_ade": {
+            "external": -1.876
+          }
+        },
+        "ip_minus_ols_8": {
+          "macro": [
+            -1.3101,
+            -3.804
+          ],
+          "macro95": [
+            [
+              -2.6533,
+              0.1174
+            ],
+            [
+              -6.476,
+              -0.9907
+            ]
+          ],
+          "pooled": [
+            -1.3101,
+            -3.804
+          ],
+          "pooled95": [
+            [
+              -2.6533,
+              0.1174
+            ],
+            [
+              -6.476,
+              -0.9907
+            ]
+          ],
+          "site_ade": {
+            "external": -1.3101
+          }
+        },
+        "ip_minus_kalman_cv": {
+          "macro": [
+            -1.7789,
+            -4.6785
+          ],
+          "macro95": [
+            [
+              -3.0307,
+              -0.4643
+            ],
+            [
+              -7.1618,
+              -2.1065
+            ]
+          ],
+          "pooled": [
+            -1.7789,
+            -4.6785
+          ],
+          "pooled95": [
+            [
+              -3.0307,
+              -0.4643
+            ],
+            [
+              -7.1618,
+              -2.1065
+            ]
+          ],
+          "site_ade": {
+            "external": -1.7789
+          }
+        },
+        "ip_minus_fl_fixed": {
+          "macro": [
+            1.7501,
+            1.3959
+          ],
+          "macro95": [
+            [
+              0.7382,
+              2.8147
+            ],
+            [
+              -0.6704,
+              3.5369
+            ]
+          ],
+          "pooled": [
+            1.7501,
+            1.3959
+          ],
+          "pooled95": [
+            [
+              0.7382,
+              2.8147
+            ],
+            [
+              -0.6704,
+              3.5369
+            ]
+          ],
+          "site_ade": {
+            "external": 1.7501
+          }
+        },
+        "ip_minus_fl_threshold": {
+          "macro": [
+            0.7235,
+            -0.5675
+          ],
+          "macro95": [
+            [
+              -0.0759,
+              1.5454
+            ],
+            [
+              -2.3629,
+              1.2288
+            ]
+          ],
+          "pooled": [
+            0.7235,
+            -0.5675
+          ],
+          "pooled95": [
+            [
+              -0.0759,
+              1.5454
+            ],
+            [
+              -2.3629,
+              1.2288
+            ]
+          ],
+          "site_ade": {
+            "external": 0.7235
+          }
+        },
+        "ip_minus_fl_tree": {
+          "macro": [
+            -7.1342,
+            -13.4778
+          ],
+          "macro95": [
+            [
+              -9.3266,
+              -5.0274
+            ],
+            [
+              -17.6973,
+              -9.4064
+            ]
+          ],
+          "pooled": [
+            -7.1342,
+            -13.4778
+          ],
+          "pooled95": [
+            [
+              -9.3266,
+              -5.0274
+            ],
+            [
+              -17.6973,
+              -9.4064
+            ]
+          ],
+          "site_ade": {
+            "external": -7.1342
+          }
+        },
+        "ip_minus_tuned_cv": {
+          "macro": [
+            -3.168,
+            -6.4048
+          ],
+          "macro95": [
+            [
+              -3.9142,
+              -2.4082
+            ],
+            [
+              -7.8098,
+              -4.9555
+            ]
+          ],
+          "pooled": [
+            -3.168,
+            -6.4048
+          ],
+          "pooled95": [
+            [
+              -3.9142,
+              -2.4082
+            ],
+            [
+              -7.8098,
+              -4.9555
+            ]
+          ],
+          "site_ade": {
+            "external": -3.168
+          }
+        }
+      },
+      "selector_choices": {
+        "fl_fixed": {
+          "stationary": 556,
+          "last_step_cv": 391,
+          "ols_4": 41,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_threshold": {
+          "stationary": 556,
+          "last_step_cv": 432,
+          "ols_4": 0,
+          "ols_8": 0,
+          "kalman_cv": 0
+        },
+        "fl_tree": {
+          "stationary": 590,
+          "last_step_cv": 0,
+          "ols_4": 398,
+          "ols_8": 0,
+          "kalman_cv": 0
+        }
+      }
+    }
+  }
+}

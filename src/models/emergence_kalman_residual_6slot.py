@@ -174,11 +174,13 @@ class O2EmergenceKalmanRes6SlotNet(nn.Module):
         self,
         use_pose: bool = True,
         use_interaction: bool = True,
+        skeleton_only_reach: bool = False,
         kalman_cfg: dict[str, float] | None = None,
     ) -> None:
         super().__init__()
         self.use_pose = use_pose
         self.use_interaction = use_interaction
+        self.skeleton_only_reach = bool(skeleton_only_reach)
         self.kalman_cfg = kalman_cfg or {"sigma_js": 0.045, "w_chord": 0.65, "gamma_neg": 0.45, "d_ref": 0.55}
 
         self.motion = nn.GRU(5, 48, batch_first=True)
@@ -365,7 +367,10 @@ class O2EmergenceKalmanRes6SlotNet(nn.Module):
         # Trust-region continuous residual on Primary Slot 0 (zero-drift when stationary & isolated!)
         mob0 = torch.tanh((chord_len / 0.14) ** 2)
         act_env0 = torch.maximum(mob0, 0.70 * w_nbr_act.double())
-        r_cap = (0.18 + 0.75 * torch.tanh(chord_len / 0.55)) * act_env0 * float(slot0_res_scale)
+        if self.skeleton_only_reach:
+            r_cap = (2.10 * t_max.squeeze(-1)).expand(bsz) * float(slot0_res_scale)
+        else:
+            r_cap = (0.18 + 0.75 * torch.tanh(chord_len / 0.55)) * act_env0 * float(slot0_res_scale)
         k0_x = r_cap[:, None] * torch.tanh(self.slot0_dx(c_even).double())
         k0_y = r_cap[:, None] * torch.tanh(self.slot0_dy(c_odd).double() + torch.tanh(self.pose_steer_gain.double()) * fc_lat_odd[:, None])
         res0 = torch.cat((torch.zeros((bsz, 1, 2), dtype=torch.float64, device=history.device), torch.stack((k0_x, k0_y), dim=-1)), dim=1)

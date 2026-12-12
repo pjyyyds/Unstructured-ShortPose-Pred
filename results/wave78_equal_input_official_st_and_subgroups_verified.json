@@ -1,0 +1,6933 @@
+{
+  "wave": "wave78_equal_input_inner_cv_tuned_official_social_transmotion_and_subgroups_5seed",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "upstream_provenance": {
+    "repository": "https://github.com/vita-epfl/social-transmotion",
+    "pinned_commit": "7695ba335f7cba7f41660d0edc66a57cd52da08a",
+    "model_jta_sha256": "a8441d51a30ae9c4e046cdfed072f7a77a74fce1c31a35d4a4ef3e929ac53198",
+    "parameter_count": 3188802,
+    "architecture": "Official 6-layer local CMT + 3-layer global ST Transformer (nhid=128, nhead=4, ff=1024, output_scale=1), trained from scratch on identical splits in SO(2) Frenet local coordinates",
+    "equal_input_guarantee": "Ours_PureTrajOnly (PINNS, use_ray_aniso_gain=False, jac=None) and Ours_EKR6_TrajOnly (JRDB) receive strictly 5-frame / 2-step ground (x, y) trajectories only, matching Official_ST_TrajOnly_Tuned. Ours_TrajOnly additionally reads the unitless homography ray-anisotropy scalar g_ray[0,0] derived from bounding-box footpoints and camera calibration. Multi-cue tiers (Traj+Pose, Full) draw from the same causal (t<=t0) ground trajectories, skeletons, boxes, and 10 m neighbor sets.",
+    "inner_cv_tuning_guarantee": "9 candidate (3 optimizer/metamask configs in OPT_CONFIGS x 3 checkpoint_epoch values) configurations evaluated strictly on inner source-site clips (PINNS) or inner source /train/ recordings (JRDB) with zero held-out test access; Official_ST_Full_AuthorDefault is also evaluated across all 5 seeds."
+  },
+  "inner_cv_selected_configs": {
+    "pinns_4site_loso": {
+      "traj": {
+        "america_crossroad": {
+          "best_cfg": "adamw_metamask_2p5e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.47025,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.87981,
+            "author_adam_1e4@ep14": 0.628724,
+            "author_adam_1e4@ep20": 0.511354,
+            "adamw_bal_1p5e4@ep8": 0.918082,
+            "adamw_bal_1p5e4@ep14": 0.815654,
+            "adamw_bal_1p5e4@ep20": 0.562642,
+            "adamw_metamask_2p5e4@ep8": 0.857632,
+            "adamw_metamask_2p5e4@ep14": 0.506207,
+            "adamw_metamask_2p5e4@ep20": 0.47025
+          }
+        },
+        "italy_park": {
+          "best_cfg": "adamw_metamask_2p5e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.569512,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.739102,
+            "author_adam_1e4@ep14": 0.611587,
+            "author_adam_1e4@ep20": 0.601204,
+            "adamw_bal_1p5e4@ep8": 0.745935,
+            "adamw_bal_1p5e4@ep14": 0.71136,
+            "adamw_bal_1p5e4@ep20": 0.593754,
+            "adamw_metamask_2p5e4@ep8": 0.991469,
+            "adamw_metamask_2p5e4@ep14": 0.616049,
+            "adamw_metamask_2p5e4@ep20": 0.569512
+          }
+        },
+        "japan_crossroad": {
+          "best_cfg": "adamw_metamask_2p5e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.613189,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.977101,
+            "author_adam_1e4@ep14": 0.695937,
+            "author_adam_1e4@ep20": 0.623844,
+            "adamw_bal_1p5e4@ep8": 0.97935,
+            "adamw_bal_1p5e4@ep14": 0.817693,
+            "adamw_bal_1p5e4@ep20": 0.697626,
+            "adamw_metamask_2p5e4@ep8": 0.939165,
+            "adamw_metamask_2p5e4@ep14": 0.71748,
+            "adamw_metamask_2p5e4@ep20": 0.613189
+          }
+        },
+        "thailand_street": {
+          "best_cfg": "adamw_metamask_2p5e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.563952,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.924377,
+            "author_adam_1e4@ep14": 0.58847,
+            "author_adam_1e4@ep20": 0.586944,
+            "adamw_bal_1p5e4@ep8": 1.086171,
+            "adamw_bal_1p5e4@ep14": 0.828691,
+            "adamw_bal_1p5e4@ep20": 0.700722,
+            "adamw_metamask_2p5e4@ep8": 0.854038,
+            "adamw_metamask_2p5e4@ep14": 0.671722,
+            "adamw_metamask_2p5e4@ep20": 0.563952
+          }
+        }
+      },
+      "traj_pose": {
+        "america_crossroad": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.708249,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.916835,
+            "author_adam_1e4@ep14": 0.758127,
+            "author_adam_1e4@ep20": 0.708249,
+            "adamw_bal_1p5e4@ep8": 0.912593,
+            "adamw_bal_1p5e4@ep14": 0.751549,
+            "adamw_bal_1p5e4@ep20": 0.728539,
+            "adamw_metamask_2p5e4@ep8": 1.001099,
+            "adamw_metamask_2p5e4@ep14": 0.941122,
+            "adamw_metamask_2p5e4@ep20": 0.745742
+          }
+        },
+        "italy_park": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.671422,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.880911,
+            "author_adam_1e4@ep14": 0.797929,
+            "author_adam_1e4@ep20": 0.671422,
+            "adamw_bal_1p5e4@ep8": 0.820395,
+            "adamw_bal_1p5e4@ep14": 0.799444,
+            "adamw_bal_1p5e4@ep20": 0.682896,
+            "adamw_metamask_2p5e4@ep8": 0.860119,
+            "adamw_metamask_2p5e4@ep14": 0.79575,
+            "adamw_metamask_2p5e4@ep20": 0.771856
+          }
+        },
+        "japan_crossroad": {
+          "best_cfg": "adamw_bal_1p5e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.7841,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.973422,
+            "author_adam_1e4@ep14": 0.823489,
+            "author_adam_1e4@ep20": 0.78512,
+            "adamw_bal_1p5e4@ep8": 0.940173,
+            "adamw_bal_1p5e4@ep14": 0.796604,
+            "adamw_bal_1p5e4@ep20": 0.7841,
+            "adamw_metamask_2p5e4@ep8": 0.991711,
+            "adamw_metamask_2p5e4@ep14": 0.87223,
+            "adamw_metamask_2p5e4@ep20": 0.80439
+          }
+        },
+        "thailand_street": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.789452,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.899825,
+            "author_adam_1e4@ep14": 0.808378,
+            "author_adam_1e4@ep20": 0.789452,
+            "adamw_bal_1p5e4@ep8": 0.917035,
+            "adamw_bal_1p5e4@ep14": 0.884754,
+            "adamw_bal_1p5e4@ep20": 0.804041,
+            "adamw_metamask_2p5e4@ep8": 0.99363,
+            "adamw_metamask_2p5e4@ep14": 0.925563,
+            "adamw_metamask_2p5e4@ep20": 0.830569
+          }
+        }
+      },
+      "full": {
+        "america_crossroad": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.543257,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.757224,
+            "author_adam_1e4@ep14": 0.590288,
+            "author_adam_1e4@ep20": 0.543257,
+            "adamw_bal_1p5e4@ep8": 0.744196,
+            "adamw_bal_1p5e4@ep14": 0.840729,
+            "adamw_bal_1p5e4@ep20": 0.684932,
+            "adamw_metamask_2p5e4@ep8": 0.848415,
+            "adamw_metamask_2p5e4@ep14": 0.709779,
+            "adamw_metamask_2p5e4@ep20": 0.715673
+          }
+        },
+        "italy_park": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.622779,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.751797,
+            "author_adam_1e4@ep14": 0.680275,
+            "author_adam_1e4@ep20": 0.622779,
+            "adamw_bal_1p5e4@ep8": 0.847915,
+            "adamw_bal_1p5e4@ep14": 0.752504,
+            "adamw_bal_1p5e4@ep20": 0.689371,
+            "adamw_metamask_2p5e4@ep8": 0.785445,
+            "adamw_metamask_2p5e4@ep14": 0.654674,
+            "adamw_metamask_2p5e4@ep20": 0.6245
+          }
+        },
+        "japan_crossroad": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.646293,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.843954,
+            "author_adam_1e4@ep14": 0.68512,
+            "author_adam_1e4@ep20": 0.646293,
+            "adamw_bal_1p5e4@ep8": 0.81154,
+            "adamw_bal_1p5e4@ep14": 0.776257,
+            "adamw_bal_1p5e4@ep20": 0.737799,
+            "adamw_metamask_2p5e4@ep8": 0.901215,
+            "adamw_metamask_2p5e4@ep14": 0.864372,
+            "adamw_metamask_2p5e4@ep20": 0.703491
+          }
+        },
+        "thailand_street": {
+          "best_cfg": "author_adam_1e4",
+          "best_epoch": 20,
+          "best_inner_ade_m": 0.589134,
+          "grid_ade_m": {
+            "author_adam_1e4@ep8": 0.78748,
+            "author_adam_1e4@ep14": 0.645852,
+            "author_adam_1e4@ep20": 0.589134,
+            "adamw_bal_1p5e4@ep8": 0.858312,
+            "adamw_bal_1p5e4@ep14": 0.751775,
+            "adamw_bal_1p5e4@ep20": 0.812435,
+            "adamw_metamask_2p5e4@ep8": 0.820809,
+            "adamw_metamask_2p5e4@ep14": 0.769207,
+            "adamw_metamask_2p5e4@ep20": 0.783978
+          }
+        }
+      }
+    },
+    "jrdb_train10_to_blind3": {
+      "traj": {
+        "best_cfg": "adamw_metamask_2p5e4",
+        "best_epoch": 12,
+        "best_inner_ade_m": 0.294414,
+        "grid_ade_m": {
+          "author_adam_1e4@ep5": 0.35842,
+          "author_adam_1e4@ep9": 0.350977,
+          "author_adam_1e4@ep12": 0.301145,
+          "adamw_bal_1p5e4@ep5": 0.316086,
+          "adamw_bal_1p5e4@ep9": 0.312815,
+          "adamw_bal_1p5e4@ep12": 0.296347,
+          "adamw_metamask_2p5e4@ep5": 0.322215,
+          "adamw_metamask_2p5e4@ep9": 0.299986,
+          "adamw_metamask_2p5e4@ep12": 0.294414
+        }
+      },
+      "traj_pose": {
+        "best_cfg": "author_adam_1e4",
+        "best_epoch": 12,
+        "best_inner_ade_m": 0.302798,
+        "grid_ade_m": {
+          "author_adam_1e4@ep5": 0.342721,
+          "author_adam_1e4@ep9": 0.329801,
+          "author_adam_1e4@ep12": 0.302798,
+          "adamw_bal_1p5e4@ep5": 0.367857,
+          "adamw_bal_1p5e4@ep9": 0.321653,
+          "adamw_bal_1p5e4@ep12": 0.304461,
+          "adamw_metamask_2p5e4@ep5": 0.464931,
+          "adamw_metamask_2p5e4@ep9": 0.332857,
+          "adamw_metamask_2p5e4@ep12": 0.308245
+        }
+      },
+      "full": {
+        "best_cfg": "author_adam_1e4",
+        "best_epoch": 12,
+        "best_inner_ade_m": 0.310271,
+        "grid_ade_m": {
+          "author_adam_1e4@ep5": 0.353806,
+          "author_adam_1e4@ep9": 0.356791,
+          "author_adam_1e4@ep12": 0.310271,
+          "adamw_bal_1p5e4@ep5": 0.464876,
+          "adamw_bal_1p5e4@ep9": 0.322407,
+          "adamw_bal_1p5e4@ep12": 0.331207,
+          "adamw_metamask_2p5e4@ep5": 0.416913,
+          "adamw_metamask_2p5e4@ep9": 0.344971,
+          "adamw_metamask_2p5e4@ep12": 0.336674
+        }
+      }
+    }
+  },
+  "pinns_4site_loso_subgroups": {
+    "all_1482": {
+      "n_windows": 1482,
+      "group_counts": {
+        "america_crossroad": 816,
+        "italy_park": 84,
+        "japan_crossroad": 432,
+        "thailand_street": 150
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.483874,
+            "fde_m": 1.104558
+          },
+          "window_pooled": {
+            "ade_m": 0.66117,
+            "fde_m": 1.414915
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.947654,
+              "fde_m": 1.941466
+            },
+            "italy_park": {
+              "ade_m": 0.370342,
+              "fde_m": 0.931951
+            },
+            "japan_crossroad": {
+              "ade_m": 0.293742,
+              "fde_m": 0.718657
+            },
+            "thailand_street": {
+              "ade_m": 0.323757,
+              "fde_m": 0.82616
+            }
+          }
+        },
+        "Kin_OLS5_CV": {
+          "group_equal": {
+            "ade_m": 0.555692,
+            "fde_m": 1.210325
+          },
+          "window_pooled": {
+            "ade_m": 0.788086,
+            "fde_m": 1.623109
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.159873,
+              "fde_m": 2.298073
+            },
+            "italy_park": {
+              "ade_m": 0.406003,
+              "fde_m": 0.960678
+            },
+            "japan_crossroad": {
+              "ade_m": 0.315071,
+              "fde_m": 0.752268
+            },
+            "thailand_street": {
+              "ade_m": 0.34182,
+              "fde_m": 0.830282
+            }
+          }
+        },
+        "Kin_Median4_CV": {
+          "group_equal": {
+            "ade_m": 0.55547,
+            "fde_m": 1.210402
+          },
+          "window_pooled": {
+            "ade_m": 0.784999,
+            "fde_m": 1.618154
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.157332,
+              "fde_m": 2.294466
+            },
+            "italy_park": {
+              "ade_m": 0.415966,
+              "fde_m": 0.977968
+            },
+            "japan_crossroad": {
+              "ade_m": 0.307646,
+              "fde_m": 0.738634
+            },
+            "thailand_street": {
+              "ade_m": 0.340938,
+              "fde_m": 0.83054
+            }
+          }
+        },
+        "Ours_PureTrajOnly": {
+          "group_equal": {
+            "ade_m": 0.454269,
+            "fde_m": 1.016654
+          },
+          "window_pooled": {
+            "ade_m": 0.611614,
+            "fde_m": 1.281917
+          },
+          "seed_sd_ade_m": 0.003359,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.858717,
+              "fde_m": 1.71668
+            },
+            "italy_park": {
+              "ade_m": 0.344607,
+              "fde_m": 0.845465
+            },
+            "japan_crossroad": {
+              "ade_m": 0.300317,
+              "fde_m": 0.717376
+            },
+            "thailand_street": {
+              "ade_m": 0.313437,
+              "fde_m": 0.787094
+            }
+          }
+        },
+        "Ours_PureTrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.450414,
+            "fde_m": 1.003348
+          },
+          "window_pooled": {
+            "ade_m": 0.603588,
+            "fde_m": 1.259907
+          },
+          "seed_sd_ade_m": 0.002529,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.845447,
+              "fde_m": 1.681662
+            },
+            "italy_park": {
+              "ade_m": 0.342018,
+              "fde_m": 0.831153
+            },
+            "japan_crossroad": {
+              "ade_m": 0.297074,
+              "fde_m": 0.709373
+            },
+            "thailand_street": {
+              "ade_m": 0.317119,
+              "fde_m": 0.791203
+            }
+          }
+        },
+        "Ours_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.45656,
+            "fde_m": 1.019163
+          },
+          "window_pooled": {
+            "ade_m": 0.603521,
+            "fde_m": 1.258521
+          },
+          "seed_sd_ade_m": 0.003708,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.83983,
+              "fde_m": 1.666331
+            },
+            "italy_park": {
+              "ade_m": 0.34567,
+              "fde_m": 0.854984
+            },
+            "japan_crossroad": {
+              "ade_m": 0.297764,
+              "fde_m": 0.710222
+            },
+            "thailand_street": {
+              "ade_m": 0.342978,
+              "fde_m": 0.845117
+            }
+          }
+        },
+        "Ours_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.454291,
+            "fde_m": 1.012376
+          },
+          "window_pooled": {
+            "ade_m": 0.599583,
+            "fde_m": 1.247563
+          },
+          "seed_sd_ade_m": 0.003829,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.833838,
+              "fde_m": 1.649756
+            },
+            "italy_park": {
+              "ade_m": 0.342488,
+              "fde_m": 0.845923
+            },
+            "japan_crossroad": {
+              "ade_m": 0.295302,
+              "fde_m": 0.704097
+            },
+            "thailand_street": {
+              "ade_m": 0.345536,
+              "fde_m": 0.849728
+            }
+          }
+        },
+        "Ours_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.451576,
+            "fde_m": 1.002369
+          },
+          "window_pooled": {
+            "ade_m": 0.594649,
+            "fde_m": 1.232923
+          },
+          "seed_sd_ade_m": 0.00335,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.824112,
+              "fde_m": 1.623298
+            },
+            "italy_park": {
+              "ade_m": 0.337971,
+              "fde_m": 0.827872
+            },
+            "japan_crossroad": {
+              "ade_m": 0.297061,
+              "fde_m": 0.706717
+            },
+            "thailand_street": {
+              "ade_m": 0.347159,
+              "fde_m": 0.851591
+            }
+          }
+        },
+        "Ours_IP_RIMM_SCPA": {
+          "group_equal": {
+            "ade_m": 0.44191,
+            "fde_m": 0.984748
+          },
+          "window_pooled": {
+            "ade_m": 0.586006,
+            "fde_m": 1.213723
+          },
+          "seed_sd_ade_m": 0.001449,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.818859,
+              "fde_m": 1.606397
+            },
+            "italy_park": {
+              "ade_m": 0.338776,
+              "fde_m": 0.839225
+            },
+            "japan_crossroad": {
+              "ade_m": 0.284798,
+              "fde_m": 0.685877
+            },
+            "thailand_street": {
+              "ade_m": 0.325207,
+              "fde_m": 0.807493
+            }
+          }
+        },
+        "Ext1_MCENET_Frenet_EqualInput": {
+          "group_equal": {
+            "ade_m": 0.549395,
+            "fde_m": 1.136475
+          },
+          "window_pooled": {
+            "ade_m": 0.71301,
+            "fde_m": 1.420203
+          },
+          "seed_sd_ade_m": 0.10922,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.955363,
+              "fde_m": 1.853189
+            },
+            "italy_park": {
+              "ade_m": 0.429491,
+              "fde_m": 0.937341
+            },
+            "japan_crossroad": {
+              "ade_m": 0.422404,
+              "fde_m": 0.888287
+            },
+            "thailand_street": {
+              "ade_m": 0.390322,
+              "fde_m": 0.867084
+            }
+          }
+        },
+        "Ext2_HST_Frenet": {
+          "group_equal": {
+            "ade_m": 0.562761,
+            "fde_m": 1.144867
+          },
+          "window_pooled": {
+            "ade_m": 0.701812,
+            "fde_m": 1.364139
+          },
+          "seed_sd_ade_m": 0.067221,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.908925,
+              "fde_m": 1.697218
+            },
+            "italy_park": {
+              "ade_m": 0.442243,
+              "fde_m": 0.976243
+            },
+            "japan_crossroad": {
+              "ade_m": 0.447776,
+              "fde_m": 0.953258
+            },
+            "thailand_street": {
+              "ade_m": 0.452101,
+              "fde_m": 0.952749
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet": {
+          "group_equal": {
+            "ade_m": 0.627549,
+            "fde_m": 1.231488
+          },
+          "window_pooled": {
+            "ade_m": 0.754848,
+            "fde_m": 1.441736
+          },
+          "seed_sd_ade_m": 0.069885,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.907072,
+              "fde_m": 1.684572
+            },
+            "italy_park": {
+              "ade_m": 0.532077,
+              "fde_m": 1.073524
+            },
+            "japan_crossroad": {
+              "ade_m": 0.614055,
+              "fde_m": 1.229388
+            },
+            "thailand_street": {
+              "ade_m": 0.456992,
+              "fde_m": 0.938469
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.48761,
+            "fde_m": 0.990702
+          },
+          "window_pooled": {
+            "ade_m": 0.64265,
+            "fde_m": 1.209954
+          },
+          "seed_sd_ade_m": 0.017504,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.88359,
+              "fde_m": 1.562824
+            },
+            "italy_park": {
+              "ade_m": 0.382837,
+              "fde_m": 0.862628
+            },
+            "japan_crossroad": {
+              "ade_m": 0.342688,
+              "fde_m": 0.761786
+            },
+            "thailand_street": {
+              "ade_m": 0.341324,
+              "fde_m": 0.775569
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.550498,
+            "fde_m": 1.036963
+          },
+          "window_pooled": {
+            "ade_m": 0.704981,
+            "fde_m": 1.253052
+          },
+          "seed_sd_ade_m": 0.031678,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.931972,
+              "fde_m": 1.592586
+            },
+            "italy_park": {
+              "ade_m": 0.4339,
+              "fde_m": 0.894054
+            },
+            "japan_crossroad": {
+              "ade_m": 0.434136,
+              "fde_m": 0.826919
+            },
+            "thailand_street": {
+              "ade_m": 0.401984,
+              "fde_m": 0.834292
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.575964,
+            "fde_m": 1.1198
+          },
+          "window_pooled": {
+            "ade_m": 0.680213,
+            "fde_m": 1.272599
+          },
+          "seed_sd_ade_m": 0.019502,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.841187,
+              "fde_m": 1.52297
+            },
+            "italy_park": {
+              "ade_m": 0.467485,
+              "fde_m": 0.967123
+            },
+            "japan_crossroad": {
+              "ade_m": 0.47206,
+              "fde_m": 0.934905
+            },
+            "thailand_street": {
+              "ade_m": 0.523124,
+              "fde_m": 1.0542
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.575964,
+            "fde_m": 1.1198
+          },
+          "window_pooled": {
+            "ade_m": 0.680213,
+            "fde_m": 1.272599
+          },
+          "seed_sd_ade_m": 0.019502,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.841187,
+              "fde_m": 1.52297
+            },
+            "italy_park": {
+              "ade_m": 0.467485,
+              "fde_m": 0.967123
+            },
+            "japan_crossroad": {
+              "ade_m": 0.47206,
+              "fde_m": 0.934905
+            },
+            "thailand_street": {
+              "ade_m": 0.523124,
+              "fde_m": 1.0542
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_PureTrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.03334013456594767,
+              "fde_m": 0.02595238087802062
+            },
+            "ci95": {
+              "ade_m": [
+                -0.04456461985986458,
+                -0.012694763908216564
+              ],
+              "fde_m": [
+                -0.01850657034421125,
+                0.07188602010080529
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.031035864765703365,
+              "fde_m": 0.07196278790769924
+            },
+            "ci95": {
+              "ade_m": [
+                -0.050974546713440275,
+                0.005066818084652348
+              ],
+              "fde_m": [
+                -0.029150845129672646,
+                0.16711774177955135
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.031049318929244923,
+              "fde_m": 0.02846191720081453
+            },
+            "ci95": {
+              "ade_m": [
+                -0.04597422263487342,
+                -0.008670337424492386
+              ],
+              "fde_m": [
+                -0.01768476254606972,
+                0.07545178060120063
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.03912946105521173,
+              "fde_m": 0.04856673848557474
+            },
+            "ci95": {
+              "ade_m": [
+                -0.06299199512028604,
+                -0.0005777829245648032
+              ],
+              "fde_m": [
+                -0.03328107402209606,
+                0.14132065109172523
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_PureTrajOnly_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.002290815636702771,
+              "fde_m": -0.002509536322793833
+            },
+            "ci95": {
+              "ade_m": [
+                -0.009294163349196806,
+                0.0044802415226329615
+              ],
+              "fde_m": [
+                -0.019920214397984335,
+                0.015083788335525549
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.008093596289508379,
+              "fde_m": 0.023396049422124834
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0025701104744576373,
+                0.014801571140088891
+              ],
+              "fde_m": [
+                -0.002446144350844706,
+                0.03985381230942527
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.045699580976906524,
+              "fde_m": -0.005953737356830123
+            },
+            "ci95": {
+              "ade_m": [
+                -0.06029977642613065,
+                -0.021252760122870855
+              ],
+              "fde_m": [
+                -0.043539641711628205,
+                0.046279756383921726
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.056644779460401924,
+              "fde_m": 0.003768844277643967
+            },
+            "ci95": {
+              "ade_m": [
+                -0.08453196898499071,
+                -0.01352930126137903
+              ],
+              "fde_m": [
+                -0.056986123689963995,
+                0.1012047226950932
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_Full_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.13405382010505612,
+              "fde_m": -0.1350517798979101
+            },
+            "ci95": {
+              "ade_m": [
+                -0.16426462540212458,
+                -0.11450877084896423
+              ],
+              "fde_m": [
+                -0.2001894259737226,
+                -0.09485368178093649
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.09420749478346734,
+              "fde_m": -0.0588755632122366
+            },
+            "ci95": {
+              "ade_m": [
+                -0.17462061313316626,
+                -0.041158017811007315
+              ],
+              "fde_m": [
+                -0.2217941827016381,
+                0.05332023924106634
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.09620701222783076,
+              "fde_m": -0.024586824751096414
+            },
+            "ci95": {
+              "ade_m": [
+                -0.11331537468625186,
+                -0.07546111957409952
+              ],
+              "fde_m": [
+                -0.07513623952258473,
+                0.023820288962365904
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.10539801507715883,
+              "fde_m": -0.005489844404612303
+            },
+            "ci95": {
+              "ade_m": [
+                -0.12735920857754826,
+                -0.0693242989358425
+              ],
+              "fde_m": [
+                -0.09511435865225445,
+                0.08732488996524412
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0037358759752747018,
+              "fde_m": -0.11385683541969892
+            },
+            "ci95": {
+              "ade_m": [
+                -0.016711567485101348,
+                0.0324793831692056
+              ],
+              "fde_m": [
+                -0.16379121382337417,
+                -0.01316720875024899
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.01852009822549105,
+              "fde_m": -0.2049608273694461
+            },
+            "ci95": {
+              "ade_m": [
+                -0.062337637125617344,
+                0.04052464694385054
+              ],
+              "fde_m": [
+                -0.3518920041834358,
+                0.016356178730582854
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.09209011510342424,
+              "fde_m": 0.01524120712138087
+            },
+            "ci95": {
+              "ade_m": [
+                0.06692720807947394,
+                0.1486361158976325
+              ],
+              "fde_m": [
+                -0.04027973662644906,
+                0.1494823583844934
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.01904261709757426,
+              "fde_m": -0.14231641987956542
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07386062832067926,
+                0.16366856717788392
+              ],
+              "fde_m": [
+                -0.3562131321595963,
+                0.18357373927320897
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.06288835395605305,
+              "fde_m": 0.04626111833838378
+            },
+            "ci95": {
+              "ade_m": [
+                0.05615052520687598,
+                0.07290066640440823
+              ],
+              "fde_m": [
+                0.032523964060691794,
+                0.06239355727026642
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.062330334564405475,
+              "fde_m": 0.04309816263050129
+            },
+            "ci95": {
+              "ade_m": [
+                0.04860847660682739,
+                0.08169036606977198
+              ],
+              "fde_m": [
+                0.02718106201876895,
+                0.0659261750680639
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.025465885172096497,
+              "fde_m": 0.08283692420269616
+            },
+            "ci95": {
+              "ade_m": [
+                0.007563784968102442,
+                0.05394945833436749
+              ],
+              "fde_m": [
+                0.049716785614126374,
+                0.12837642673368294
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.0247676192413404,
+              "fde_m": 0.019546244859379117
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07062291655359675,
+                0.04389161946286509
+              ],
+              "fde_m": [
+                -0.0457004817540438,
+                0.11183763630408439
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_TrajAllNbr_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.004984342109238566,
+              "fde_m": -0.01679443111591884
+            },
+            "ci95": {
+              "ade_m": [
+                -0.009633135957988127,
+                0.0024998357642230964
+              ],
+              "fde_m": [
+                -0.028372209462455153,
+                0.0014654817040875713
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.008872201957656773,
+              "fde_m": -0.02559768362083659
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01633057351125705,
+                0.0014077483038002644
+              ],
+              "fde_m": [
+                -0.042815671636428236,
+                -0.0007669620477535825
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_PureTrajAllNbr_minus_Ours_PureTrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.0038553112322075593,
+              "fde_m": -0.013306115967525912
+            },
+            "ci95": {
+              "ade_m": [
+                -0.006985835011121319,
+                0.0011178937333892124
+              ],
+              "fde_m": [
+                -0.02171427479782057,
+                -4.811709349902599e-05
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.008026193151904268,
+              "fde_m": -0.022009533477774627
+            },
+            "ci95": {
+              "ade_m": [
+                -0.012935263796841606,
+                0.00011795414314230105
+              ],
+              "fde_m": [
+                -0.034854156210612136,
+                -0.001230958328107685
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext2_HST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.12085102999537362,
+              "fde_m": -0.16011927284853567
+            },
+            "ci95": {
+              "ade_m": [
+                -0.15059062974298007,
+                -0.10309115129141061
+              ],
+              "fde_m": [
+                -0.2186266604037313,
+                -0.11346071582991268
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.11580663821510946,
+              "fde_m": -0.1504162539682433
+            },
+            "ci95": {
+              "ade_m": [
+                -0.16628241800809837,
+                -0.07769888071725281
+              ],
+              "fde_m": [
+                -0.25335793253501243,
+                -0.05384794920265911
+              ]
+            },
+            "n_clips": 47
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext3_ST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.18563876661975706,
+              "fde_m": -0.2467403951793663
+            },
+            "ci95": {
+              "ade_m": [
+                -0.21464707969254632,
+                -0.16152287757475917
+              ],
+              "fde_m": [
+                -0.3062573246590996,
+                -0.18919164822395432
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.16884289974248504,
+              "fde_m": -0.22801289080165565
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2618534944230148,
+                -0.10579859690631518
+              ],
+              "fde_m": [
+                -0.40606028201106703,
+                -0.09950347041933223
+              ]
+            },
+            "n_clips": 47
+          }
+        }
+      }
+    },
+    "explicit_118": {
+      "n_windows": 118,
+      "group_counts": {
+        "america_crossroad": 93,
+        "italy_park": 1,
+        "japan_crossroad": 23,
+        "thailand_street": 1
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.568901,
+            "fde_m": 1.219945
+          },
+          "window_pooled": {
+            "ade_m": 1.254145,
+            "fde_m": 2.395157
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.54964,
+              "fde_m": 2.922031
+            },
+            "italy_park": {
+              "ade_m": 0.338878,
+              "fde_m": 0.919207
+            },
+            "japan_crossroad": {
+              "ade_m": 0.143028,
+              "fde_m": 0.405538
+            },
+            "thailand_street": {
+              "ade_m": 0.244057,
+              "fde_m": 0.633005
+            }
+          }
+        },
+        "Kin_OLS5_CV": {
+          "group_equal": {
+            "ade_m": 0.79478,
+            "fde_m": 1.65662
+          },
+          "window_pooled": {
+            "ade_m": 1.95497,
+            "fde_m": 3.744429
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 2.43518,
+              "fde_m": 4.626029
+            },
+            "italy_park": {
+              "ade_m": 0.338283,
+              "fde_m": 0.918212
+            },
+            "japan_crossroad": {
+              "ade_m": 0.15776,
+              "fde_m": 0.437336
+            },
+            "thailand_street": {
+              "ade_m": 0.247895,
+              "fde_m": 0.644903
+            }
+          }
+        },
+        "Kin_Median4_CV": {
+          "group_equal": {
+            "ade_m": 0.787679,
+            "fde_m": 1.643118
+          },
+          "window_pooled": {
+            "ade_m": 1.93156,
+            "fde_m": 3.699708
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 2.405048,
+              "fde_m": 4.568385
+            },
+            "italy_park": {
+              "ade_m": 0.338273,
+              "fde_m": 0.91818
+            },
+            "japan_crossroad": {
+              "ade_m": 0.159495,
+              "fde_m": 0.440984
+            },
+            "thailand_street": {
+              "ade_m": 0.247901,
+              "fde_m": 0.644922
+            }
+          }
+        },
+        "Ours_PureTrajOnly": {
+          "group_equal": {
+            "ade_m": 0.547774,
+            "fde_m": 1.183382
+          },
+          "window_pooled": {
+            "ade_m": 1.140646,
+            "fde_m": 2.135837
+          },
+          "seed_sd_ade_m": 0.009215,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.401508,
+              "fde_m": 2.581859
+            },
+            "italy_park": {
+              "ade_m": 0.363586,
+              "fde_m": 0.977877
+            },
+            "japan_crossroad": {
+              "ade_m": 0.157564,
+              "fde_m": 0.443831
+            },
+            "thailand_street": {
+              "ade_m": 0.268439,
+              "fde_m": 0.72996
+            }
+          }
+        },
+        "Ours_PureTrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.533877,
+            "fde_m": 1.143493
+          },
+          "window_pooled": {
+            "ade_m": 1.10273,
+            "fde_m": 2.035862
+          },
+          "seed_sd_ade_m": 0.0085,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.353045,
+              "fde_m": 2.455223
+            },
+            "italy_park": {
+              "ade_m": 0.362415,
+              "fde_m": 0.973422
+            },
+            "japan_crossroad": {
+              "ade_m": 0.159387,
+              "fde_m": 0.44442
+            },
+            "thailand_street": {
+              "ade_m": 0.26066,
+              "fde_m": 0.700908
+            }
+          }
+        },
+        "Ours_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.53673,
+            "fde_m": 1.146454
+          },
+          "window_pooled": {
+            "ade_m": 1.127498,
+            "fde_m": 2.107772
+          },
+          "seed_sd_ade_m": 0.009558,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.386614,
+              "fde_m": 2.55341
+            },
+            "italy_park": {
+              "ade_m": 0.355144,
+              "fde_m": 0.944615
+            },
+            "japan_crossroad": {
+              "ade_m": 0.151334,
+              "fde_m": 0.41898
+            },
+            "thailand_street": {
+              "ade_m": 0.25383,
+              "fde_m": 0.668813
+            }
+          }
+        },
+        "Ours_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.537569,
+            "fde_m": 1.151997
+          },
+          "window_pooled": {
+            "ade_m": 1.11329,
+            "fde_m": 2.067723
+          },
+          "seed_sd_ade_m": 0.009504,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.366587,
+              "fde_m": 2.496084
+            },
+            "italy_park": {
+              "ade_m": 0.353543,
+              "fde_m": 0.937954
+            },
+            "japan_crossroad": {
+              "ade_m": 0.158726,
+              "fde_m": 0.44289
+            },
+            "thailand_street": {
+              "ade_m": 0.271422,
+              "fde_m": 0.731059
+            }
+          }
+        },
+        "Ours_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.522558,
+            "fde_m": 1.109036
+          },
+          "window_pooled": {
+            "ade_m": 1.08458,
+            "fde_m": 2.00109
+          },
+          "seed_sd_ade_m": 0.008249,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.331854,
+              "fde_m": 2.418448
+            },
+            "italy_park": {
+              "ade_m": 0.354886,
+              "fde_m": 0.943277
+            },
+            "japan_crossroad": {
+              "ade_m": 0.152709,
+              "fde_m": 0.417969
+            },
+            "thailand_street": {
+              "ade_m": 0.250781,
+              "fde_m": 0.656449
+            }
+          }
+        },
+        "Ours_IP_RIMM_SCPA": {
+          "group_equal": {
+            "ade_m": 0.516026,
+            "fde_m": 1.095402
+          },
+          "window_pooled": {
+            "ade_m": 1.077029,
+            "fde_m": 1.965782
+          },
+          "seed_sd_ade_m": 0.009772,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.323949,
+              "fde_m": 2.373138
+            },
+            "italy_park": {
+              "ade_m": 0.337727,
+              "fde_m": 0.917039
+            },
+            "japan_crossroad": {
+              "ade_m": 0.146454,
+              "fde_m": 0.420545
+            },
+            "thailand_street": {
+              "ade_m": 0.255975,
+              "fde_m": 0.670885
+            }
+          }
+        },
+        "Ext1_MCENET_Frenet_EqualInput": {
+          "group_equal": {
+            "ade_m": 0.619865,
+            "fde_m": 1.300134
+          },
+          "window_pooled": {
+            "ade_m": 1.227705,
+            "fde_m": 2.255537
+          },
+          "seed_sd_ade_m": 0.162654,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.469317,
+              "fde_m": 2.677565
+            },
+            "italy_park": {
+              "ade_m": 0.370102,
+              "fde_m": 1.017803
+            },
+            "japan_crossroad": {
+              "ade_m": 0.327844,
+              "fde_m": 0.664401
+            },
+            "thailand_street": {
+              "ade_m": 0.312198,
+              "fde_m": 0.840769
+            }
+          }
+        },
+        "Ext2_HST_Frenet": {
+          "group_equal": {
+            "ade_m": 0.662188,
+            "fde_m": 1.403725
+          },
+          "window_pooled": {
+            "ade_m": 1.155264,
+            "fde_m": 2.083518
+          },
+          "seed_sd_ade_m": 0.131412,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.366019,
+              "fde_m": 2.424308
+            },
+            "italy_park": {
+              "ade_m": 0.422059,
+              "fde_m": 1.142323
+            },
+            "japan_crossroad": {
+              "ade_m": 0.363573,
+              "fde_m": 0.781994
+            },
+            "thailand_street": {
+              "ade_m": 0.4971,
+              "fde_m": 1.266275
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet": {
+          "group_equal": {
+            "ade_m": 0.615872,
+            "fde_m": 1.250436
+          },
+          "window_pooled": {
+            "ade_m": 1.16583,
+            "fde_m": 2.097789
+          },
+          "seed_sd_ade_m": 0.04872,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.379506,
+              "fde_m": 2.4623
+            },
+            "italy_park": {
+              "ade_m": 0.313233,
+              "fde_m": 0.821751
+            },
+            "japan_crossroad": {
+              "ade_m": 0.372269,
+              "fde_m": 0.727532
+            },
+            "thailand_street": {
+              "ade_m": 0.398479,
+              "fde_m": 0.990161
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.588129,
+            "fde_m": 1.214805
+          },
+          "window_pooled": {
+            "ade_m": 1.239006,
+            "fde_m": 2.072477
+          },
+          "seed_sd_ade_m": 0.03912,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.51411,
+              "fde_m": 2.488537
+            },
+            "italy_park": {
+              "ade_m": 0.339387,
+              "fde_m": 0.963938
+            },
+            "japan_crossroad": {
+              "ade_m": 0.206912,
+              "fde_m": 0.48853
+            },
+            "thailand_street": {
+              "ade_m": 0.292109,
+              "fde_m": 0.918214
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.598164,
+            "fde_m": 1.122512
+          },
+          "window_pooled": {
+            "ade_m": 1.281911,
+            "fde_m": 2.067566
+          },
+          "seed_sd_ade_m": 0.052686,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.538231,
+              "fde_m": 2.474527
+            },
+            "italy_park": {
+              "ade_m": 0.227767,
+              "fde_m": 0.711616
+            },
+            "japan_crossroad": {
+              "ade_m": 0.334345,
+              "fde_m": 0.537559
+            },
+            "thailand_street": {
+              "ade_m": 0.292313,
+              "fde_m": 0.766344
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.678683,
+            "fde_m": 1.3369
+          },
+          "window_pooled": {
+            "ade_m": 1.106922,
+            "fde_m": 1.913059
+          },
+          "seed_sd_ade_m": 0.059956,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.320719,
+              "fde_m": 2.283437
+            },
+            "italy_park": {
+              "ade_m": 0.729377,
+              "fde_m": 1.658238
+            },
+            "japan_crossroad": {
+              "ade_m": 0.290727,
+              "fde_m": 0.46896
+            },
+            "thailand_street": {
+              "ade_m": 0.373909,
+              "fde_m": 0.936966
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.678683,
+            "fde_m": 1.3369
+          },
+          "window_pooled": {
+            "ade_m": 1.106922,
+            "fde_m": 1.913059
+          },
+          "seed_sd_ade_m": 0.059956,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.320719,
+              "fde_m": 2.283437
+            },
+            "italy_park": {
+              "ade_m": 0.729377,
+              "fde_m": 1.658238
+            },
+            "japan_crossroad": {
+              "ade_m": 0.290727,
+              "fde_m": 0.46896
+            },
+            "thailand_street": {
+              "ade_m": 0.373909,
+              "fde_m": 0.936966
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_PureTrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.04035543843700422,
+              "fde_m": -0.03142342803905329
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07395540535496432,
+                0.0314989202032209
+              ],
+              "fde_m": [
+                -0.10892662285287927,
+                0.12052569189984805
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.09836045225873218,
+              "fde_m": 0.06335995423324553
+            },
+            "ci95": {
+              "ade_m": [
+                -0.21657116746935456,
+                0.1083669624177072
+              ],
+              "fde_m": [
+                -0.18374946106230586,
+                0.49722023680420824
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.05139941250410677,
+              "fde_m": -0.06835046525599509
+            },
+            "ci95": {
+              "ade_m": [
+                -0.08428653203860485,
+                0.018760761453423435
+              ],
+              "fde_m": [
+                -0.14419371126769912,
+                0.07515071998391368
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.11150865857823361,
+              "fde_m": 0.03529457254130082
+            },
+            "ci95": {
+              "ade_m": [
+                -0.22673809554940735,
+                0.08805559007190546
+              ],
+              "fde_m": [
+                -0.19663095252275256,
+                0.4410856136583863
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_PureTrajOnly_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.011043974067102533,
+              "fde_m": 0.03692703721694181
+            },
+            "ci95": {
+              "ade_m": [
+                0.0074016552593231194,
+                0.016492583571830234
+              ],
+              "fde_m": [
+                0.026151808803311315,
+                0.05427853132729045
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.013148206319501369,
+              "fde_m": 0.028065381691944696
+            },
+            "ci95": {
+              "ade_m": [
+                0.007089961360226301,
+                0.021717592896769236
+              ],
+              "fde_m": [
+                0.010272435693819068,
+                0.06114829581667168
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.07210372959575283,
+              "fde_m": -0.11940307294879818
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1088832891484241,
+                0.0018098653301548981
+              ],
+              "fde_m": [
+                -0.20420895995861835,
+                0.038993597702967314
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.16197742986552457,
+              "fde_m": -0.10669506684437882
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2959872973606846,
+                0.05404836069193282
+              ],
+              "fde_m": [
+                -0.3839399964079322,
+                0.3532868962394272
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_Full_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.16265675102817637,
+              "fde_m": -0.24149830068969566
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20998165150513798,
+                -0.07045239649149336
+              ],
+              "fde_m": [
+                -0.33591807633446,
+                -0.05334281174759711
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.02989347210422316,
+              "fde_m": 0.0527231400428936
+            },
+            "ci95": {
+              "ade_m": [
+                -0.17728005649543696,
+                0.2322280930078414
+              ],
+              "fde_m": [
+                -0.23702085531839323,
+                0.5763426672739721
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.060594704610832786,
+              "fde_m": 0.029485097002363382
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0951561580233664,
+                0.010092037807223656
+              ],
+              "fde_m": [
+                -0.042410347439813964,
+                0.16677052904116388
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.1686211232302707,
+              "fde_m": 0.00015654101444778352
+            },
+            "ci95": {
+              "ade_m": [
+                -0.27940875590525693,
+                0.031382657593499966
+              ],
+              "fde_m": [
+                -0.21996378180800719,
+                0.39179390900958755
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.019229001005510497,
+              "fde_m": -0.0051402356451902
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0594237811645887,
+                0.05888316088054357
+              ],
+              "fde_m": [
+                -0.18850611083336163,
+                0.09801969661293321
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.01513845787016325,
+              "fde_m": -0.32267956022637123
+            },
+            "ci95": {
+              "ade_m": [
+                -0.24281113873732887,
+                0.11203585681851459
+              ],
+              "fde_m": [
+                -0.8326738263781915,
+                0.024651675145684417
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.109782022437934,
+              "fde_m": 0.1169549920957073
+            },
+            "ci95": {
+              "ade_m": [
+                0.008818442066614977,
+                0.17207958181019728
+              ],
+              "fde_m": [
+                -0.08884343089416488,
+                0.255076533810403
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.14722241563146493,
+              "fde_m": -0.48209776711364394
+            },
+            "ci95": {
+              "ade_m": [
+                -0.424301871395157,
+                0.12353291218618682
+              ],
+              "fde_m": [
+                -1.0432334696345333,
+                0.07120184587351935
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.010034297393251346,
+              "fde_m": -0.09229335780642114
+            },
+            "ci95": {
+              "ade_m": [
+                1.641981725503276e-05,
+                0.019370159917868137
+              ],
+              "fde_m": [
+                -0.12045760975410182,
+                -0.06480920373452034
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.042904977782035746,
+              "fde_m": -0.004910985622142019
+            },
+            "ci95": {
+              "ade_m": [
+                0.024958498500961535,
+                0.0913424785464081
+              ],
+              "fde_m": [
+                -0.03736902010489094,
+                0.0570698353410914
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.08051872403917215,
+              "fde_m": 0.21438858554731857
+            },
+            "ci95": {
+              "ade_m": [
+                0.055488277940229314,
+                0.12183927557482824
+              ],
+              "fde_m": [
+                0.16199094488914653,
+                0.2834981378969799
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.1749889355433374,
+              "fde_m": -0.1545072212651305
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2397113855511645,
+                -0.012035299748402565
+              ],
+              "fde_m": [
+                -0.27740921781908257,
+                0.03445107305975144
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_TrajAllNbr_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.014172607383950004,
+              "fde_m": -0.037418698169588004
+            },
+            "ci95": {
+              "ade_m": [
+                -0.02083400080990215,
+                0.003152797956787572
+              ],
+              "fde_m": [
+                -0.053013274107598,
+                -0.0014089977780520277
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.042917687436079495,
+              "fde_m": -0.10668142214612944
+            },
+            "ci95": {
+              "ade_m": [
+                -0.06774453083473862,
+                0.008327844226737977
+              ],
+              "fde_m": [
+                -0.1621412733365094,
+                0.003921132946878606
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_PureTrajAllNbr_minus_Ours_PureTrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.013897555233347847,
+              "fde_m": -0.03988822428906969
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01796936417545791,
+                -0.0026864885203068513
+              ],
+              "fde_m": [
+                -0.04985373975953314,
+                -0.013724407916619247
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.03791543193528263,
+              "fde_m": -0.09997522355106218
+            },
+            "ci95": {
+              "ade_m": [
+                -0.05355429974853708,
+                -0.00020912262143963514
+              ],
+              "fde_m": [
+                -0.13823085615237798,
+                -0.0075899119040592836
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext2_HST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.14616200631672766,
+              "fde_m": -0.30832307095464184
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1890514083992705,
+                -0.06715033033184707
+              ],
+              "fde_m": [
+                -0.40059836386850706,
+                -0.14500427854193074
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.07823499853684485,
+              "fde_m": -0.11773584151084371
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2015887126569925,
+                0.13712537333444216
+              ],
+              "fde_m": [
+                -0.36909565428764396,
+                0.32364551524285745
+              ]
+            },
+            "n_clips": 16
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext3_ST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.09984569017371588,
+              "fde_m": -0.15503405313545726
+            },
+            "ci95": {
+              "ade_m": [
+                -0.13778543325360865,
+                -0.029209418436358374
+              ],
+              "fde_m": [
+                -0.23526419108729307,
+                -0.010417865410592532
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.08880134653895912,
+              "fde_m": -0.13200641159803353
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20212936920656277,
+                0.10818804787757208
+              ],
+              "fde_m": [
+                -0.3596529388380967,
+                0.2638376037570791
+              ]
+            },
+            "n_clips": 16
+          }
+        }
+      }
+    },
+    "core_74": {
+      "n_windows": 74,
+      "group_counts": {
+        "america_crossroad": 49,
+        "italy_park": 1,
+        "japan_crossroad": 23,
+        "thailand_street": 1
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.359904,
+            "fde_m": 0.849646
+          },
+          "window_pooled": {
+            "ade_m": 0.524887,
+            "fde_m": 1.101088
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.713654,
+              "fde_m": 1.440835
+            },
+            "italy_park": {
+              "ade_m": 0.338878,
+              "fde_m": 0.919207
+            },
+            "japan_crossroad": {
+              "ade_m": 0.143028,
+              "fde_m": 0.405538
+            },
+            "thailand_street": {
+              "ade_m": 0.244057,
+              "fde_m": 0.633005
+            }
+          }
+        },
+        "Kin_OLS5_CV": {
+          "group_equal": {
+            "ade_m": 0.416674,
+            "fde_m": 0.949708
+          },
+          "window_pooled": {
+            "ade_m": 0.66797,
+            "fde_m": 1.347872
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.922758,
+              "fde_m": 1.798382
+            },
+            "italy_park": {
+              "ade_m": 0.338283,
+              "fde_m": 0.918212
+            },
+            "japan_crossroad": {
+              "ade_m": 0.15776,
+              "fde_m": 0.437336
+            },
+            "thailand_street": {
+              "ade_m": 0.247895,
+              "fde_m": 0.644903
+            }
+          }
+        },
+        "Kin_Median4_CV": {
+          "group_equal": {
+            "ade_m": 0.415125,
+            "fde_m": 0.947222
+          },
+          "window_pooled": {
+            "ade_m": 0.663261,
+            "fde_m": 1.340013
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.914832,
+              "fde_m": 1.784801
+            },
+            "italy_park": {
+              "ade_m": 0.338273,
+              "fde_m": 0.91818
+            },
+            "japan_crossroad": {
+              "ade_m": 0.159495,
+              "fde_m": 0.440984
+            },
+            "thailand_street": {
+              "ade_m": 0.247901,
+              "fde_m": 0.644922
+            }
+          }
+        },
+        "Ours_PureTrajOnly": {
+          "group_equal": {
+            "ade_m": 0.379104,
+            "fde_m": 0.904618
+          },
+          "window_pooled": {
+            "ade_m": 0.53879,
+            "fde_m": 1.13229
+          },
+          "seed_sd_ade_m": 0.002702,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.726826,
+              "fde_m": 1.466806
+            },
+            "italy_park": {
+              "ade_m": 0.363586,
+              "fde_m": 0.977877
+            },
+            "japan_crossroad": {
+              "ade_m": 0.157564,
+              "fde_m": 0.443831
+            },
+            "thailand_street": {
+              "ade_m": 0.268439,
+              "fde_m": 0.72996
+            }
+          }
+        },
+        "Ours_PureTrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.372742,
+            "fde_m": 0.883346
+          },
+          "window_pooled": {
+            "ade_m": 0.527106,
+            "fde_m": 1.097474
+          },
+          "seed_sd_ade_m": 0.001522,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.708507,
+              "fde_m": 1.414635
+            },
+            "italy_park": {
+              "ade_m": 0.362415,
+              "fde_m": 0.973422
+            },
+            "japan_crossroad": {
+              "ade_m": 0.159387,
+              "fde_m": 0.44442
+            },
+            "thailand_street": {
+              "ade_m": 0.26066,
+              "fde_m": 0.700908
+            }
+          }
+        },
+        "Ours_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.373029,
+            "fde_m": 0.879915
+          },
+          "window_pooled": {
+            "ade_m": 0.539842,
+            "fde_m": 1.136827
+          },
+          "seed_sd_ade_m": 0.002898,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.731809,
+              "fde_m": 1.48725
+            },
+            "italy_park": {
+              "ade_m": 0.355144,
+              "fde_m": 0.944615
+            },
+            "japan_crossroad": {
+              "ade_m": 0.151334,
+              "fde_m": 0.41898
+            },
+            "thailand_street": {
+              "ade_m": 0.25383,
+              "fde_m": 0.668813
+            }
+          }
+        },
+        "Ours_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.376291,
+            "fde_m": 0.894029
+          },
+          "window_pooled": {
+            "ade_m": 0.535512,
+            "fde_m": 1.129756
+          },
+          "seed_sd_ade_m": 0.00313,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.721474,
+              "fde_m": 1.464214
+            },
+            "italy_park": {
+              "ade_m": 0.353543,
+              "fde_m": 0.937954
+            },
+            "japan_crossroad": {
+              "ade_m": 0.158726,
+              "fde_m": 0.44289
+            },
+            "thailand_street": {
+              "ade_m": 0.271422,
+              "fde_m": 0.731059
+            }
+          }
+        },
+        "Ours_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.368362,
+            "fde_m": 0.864252
+          },
+          "window_pooled": {
+            "ade_m": 0.529141,
+            "fde_m": 1.104585
+          },
+          "seed_sd_ade_m": 0.002885,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.715071,
+              "fde_m": 1.439312
+            },
+            "italy_park": {
+              "ade_m": 0.354886,
+              "fde_m": 0.943277
+            },
+            "japan_crossroad": {
+              "ade_m": 0.152709,
+              "fde_m": 0.417969
+            },
+            "thailand_street": {
+              "ade_m": 0.250781,
+              "fde_m": 0.656449
+            }
+          }
+        },
+        "Ours_IP_RIMM_SCPA": {
+          "group_equal": {
+            "ade_m": 0.363497,
+            "fde_m": 0.857614
+          },
+          "window_pooled": {
+            "ade_m": 0.526215,
+            "fde_m": 1.093756
+          },
+          "seed_sd_ade_m": 0.002604,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.713833,
+              "fde_m": 1.421989
+            },
+            "italy_park": {
+              "ade_m": 0.337727,
+              "fde_m": 0.917039
+            },
+            "japan_crossroad": {
+              "ade_m": 0.146454,
+              "fde_m": 0.420545
+            },
+            "thailand_street": {
+              "ade_m": 0.255975,
+              "fde_m": 0.670885
+            }
+          }
+        },
+        "Ext1_MCENET_Frenet_EqualInput": {
+          "group_equal": {
+            "ade_m": 0.47666,
+            "fde_m": 1.07266
+          },
+          "window_pooled": {
+            "ade_m": 0.704745,
+            "fde_m": 1.402101
+          },
+          "seed_sd_ade_m": 0.109726,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.896498,
+              "fde_m": 1.767666
+            },
+            "italy_park": {
+              "ade_m": 0.370102,
+              "fde_m": 1.017803
+            },
+            "japan_crossroad": {
+              "ade_m": 0.327844,
+              "fde_m": 0.664401
+            },
+            "thailand_street": {
+              "ade_m": 0.312198,
+              "fde_m": 0.840769
+            }
+          }
+        },
+        "Ext2_HST_Frenet": {
+          "group_equal": {
+            "ade_m": 0.520186,
+            "fde_m": 1.18404
+          },
+          "window_pooled": {
+            "ade_m": 0.653836,
+            "fde_m": 1.299017
+          },
+          "seed_sd_ade_m": 0.049397,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.798011,
+              "fde_m": 1.545568
+            },
+            "italy_park": {
+              "ade_m": 0.422059,
+              "fde_m": 1.142323
+            },
+            "japan_crossroad": {
+              "ade_m": 0.363573,
+              "fde_m": 0.781994
+            },
+            "thailand_street": {
+              "ade_m": 0.4971,
+              "fde_m": 1.266275
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet": {
+          "group_equal": {
+            "ade_m": 0.499873,
+            "fde_m": 1.081954
+          },
+          "window_pooled": {
+            "ade_m": 0.73154,
+            "fde_m": 1.434802
+          },
+          "seed_sd_ade_m": 0.035852,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.915511,
+              "fde_m": 1.788372
+            },
+            "italy_park": {
+              "ade_m": 0.313233,
+              "fde_m": 0.821751
+            },
+            "japan_crossroad": {
+              "ade_m": 0.372269,
+              "fde_m": 0.727532
+            },
+            "thailand_street": {
+              "ade_m": 0.398479,
+              "fde_m": 0.990161
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.426179,
+            "fde_m": 1.004569
+          },
+          "window_pooled": {
+            "ade_m": 0.646481,
+            "fde_m": 1.268249
+          },
+          "seed_sd_ade_m": 0.022116,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.866309,
+              "fde_m": 1.647594
+            },
+            "italy_park": {
+              "ade_m": 0.339387,
+              "fde_m": 0.963938
+            },
+            "japan_crossroad": {
+              "ade_m": 0.206912,
+              "fde_m": 0.48853
+            },
+            "thailand_street": {
+              "ade_m": 0.292109,
+              "fde_m": 0.918214
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.436261,
+            "fde_m": 0.919689
+          },
+          "window_pooled": {
+            "ade_m": 0.700679,
+            "fde_m": 1.288384
+          },
+          "seed_sd_ade_m": 0.039963,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.890617,
+              "fde_m": 1.663237
+            },
+            "italy_park": {
+              "ade_m": 0.227767,
+              "fde_m": 0.711616
+            },
+            "japan_crossroad": {
+              "ade_m": 0.334345,
+              "fde_m": 0.537559
+            },
+            "thailand_street": {
+              "ade_m": 0.292313,
+              "fde_m": 0.766344
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.552442,
+            "fde_m": 1.15239
+          },
+          "window_pooled": {
+            "ade_m": 0.645434,
+            "fde_m": 1.204131
+          },
+          "seed_sd_ade_m": 0.038058,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.815757,
+              "fde_m": 1.545396
+            },
+            "italy_park": {
+              "ade_m": 0.729377,
+              "fde_m": 1.658238
+            },
+            "japan_crossroad": {
+              "ade_m": 0.290727,
+              "fde_m": 0.46896
+            },
+            "thailand_street": {
+              "ade_m": 0.373909,
+              "fde_m": 0.936966
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.552442,
+            "fde_m": 1.15239
+          },
+          "window_pooled": {
+            "ade_m": 0.645434,
+            "fde_m": 1.204131
+          },
+          "seed_sd_ade_m": 0.038058,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 0.815757,
+              "fde_m": 1.545396
+            },
+            "italy_park": {
+              "ade_m": 0.729377,
+              "fde_m": 1.658238
+            },
+            "japan_crossroad": {
+              "ade_m": 0.290727,
+              "fde_m": 0.46896
+            },
+            "thailand_street": {
+              "ade_m": 0.373909,
+              "fde_m": 0.936966
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_PureTrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.04707527944392331,
+              "fde_m": -0.09995081406373957
+            },
+            "ci95": {
+              "ade_m": [
+                -0.05696740714746422,
+                -0.016132111175284198
+              ],
+              "fde_m": [
+                -0.12494926480322711,
+                -0.05572097315257758
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.10769056358105561,
+              "fde_m": -0.13595988073457596
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1449184060777121,
+                -0.03360694476718546
+              ],
+              "fde_m": [
+                -0.20238959130486736,
+                -0.028962400537070165
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.05315013960033973,
+              "fde_m": -0.12465454675411076
+            },
+            "ci95": {
+              "ade_m": [
+                -0.06406081693031226,
+                -0.020527148535784114
+              ],
+              "fde_m": [
+                -0.1576483071588488,
+                -0.07464488083523187
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.10663917279383245,
+              "fde_m": -0.13142202222295465
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1431473234171197,
+                -0.03436298076535651
+              ],
+              "fde_m": [
+                -0.1974895471495217,
+                -0.024761661667183174
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_PureTrajOnly_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.006074860156416409,
+              "fde_m": 0.02470373269037116
+            },
+            "ci95": {
+              "ade_m": [
+                0.0022568839821758713,
+                0.01056021723876001
+              ],
+              "fde_m": [
+                0.014373881057051724,
+                0.037385888318796065
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.001051390787223171,
+              "fde_m": -0.004537858511621438
+            },
+            "ci95": {
+              "ade_m": [
+                -0.006191336790931566,
+                0.006893110338838809
+              ],
+              "fde_m": [
+                -0.01926893349111707,
+                0.024276720849607063
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.06268233568066332,
+              "fde_m": -0.14695445800202492
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07423191738568749,
+                -0.019355626063149195
+              ],
+              "fde_m": [
+                -0.17976414807868957,
+                -0.07019338313898783
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.12026543469097517,
+              "fde_m": -0.17449354361579902
+            },
+            "ci95": {
+              "ade_m": [
+                -0.16868097846514227,
+                -0.027276757849764646
+              ],
+              "fde_m": [
+                -0.2623694986651205,
+                -0.010470840214455992
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_Full_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.18894543082425314,
+              "fde_m": -0.2947752415878015
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2033735414212773,
+                -0.16381965878056695
+              ],
+              "fde_m": [
+                -0.3270303600523509,
+                -0.2487406265886111
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.11921824531627691,
+              "fde_m": -0.11037529304200848
+            },
+            "ci95": {
+              "ade_m": [
+                -0.15381924568477487,
+                -0.06720497609721945
+              ],
+              "fde_m": [
+                -0.1834912712602193,
+                -0.00708342607476896
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.059969375139582115,
+              "fde_m": -0.025659962120136437
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07638084029349301,
+                -0.026469239479630036
+              ],
+              "fde_m": [
+                -0.0638621360222524,
+                0.04432890355941511
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.1651671804255405,
+              "fde_m": -0.15862802078537028
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20005465738328596,
+                -0.10602322127595765
+              ],
+              "fde_m": [
+                -0.2473052846216803,
+                -0.01677089405443651
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.06627508635872134,
+              "fde_m": 0.15492305215541644
+            },
+            "ci95": {
+              "ade_m": [
+                0.03582152088153103,
+                0.07761271349523599
+              ],
+              "fde_m": [
+                0.10628945284786186,
+                0.19505121143612247
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.12159437452570525,
+              "fde_m": 0.16716163102160242
+            },
+            "ci95": {
+              "ade_m": [
+                0.048104901496461454,
+                0.15986521263551423
+              ],
+              "fde_m": [
+                0.04762024891956562,
+                0.2433845921516255
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.1925381815023111,
+              "fde_m": 0.302743835741193
+            },
+            "ci95": {
+              "ade_m": [
+                0.17517956502288623,
+                0.2052385726837949
+              ],
+              "fde_m": [
+                0.2689368777302752,
+                0.34113041989134607
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.120547185151007,
+              "fde_m": 0.10304338044781175
+            },
+            "ci95": {
+              "ade_m": [
+                0.08736421926769163,
+                0.15264826009124066
+              ],
+              "fde_m": [
+                0.03829413156551907,
+                0.16924349990443627
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.010081222047600737,
+              "fde_m": -0.08488003631116156
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0003503312915613189,
+                0.021008217002065017
+              ],
+              "fde_m": [
+                -0.11527984159962616,
+                -0.0578815779141035
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.054198193507652474,
+              "fde_m": 0.020134736754657573
+            },
+            "ci95": {
+              "ade_m": [
+                0.024437622083090506,
+                0.10547721565666131
+              ],
+              "fde_m": [
+                -0.02553387649585113,
+                0.07298714936832548
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.11618187309598904,
+              "fde_m": 0.23270081989693814
+            },
+            "ci95": {
+              "ade_m": [
+                0.08930288204169896,
+                0.1465011314653352
+              ],
+              "fde_m": [
+                0.16956655728553444,
+                0.3112089495745631
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.05524538288235066,
+              "fde_m": -0.08425298732844815
+            },
+            "ci95": {
+              "ade_m": [
+                -0.11486762998218464,
+                0.013031115988304523
+              ],
+              "fde_m": [
+                -0.2272048314714788,
+                0.07436583133913749
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_TrajAllNbr_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.004667379279688065,
+              "fde_m": -0.015662699311023216
+            },
+            "ci95": {
+              "ade_m": [
+                -0.012621246805100968,
+                0.01673447308221269
+              ],
+              "fde_m": [
+                -0.032252225375737395,
+                0.0190441933137721
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.010700818708461967,
+              "fde_m": -0.03224208318521761
+            },
+            "ci95": {
+              "ade_m": [
+                -0.034495128806764246,
+                0.031619465043804265
+              ],
+              "fde_m": [
+                -0.07954495764851392,
+                0.0413659007647318
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_PureTrajAllNbr_minus_Ours_PureTrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.006361720370739356,
+              "fde_m": -0.02127195748089117
+            },
+            "ci95": {
+              "ade_m": [
+                -0.011109923440313982,
+                0.005128966325292813
+              ],
+              "fde_m": [
+                -0.03213151272885019,
+                -0.001752416127592625
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.011684508439428472,
+              "fde_m": -0.034815071153289676
+            },
+            "ci95": {
+              "ade_m": [
+                -0.026037713992674953,
+                0.012819497520656385
+              ],
+              "fde_m": [
+                -0.06779748809658934,
+                0.012266001285471865
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext2_HST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.1566890988998216,
+              "fde_m": -0.32642509646411466
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1760867480055813,
+                -0.13578437179836925
+              ],
+              "fde_m": [
+                -0.3762836305311483,
+                -0.27294553533896687
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.1276209714987318,
+              "fde_m": -0.20526125948421842
+            },
+            "ci95": {
+              "ade_m": [
+                -0.19210828561814697,
+                -0.08968115437875804
+              ],
+              "fde_m": [
+                -0.3325100899507175,
+                -0.10700007028727226
+              ]
+            },
+            "n_clips": 14
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext3_ST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.1363760529075413,
+              "fde_m": -0.22433912803529077
+            },
+            "ci95": {
+              "ade_m": [
+                -0.15330675303247937,
+                -0.10891354507959158
+              ],
+              "fde_m": [
+                -0.2653638043806587,
+                -0.17460361054245924
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.2053243021479485,
+              "fde_m": -0.34104615056472787
+            },
+            "ci95": {
+              "ade_m": [
+                -0.237051250455428,
+                -0.16115909742117512
+              ],
+              "fde_m": [
+                -0.4012396216264257,
+                -0.2357853379983515
+              ]
+            },
+            "n_clips": 14
+          }
+        }
+      }
+    },
+    "car_99": {
+      "n_windows": 99,
+      "group_counts": {
+        "america_crossroad": 36,
+        "italy_park": 13,
+        "japan_crossroad": 33,
+        "thailand_street": 17
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.641206,
+            "fde_m": 1.448726
+          },
+          "window_pooled": {
+            "ade_m": 0.729256,
+            "fde_m": 1.607566
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.267502,
+              "fde_m": 2.624576
+            },
+            "italy_park": {
+              "ade_m": 0.512938,
+              "fde_m": 1.203263
+            },
+            "japan_crossroad": {
+              "ade_m": 0.41022,
+              "fde_m": 0.973861
+            },
+            "thailand_street": {
+              "ade_m": 0.374165,
+              "fde_m": 0.993204
+            }
+          }
+        },
+        "Kin_OLS5_CV": {
+          "group_equal": {
+            "ade_m": 0.790698,
+            "fde_m": 1.670332
+          },
+          "window_pooled": {
+            "ade_m": 0.944664,
+            "fde_m": 1.930919
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.906403,
+              "fde_m": 3.621078
+            },
+            "italy_park": {
+              "ade_m": 0.527108,
+              "fde_m": 1.216478
+            },
+            "japan_crossroad": {
+              "ade_m": 0.352566,
+              "fde_m": 0.852736
+            },
+            "thailand_street": {
+              "ade_m": 0.376715,
+              "fde_m": 0.991038
+            }
+          }
+        },
+        "Kin_Median4_CV": {
+          "group_equal": {
+            "ade_m": 0.788956,
+            "fde_m": 1.669442
+          },
+          "window_pooled": {
+            "ade_m": 0.942362,
+            "fde_m": 1.928715
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.886649,
+              "fde_m": 3.585654
+            },
+            "italy_park": {
+              "ade_m": 0.524048,
+              "fde_m": 1.216209
+            },
+            "japan_crossroad": {
+              "ade_m": 0.368417,
+              "fde_m": 0.884884
+            },
+            "thailand_street": {
+              "ade_m": 0.376709,
+              "fde_m": 0.991021
+            }
+          }
+        },
+        "Ours_PureTrajOnly": {
+          "group_equal": {
+            "ade_m": 0.575152,
+            "fde_m": 1.283242
+          },
+          "window_pooled": {
+            "ade_m": 0.654407,
+            "fde_m": 1.424279
+          },
+          "seed_sd_ade_m": 0.0035,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.115588,
+              "fde_m": 2.279152
+            },
+            "italy_park": {
+              "ade_m": 0.426759,
+              "fde_m": 0.976898
+            },
+            "japan_crossroad": {
+              "ade_m": 0.386675,
+              "fde_m": 0.896678
+            },
+            "thailand_street": {
+              "ade_m": 0.371587,
+              "fde_m": 0.980239
+            }
+          }
+        },
+        "Ours_PureTrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.567761,
+            "fde_m": 1.254166
+          },
+          "window_pooled": {
+            "ade_m": 0.648015,
+            "fde_m": 1.397855
+          },
+          "seed_sd_ade_m": 0.004345,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.108343,
+              "fde_m": 2.25228
+            },
+            "italy_park": {
+              "ade_m": 0.415838,
+              "fde_m": 0.938203
+            },
+            "japan_crossroad": {
+              "ade_m": 0.38441,
+              "fde_m": 0.87899
+            },
+            "thailand_street": {
+              "ade_m": 0.362452,
+              "fde_m": 0.947192
+            }
+          }
+        },
+        "Ours_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.575396,
+            "fde_m": 1.27362
+          },
+          "window_pooled": {
+            "ade_m": 0.650548,
+            "fde_m": 1.403466
+          },
+          "seed_sd_ade_m": 0.005281,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.084432,
+              "fde_m": 2.193618
+            },
+            "italy_park": {
+              "ade_m": 0.44129,
+              "fde_m": 1.001892
+            },
+            "japan_crossroad": {
+              "ade_m": 0.402392,
+              "fde_m": 0.916617
+            },
+            "thailand_street": {
+              "ade_m": 0.373471,
+              "fde_m": 0.982353
+            }
+          }
+        },
+        "Ours_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.570515,
+            "fde_m": 1.261767
+          },
+          "window_pooled": {
+            "ade_m": 0.643384,
+            "fde_m": 1.382877
+          },
+          "seed_sd_ade_m": 0.005316,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.064217,
+              "fde_m": 2.128189
+            },
+            "italy_park": {
+              "ade_m": 0.444898,
+              "fde_m": 1.015758
+            },
+            "japan_crossroad": {
+              "ade_m": 0.403719,
+              "fde_m": 0.920756
+            },
+            "thailand_street": {
+              "ade_m": 0.369224,
+              "fde_m": 0.982365
+            }
+          }
+        },
+        "Ours_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.563199,
+            "fde_m": 1.239492
+          },
+          "window_pooled": {
+            "ade_m": 0.640687,
+            "fde_m": 1.377317
+          },
+          "seed_sd_ade_m": 0.004877,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.076262,
+              "fde_m": 2.183667
+            },
+            "italy_park": {
+              "ade_m": 0.418145,
+              "fde_m": 0.933077
+            },
+            "japan_crossroad": {
+              "ade_m": 0.397131,
+              "fde_m": 0.894477
+            },
+            "thailand_street": {
+              "ade_m": 0.361258,
+              "fde_m": 0.946747
+            }
+          }
+        },
+        "Ours_IP_RIMM_SCPA": {
+          "group_equal": {
+            "ade_m": 0.558616,
+            "fde_m": 1.236943
+          },
+          "window_pooled": {
+            "ade_m": 0.630565,
+            "fde_m": 1.353228
+          },
+          "seed_sd_ade_m": 0.004399,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.056211,
+              "fde_m": 2.094622
+            },
+            "italy_park": {
+              "ade_m": 0.42973,
+              "fde_m": 1.000546
+            },
+            "japan_crossroad": {
+              "ade_m": 0.380684,
+              "fde_m": 0.878863
+            },
+            "thailand_street": {
+              "ade_m": 0.367837,
+              "fde_m": 0.973739
+            }
+          }
+        },
+        "Ext1_MCENET_Frenet_EqualInput": {
+          "group_equal": {
+            "ade_m": 0.696728,
+            "fde_m": 1.429166
+          },
+          "window_pooled": {
+            "ade_m": 0.775295,
+            "fde_m": 1.56581
+          },
+          "seed_sd_ade_m": 0.057005,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.230938,
+              "fde_m": 2.385129
+            },
+            "italy_park": {
+              "ade_m": 0.575037,
+              "fde_m": 1.172331
+            },
+            "japan_crossroad": {
+              "ade_m": 0.518066,
+              "fde_m": 1.075232
+            },
+            "thailand_street": {
+              "ade_m": 0.462871,
+              "fde_m": 1.083972
+            }
+          }
+        },
+        "Ext2_HST_Frenet": {
+          "group_equal": {
+            "ade_m": 0.706526,
+            "fde_m": 1.431198
+          },
+          "window_pooled": {
+            "ade_m": 0.780733,
+            "fde_m": 1.55463
+          },
+          "seed_sd_ade_m": 0.034216,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.224276,
+              "fde_m": 2.290395
+            },
+            "italy_park": {
+              "ade_m": 0.603329,
+              "fde_m": 1.239207
+            },
+            "japan_crossroad": {
+              "ade_m": 0.525056,
+              "fde_m": 1.126636
+            },
+            "thailand_street": {
+              "ade_m": 0.473445,
+              "fde_m": 1.068554
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet": {
+          "group_equal": {
+            "ade_m": 0.765749,
+            "fde_m": 1.499706
+          },
+          "window_pooled": {
+            "ade_m": 0.832678,
+            "fde_m": 1.611118
+          },
+          "seed_sd_ade_m": 0.067236,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.191552,
+              "fde_m": 2.188763
+            },
+            "italy_park": {
+              "ade_m": 0.637078,
+              "fde_m": 1.246853
+            },
+            "japan_crossroad": {
+              "ade_m": 0.642065,
+              "fde_m": 1.307598
+            },
+            "thailand_street": {
+              "ade_m": 0.592302,
+              "fde_m": 1.25561
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.643492,
+            "fde_m": 1.299872
+          },
+          "window_pooled": {
+            "ade_m": 0.727014,
+            "fde_m": 1.429277
+          },
+          "seed_sd_ade_m": 0.008548,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.233763,
+              "fde_m": 2.201298
+            },
+            "italy_park": {
+              "ade_m": 0.497265,
+              "fde_m": 1.030751
+            },
+            "japan_crossroad": {
+              "ade_m": 0.422779,
+              "fde_m": 0.962836
+            },
+            "thailand_street": {
+              "ade_m": 0.420162,
+              "fde_m": 1.004605
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.695624,
+            "fde_m": 1.328147
+          },
+          "window_pooled": {
+            "ade_m": 0.784407,
+            "fde_m": 1.454918
+          },
+          "seed_sd_ade_m": 0.025572,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.283251,
+              "fde_m": 2.197981
+            },
+            "italy_park": {
+              "ade_m": 0.52224,
+              "fde_m": 1.031611
+            },
+            "japan_crossroad": {
+              "ade_m": 0.503815,
+              "fde_m": 1.005477
+            },
+            "thailand_street": {
+              "ade_m": 0.473189,
+              "fde_m": 1.07752
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.687401,
+            "fde_m": 1.344363
+          },
+          "window_pooled": {
+            "ade_m": 0.774658,
+            "fde_m": 1.484346
+          },
+          "seed_sd_ade_m": 0.029389,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.242501,
+              "fde_m": 2.22463
+            },
+            "italy_park": {
+              "ade_m": 0.502603,
+              "fde_m": 0.952684
+            },
+            "japan_crossroad": {
+              "ade_m": 0.521924,
+              "fde_m": 1.067275
+            },
+            "thailand_street": {
+              "ade_m": 0.482576,
+              "fde_m": 1.132862
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.687401,
+            "fde_m": 1.344363
+          },
+          "window_pooled": {
+            "ade_m": 0.774658,
+            "fde_m": 1.484346
+          },
+          "seed_sd_ade_m": 0.029389,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.242501,
+              "fde_m": 2.22463
+            },
+            "italy_park": {
+              "ade_m": 0.502603,
+              "fde_m": 0.952684
+            },
+            "japan_crossroad": {
+              "ade_m": 0.521924,
+              "fde_m": 1.067275
+            },
+            "thailand_street": {
+              "ade_m": 0.482576,
+              "fde_m": 1.132862
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_PureTrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.06834005633668906,
+              "fde_m": -0.016630911560440977
+            },
+            "ci95": {
+              "ade_m": [
+                -0.08684264224096729,
+                -0.03561915430069566
+              ],
+              "fde_m": [
+                -0.09166706422496616,
+                0.018137241025215176
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.07260708946489232,
+              "fde_m": -0.004997876041503919
+            },
+            "ci95": {
+              "ade_m": [
+                -0.11253437464315692,
+                -0.02822997020040532
+              ],
+              "fde_m": [
+                -0.08965812275232866,
+                0.07539116529444909
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.06809604486423632,
+              "fde_m": -0.026252963716062533
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0914129310020002,
+                -0.02688553838077372
+              ],
+              "fde_m": [
+                -0.08221584297746524,
+                0.005655423511320893
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.07646584042082395,
+              "fde_m": -0.025810128839365135
+            },
+            "ci95": {
+              "ade_m": [
+                -0.13718218486254175,
+                -0.01393593632846419
+              ],
+              "fde_m": [
+                -0.08084779733839245,
+                0.016956080808684035
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_PureTrajOnly_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.0002440114724527614,
+              "fde_m": 0.009622052155621553
+            },
+            "ci95": {
+              "ade_m": [
+                -0.019756013043161866,
+                0.013219790965968054
+              ],
+              "fde_m": [
+                -0.03397025272033087,
+                0.04046545175007308
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.003858750955931708,
+              "fde_m": 0.02081225279786119
+            },
+            "ci95": {
+              "ade_m": [
+                -0.02132879660480484,
+                0.02682284240806735
+              ],
+              "fde_m": [
+                -0.035597042394118726,
+                0.07489174117300848
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.08487684292709663,
+              "fde_m": -0.06293006495113818
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1138604404562304,
+                -0.03294402532271897
+              ],
+              "fde_m": [
+                -0.11422403828502355,
+                -0.016754460187064616
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.09644945639317733,
+              "fde_m": -0.07604877066441038
+            },
+            "ci95": {
+              "ade_m": [
+                -0.16599639876335273,
+                -0.018215116730583174
+              ],
+              "fde_m": [
+                -0.13245027058613204,
+                -0.003972683959775873
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_Full_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.1287854164718775,
+              "fde_m": -0.10742011018336176
+            },
+            "ci95": {
+              "ade_m": [
+                -0.18791104851386362,
+                -0.08480610010294728
+              ],
+              "fde_m": [
+                -0.27427303659651364,
+                -0.013465333885726332
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.14409358598574176,
+              "fde_m": -0.1311185771515209
+            },
+            "ci95": {
+              "ade_m": [
+                -0.19049874335935008,
+                -0.08628398562685465
+              ],
+              "fde_m": [
+                -0.29619702101970097,
+                -0.002758942749465217
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.12510898288714484,
+              "fde_m": -0.06637988798636608
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1611751400317091,
+                -0.07769305056594097
+              ],
+              "fde_m": [
+                -0.16335409756488128,
+                -0.014975304984957397
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.14102240893410983,
+              "fde_m": -0.07204044614770173
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20365558942039688,
+                -0.0746864791270401
+              ],
+              "fde_m": [
+                -0.1443395293562582,
+                -0.01375628608321868
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0022859012770883418,
+              "fde_m": -0.14885337142675664
+            },
+            "ci95": {
+              "ade_m": [
+                -0.03471568245847246,
+                0.05549059578128583
+              ],
+              "fde_m": [
+                -0.27124218881529255,
+                0.09227444899903497
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.0022420514275942236,
+              "fde_m": -0.17828952153936167
+            },
+            "ci95": {
+              "ade_m": [
+                -0.05163421597537222,
+                0.05867475855357304
+              ],
+              "fde_m": [
+                -0.43788389293930896,
+                0.09341259614978181
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0461944748218692,
+              "fde_m": -0.10436332619453303
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01229503681273533,
+                0.1665501075488011
+              ],
+              "fde_m": [
+                -0.26480470728348604,
+                0.23278510657064838
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.045402078164970106,
+              "fde_m": -0.12321971505225125
+            },
+            "ci95": {
+              "ade_m": [
+                -0.060458191046664576,
+                0.16918083820426952
+              ],
+              "fde_m": [
+                -0.4823041940303854,
+                0.2632020887113459
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.05213136801282838,
+              "fde_m": 0.02827455178941473
+            },
+            "ci95": {
+              "ade_m": [
+                0.03550586989250989,
+                0.08513184249848481
+              ],
+              "fde_m": [
+                -0.01213100798910167,
+                0.09491173056951233
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.05739267982527602,
+              "fde_m": 0.025641099063751012
+            },
+            "ci95": {
+              "ade_m": [
+                0.04031275144641834,
+                0.08219510801080732
+              ],
+              "fde_m": [
+                -0.012110804731866529,
+                0.07881634401879739
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.008222794468047521,
+              "fde_m": 0.016215493442808863
+            },
+            "ci95": {
+              "ade_m": [
+                -0.05171723388987453,
+                0.0643106662124044
+              ],
+              "fde_m": [
+                -0.05798035915383948,
+                0.1403689512821637
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.009748550232711699,
+              "fde_m": 0.029428707423359575
+            },
+            "ci95": {
+              "ade_m": [
+                -0.06694740533807732,
+                0.05331477191028191
+              ],
+              "fde_m": [
+                -0.059200905517928136,
+                0.1435390716196889
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_TrajAllNbr_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.012197160181449201,
+              "fde_m": -0.034128026663439406
+            },
+            "ci95": {
+              "ade_m": [
+                -0.020674581711961647,
+                -0.0029793561527190386
+              ],
+              "fde_m": [
+                -0.05751329937469551,
+                -0.00913525568573315
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.009860891791763256,
+              "fde_m": -0.026149077606313086
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01780674684341284,
+                -0.002077166369495082
+              ],
+              "fde_m": [
+                -0.05122570256518618,
+                -0.007044112097300424
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_PureTrajAllNbr_minus_Ours_PureTrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.007391130662982777,
+              "fde_m": -0.029075427935896687
+            },
+            "ci95": {
+              "ade_m": [
+                -0.015225836365847128,
+                -0.0009034195238975621
+              ],
+              "fde_m": [
+                -0.049283547086838166,
+                -0.011808162007527339
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.006391764378474226,
+              "fde_m": -0.026423538064444904
+            },
+            "ci95": {
+              "ade_m": [
+                -0.012689958553285308,
+                -0.0006810255458342002
+              ],
+              "fde_m": [
+                -0.04211166071374899,
+                -0.013057738255571725
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext2_HST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.14791061568485653,
+              "fde_m": -0.19425554796083314
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1931307764987092,
+                -0.11766154789433252
+              ],
+              "fde_m": [
+                -0.2898569772624973,
+                -0.1403731026617523
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.15016874275476752,
+              "fde_m": -0.20140183592155053
+            },
+            "ci95": {
+              "ade_m": [
+                -0.17973997999118566,
+                -0.12289413431236408
+              ],
+              "fde_m": [
+                -0.28592044101533254,
+                -0.13276195308695343
+              ]
+            },
+            "n_clips": 27
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext3_ST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.20713378467751514,
+              "fde_m": -0.2627635315918895
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2922614557616138,
+                -0.13423408600221082
+              ],
+              "fde_m": [
+                -0.42455880581842115,
+                -0.13085472548207905
+              ]
+            },
+            "n_sites_present": 4
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.20211387873271028,
+              "fde_m": -0.25789016921038765
+            },
+            "ci95": {
+              "ade_m": [
+                -0.30581588303862345,
+                -0.12276543263153325
+              ],
+              "fde_m": [
+                -0.4814494049568135,
+                -0.08655825342348222
+              ]
+            },
+            "n_clips": 27
+          }
+        }
+      }
+    },
+    "turn_55": {
+      "n_windows": 55,
+      "group_counts": {
+        "america_crossroad": 51,
+        "italy_park": 0,
+        "japan_crossroad": 4,
+        "thailand_street": 0
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 1.159496,
+            "fde_m": 2.304466
+          },
+          "window_pooled": {
+            "ade_m": 1.849015,
+            "fde_m": 3.505861
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.96638,
+              "fde_m": 3.710354
+            },
+            "japan_crossroad": {
+              "ade_m": 0.352613,
+              "fde_m": 0.898577
+            }
+          }
+        },
+        "Kin_OLS5_CV": {
+          "group_equal": {
+            "ade_m": 1.792474,
+            "fde_m": 3.546023
+          },
+          "window_pooled": {
+            "ade_m": 2.955067,
+            "fde_m": 5.647159
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 3.152955,
+              "fde_m": 6.004799
+            },
+            "japan_crossroad": {
+              "ade_m": 0.431994,
+              "fde_m": 1.087248
+            }
+          }
+        },
+        "Kin_Median4_CV": {
+          "group_equal": {
+            "ade_m": 1.776438,
+            "fde_m": 3.516375
+          },
+          "window_pooled": {
+            "ade_m": 2.916801,
+            "fde_m": 5.574247
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 3.110905,
+              "fde_m": 5.924523
+            },
+            "japan_crossroad": {
+              "ade_m": 0.441971,
+              "fde_m": 1.108227
+            }
+          }
+        },
+        "Ours_PureTrajOnly": {
+          "group_equal": {
+            "ade_m": 1.066689,
+            "fde_m": 2.097412
+          },
+          "window_pooled": {
+            "ade_m": 1.656195,
+            "fde_m": 3.059442
+          },
+          "seed_sd_ade_m": 0.015097,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.756536,
+              "fde_m": 3.223192
+            },
+            "japan_crossroad": {
+              "ade_m": 0.376841,
+              "fde_m": 0.971632
+            }
+          }
+        },
+        "Ours_PureTrajAllNbr": {
+          "group_equal": {
+            "ade_m": 1.026039,
+            "fde_m": 1.989558
+          },
+          "window_pooled": {
+            "ade_m": 1.586124,
+            "fde_m": 2.865931
+          },
+          "seed_sd_ade_m": 0.016508,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.681457,
+              "fde_m": 3.015101
+            },
+            "japan_crossroad": {
+              "ade_m": 0.370622,
+              "fde_m": 0.964015
+            }
+          }
+        },
+        "Ours_TrajOnly": {
+          "group_equal": {
+            "ade_m": 1.055611,
+            "fde_m": 2.065607
+          },
+          "window_pooled": {
+            "ade_m": 1.639414,
+            "fde_m": 3.028837
+          },
+          "seed_sd_ade_m": 0.015491,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.738785,
+              "fde_m": 3.192791
+            },
+            "japan_crossroad": {
+              "ade_m": 0.372437,
+              "fde_m": 0.938423
+            }
+          }
+        },
+        "Ours_TrajPose": {
+          "group_equal": {
+            "ade_m": 1.034396,
+            "fde_m": 2.004732
+          },
+          "window_pooled": {
+            "ade_m": 1.608726,
+            "fde_m": 2.940785
+          },
+          "seed_sd_ade_m": 0.016541,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.706485,
+              "fde_m": 3.100113
+            },
+            "japan_crossroad": {
+              "ade_m": 0.362308,
+              "fde_m": 0.909351
+            }
+          }
+        },
+        "Ours_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.99651,
+            "fde_m": 1.914004
+          },
+          "window_pooled": {
+            "ade_m": 1.549665,
+            "fde_m": 2.800618
+          },
+          "seed_sd_ade_m": 0.018777,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.643819,
+              "fde_m": 2.951531
+            },
+            "japan_crossroad": {
+              "ade_m": 0.349202,
+              "fde_m": 0.876477
+            }
+          }
+        },
+        "Ours_IP_RIMM_SCPA": {
+          "group_equal": {
+            "ade_m": 0.986902,
+            "fde_m": 1.88552
+          },
+          "window_pooled": {
+            "ade_m": 1.538913,
+            "fde_m": 2.74979
+          },
+          "seed_sd_ade_m": 0.019997,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.632872,
+              "fde_m": 2.896899
+            },
+            "japan_crossroad": {
+              "ade_m": 0.340932,
+              "fde_m": 0.874142
+            }
+          }
+        },
+        "Ext1_MCENET_Frenet_EqualInput": {
+          "group_equal": {
+            "ade_m": 1.157714,
+            "fde_m": 2.203227
+          },
+          "window_pooled": {
+            "ade_m": 1.763512,
+            "fde_m": 3.224802
+          },
+          "seed_sd_ade_m": 0.205186,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.866627,
+              "fde_m": 3.398687
+            },
+            "japan_crossroad": {
+              "ade_m": 0.4488,
+              "fde_m": 1.007767
+            }
+          }
+        },
+        "Ext2_HST_Frenet": {
+          "group_equal": {
+            "ade_m": 1.133483,
+            "fde_m": 2.108786
+          },
+          "window_pooled": {
+            "ade_m": 1.675175,
+            "fde_m": 2.98924
+          },
+          "seed_sd_ade_m": 0.207736,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.767378,
+              "fde_m": 3.139105
+            },
+            "japan_crossroad": {
+              "ade_m": 0.499588,
+              "fde_m": 1.078467
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet": {
+          "group_equal": {
+            "ade_m": 1.110215,
+            "fde_m": 2.06367
+          },
+          "window_pooled": {
+            "ade_m": 1.653995,
+            "fde_m": 2.950215
+          },
+          "seed_sd_ade_m": 0.095353,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.746553,
+              "fde_m": 3.101117
+            },
+            "japan_crossroad": {
+              "ade_m": 0.473876,
+              "fde_m": 1.026222
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 1.176656,
+            "fde_m": 2.070816
+          },
+          "window_pooled": {
+            "ade_m": 1.819519,
+            "fde_m": 3.006079
+          },
+          "seed_sd_ade_m": 0.056722,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.928943,
+              "fde_m": 3.165273
+            },
+            "japan_crossroad": {
+              "ade_m": 0.424368,
+              "fde_m": 0.97636
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 1.235048,
+            "fde_m": 2.096025
+          },
+          "window_pooled": {
+            "ade_m": 1.842645,
+            "fde_m": 2.967984
+          },
+          "seed_sd_ade_m": 0.065269,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.946065,
+              "fde_m": 3.116403
+            },
+            "japan_crossroad": {
+              "ade_m": 0.524031,
+              "fde_m": 1.075647
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 1.052971,
+            "fde_m": 1.860614
+          },
+          "window_pooled": {
+            "ade_m": 1.613084,
+            "fde_m": 2.80053
+          },
+          "seed_sd_ade_m": 0.120969,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.708423,
+              "fde_m": 2.960516
+            },
+            "japan_crossroad": {
+              "ade_m": 0.397518,
+              "fde_m": 0.760711
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 1.052971,
+            "fde_m": 1.860614
+          },
+          "window_pooled": {
+            "ade_m": 1.613084,
+            "fde_m": 2.80053
+          },
+          "seed_sd_ade_m": 0.120969,
+          "by_group": {
+            "america_crossroad": {
+              "ade_m": 1.708423,
+              "fde_m": 2.960516
+            },
+            "japan_crossroad": {
+              "ade_m": 0.397518,
+              "fde_m": 0.760711
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_PureTrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.10996662606247283,
+              "fde_m": 0.026595514077072314
+            },
+            "ci95": {
+              "ade_m": [
+                -0.16691688083762413,
+                0.07463999938446957
+              ],
+              "fde_m": [
+                -0.09030176429209472,
+                0.4450030731947575
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.16332421854275073,
+              "fde_m": 0.05336282214682476
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2702755971107212,
+                0.16350975370192705
+              ],
+              "fde_m": [
+                -0.16651751655994507,
+                0.7507576441974151
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.12104449963744995,
+              "fde_m": -0.00520950838577562
+            },
+            "ci95": {
+              "ade_m": [
+                -0.19205634407543548,
+                0.059271730150703666
+              ],
+              "fde_m": [
+                -0.14620133751991357,
+                0.38267106589344957
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.18010509255506293,
+              "fde_m": 0.022757700218245174
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2805664695220595,
+                0.13917379942790503
+              ],
+              "fde_m": [
+                -0.1705666936024958,
+                0.657032802635843
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_PureTrajOnly_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.011077873574977113,
+              "fde_m": 0.03180502246284792
+            },
+            "ci95": {
+              "ade_m": [
+                -0.005319461081593391,
+                0.041763770521435636
+              ],
+              "fde_m": [
+                -0.020075271569810108,
+                0.13291085456561658
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.016780874012312205,
+              "fde_m": 0.030605121928579563
+            },
+            "ci95": {
+              "ade_m": [
+                0.009000488151321194,
+                0.03702346684223425
+              ],
+              "fde_m": [
+                0.003269043254064703,
+                0.10684043939565341
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_TrajOnly_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.18975304246313604,
+              "fde_m": -0.18529562305565608
+            },
+            "ci95": {
+              "ade_m": [
+                -0.2551944107662598,
+                0.030139255591079488
+              ],
+              "fde_m": [
+                -0.3149337430604583,
+                0.2863183190835977
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.28060629391889513,
+              "fde_m": -0.2562893192957432
+            },
+            "ci95": {
+              "ade_m": [
+                -0.3971308965036255,
+                0.10511500894853507
+              ],
+              "fde_m": [
+                -0.4877023072468159,
+                0.5445961561452612
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_IP_RIMM_minus_Official_ST_Full_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.06606791866998998,
+              "fde_m": 0.024907215230989203
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1309530404170185,
+                0.15956336614033062
+              ],
+              "fde_m": [
+                -0.11449446982031389,
+                0.46287731338152865
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.07417122214523142,
+              "fde_m": -0.050740327707080285
+            },
+            "ci95": {
+              "ade_m": [
+                -0.19304550039297125,
+                0.3096919060619176
+              ],
+              "fde_m": [
+                -0.29914704720890967,
+                0.6732446569320284
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.20065195673005043,
+              "fde_m": -0.09129275003328523
+            },
+            "ci95": {
+              "ade_m": [
+                -0.27014751142267485,
+                -0.010143506065076108
+              ],
+              "fde_m": [
+                -0.2108366670296367,
+                0.2717172924129732
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.23391846466766625,
+              "fde_m": -0.027199428131743284
+            },
+            "ci95": {
+              "ade_m": [
+                -0.3380094831327186,
+                0.08862104060078353
+              ],
+              "fde_m": [
+                -0.21756466628476648,
+                0.5680273911038992
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.01715899836431863,
+              "fde_m": -0.23364907855037653
+            },
+            "ci95": {
+              "ade_m": [
+                -0.21353181807051105,
+                0.1043092585086077
+              ],
+              "fde_m": [
+                -0.7600553889882165,
+                -0.031527326239508116
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.029495604637880923,
+              "fde_m": -0.4997824726021215
+            },
+            "ci95": {
+              "ade_m": [
+                -0.4019606163728667,
+                0.09952089721146624
+              ],
+              "fde_m": [
+                -1.3148655714497555,
+                -0.20260554156002242
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.10652612542882736,
+              "fde_m": -0.44385191683702196
+            },
+            "ci95": {
+              "ade_m": [
+                -0.34981535509374573,
+                -0.020299817153230447
+              ],
+              "fde_m": [
+                -0.9371505134320345,
+                -0.2578744105626486
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.23593067641154447,
+              "fde_m": -0.7053314641907847
+            },
+            "ci95": {
+              "ade_m": [
+                -0.6183702378192022,
+                -0.07920444173541556
+              ],
+              "fde_m": [
+                -1.4955976735869976,
+                -0.36008610788269724
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.058392875897317516,
+              "fde_m": 0.025208558435337543
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0016183161111337063,
+                0.08765876375884427
+              ],
+              "fde_m": [
+                -0.0676196328692978,
+                0.08764967403103359
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.023125606140793207,
+              "fde_m": -0.03809459780140011
+            },
+            "ci95": {
+              "ade_m": [
+                0.008662157989275603,
+                0.05534808000765016
+              ],
+              "fde_m": [
+                -0.061094758047477514,
+                0.05476506015522534
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.1820779996904635,
+              "fde_m": -0.23541139672198286
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20381895520416665,
+                -0.1288106518184356
+              ],
+              "fde_m": [
+                -0.33449952646321957,
+                -0.15496862712279996
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.22956067791445675,
+              "fde_m": -0.16745439378726285
+            },
+            "ci95": {
+              "ade_m": [
+                -0.25893482675507,
+                -0.1263105687054836
+              ],
+              "fde_m": [
+                -0.3477380800623311,
+                -0.08740502328020755
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "site_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_TrajAllNbr_minus_Ours_TrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.05910017171324089,
+              "fde_m": -0.15160277979329542
+            },
+            "ci95": {
+              "ade_m": [
+                -0.07711201316841403,
+                -0.0010433925595327662
+              ],
+              "fde_m": [
+                -0.19932866820931722,
+                -0.028533697884658916
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.08974880110387488,
+              "fde_m": -0.22821846916649816
+            },
+            "ci95": {
+              "ade_m": [
+                -0.1141903434224089,
+                0.006158191620502306
+              ],
+              "fde_m": [
+                -0.27758858845282963,
+                -0.02847772699140927
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_PureTrajAllNbr_minus_Ours_PureTrajOnly": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.04064907440558743,
+              "fde_m": -0.10785358668456711
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0564009822657482,
+                -0.0017410398412508006
+              ],
+              "fde_m": [
+                -0.15241424297298733,
+                -0.007741352856852947
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.07007121531568249,
+              "fde_m": -0.1935104822138757
+            },
+            "ci95": {
+              "ade_m": [
+                -0.08719705700553289,
+                0.00045005796862127733
+              ],
+              "fde_m": [
+                -0.22677466495655677,
+                -0.02201797923864087
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext2_HST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.14658101382631278,
+              "fde_m": -0.2232651660163322
+            },
+            "ci95": {
+              "ade_m": [
+                -0.22879461406753937,
+                0.07612806215583658
+              ],
+              "fde_m": [
+                -0.3741256546894176,
+                0.19459474059983997
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.13626251755724478,
+              "fde_m": -0.23945076574196075
+            },
+            "ci95": {
+              "ade_m": [
+                -0.22502840884948422,
+                0.21479884406129296
+              ],
+              "fde_m": [
+                -0.4114627815700001,
+                0.4248006895203667
+              ]
+            },
+            "n_clips": 8
+          }
+        },
+        "Ours_IP_RIMM_minus_Ext3_ST_Frenet": {
+          "site_equal": {
+            "mean": {
+              "ade_m": -0.1233122777908781,
+              "fde_m": -0.1781485353442398
+            },
+            "ci95": {
+              "ade_m": [
+                -0.19067325325043286,
+                0.08003030443224919
+              ],
+              "fde_m": [
+                -0.3151609546902162,
+                0.21688601324655082
+              ]
+            },
+            "n_sites_present": 2
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.11508191406429862,
+              "fde_m": -0.20042575631313878
+            },
+            "ci95": {
+              "ade_m": [
+                -0.20283096280469182,
+                0.21989895381521585
+              ],
+              "fde_m": [
+                -0.37489369225670743,
+                0.4385975588200914
+              ]
+            },
+            "n_clips": 8
+          }
+        }
+      }
+    }
+  },
+  "jrdb_heldout_3recordings_subgroups": {
+    "all_1124": {
+      "n_windows": 1124,
+      "group_counts": {
+        "gates-ai-lab-2019-02-08_0": 179,
+        "packard-poster-session-2019-03-20_1": 738,
+        "tressider-2019-03-16_0": 207
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.255225,
+            "fde_m": 0.504126
+          },
+          "window_pooled": {
+            "ade_m": 0.25125,
+            "fde_m": 0.491165
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.161762,
+              "fde_m": 0.330228
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.241882,
+              "fde_m": 0.467523
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.362031,
+              "fde_m": 0.714626
+            }
+          }
+        },
+        "Ours_EKR6_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.241169,
+            "fde_m": 0.464573
+          },
+          "window_pooled": {
+            "ade_m": 0.236616,
+            "fde_m": 0.447568
+          },
+          "seed_sd_ade_m": 4.5e-05,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.149711,
+              "fde_m": 0.292172
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.226707,
+              "fde_m": 0.419487
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.34709,
+              "fde_m": 0.68206
+            }
+          }
+        },
+        "Ours_EKR6_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.241235,
+            "fde_m": 0.463827
+          },
+          "window_pooled": {
+            "ade_m": 0.237276,
+            "fde_m": 0.449044
+          },
+          "seed_sd_ade_m": 0.000237,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.1477,
+              "fde_m": 0.285811
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.227922,
+              "fde_m": 0.423149
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.348082,
+              "fde_m": 0.682521
+            }
+          }
+        },
+        "Ours_EKR6_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.239026,
+            "fde_m": 0.456897
+          },
+          "window_pooled": {
+            "ade_m": 0.236383,
+            "fde_m": 0.442434
+          },
+          "seed_sd_ade_m": 0.00056,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.149762,
+              "fde_m": 0.28955
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.228724,
+              "fde_m": 0.417456
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.338593,
+              "fde_m": 0.663686
+            }
+          }
+        },
+        "Ours_EKR6_Full": {
+          "group_equal": {
+            "ade_m": 0.23968,
+            "fde_m": 0.457691
+          },
+          "window_pooled": {
+            "ade_m": 0.236954,
+            "fde_m": 0.443446
+          },
+          "seed_sd_ade_m": 0.000492,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.148386,
+              "fde_m": 0.285871
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.229095,
+              "fde_m": 0.418478
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.34156,
+              "fde_m": 0.668725
+            }
+          }
+        },
+        "Ext2_HST_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.282939,
+            "fde_m": 0.514294
+          },
+          "window_pooled": {
+            "ade_m": 0.27492,
+            "fde_m": 0.491031
+          },
+          "seed_sd_ade_m": 0.032057,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.189761,
+              "fde_m": 0.329514
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.261051,
+              "fde_m": 0.455309
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.398006,
+              "fde_m": 0.758058
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.276319,
+            "fde_m": 0.514664
+          },
+          "window_pooled": {
+            "ade_m": 0.271365,
+            "fde_m": 0.499194
+          },
+          "seed_sd_ade_m": 0.027318,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.185133,
+              "fde_m": 0.334111
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.261023,
+              "fde_m": 0.472397
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.382801,
+              "fde_m": 0.737485
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.26132,
+            "fde_m": 0.48373
+          },
+          "window_pooled": {
+            "ade_m": 0.255271,
+            "fde_m": 0.465101
+          },
+          "seed_sd_ade_m": 0.007896,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.177403,
+              "fde_m": 0.322355
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.24409,
+              "fde_m": 0.435787
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.362467,
+              "fde_m": 0.693049
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.275029,
+            "fde_m": 0.499855
+          },
+          "window_pooled": {
+            "ade_m": 0.268627,
+            "fde_m": 0.481684
+          },
+          "seed_sd_ade_m": 0.008862,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.192581,
+              "fde_m": 0.341489
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.257129,
+              "fde_m": 0.453041
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.375378,
+              "fde_m": 0.705035
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.270156,
+            "fde_m": 0.496424
+          },
+          "window_pooled": {
+            "ade_m": 0.263243,
+            "fde_m": 0.480312
+          },
+          "seed_sd_ade_m": 0.005219,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.181235,
+              "fde_m": 0.331562
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.250834,
+              "fde_m": 0.453625
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.3784,
+              "fde_m": 0.704085
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.270156,
+            "fde_m": 0.496424
+          },
+          "window_pooled": {
+            "ade_m": 0.263243,
+            "fde_m": 0.480312
+          },
+          "seed_sd_ade_m": 0.005219,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.181235,
+              "fde_m": 0.331562
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.250834,
+              "fde_m": 0.453625
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.3784,
+              "fde_m": 0.704085
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_EKR6_Full_minus_Official_ST_Full_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.030476282423542573,
+              "fde_m": -0.03873249250397017
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0368408468467505,
+                -0.021739451468902576
+              ],
+              "fde_m": [
+                -0.04569153316349764,
+                -0.03514660418334979
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.02628973375824548,
+              "fde_m": -0.03686509051400914
+            },
+            "ci95": {
+              "ade_m": [
+                -0.03198246966212666,
+                -0.02023705372497871
+              ],
+              "fde_m": [
+                -0.04787098527907501,
+                -0.02535295255842881
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Ours_EKR6_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.02015095261608307,
+              "fde_m": -0.019157474319541814
+            },
+            "ci95": {
+              "ade_m": [
+                -0.027692752977596446,
+                -0.015377203443942465
+              ],
+              "fde_m": [
+                -0.03018275193381619,
+                -0.010989026106952288
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.018655396039855922,
+              "fde_m": -0.017533200133158962
+            },
+            "ci95": {
+              "ade_m": [
+                -0.021612402618756132,
+                -0.015758367422255174
+              ],
+              "fde_m": [
+                -0.02323962250966105,
+                -0.011437366566587814
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Ours_EKR6_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.033794568578269214,
+              "fde_m": -0.03602792889347838
+            },
+            "ci95": {
+              "ade_m": [
+                -0.04488080437946871,
+                -0.0272961257381764
+              ],
+              "fde_m": [
+                -0.05567785659808939,
+                -0.022513813530433677
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.03135103417899767,
+              "fde_m": -0.032639748885381556
+            },
+            "ci95": {
+              "ade_m": [
+                -0.03585574741123069,
+                -0.027101407152579644
+              ],
+              "fde_m": [
+                -0.042527817686558736,
+                -0.02393141499281675
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.006095179117425229,
+              "fde_m": -0.020394937289773613
+            },
+            "ci95": {
+              "ade_m": [
+                0.0004361916580455014,
+                0.015641031221793632
+              ],
+              "fde_m": [
+                -0.03173541060908242,
+                -0.00787293477044357
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.004021149770973898,
+              "fde_m": -0.026064338893949966
+            },
+            "ci95": {
+              "ade_m": [
+                -0.002028151156536365,
+                0.010091965848013012
+              ],
+              "fde_m": [
+                -0.038183331536699165,
+                -0.014418407329299486
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.014931412713012801,
+              "fde_m": -0.007701315468242009
+            },
+            "ci95": {
+              "ade_m": [
+                0.008952260664371516,
+                0.019472557709846138
+              ],
+              "fde_m": [
+                -0.01389805747881029,
+                0.0013349088166977165
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.011993617519294078,
+              "fde_m": -0.010853881560403997
+            },
+            "ci95": {
+              "ade_m": [
+                0.005557379477703722,
+                0.01868995687883259
+              ],
+              "fde_m": [
+                -0.02343921645220583,
+                0.0021825156150434917
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.013708944704694156,
+              "fde_m": 0.016124609188351176
+            },
+            "ci95": {
+              "ade_m": [
+                0.01291075722781596,
+                0.015177574992451473
+              ],
+              "fde_m": [
+                0.011986125959385663,
+                0.019134105901178654
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.013355629063560689,
+              "fde_m": 0.01658299524894739
+            },
+            "ci95": {
+              "ade_m": [
+                0.011289046440061859,
+                0.015562944321433812
+              ],
+              "fde_m": [
+                0.009574506930649655,
+                0.02416360440661589
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.004872711109106574,
+              "fde_m": -0.003430987366819592
+            },
+            "ci95": {
+              "ade_m": [
+                -0.011346048504398966,
+                0.0030224708789593105
+              ],
+              "fde_m": [
+                -0.009926262314037362,
+                0.0005837574257828807
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.005383161315240515,
+              "fde_m": -0.001372537915401433
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0096690757004301,
+                -0.0007391452941763463
+              ],
+              "fde_m": [
+                -0.010054303996797473,
+                0.007630434164255027
+              ]
+            },
+            "n_clips": 132
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 132
+          }
+        }
+      }
+    },
+    "lowdisp_76": {
+      "n_windows": 76,
+      "group_counts": {
+        "gates-ai-lab-2019-02-08_0": 5,
+        "packard-poster-session-2019-03-20_1": 65,
+        "tressider-2019-03-16_0": 6
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.355153,
+            "fde_m": 0.713219
+          },
+          "window_pooled": {
+            "ade_m": 0.402591,
+            "fde_m": 0.753294
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.357693,
+              "fde_m": 0.792709
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.416302,
+              "fde_m": 0.766188
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.291465,
+              "fde_m": 0.580761
+            }
+          }
+        },
+        "Ours_EKR6_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.352359,
+            "fde_m": 0.699626
+          },
+          "window_pooled": {
+            "ade_m": 0.391436,
+            "fde_m": 0.718463
+          },
+          "seed_sd_ade_m": 0.000228,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.35304,
+              "fde_m": 0.769751
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.402707,
+              "fde_m": 0.725079
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.30133,
+              "fde_m": 0.604048
+            }
+          }
+        },
+        "Ours_EKR6_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.350159,
+            "fde_m": 0.697088
+          },
+          "window_pooled": {
+            "ade_m": 0.39008,
+            "fde_m": 0.714826
+          },
+          "seed_sd_ade_m": 0.000384,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.354509,
+              "fde_m": 0.775582
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.401657,
+              "fde_m": 0.721268
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.294311,
+              "fde_m": 0.594415
+            }
+          }
+        },
+        "Ours_EKR6_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.364847,
+            "fde_m": 0.71654
+          },
+          "window_pooled": {
+            "ade_m": 0.400014,
+            "fde_m": 0.723116
+          },
+          "seed_sd_ade_m": 0.00256,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.400599,
+              "fde_m": 0.857603
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.410752,
+              "fde_m": 0.727401
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.28319,
+              "fde_m": 0.564616
+            }
+          }
+        },
+        "Ours_EKR6_Full": {
+          "group_equal": {
+            "ade_m": 0.366487,
+            "fde_m": 0.719208
+          },
+          "window_pooled": {
+            "ade_m": 0.400957,
+            "fde_m": 0.726926
+          },
+          "seed_sd_ade_m": 0.002272,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.405879,
+              "fde_m": 0.86124
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.411557,
+              "fde_m": 0.731557
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.282024,
+              "fde_m": 0.564827
+            }
+          }
+        },
+        "Ext2_HST_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.39891,
+            "fde_m": 0.770721
+          },
+          "window_pooled": {
+            "ade_m": 0.415248,
+            "fde_m": 0.743978
+          },
+          "seed_sd_ade_m": 0.024585,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.37517,
+              "fde_m": 0.778378
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.419553,
+              "fde_m": 0.736402
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.402008,
+              "fde_m": 0.797384
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.385753,
+            "fde_m": 0.750095
+          },
+          "window_pooled": {
+            "ade_m": 0.433138,
+            "fde_m": 0.782722
+          },
+          "seed_sd_ade_m": 0.038222,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.368334,
+              "fde_m": 0.76427
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.446496,
+              "fde_m": 0.792363
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.34243,
+              "fde_m": 0.693651
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.370319,
+            "fde_m": 0.708954
+          },
+          "window_pooled": {
+            "ade_m": 0.403802,
+            "fde_m": 0.728438
+          },
+          "seed_sd_ade_m": 0.003936,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.375263,
+              "fde_m": 0.784529
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.413534,
+              "fde_m": 0.735333
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.322161,
+              "fde_m": 0.607
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.37716,
+            "fde_m": 0.711837
+          },
+          "window_pooled": {
+            "ade_m": 0.412092,
+            "fde_m": 0.741979
+          },
+          "seed_sd_ade_m": 0.006155,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.400926,
+              "fde_m": 0.834379
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.42256,
+              "fde_m": 0.752741
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.307993,
+              "fde_m": 0.54839
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.36346,
+            "fde_m": 0.710698
+          },
+          "window_pooled": {
+            "ade_m": 0.413717,
+            "fde_m": 0.750879
+          },
+          "seed_sd_ade_m": 0.006137,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.386279,
+              "fde_m": 0.815973
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.428585,
+              "fde_m": 0.764241
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.275517,
+              "fde_m": 0.551879
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.36346,
+            "fde_m": 0.710698
+          },
+          "window_pooled": {
+            "ade_m": 0.413717,
+            "fde_m": 0.750879
+          },
+          "seed_sd_ade_m": 0.006137,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 0.386279,
+              "fde_m": 0.815973
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.428585,
+              "fde_m": 0.764241
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.275517,
+              "fde_m": 0.551879
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_EKR6_Full_minus_Official_ST_Full_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.00302614719576698,
+              "fde_m": 0.008510357136591332
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01702753939428155,
+                0.019599240563416546
+              ],
+              "fde_m": [
+                -0.03268383439146511,
+                0.0452668428384038
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.012759913359239773,
+              "fde_m": -0.023952982151002656
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0416460717423954,
+                0.016132043248351442
+              ],
+              "fde_m": [
+                -0.08325838981268549,
+                0.033549340724776174
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Ours_EKR6_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.01796059236479669,
+              "fde_m": -0.00932795535654716
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0222236292604238,
+                -0.01082705052814104
+              ],
+              "fde_m": [
+                -0.014778030085627262,
+                -0.002951158869671485
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.012366618611397867,
+              "fde_m": -0.00997567257997951
+            },
+            "ci95": {
+              "ade_m": [
+                -0.01855378180227708,
+                -0.005963619215660501
+              ],
+              "fde_m": [
+                -0.02171716751572225,
+                0.0019622662151888384
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Ours_EKR6_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.02700071297756867,
+              "fde_m": -0.014748517202526346
+            },
+            "ci95": {
+              "ade_m": [
+                -0.04641620016878765,
+                -0.013682418064706423
+              ],
+              "fde_m": [
+                -0.05879692463450836,
+                0.046024993137994574
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.022011899403696744,
+              "fde_m": -0.02715289436268178
+            },
+            "ci95": {
+              "ade_m": [
+                -0.031189566826101616,
+                -0.012816463404038572
+              ],
+              "fde_m": [
+                -0.04940685936701973,
+                -0.005074394172628326
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.015166043663024681,
+              "fde_m": -0.004265491922797213
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0027686917807548442,
+                0.03069612734633458
+              ],
+              "fde_m": [
+                -0.030854557323048305,
+                0.02623891488392906
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0012113852032422947,
+              "fde_m": -0.024855485570275358
+            },
+            "ci95": {
+              "ade_m": [
+                -0.015687827990223946,
+                0.018364580739948375
+              ],
+              "fde_m": [
+                -0.05605619074369502,
+                0.007300855803979331
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.008306888395070154,
+              "fde_m": -0.002521842789637248
+            },
+            "ci95": {
+              "ade_m": [
+                -0.015948479629918078,
+                0.02858692405302545
+              ],
+              "fde_m": [
+                -0.02888198003869996,
+                0.023263414159363737
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.01112615910555683,
+              "fde_m": -0.002414833832339342
+            },
+            "ci95": {
+              "ade_m": [
+                -0.00810177650497105,
+                0.03153946773230978
+              ],
+              "fde_m": [
+                -0.03766482691165801,
+                0.03627349187887744
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.0068402590534649005,
+              "fde_m": 0.0028829729509282135
+            },
+            "ci95": {
+              "ade_m": [
+                -0.014167995490774148,
+                0.02566233129751418
+              ],
+              "fde_m": [
+                -0.05860951882475193,
+                0.04985065981932752
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.008289768046453667,
+              "fde_m": 0.013540812459627823
+            },
+            "ci95": {
+              "ade_m": [
+                0.002070287662668302,
+                0.01461965885062016
+              ],
+              "fde_m": [
+                -0.004170673852175214,
+                0.03235809914206459
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.013699414321419431,
+              "fde_m": -0.0011393238177682529
+            },
+            "ci95": {
+              "ade_m": [
+                -0.032476611485478514,
+                0.006024471189203268
+              ],
+              "fde_m": [
+                -0.018406412330691395,
+                0.011499816975263736
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.00162500585586087,
+              "fde_m": 0.008899839278308197
+            },
+            "ci95": {
+              "ade_m": [
+                -0.009723042538750996,
+                0.013483789446812186
+              ],
+              "fde_m": [
+                -0.008088455463279676,
+                0.02673961082925892
+              ]
+            },
+            "n_clips": 65
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 65
+          }
+        }
+      }
+    },
+    "turn_47": {
+      "n_windows": 47,
+      "group_counts": {
+        "gates-ai-lab-2019-02-08_0": 6,
+        "packard-poster-session-2019-03-20_1": 29,
+        "tressider-2019-03-16_0": 12
+      },
+      "models": {
+        "Kin_Last2_CV": {
+          "group_equal": {
+            "ade_m": 0.899275,
+            "fde_m": 1.860623
+          },
+          "window_pooled": {
+            "ade_m": 0.84929,
+            "fde_m": 1.700085
+          },
+          "seed_sd_ade_m": 0.0,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.076649,
+              "fde_m": 2.322743
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.823683,
+              "fde_m": 1.579882
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.797493,
+              "fde_m": 1.679244
+            }
+          }
+        },
+        "Ours_EKR6_TrajOnly": {
+          "group_equal": {
+            "ade_m": 0.891005,
+            "fde_m": 1.834559
+          },
+          "window_pooled": {
+            "ade_m": 0.841497,
+            "fde_m": 1.675282
+          },
+          "seed_sd_ade_m": 2.4e-05,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.059857,
+              "fde_m": 2.276801
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.813724,
+              "fde_m": 1.55029
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.799435,
+              "fde_m": 1.676587
+            }
+          }
+        },
+        "Ours_EKR6_TrajPose": {
+          "group_equal": {
+            "ade_m": 0.877097,
+            "fde_m": 1.803032
+          },
+          "window_pooled": {
+            "ade_m": 0.832823,
+            "fde_m": 1.656427
+          },
+          "seed_sd_ade_m": 0.001508,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.025412,
+              "fde_m": 2.195728
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.80704,
+              "fde_m": 1.536311
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.798839,
+              "fde_m": 1.677057
+            }
+          }
+        },
+        "Ours_EKR6_TrajAllNbr": {
+          "group_equal": {
+            "ade_m": 0.863912,
+            "fde_m": 1.746441
+          },
+          "window_pooled": {
+            "ade_m": 0.79685,
+            "fde_m": 1.560153
+          },
+          "seed_sd_ade_m": 0.003247,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.059439,
+              "fde_m": 2.200104
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.747515,
+              "fde_m": 1.391526
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.784783,
+              "fde_m": 1.647693
+            }
+          }
+        },
+        "Ours_EKR6_Full": {
+          "group_equal": {
+            "ade_m": 0.864459,
+            "fde_m": 1.744728
+          },
+          "window_pooled": {
+            "ade_m": 0.797658,
+            "fde_m": 1.561158
+          },
+          "seed_sd_ade_m": 0.005552,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.060824,
+              "fde_m": 2.193219
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.749081,
+              "fde_m": 1.395502
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.783471,
+              "fde_m": 1.645464
+            }
+          }
+        },
+        "Ext2_HST_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.890585,
+            "fde_m": 1.807915
+          },
+          "window_pooled": {
+            "ade_m": 0.84294,
+            "fde_m": 1.657883
+          },
+          "seed_sd_ade_m": 0.009367,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.033466,
+              "fde_m": 2.193992
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.809287,
+              "fde_m": 1.529383
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.829002,
+              "fde_m": 1.70037
+            }
+          }
+        },
+        "Ext3_SocialTransmotion_Frenet_3DPose": {
+          "group_equal": {
+            "ade_m": 0.897786,
+            "fde_m": 1.822296
+          },
+          "window_pooled": {
+            "ade_m": 0.860029,
+            "fde_m": 1.695328
+          },
+          "seed_sd_ade_m": 0.032012,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.025845,
+              "fde_m": 2.152063
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.838596,
+              "fde_m": 1.587656
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.828916,
+              "fde_m": 1.727168
+            }
+          }
+        },
+        "Official_ST_TrajOnly_Tuned": {
+          "group_equal": {
+            "ade_m": 0.898578,
+            "fde_m": 1.838344
+          },
+          "window_pooled": {
+            "ade_m": 0.849975,
+            "fde_m": 1.684384
+          },
+          "seed_sd_ade_m": 0.00673,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.065034,
+              "fde_m": 2.273459
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.822954,
+              "fde_m": 1.566259
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.807746,
+              "fde_m": 1.675314
+            }
+          }
+        },
+        "Official_ST_TrajPose_Tuned": {
+          "group_equal": {
+            "ade_m": 0.909841,
+            "fde_m": 1.871038
+          },
+          "window_pooled": {
+            "ade_m": 0.863143,
+            "fde_m": 1.720198
+          },
+          "seed_sd_ade_m": 0.008722,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.068739,
+              "fde_m": 2.301355
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.836818,
+              "fde_m": 1.605886
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.823965,
+              "fde_m": 1.705874
+            }
+          }
+        },
+        "Official_ST_Full_Tuned": {
+          "group_equal": {
+            "ade_m": 0.900648,
+            "fde_m": 1.848097
+          },
+          "window_pooled": {
+            "ade_m": 0.858947,
+            "fde_m": 1.706397
+          },
+          "seed_sd_ade_m": 0.007547,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.033993,
+              "fde_m": 2.215163
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.832422,
+              "fde_m": 1.585891
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.835528,
+              "fde_m": 1.743238
+            }
+          }
+        },
+        "Official_ST_Full_AuthorDefault": {
+          "group_equal": {
+            "ade_m": 0.900648,
+            "fde_m": 1.848097
+          },
+          "window_pooled": {
+            "ade_m": 0.858947,
+            "fde_m": 1.706397
+          },
+          "seed_sd_ade_m": 0.007547,
+          "by_group": {
+            "gates-ai-lab-2019-02-08_0": {
+              "ade_m": 1.033993,
+              "fde_m": 2.215163
+            },
+            "packard-poster-session-2019-03-20_1": {
+              "ade_m": 0.832422,
+              "fde_m": 1.585891
+            },
+            "tressider-2019-03-16_0": {
+              "ade_m": 0.835528,
+              "fde_m": 1.743238
+            }
+          }
+        }
+      },
+      "paired_ci95": {
+        "Ours_EKR6_Full_minus_Official_ST_Full_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.03618897329178894,
+              "fde_m": -0.10336886937121152
+            },
+            "ci95": {
+              "ade_m": [
+                -0.08334141927825713,
+                0.026831787156373004
+              ],
+              "fde_m": [
+                -0.19038883736889203,
+                -0.021944119864100275
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.06128931679091513,
+              "fde_m": -0.14523882581808895
+            },
+            "ci95": {
+              "ade_m": [
+                -0.11031926375249657,
+                -0.014890377722775038
+              ],
+              "fde_m": [
+                -0.23611925654790075,
+                -0.06019665849746168
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Ours_EKR6_TrajOnly_minus_Official_ST_TrajOnly_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.007572601042944753,
+              "fde_m": -0.0037845891763863544
+            },
+            "ci95": {
+              "ade_m": [
+                -0.009229915352687539,
+                -0.0051775212426712165
+              ],
+              "fde_m": [
+                -0.015969623770184717,
+                0.003342154037351275
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.008477810023099403,
+              "fde_m": -0.0091017391205778
+            },
+            "ci95": {
+              "ade_m": [
+                -0.011709448103286097,
+                -0.005415720072395003
+              ],
+              "fde_m": [
+                -0.018467148370220274,
+                -0.00027225862264571406
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Ours_EKR6_TrajPose_minus_Official_ST_TrajPose_Tuned": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.03274382612292444,
+              "fde_m": -0.06800614764337726
+            },
+            "ci95": {
+              "ade_m": [
+                -0.043327554789821816,
+                -0.025125629572198733
+              ],
+              "fde_m": [
+                -0.10562677750876892,
+                -0.028817230616492884
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.03032007254896056,
+              "fde_m": -0.06377076684663316
+            },
+            "ci95": {
+              "ade_m": [
+                -0.04203747815789121,
+                -0.020489215621783328
+              ],
+              "fde_m": [
+                -0.09427432181004473,
+                -0.036850378413007645
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Official_ST_TrajOnly_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.0006969461020725695,
+              "fde_m": -0.022279117740130177
+            },
+            "ci95": {
+              "ade_m": [
+                -0.011614773412533086,
+                0.010252570852402351
+              ],
+              "fde_m": [
+                -0.04928406002845043,
+                -0.003930179493350006
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0006853568748320737,
+              "fde_m": -0.015700783220213094
+            },
+            "ci95": {
+              "ade_m": [
+                -0.005896438768820043,
+                0.007018036142711578
+              ],
+              "fde_m": [
+                -0.02847744185767475,
+                -0.004118414574712956
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Official_ST_Full_Tuned_minus_Last2_CV": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.0013725177751701307,
+              "fde_m": -0.012525930831096682
+            },
+            "ci95": {
+              "ade_m": [
+                -0.0426565529139585,
+                0.03803478474331049
+              ],
+              "fde_m": [
+                -0.10758038541452412,
+                0.06399378440847732
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.009657838783501462,
+              "fde_m": 0.006312735048607001
+            },
+            "ci95": {
+              "ade_m": [
+                -0.010093899193275547,
+                0.029158331664284203
+              ],
+              "fde_m": [
+                -0.03488207971543698,
+                0.04539541264059451
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Official_ST_TrajPose_minus_TrajOnly": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.011262589759035343,
+              "fde_m": 0.03269420024890294
+            },
+            "ci95": {
+              "ade_m": [
+                0.003704711292250621,
+                0.016219256617957475
+              ],
+              "fde_m": [
+                0.02789574187450561,
+                0.03962668110645367
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.013168289081043266,
+              "fde_m": 0.035814262479216694
+            },
+            "ci95": {
+              "ade_m": [
+                0.006243185744566529,
+                0.020427305963456974
+              ],
+              "fde_m": [
+                0.01782393365098689,
+                0.054460628322509495
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Official_ST_Full_minus_TrajPose": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": -0.009193125881792637,
+              "fde_m": -0.022941013339869438
+            },
+            "ci95": {
+              "ade_m": [
+                -0.03474649079367603,
+                0.011562957272950675
+              ],
+              "fde_m": [
+                -0.0861920672605793,
+                0.03736378613607779
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": -0.004195807172373877,
+              "fde_m": -0.013800744210396591
+            },
+            "ci95": {
+              "ade_m": [
+                -0.020138299703775293,
+                0.012413977283962131
+              ],
+              "fde_m": [
+                -0.046189732216912006,
+                0.019093742702625056
+              ]
+            },
+            "n_clips": 33
+          }
+        },
+        "Official_ST_Full_Tuned_minus_AuthorDefault": {
+          "scene_equal": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "window_pooled": {
+            "mean": {
+              "ade_m": 0.0,
+              "fde_m": 0.0
+            },
+            "ci95": {
+              "ade_m": [
+                0.0,
+                0.0
+              ],
+              "fde_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "n_clips": 33
+          }
+        }
+      }
+    }
+  }
+}

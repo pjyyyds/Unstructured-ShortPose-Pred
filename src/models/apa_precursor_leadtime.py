@@ -124,6 +124,7 @@ def build_delayed_onset_start_stop_candidates(
     pred_delay_s: np.ndarray,
     fut_s: np.ndarray,
     dt_obs: float = 0.1,
+    strict_o2_zero_fallback: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Construct delayed-onset APA Start (along body coronal facing) and Stop braking curves."""
     n = len(hist_xy)
@@ -131,8 +132,13 @@ def build_delayed_onset_start_stop_candidates(
     spd = np.linalg.norm(v_vec, axis=-1, keepdims=True)
     # Direction: coronal facing when stationary, blended with velocity when moving
     fn = np.linalg.norm(coronal_facing_xy, axis=-1, keepdims=True)
-    f_dir = np.where(fn > 1e-4, coronal_facing_xy / np.maximum(fn, 1e-6), np.array([[1.0, 0.0]]))
-    v_dir = np.where(spd > 0.25, v_vec / np.maximum(spd, 1e-6), f_dir)
+    if strict_o2_zero_fallback:
+        u_vel = np.where(spd > 1e-4, v_vec / np.maximum(spd, 1e-6), np.zeros((1, 2), dtype=np.float64))
+        f_dir = np.where(fn > 1e-4, coronal_facing_xy / np.maximum(fn, 1e-6), u_vel)
+        v_dir = np.where(spd > 0.25, u_vel, f_dir)
+    else:
+        f_dir = np.where(fn > 1e-4, coronal_facing_xy / np.maximum(fn, 1e-6), np.array([[1.0, 0.0]]))
+        v_dir = np.where(spd > 0.25, v_vec / np.maximum(spd, 1e-6), f_dir)
     d_s = np.clip(pred_delay_s, 0.0, 1.6)[:, None]
     tau_eff = np.maximum(fut_s - d_s, 0.0)  # [N, T_fut]: zero motion before predicted onset delay!
     # Smooth human gait initiation: a = 1.1 m/s^2 capped at 1.15 m/s cruise

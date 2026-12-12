@@ -1,0 +1,9151 @@
+{
+  "original": "https://www.cvlibs.net/datasets/kitti/eval_tracking.php",
+  "citation": "Geiger, Lenz and Urtasun, Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite, CVPR 2012",
+  "source": "https://huggingface.co/datasets/trackbench/kitti_tracking/tree/771bcacef7a36a22848876c3d2221ab1b591ab99/annotations",
+  "sha256": {
+    "boxes": "b93e0fd840a87007b1e129b43614ce8d02c0b2fe05115c3f5343159931344c1d",
+    "boxes_3d": "b1ba144e901e012ecb05f72d3b19a83d8b79273b54bb3215e4c5565ef590a5e0"
+  },
+  "license": "CC BY-NC-SA 3.0. TrackBench repackaging of KITTI Tracking labels. Aggregate statistics only.",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "duckdb_version": "1.4.4",
+  "protocol": [
+    "All numeric outcomes below are relative to each frame's moving camera, in X,Z meters, reported as [ADE,FDE] cm. NO OXTS ego compensation. No images, pose, calibration, supplied velocities, or ego-vehicle edge used. Do not pool with fixed-world benchmarks or use to infer pedestrian-only kinematics.",
+    "KITTI tracking annotation codes 0 fully visible, 1 partly occluded, 2 largely occluded, 3 unknown. TrackBench's 2D and 3D tables joined exactly once per sequence/track/frame. Nominal 10 Hz. 5 labeled X,Z pairs over 0.4s, then 30 steps. Requires complete trajectories despite occlusion. Forecasting conditional on labels, not the ability to detect an obscured person. Severity never enters a model.",
+    "PINNS pretrained Wave 109 IP coupler, frozen at 5 seeds. ip without graph, graph same weights with neighbors. Wave 93 pure_motion separately trained. Direct and IP outputs scored before averaging across seeds. Up to 12 neighbors within 10m, cyclists mapped to nonmotor users, motor vehicles from labeled tracks only. No use of sequence-average ego speed in graph construction.",
+    "Primary disjoint = fixed 35-step blocks. Secondary first_track = first such block per track. emergence reproduces Wave 92 selection allowing prior frames before the observed five. The prior_or_initial_occlusion rule accepts initial occlusion without subsequent clearance. clear_now_earlier_8 requires t0 clear and at least one occluded observation in up to 8 previous frames.",
+    "t0 is the decision-time code. peak is the worst of the five observed codes with any unknown placed separately. affected is the number of partially/largely occluded observations, dropping unknown-containing windows. These are natural differences in observed labels, not a randomized intervention or controlled sensor dropout.",
+    "Pooled averages over windows. Sequence_equal averages over included recordings. Paired intervals resample whole sequences 10000 times conditional on these videos. Sign flips are two-sided sensitivity tests assuming symmetric independent sequence contributions. Within estimates compare disjoint windows in the same sequence or the same pedestrian track with both grades, one equally weighted difference per contributing unit and resampling at sequence level. Exploratory, no multiplicity correction, residual ego motion, behavior, weather and distance confounding."
+  ],
+  "audit": {
+    "w92_union": 304,
+    "disjoint_and_emergence": 44,
+    "mean_t0_height_px": 98.345,
+    "disjoint_tracks": 101
+  },
+  "groups": {
+    "disjoint": {
+      "n": 249,
+      "sequences": 11,
+      "distinct_tracks": 101,
+      "largest_sequence_n": 141,
+      "median_observed_relative_speed_mps": 1.483,
+      "median_depth_m": 15.3304,
+      "median_height_px": 85.3621,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        145,
+        61,
+        42,
+        1
+      ],
+      "neighbor_count_nonempty": 238,
+      "cm": {
+        "cv": {
+          "pooled": [
+            81.6299,
+            192.9603
+          ],
+          "sequence_equal": [
+            159.6612,
+            376.1449
+          ]
+        },
+        "ols": {
+          "pooled": [
+            85.6631,
+            199.9101
+          ],
+          "sequence_equal": [
+            215.2916,
+            482.9812
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            88.7302,
+            202.0039
+          ],
+          "sequence_equal": [
+            132.6345,
+            311.2107
+          ]
+        },
+        "ip": {
+          "pooled": [
+            80.1542,
+            184.1776
+          ],
+          "sequence_equal": [
+            130.8298,
+            286.0838
+          ]
+        },
+        "graph": {
+          "pooled": [
+            80.1682,
+            184.4206
+          ],
+          "sequence_equal": [
+            130.9008,
+            286.5961
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -1.4617,
+            -8.5397
+          ],
+          "sequence_equal": [
+            -28.7603,
+            -89.5488
+          ],
+          "pooled_95": [
+            [
+              -32.4319,
+              7.7068
+            ],
+            [
+              -98.0976,
+              20.9593
+            ]
+          ],
+          "ade_sign_p": 0.791015625,
+          "seed_ade": [
+            -2.2236,
+            -1.5003,
+            -0.8626,
+            -1.1662,
+            -1.5557
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.4949,
+            -15.4895
+          ],
+          "sequence_equal": [
+            -84.3908,
+            -196.3851
+          ],
+          "pooled_95": [
+            [
+              -53.6202,
+              6.3332
+            ],
+            [
+              -138.2355,
+              18.5893
+            ]
+          ],
+          "ade_sign_p": 0.4208984375,
+          "seed_ade": [
+            -6.2569,
+            -5.5335,
+            -4.8958,
+            -5.1995,
+            -5.5889
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -1.4757,
+            -8.7827
+          ],
+          "sequence_equal": [
+            -28.8314,
+            -90.0611
+          ],
+          "pooled_95": [
+            [
+              -31.9101,
+              7.5025
+            ],
+            [
+              -97.1873,
+              19.6823
+            ]
+          ],
+          "ade_sign_p": 0.7822265625,
+          "seed_ade": [
+            -2.1185,
+            -1.4158,
+            -1.1674,
+            -1.2577,
+            -1.4189
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.014,
+            0.243
+          ],
+          "sequence_equal": [
+            0.071,
+            0.5124
+          ],
+          "pooled_95": [
+            [
+              -0.5872,
+              0.68
+            ],
+            [
+              -0.9217,
+              1.9947
+            ]
+          ],
+          "ade_sign_p": 0.8984375,
+          "seed_ade": [
+            -0.1051,
+            -0.0844,
+            0.3048,
+            0.0915,
+            -0.1367
+          ]
+        }
+      }
+    },
+    "first_track": {
+      "n": 101,
+      "sequences": 11,
+      "distinct_tracks": 101,
+      "largest_sequence_n": 53,
+      "median_observed_relative_speed_mps": 1.7267,
+      "median_depth_m": 22.6848,
+      "median_height_px": 56.7706,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        49,
+        31,
+        20,
+        1
+      ],
+      "neighbor_count_nonempty": 92,
+      "cm": {
+        "cv": {
+          "pooled": [
+            112.5274,
+            265.1823
+          ],
+          "sequence_equal": [
+            196.8368,
+            472.6407
+          ]
+        },
+        "ols": {
+          "pooled": [
+            121.6572,
+            282.7533
+          ],
+          "sequence_equal": [
+            253.9176,
+            582.4388
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            119.9384,
+            270.7358
+          ],
+          "sequence_equal": [
+            151.9401,
+            367.8944
+          ]
+        },
+        "ip": {
+          "pooled": [
+            107.8216,
+            248.7259
+          ],
+          "sequence_equal": [
+            149.5455,
+            324.5262
+          ]
+        },
+        "graph": {
+          "pooled": [
+            107.2937,
+            247.7597
+          ],
+          "sequence_equal": [
+            149.0216,
+            323.6372
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -5.2337,
+            -17.4226
+          ],
+          "sequence_equal": [
+            -47.8153,
+            -149.0035
+          ],
+          "pooled_95": [
+            [
+              -59.7294,
+              15.3678
+            ],
+            [
+              -181.5076,
+              45.6285
+            ]
+          ],
+          "ade_sign_p": 0.658203125,
+          "seed_ade": [
+            -6.3618,
+            -5.7134,
+            -5.5204,
+            -3.5561,
+            -5.0166
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -14.3635,
+            -34.9936
+          ],
+          "sequence_equal": [
+            -104.8961,
+            -258.8016
+          ],
+          "pooled_95": [
+            [
+              -95.4996,
+              12.1772
+            ],
+            [
+              -249.331,
+              38.8919
+            ]
+          ],
+          "ade_sign_p": 0.3154296875,
+          "seed_ade": [
+            -15.4916,
+            -14.8432,
+            -14.6502,
+            -12.6859,
+            -14.1464
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -4.7058,
+            -16.4565
+          ],
+          "sequence_equal": [
+            -47.2913,
+            -148.1145
+          ],
+          "pooled_95": [
+            [
+              -58.3037,
+              15.3536
+            ],
+            [
+              -178.9994,
+              45.443
+            ]
+          ],
+          "ade_sign_p": 0.6796875,
+          "seed_ade": [
+            -5.7518,
+            -5.1189,
+            -5.209,
+            -3.2199,
+            -4.2296
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.5278,
+            -0.9661
+          ],
+          "sequence_equal": [
+            -0.5239,
+            -0.889
+          ],
+          "pooled_95": [
+            [
+              -1.9015,
+              0.2375
+            ],
+            [
+              -3.904,
+              0.5832
+            ]
+          ],
+          "ade_sign_p": 0.17578125,
+          "seed_ade": [
+            -0.61,
+            -0.5946,
+            -0.3114,
+            -0.3363,
+            -0.787
+          ]
+        }
+      }
+    },
+    "emergence": {
+      "n": 99,
+      "sequences": 7,
+      "distinct_tracks": 70,
+      "largest_sequence_n": 56,
+      "median_observed_relative_speed_mps": 1.5917,
+      "median_depth_m": 17.1871,
+      "median_height_px": 75.5931,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        69,
+        17,
+        13,
+        0
+      ],
+      "neighbor_count_nonempty": 97,
+      "cm": {
+        "cv": {
+          "pooled": [
+            86.6754,
+            208.3348
+          ],
+          "sequence_equal": [
+            118.2365,
+            327.1982
+          ]
+        },
+        "ols": {
+          "pooled": [
+            88.8471,
+            212.0166
+          ],
+          "sequence_equal": [
+            120.4442,
+            328.6866
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            89.652,
+            208.47
+          ],
+          "sequence_equal": [
+            96.9448,
+            282.3498
+          ]
+        },
+        "ip": {
+          "pooled": [
+            81.1117,
+            187.1802
+          ],
+          "sequence_equal": [
+            88.8969,
+            232.0757
+          ]
+        },
+        "graph": {
+          "pooled": [
+            80.6072,
+            186.0292
+          ],
+          "sequence_equal": [
+            88.1426,
+            230.4004
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -6.0682,
+            -22.3057
+          ],
+          "sequence_equal": [
+            -30.0939,
+            -96.7979
+          ],
+          "pooled_95": [
+            [
+              -51.2173,
+              3.1931
+            ],
+            [
+              -160.0781,
+              4.6036
+            ]
+          ],
+          "ade_sign_p": 0.53125,
+          "seed_ade": [
+            -7.1286,
+            -6.176,
+            -6.1059,
+            -5.5186,
+            -5.4118
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -8.2399,
+            -25.9874
+          ],
+          "sequence_equal": [
+            -32.3016,
+            -98.2863
+          ],
+          "pooled_95": [
+            [
+              -57.1874,
+              1.2645
+            ],
+            [
+              -168.4462,
+              1.8226
+            ]
+          ],
+          "ade_sign_p": 0.359375,
+          "seed_ade": [
+            -9.3003,
+            -8.3477,
+            -8.2775,
+            -7.6903,
+            -7.5835
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -5.5637,
+            -21.1547
+          ],
+          "sequence_equal": [
+            -29.3396,
+            -95.1225
+          ],
+          "pooled_95": [
+            [
+              -49.7834,
+              3.2656
+            ],
+            [
+              -156.0446,
+              5.1873
+            ]
+          ],
+          "ade_sign_p": 0.578125,
+          "seed_ade": [
+            -6.5396,
+            -5.7185,
+            -5.9121,
+            -4.9416,
+            -4.707
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.5044,
+            -1.151
+          ],
+          "sequence_equal": [
+            -0.7543,
+            -1.6754
+          ],
+          "pooled_95": [
+            [
+              -2.1084,
+              -0.0074
+            ],
+            [
+              -4.5698,
+              -0.1601
+            ]
+          ],
+          "ade_sign_p": 0.1875,
+          "seed_ade": [
+            -0.589,
+            -0.4575,
+            -0.1938,
+            -0.5771,
+            -0.7048
+          ]
+        }
+      }
+    },
+    "prior_or_initial_occlusion": {
+      "n": 92,
+      "sequences": 7,
+      "distinct_tracks": 64,
+      "largest_sequence_n": 51,
+      "median_observed_relative_speed_mps": 1.5723,
+      "median_depth_m": 17.0519,
+      "median_height_px": 77.3431,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        63,
+        16,
+        13,
+        0
+      ],
+      "neighbor_count_nonempty": 91,
+      "cm": {
+        "cv": {
+          "pooled": [
+            87.3768,
+            210.2354
+          ],
+          "sequence_equal": [
+            118.3407,
+            327.3568
+          ]
+        },
+        "ols": {
+          "pooled": [
+            89.6365,
+            213.9549
+          ],
+          "sequence_equal": [
+            120.5365,
+            328.7706
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            88.2946,
+            207.1657
+          ],
+          "sequence_equal": [
+            96.7797,
+            282.3019
+          ]
+        },
+        "ip": {
+          "pooled": [
+            80.692,
+            187.016
+          ],
+          "sequence_equal": [
+            88.899,
+            232.3311
+          ]
+        },
+        "graph": {
+          "pooled": [
+            80.2231,
+            186.016
+          ],
+          "sequence_equal": [
+            88.1272,
+            230.6821
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -7.1536,
+            -24.2194
+          ],
+          "sequence_equal": [
+            -30.2136,
+            -96.6746
+          ],
+          "pooled_95": [
+            [
+              -52.3023,
+              2.4845
+            ],
+            [
+              -163.5406,
+              4.474
+            ]
+          ],
+          "ade_sign_p": 0.46875,
+          "seed_ade": [
+            -8.1987,
+            -7.3415,
+            -7.2275,
+            -6.3686,
+            -6.6318
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -9.4133,
+            -27.939
+          ],
+          "sequence_equal": [
+            -32.4093,
+            -98.0885
+          ],
+          "pooled_95": [
+            [
+              -58.4832,
+              0.5934
+            ],
+            [
+              -172.1787,
+              1.6759
+            ]
+          ],
+          "ade_sign_p": 0.265625,
+          "seed_ade": [
+            -10.4584,
+            -9.6012,
+            -9.4872,
+            -8.6283,
+            -8.8915
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -6.6847,
+            -23.2194
+          ],
+          "sequence_equal": [
+            -29.4417,
+            -95.0257
+          ],
+          "pooled_95": [
+            [
+              -50.8328,
+              2.5143
+            ],
+            [
+              -159.5174,
+              4.7764
+            ]
+          ],
+          "ade_sign_p": 0.484375,
+          "seed_ade": [
+            -7.585,
+            -6.9399,
+            -7.0861,
+            -5.826,
+            -5.9867
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.4689,
+            -1.0
+          ],
+          "sequence_equal": [
+            -0.7719,
+            -1.6489
+          ],
+          "pooled_95": [
+            [
+              -2.229,
+              0.1135
+            ],
+            [
+              -4.5827,
+              0.1156
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            -0.6138,
+            -0.4016,
+            -0.1414,
+            -0.5425,
+            -0.6451
+          ]
+        }
+      }
+    },
+    "clear_now_earlier_8": {
+      "n": 63,
+      "sequences": 6,
+      "distinct_tracks": 45,
+      "largest_sequence_n": 30,
+      "median_observed_relative_speed_mps": 1.4749,
+      "median_depth_m": 14.9127,
+      "median_height_px": 86.2333,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        63,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 62,
+      "cm": {
+        "cv": {
+          "pooled": [
+            85.9981,
+            210.5161
+          ],
+          "sequence_equal": [
+            97.7104,
+            268.4748
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.5363,
+            212.6155
+          ],
+          "sequence_equal": [
+            99.7372,
+            268.9976
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            80.8986,
+            195.7409
+          ],
+          "sequence_equal": [
+            99.0665,
+            278.5432
+          ]
+        },
+        "ip": {
+          "pooled": [
+            77.105,
+            181.4356
+          ],
+          "sequence_equal": [
+            90.47,
+            246.3795
+          ]
+        },
+        "graph": {
+          "pooled": [
+            76.9976,
+            181.3485
+          ],
+          "sequence_equal": [
+            90.3932,
+            246.0465
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -9.0005,
+            -29.1676
+          ],
+          "sequence_equal": [
+            -7.3172,
+            -22.4283
+          ],
+          "pooled_95": [
+            [
+              -30.6379,
+              2.0457
+            ],
+            [
+              -98.907,
+              7.2957
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            -9.5373,
+            -9.0843,
+            -8.706,
+            -8.6314,
+            -9.0434
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -10.5387,
+            -31.267
+          ],
+          "sequence_equal": [
+            -9.344,
+            -22.9511
+          ],
+          "pooled_95": [
+            [
+              -34.5109,
+              2.2222
+            ],
+            [
+              -105.3902,
+              9.8047
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            -11.0755,
+            -10.6226,
+            -10.2443,
+            -10.1696,
+            -10.5816
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -8.893,
+            -29.0806
+          ],
+          "sequence_equal": [
+            -7.2403,
+            -22.0952
+          ],
+          "pooled_95": [
+            [
+              -30.1695,
+              2.0401
+            ],
+            [
+              -99.3871,
+              6.962
+            ]
+          ],
+          "ade_sign_p": 0.28125,
+          "seed_ade": [
+            -9.2681,
+            -9.0897,
+            -8.9045,
+            -8.5146,
+            -8.6882
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.1075,
+            -0.0871
+          ],
+          "sequence_equal": [
+            -0.0769,
+            -0.3331
+          ],
+          "pooled_95": [
+            [
+              -1.3148,
+              0.6988
+            ],
+            [
+              -2.5625,
+              2.2488
+            ]
+          ],
+          "ade_sign_p": 0.875,
+          "seed_ade": [
+            -0.2692,
+            0.0054,
+            0.1985,
+            -0.1167,
+            -0.3552
+          ]
+        }
+      }
+    },
+    "initial_occluded_still_not_clear": {
+      "n": 29,
+      "sequences": 5,
+      "distinct_tracks": 29,
+      "largest_sequence_n": 21,
+      "median_observed_relative_speed_mps": 1.718,
+      "median_depth_m": 20.3338,
+      "median_height_px": 67.6987,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        16,
+        13,
+        0
+      ],
+      "neighbor_count_nonempty": 29,
+      "cm": {
+        "cv": {
+          "pooled": [
+            90.3719,
+            209.6255
+          ],
+          "sequence_equal": [
+            147.4652,
+            372.6119
+          ]
+        },
+        "ols": {
+          "pooled": [
+            94.1989,
+            216.8648
+          ],
+          "sequence_equal": [
+            151.8956,
+            381.1232
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            104.3618,
+            231.9852
+          ],
+          "sequence_equal": [
+            87.7098,
+            234.2653
+          ]
+        },
+        "ip": {
+          "pooled": [
+            88.4844,
+            199.139
+          ],
+          "sequence_equal": [
+            91.0478,
+            197.2194
+          ]
+        },
+        "graph": {
+          "pooled": [
+            87.2304,
+            196.1556
+          ],
+          "sequence_equal": [
+            86.4613,
+            186.7964
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -3.1415,
+            -13.4699
+          ],
+          "sequence_equal": [
+            -61.0039,
+            -185.8155
+          ],
+          "pooled_95": [
+            [
+              -120.7347,
+              15.4554
+            ],
+            [
+              -361.9606,
+              39.0098
+            ]
+          ],
+          "ade_sign_p": 0.8125,
+          "seed_ade": [
+            -5.2909,
+            -3.5553,
+            -4.0155,
+            -1.4529,
+            -1.3928
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -6.9684,
+            -20.7091
+          ],
+          "sequence_equal": [
+            -65.4343,
+            -194.3268
+          ],
+          "pooled_95": [
+            [
+              -132.2717,
+              11.8776
+            ],
+            [
+              -384.2051,
+              32.307
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -9.1179,
+            -7.3823,
+            -7.8425,
+            -5.2799,
+            -5.2197
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -1.8875,
+            -10.4865
+          ],
+          "sequence_equal": [
+            -56.4174,
+            -175.3925
+          ],
+          "pooled_95": [
+            [
+              -113.5208,
+              15.1258
+            ],
+            [
+              -346.3262,
+              38.5621
+            ]
+          ],
+          "ade_sign_p": 0.8125,
+          "seed_ade": [
+            -3.9286,
+            -2.2697,
+            -3.1359,
+            0.0147,
+            -0.1178
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.254,
+            -2.9834
+          ],
+          "sequence_equal": [
+            -4.5864,
+            -10.423
+          ],
+          "pooled_95": [
+            [
+              -8.2566,
+              0.2331
+            ],
+            [
+              -18.5168,
+              0.6149
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            -1.3623,
+            -1.2856,
+            -0.8797,
+            -1.4676,
+            -1.275
+          ]
+        }
+      }
+    },
+    "disjoint_recovered_within_5": {
+      "n": 17,
+      "sequences": 4,
+      "distinct_tracks": 17,
+      "largest_sequence_n": 10,
+      "median_observed_relative_speed_mps": 1.4545,
+      "median_depth_m": 19.6611,
+      "median_height_px": 58.3551,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        17,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 16,
+      "cm": {
+        "cv": {
+          "pooled": [
+            157.1586,
+            369.3732
+          ],
+          "sequence_equal": [
+            149.0129,
+            387.0571
+          ]
+        },
+        "ols": {
+          "pooled": [
+            163.7758,
+            384.4489
+          ],
+          "sequence_equal": [
+            171.4503,
+            431.2921
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            135.5045,
+            315.1736
+          ],
+          "sequence_equal": [
+            101.7855,
+            283.1251
+          ]
+        },
+        "ip": {
+          "pooled": [
+            135.1197,
+            308.0749
+          ],
+          "sequence_equal": [
+            107.4059,
+            254.0301
+          ]
+        },
+        "graph": {
+          "pooled": [
+            134.7284,
+            306.5772
+          ],
+          "sequence_equal": [
+            106.3007,
+            251.6866
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -22.4301,
+            -62.796
+          ],
+          "sequence_equal": [
+            -42.7122,
+            -135.3705
+          ],
+          "pooled_95": [
+            [
+              -59.0768,
+              -1.0351
+            ],
+            [
+              -196.5375,
+              -3.4783
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -22.715,
+            -23.2624,
+            -22.719,
+            -20.2138,
+            -23.2405
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -29.0474,
+            -77.8717
+          ],
+          "sequence_equal": [
+            -65.1496,
+            -179.6054
+          ],
+          "pooled_95": [
+            [
+              -97.2431,
+              -0.5999
+            ],
+            [
+              -270.8012,
+              -2.0308
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -29.3323,
+            -29.8796,
+            -29.3363,
+            -26.831,
+            -29.8578
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -22.0389,
+            -61.2983
+          ],
+          "sequence_equal": [
+            -41.607,
+            -133.027
+          ],
+          "pooled_95": [
+            [
+              -57.9303,
+              -0.9979
+            ],
+            [
+              -195.0737,
+              -3.5022
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -22.4571,
+            -22.9309,
+            -22.8639,
+            -19.6496,
+            -22.2931
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.3912,
+            -1.4977
+          ],
+          "sequence_equal": [
+            -1.1052,
+            -2.3435
+          ],
+          "pooled_95": [
+            [
+              -1.9833,
+              0.2636
+            ],
+            [
+              -4.1705,
+              1.0002
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -0.2579,
+            -0.3315,
+            0.1448,
+            -0.5642,
+            -0.9475
+          ]
+        }
+      }
+    },
+    "disjoint_t0_clear": {
+      "n": 145,
+      "sequences": 10,
+      "distinct_tracks": 71,
+      "largest_sequence_n": 81,
+      "median_observed_relative_speed_mps": 1.4905,
+      "median_depth_m": 14.3452,
+      "median_height_px": 96.0379,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        145,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 138,
+      "cm": {
+        "cv": {
+          "pooled": [
+            91.3277,
+            215.9308
+          ],
+          "sequence_equal": [
+            184.0979,
+            432.3986
+          ]
+        },
+        "ols": {
+          "pooled": [
+            96.1974,
+            224.0571
+          ],
+          "sequence_equal": [
+            245.1017,
+            549.3379
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            99.3079,
+            225.5073
+          ],
+          "sequence_equal": [
+            152.1152,
+            351.1435
+          ]
+        },
+        "ip": {
+          "pooled": [
+            90.5218,
+            207.8956
+          ],
+          "sequence_equal": [
+            153.6913,
+            333.0958
+          ]
+        },
+        "graph": {
+          "pooled": [
+            90.9539,
+            208.9422
+          ],
+          "sequence_equal": [
+            153.9676,
+            333.8518
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -0.3738,
+            -6.9885
+          ],
+          "sequence_equal": [
+            -30.1303,
+            -98.5468
+          ],
+          "pooled_95": [
+            [
+              -29.5222,
+              15.0487
+            ],
+            [
+              -96.5724,
+              41.817
+            ]
+          ],
+          "ade_sign_p": 0.947265625,
+          "seed_ade": [
+            -1.2022,
+            -0.5175,
+            0.3016,
+            0.4749,
+            -0.9258
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.2435,
+            -15.1149
+          ],
+          "sequence_equal": [
+            -91.1341,
+            -215.4861
+          ],
+          "pooled_95": [
+            [
+              -64.5489,
+              12.2936
+            ],
+            [
+              -162.3349,
+              36.3066
+            ]
+          ],
+          "ade_sign_p": 0.560546875,
+          "seed_ade": [
+            -6.0719,
+            -5.3872,
+            -4.5681,
+            -4.3948,
+            -5.7955
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -0.8059,
+            -8.0351
+          ],
+          "sequence_equal": [
+            -30.4066,
+            -99.3029
+          ],
+          "pooled_95": [
+            [
+              -29.3734,
+              14.0282
+            ],
+            [
+              -96.5076,
+              39.7439
+            ]
+          ],
+          "ade_sign_p": 0.89453125,
+          "seed_ade": [
+            -1.4832,
+            -0.7662,
+            -0.4653,
+            -0.1467,
+            -1.1683
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.4322,
+            1.0466
+          ],
+          "sequence_equal": [
+            0.2763,
+            0.7561
+          ],
+          "pooled_95": [
+            [
+              -0.2385,
+              1.3426
+            ],
+            [
+              -0.4357,
+              3.5244
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            0.281,
+            0.2487,
+            0.767,
+            0.6216,
+            0.2425
+          ]
+        }
+      }
+    },
+    "disjoint_peak_clear": {
+      "n": 128,
+      "sequences": 10,
+      "distinct_tracks": 65,
+      "largest_sequence_n": 71,
+      "median_observed_relative_speed_mps": 1.4917,
+      "median_depth_m": 14.1806,
+      "median_height_px": 96.4122,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 122,
+      "cm": {
+        "cv": {
+          "pooled": [
+            82.5845,
+            195.5517
+          ],
+          "sequence_equal": [
+            179.0577,
+            418.4532
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.2222,
+            202.7551
+          ],
+          "sequence_equal": [
+            238.6982,
+            532.6673
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            94.5005,
+            213.5986
+          ],
+          "sequence_equal": [
+            150.2769,
+            344.2627
+          ]
+        },
+        "ip": {
+          "pooled": [
+            84.5986,
+            194.5906
+          ],
+          "sequence_equal": [
+            150.8569,
+            326.0677
+          ]
+        },
+        "graph": {
+          "pooled": [
+            85.1401,
+            195.9751
+          ],
+          "sequence_equal": [
+            151.2243,
+            327.0325
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            2.5556,
+            0.4234
+          ],
+          "sequence_equal": [
+            -27.8334,
+            -91.4207
+          ],
+          "pooled_95": [
+            [
+              -25.7854,
+              18.5446
+            ],
+            [
+              -84.3002,
+              52.3182
+            ]
+          ],
+          "ade_sign_p": 0.71484375,
+          "seed_ade": [
+            1.655,
+            2.5033,
+            3.359,
+            3.2227,
+            2.0379
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -2.0821,
+            -6.78
+          ],
+          "sequence_equal": [
+            -87.4739,
+            -205.6348
+          ],
+          "pooled_95": [
+            [
+              -61.056,
+              16.6425
+            ],
+            [
+              -150.6492,
+              48.4354
+            ]
+          ],
+          "ade_sign_p": 0.8359375,
+          "seed_ade": [
+            -2.9827,
+            -2.1343,
+            -1.2786,
+            -1.415,
+            -2.5998
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            2.0141,
+            -0.9611
+          ],
+          "sequence_equal": [
+            -28.2008,
+            -92.3854
+          ],
+          "pooled_95": [
+            [
+              -26.0998,
+              17.5033
+            ],
+            [
+              -84.8679,
+              49.911
+            ]
+          ],
+          "ade_sign_p": 0.771484375,
+          "seed_ade": [
+            1.3024,
+            2.1776,
+            2.5095,
+            2.4436,
+            1.6373
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.5415,
+            1.3845
+          ],
+          "sequence_equal": [
+            0.3674,
+            0.9648
+          ],
+          "pooled_95": [
+            [
+              -0.0125,
+              1.4609
+            ],
+            [
+              0.0564,
+              3.8436
+            ]
+          ],
+          "ade_sign_p": 0.15625,
+          "seed_ade": [
+            0.3526,
+            0.3257,
+            0.8496,
+            0.7791,
+            0.4006
+          ]
+        }
+      }
+    },
+    "disjoint_t0_partial": {
+      "n": 61,
+      "sequences": 8,
+      "distinct_tracks": 44,
+      "largest_sequence_n": 31,
+      "median_observed_relative_speed_mps": 1.483,
+      "median_depth_m": 16.8882,
+      "median_height_px": 77.6191,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        61,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 58,
+      "cm": {
+        "cv": {
+          "pooled": [
+            70.5315,
+            161.5834
+          ],
+          "sequence_equal": [
+            80.6979,
+            195.444
+          ]
+        },
+        "ols": {
+          "pooled": [
+            75.3919,
+            170.4579
+          ],
+          "sequence_equal": [
+            83.4367,
+            200.8151
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            76.2217,
+            169.9636
+          ],
+          "sequence_equal": [
+            74.7236,
+            161.8385
+          ]
+        },
+        "ip": {
+          "pooled": [
+            67.8278,
+            151.6437
+          ],
+          "sequence_equal": [
+            71.3546,
+            164.4391
+          ]
+        },
+        "graph": {
+          "pooled": [
+            67.2817,
+            151.3314
+          ],
+          "sequence_equal": [
+            71.1098,
+            164.4823
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -3.2499,
+            -10.252
+          ],
+          "sequence_equal": [
+            -9.588,
+            -30.9617
+          ],
+          "pooled_95": [
+            [
+              -27.5019,
+              5.8116
+            ],
+            [
+              -89.892,
+              18.6474
+            ]
+          ],
+          "ade_sign_p": 0.6171875,
+          "seed_ade": [
+            -3.9717,
+            -3.5681,
+            -3.0557,
+            -3.4257,
+            -2.2282
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -8.1103,
+            -19.1265
+          ],
+          "sequence_equal": [
+            -12.3269,
+            -36.3328
+          ],
+          "pooled_95": [
+            [
+              -39.576,
+              2.7056
+            ],
+            [
+              -114.8212,
+              12.3202
+            ]
+          ],
+          "ade_sign_p": 0.359375,
+          "seed_ade": [
+            -8.8321,
+            -8.4285,
+            -7.9161,
+            -8.286,
+            -7.0886
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -2.7037,
+            -9.9397
+          ],
+          "sequence_equal": [
+            -9.3433,
+            -31.005
+          ],
+          "pooled_95": [
+            [
+              -26.9366,
+              6.4104
+            ],
+            [
+              -90.4296,
+              18.8895
+            ]
+          ],
+          "ade_sign_p": 0.65625,
+          "seed_ade": [
+            -3.2408,
+            -3.2054,
+            -2.7297,
+            -2.9341,
+            -1.4086
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.5461,
+            -0.3123
+          ],
+          "sequence_equal": [
+            -0.2447,
+            0.0433
+          ],
+          "pooled_95": [
+            [
+              -0.9873,
+              -0.0061
+            ],
+            [
+              -1.2048,
+              0.3729
+            ]
+          ],
+          "ade_sign_p": 0.171875,
+          "seed_ade": [
+            -0.7308,
+            -0.3627,
+            -0.326,
+            -0.4916,
+            -0.8196
+          ]
+        }
+      }
+    },
+    "disjoint_peak_partial": {
+      "n": 41,
+      "sequences": 7,
+      "distinct_tracks": 32,
+      "largest_sequence_n": 17,
+      "median_observed_relative_speed_mps": 1.388,
+      "median_depth_m": 11.9197,
+      "median_height_px": 105.1839,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        9,
+        32,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 40,
+      "cm": {
+        "cv": {
+          "pooled": [
+            79.4778,
+            191.9833
+          ],
+          "sequence_equal": [
+            73.6445,
+            181.0568
+          ]
+        },
+        "ols": {
+          "pooled": [
+            88.439,
+            208.814
+          ],
+          "sequence_equal": [
+            80.7246,
+            194.6255
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            77.4994,
+            181.9034
+          ],
+          "sequence_equal": [
+            80.7149,
+            180.1225
+          ]
+        },
+        "ip": {
+          "pooled": [
+            73.4553,
+            168.845
+          ],
+          "sequence_equal": [
+            76.3733,
+            184.3849
+          ]
+        },
+        "graph": {
+          "pooled": [
+            72.7941,
+            168.1564
+          ],
+          "sequence_equal": [
+            76.2091,
+            184.3841
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -6.6836,
+            -23.8269
+          ],
+          "sequence_equal": [
+            2.5646,
+            3.3273
+          ],
+          "pooled_95": [
+            [
+              -24.3926,
+              6.8137
+            ],
+            [
+              -83.5368,
+              19.1163
+            ]
+          ],
+          "ade_sign_p": 0.4375,
+          "seed_ade": [
+            -6.8812,
+            -6.4202,
+            -5.8344,
+            -7.6342,
+            -6.6482
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -15.6449,
+            -40.6576
+          ],
+          "sequence_equal": [
+            -4.5154,
+            -10.2414
+          ],
+          "pooled_95": [
+            [
+              -49.1321,
+              6.0643
+            ],
+            [
+              -132.1415,
+              17.5512
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -15.8424,
+            -15.3815,
+            -14.7956,
+            -16.5954,
+            -15.6094
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -6.0225,
+            -23.1383
+          ],
+          "sequence_equal": [
+            2.7287,
+            3.328
+          ],
+          "pooled_95": [
+            [
+              -24.1765,
+              6.5958
+            ],
+            [
+              -83.7805,
+              17.8185
+            ]
+          ],
+          "ade_sign_p": 0.59375,
+          "seed_ade": [
+            -6.3744,
+            -5.8507,
+            -5.3833,
+            -6.7414,
+            -5.7627
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.6611,
+            -0.6886
+          ],
+          "sequence_equal": [
+            -0.1641,
+            -0.0008
+          ],
+          "pooled_95": [
+            [
+              -1.6597,
+              0.4924
+            ],
+            [
+              -2.5842,
+              1.6714
+            ]
+          ],
+          "ade_sign_p": 0.703125,
+          "seed_ade": [
+            -0.5067,
+            -0.5696,
+            -0.4511,
+            -0.8928,
+            -0.8855
+          ]
+        }
+      }
+    },
+    "disjoint_t0_large": {
+      "n": 42,
+      "sequences": 6,
+      "distinct_tracks": 31,
+      "largest_sequence_n": 28,
+      "median_observed_relative_speed_mps": 1.4827,
+      "median_depth_m": 17.1378,
+      "median_height_px": 75.9253,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        0,
+        42,
+        0
+      ],
+      "neighbor_count_nonempty": 41,
+      "cm": {
+        "cv": {
+          "pooled": [
+            63.1661,
+            153.8025
+          ],
+          "sequence_equal": [
+            104.0456,
+            255.2285
+          ]
+        },
+        "ols": {
+          "pooled": [
+            63.2061,
+            154.0608
+          ],
+          "sequence_equal": [
+            103.6329,
+            254.6361
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            69.5601,
+            162.5987
+          ],
+          "sequence_equal": [
+            67.2886,
+            184.8505
+          ]
+        },
+        "ip": {
+          "pooled": [
+            61.1982,
+            144.1276
+          ],
+          "sequence_equal": [
+            65.1247,
+            151.4538
+          ]
+        },
+        "graph": {
+          "pooled": [
+            60.6457,
+            142.5823
+          ],
+          "sequence_equal": [
+            63.744,
+            148.8569
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -2.5204,
+            -11.2202
+          ],
+          "sequence_equal": [
+            -40.3016,
+            -106.3716
+          ],
+          "pooled_95": [
+            [
+              -55.224,
+              6.5017
+            ],
+            [
+              -139.0264,
+              8.0462
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -3.1421,
+            -1.7929,
+            -1.5264,
+            -3.4573,
+            -2.6833
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -2.5604,
+            -11.4785
+          ],
+          "sequence_equal": [
+            -39.8889,
+            -105.7792
+          ],
+          "pooled_95": [
+            [
+              -54.4494,
+              6.1468
+            ],
+            [
+              -137.877,
+              7.5597
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -3.1821,
+            -1.833,
+            -1.5664,
+            -3.4974,
+            -2.7234
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -1.9679,
+            -9.6749
+          ],
+          "sequence_equal": [
+            -38.9209,
+            -103.7747
+          ],
+          "pooled_95": [
+            [
+              -52.7709,
+              6.6113
+            ],
+            [
+              -134.5275,
+              9.1435
+            ]
+          ],
+          "ade_sign_p": 0.875,
+          "seed_ade": [
+            -2.6574,
+            -1.0297,
+            -1.2451,
+            -2.6346,
+            -2.2727
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.5525,
+            -1.5453
+          ],
+          "sequence_equal": [
+            -1.3807,
+            -2.5969
+          ],
+          "pooled_95": [
+            [
+              -2.9914,
+              0.086
+            ],
+            [
+              -6.2552,
+              0.2551
+            ]
+          ],
+          "ade_sign_p": 0.21875,
+          "seed_ade": [
+            -0.4847,
+            -0.7632,
+            -0.2813,
+            -0.8227,
+            -0.4106
+          ]
+        }
+      }
+    },
+    "disjoint_peak_large": {
+      "n": 78,
+      "sequences": 6,
+      "distinct_tracks": 55,
+      "largest_sequence_n": 51,
+      "median_observed_relative_speed_mps": 1.532,
+      "median_depth_m": 18.7871,
+      "median_height_px": 70.5712,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        8,
+        28,
+        42,
+        0
+      ],
+      "neighbor_count_nonempty": 74,
+      "cm": {
+        "cv": {
+          "pooled": [
+            80.5011,
+            186.2112
+          ],
+          "sequence_equal": [
+            111.9236,
+            281.7059
+          ]
+        },
+        "ols": {
+          "pooled": [
+            81.0556,
+            187.7295
+          ],
+          "sequence_equal": [
+            111.8377,
+            281.7965
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            85.3578,
+            192.963
+          ],
+          "sequence_equal": [
+            67.2018,
+            184.5303
+          ]
+        },
+        "ip": {
+          "pooled": [
+            76.0711,
+            173.0699
+          ],
+          "sequence_equal": [
+            65.2805,
+            144.7947
+          ]
+        },
+        "graph": {
+          "pooled": [
+            75.634,
+            172.1019
+          ],
+          "sequence_equal": [
+            64.0867,
+            142.7554
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -4.867,
+            -14.1093
+          ],
+          "sequence_equal": [
+            -47.8369,
+            -138.9505
+          ],
+          "pooled_95": [
+            [
+              -50.0259,
+              3.8602
+            ],
+            [
+              -146.5907,
+              8.5095
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -5.7471,
+            -5.0277,
+            -4.6676,
+            -4.5504,
+            -4.3425
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.4215,
+            -15.6276
+          ],
+          "sequence_equal": [
+            -47.751,
+            -139.0411
+          ],
+          "pooled_95": [
+            [
+              -50.0928,
+              2.7701
+            ],
+            [
+              -145.8172,
+              5.8408
+            ]
+          ],
+          "ade_sign_p": 0.40625,
+          "seed_ade": [
+            -6.3015,
+            -5.5821,
+            -5.2221,
+            -5.1049,
+            -4.897
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -4.43,
+            -13.1413
+          ],
+          "sequence_equal": [
+            -46.6431,
+            -136.9112
+          ],
+          "pooled_95": [
+            [
+              -48.2153,
+              3.8609
+            ],
+            [
+              -144.861,
+              8.6737
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -5.137,
+            -4.5745,
+            -4.5552,
+            -4.108,
+            -3.7753
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.437,
+            -0.968
+          ],
+          "sequence_equal": [
+            -1.1938,
+            -2.0393
+          ],
+          "pooled_95": [
+            [
+              -2.1999,
+              0.083
+            ],
+            [
+              -4.6578,
+              0.0039
+            ]
+          ],
+          "ade_sign_p": 0.1875,
+          "seed_ade": [
+            -0.6101,
+            -0.4531,
+            -0.1124,
+            -0.4425,
+            -0.5672
+          ]
+        }
+      }
+    },
+    "disjoint_t0_unknown": {
+      "n": 1,
+      "sequences": 1,
+      "distinct_tracks": 1,
+      "largest_sequence_n": 1,
+      "median_observed_relative_speed_mps": 1.151,
+      "median_depth_m": 7.8518,
+      "median_height_px": 173.4791,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "neighbor_count_nonempty": 1,
+      "cm": {
+        "cv": {
+          "pooled": [
+            127.9276,
+            420.8608
+          ],
+          "sequence_equal": [
+            127.9276,
+            420.8608
+          ]
+        },
+        "ols": {
+          "pooled": [
+            127.9271,
+            420.8598
+          ],
+          "sequence_equal": [
+            127.9271,
+            420.8598
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            123.1163,
+            403.4783
+          ],
+          "sequence_equal": [
+            123.1163,
+            403.4783
+          ]
+        },
+        "ip": {
+          "pooled": [
+            124.9238,
+            411.7335
+          ],
+          "sequence_equal": [
+            124.9238,
+            411.7335
+          ]
+        },
+        "graph": {
+          "pooled": [
+            122.2696,
+            404.4367
+          ],
+          "sequence_equal": [
+            122.2696,
+            404.4367
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -5.658,
+            -16.4241
+          ],
+          "sequence_equal": [
+            -5.658,
+            -16.4241
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -5.1205,
+            -5.5734,
+            -8.012,
+            -5.0792,
+            -4.5049
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.6575,
+            -16.4232
+          ],
+          "sequence_equal": [
+            -5.6575,
+            -16.4232
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -5.12,
+            -5.5729,
+            -8.0115,
+            -5.0787,
+            -4.5044
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -3.0038,
+            -9.1272
+          ],
+          "sequence_equal": [
+            -3.0038,
+            -9.1272
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -3.1357,
+            -2.6705,
+            -4.4009,
+            -2.2793,
+            -2.5328
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -2.6541,
+            -7.2969
+          ],
+          "sequence_equal": [
+            -2.6541,
+            -7.2969
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -1.9848,
+            -2.9028,
+            -3.6111,
+            -2.7998,
+            -1.9721
+          ]
+        }
+      }
+    },
+    "disjoint_peak_unknown": {
+      "n": 2,
+      "sequences": 1,
+      "distinct_tracks": 2,
+      "largest_sequence_n": 2,
+      "median_observed_relative_speed_mps": 1.5453,
+      "median_depth_m": 9.5648,
+      "median_height_px": 143.8378,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "neighbor_count_nonempty": 2,
+      "cm": {
+        "cv": {
+          "pooled": [
+            108.6738,
+            310.3535
+          ],
+          "sequence_equal": [
+            108.6738,
+            310.3535
+          ]
+        },
+        "ols": {
+          "pooled": [
+            108.6733,
+            310.3527
+          ],
+          "sequence_equal": [
+            108.6733,
+            310.3527
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            81.1798,
+            224.5972
+          ],
+          "sequence_equal": [
+            81.1798,
+            224.5972
+          ]
+        },
+        "ip": {
+          "pooled": [
+            92.2827,
+            265.2669
+          ],
+          "sequence_equal": [
+            92.2827,
+            265.2669
+          ]
+        },
+        "graph": {
+          "pooled": [
+            89.9688,
+            258.7814
+          ],
+          "sequence_equal": [
+            89.9688,
+            258.7814
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -18.705,
+            -51.5721
+          ],
+          "sequence_equal": [
+            -18.705,
+            -51.5721
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -17.558,
+            -19.3012,
+            -20.7297,
+            -17.475,
+            -18.461
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -18.7045,
+            -51.5712
+          ],
+          "sequence_equal": [
+            -18.7045,
+            -51.5712
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -17.5575,
+            -19.3007,
+            -20.7293,
+            -17.4746,
+            -18.4605
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -16.3911,
+            -45.0866
+          ],
+          "sequence_equal": [
+            -16.3911,
+            -45.0866
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -16.0862,
+            -17.2908,
+            -17.9363,
+            -14.5683,
+            -16.0739
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -2.3139,
+            -6.4854
+          ],
+          "sequence_equal": [
+            -2.3139,
+            -6.4854
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -1.4717,
+            -2.0104,
+            -2.7935,
+            -2.9068,
+            -2.3871
+          ]
+        }
+      }
+    },
+    "disjoint_affected_0": {
+      "n": 128,
+      "sequences": 10,
+      "distinct_tracks": 65,
+      "largest_sequence_n": 71,
+      "median_observed_relative_speed_mps": 1.4917,
+      "median_depth_m": 14.1806,
+      "median_height_px": 96.4122,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 122,
+      "cm": {
+        "cv": {
+          "pooled": [
+            82.5845,
+            195.5517
+          ],
+          "sequence_equal": [
+            179.0577,
+            418.4532
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.2222,
+            202.7551
+          ],
+          "sequence_equal": [
+            238.6982,
+            532.6673
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            94.5005,
+            213.5986
+          ],
+          "sequence_equal": [
+            150.2769,
+            344.2627
+          ]
+        },
+        "ip": {
+          "pooled": [
+            84.5986,
+            194.5906
+          ],
+          "sequence_equal": [
+            150.8569,
+            326.0677
+          ]
+        },
+        "graph": {
+          "pooled": [
+            85.1401,
+            195.9751
+          ],
+          "sequence_equal": [
+            151.2243,
+            327.0325
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            2.5556,
+            0.4234
+          ],
+          "sequence_equal": [
+            -27.8334,
+            -91.4207
+          ],
+          "pooled_95": [
+            [
+              -25.7854,
+              18.5446
+            ],
+            [
+              -84.3002,
+              52.3182
+            ]
+          ],
+          "ade_sign_p": 0.71484375,
+          "seed_ade": [
+            1.655,
+            2.5033,
+            3.359,
+            3.2227,
+            2.0379
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -2.0821,
+            -6.78
+          ],
+          "sequence_equal": [
+            -87.4739,
+            -205.6348
+          ],
+          "pooled_95": [
+            [
+              -61.056,
+              16.6425
+            ],
+            [
+              -150.6492,
+              48.4354
+            ]
+          ],
+          "ade_sign_p": 0.8359375,
+          "seed_ade": [
+            -2.9827,
+            -2.1343,
+            -1.2786,
+            -1.415,
+            -2.5998
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            2.0141,
+            -0.9611
+          ],
+          "sequence_equal": [
+            -28.2008,
+            -92.3854
+          ],
+          "pooled_95": [
+            [
+              -26.0998,
+              17.5033
+            ],
+            [
+              -84.8679,
+              49.911
+            ]
+          ],
+          "ade_sign_p": 0.771484375,
+          "seed_ade": [
+            1.3024,
+            2.1776,
+            2.5095,
+            2.4436,
+            1.6373
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.5415,
+            1.3845
+          ],
+          "sequence_equal": [
+            0.3674,
+            0.9648
+          ],
+          "pooled_95": [
+            [
+              -0.0125,
+              1.4609
+            ],
+            [
+              0.0564,
+              3.8436
+            ]
+          ],
+          "ade_sign_p": 0.15625,
+          "seed_ade": [
+            0.3526,
+            0.3257,
+            0.8496,
+            0.7791,
+            0.4006
+          ]
+        }
+      }
+    },
+    "disjoint_affected_1": {
+      "n": 8,
+      "sequences": 4,
+      "distinct_tracks": 8,
+      "largest_sequence_n": 4,
+      "median_observed_relative_speed_mps": 1.3921,
+      "median_depth_m": 11.3096,
+      "median_height_px": 126.1572,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        5,
+        3,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 8,
+      "cm": {
+        "cv": {
+          "pooled": [
+            100.2824,
+            266.2349
+          ],
+          "sequence_equal": [
+            118.1596,
+            324.912
+          ]
+        },
+        "ols": {
+          "pooled": [
+            112.7463,
+            290.2879
+          ],
+          "sequence_equal": [
+            141.6108,
+            370.3458
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            82.2174,
+            219.3691
+          ],
+          "sequence_equal": [
+            80.3741,
+            241.9194
+          ]
+        },
+        "ip": {
+          "pooled": [
+            75.9312,
+            189.3663
+          ],
+          "sequence_equal": [
+            81.3861,
+            202.9557
+          ]
+        },
+        "graph": {
+          "pooled": [
+            73.574,
+            187.909
+          ],
+          "sequence_equal": [
+            79.8604,
+            201.8345
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -26.7085,
+            -78.326
+          ],
+          "sequence_equal": [
+            -38.2991,
+            -123.0775
+          ],
+          "pooled_95": [
+            [
+              -85.3944,
+              2.3574
+            ],
+            [
+              -282.3441,
+              3.9646
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -27.2173,
+            -26.7298,
+            -26.346,
+            -25.9816,
+            -27.2675
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -39.1724,
+            -102.379
+          ],
+          "sequence_equal": [
+            -61.7504,
+            -168.5113
+          ],
+          "pooled_95": [
+            [
+              -140.4965,
+              -0.7909
+            ],
+            [
+              -389.2482,
+              -1.635
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -39.6812,
+            -39.1937,
+            -38.8099,
+            -38.4455,
+            -39.7314
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -24.3512,
+            -76.8686
+          ],
+          "sequence_equal": [
+            -36.7735,
+            -121.9563
+          ],
+          "pooled_95": [
+            [
+              -83.2835,
+              1.8816
+            ],
+            [
+              -278.6562,
+              3.0346
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -24.7362,
+            -24.8337,
+            -24.3494,
+            -22.6128,
+            -25.2242
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -2.3572,
+            -1.4574
+          ],
+          "sequence_equal": [
+            -1.5257,
+            -1.1212
+          ],
+          "pooled_95": [
+            [
+              -4.057,
+              0.4758
+            ],
+            [
+              -3.6879,
+              1.6085
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -2.4811,
+            -1.8961,
+            -1.9966,
+            -3.3689,
+            -2.0434
+          ]
+        }
+      }
+    },
+    "disjoint_affected_2": {
+      "n": 10,
+      "sequences": 5,
+      "distinct_tracks": 10,
+      "largest_sequence_n": 5,
+      "median_observed_relative_speed_mps": 1.4665,
+      "median_depth_m": 18.9541,
+      "median_height_px": 73.492,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        4,
+        5,
+        1,
+        0
+      ],
+      "neighbor_count_nonempty": 9,
+      "cm": {
+        "cv": {
+          "pooled": [
+            137.203,
+            298.4842
+          ],
+          "sequence_equal": [
+            64.432,
+            139.4196
+          ]
+        },
+        "ols": {
+          "pooled": [
+            137.4338,
+            299.106
+          ],
+          "sequence_equal": [
+            64.5242,
+            139.6681
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            117.334,
+            255.1058
+          ],
+          "sequence_equal": [
+            56.3886,
+            124.2341
+          ]
+        },
+        "ip": {
+          "pooled": [
+            124.2317,
+            268.5292
+          ],
+          "sequence_equal": [
+            57.938,
+            123.6012
+          ]
+        },
+        "graph": {
+          "pooled": [
+            124.4947,
+            268.9481
+          ],
+          "sequence_equal": [
+            58.4513,
+            124.2542
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -12.7083,
+            -29.5362
+          ],
+          "sequence_equal": [
+            -5.9807,
+            -15.1654
+          ],
+          "pooled_95": [
+            [
+              -22.6771,
+              4.256
+            ],
+            [
+              -53.5528,
+              11.9653
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -12.2548,
+            -13.702,
+            -13.287,
+            -11.2655,
+            -13.0322
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -12.9392,
+            -30.1579
+          ],
+          "sequence_equal": [
+            -6.0729,
+            -15.4139
+          ],
+          "pooled_95": [
+            [
+              -23.0969,
+              4.256
+            ],
+            [
+              -54.6499,
+              11.965
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -12.4857,
+            -13.9329,
+            -13.5179,
+            -11.4964,
+            -13.2631
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -12.9712,
+            -29.955
+          ],
+          "sequence_equal": [
+            -6.494,
+            -15.8184
+          ],
+          "pooled_95": [
+            [
+              -22.4964,
+              3.2726
+            ],
+            [
+              -52.6534,
+              8.8084
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -12.4443,
+            -14.0538,
+            -13.5609,
+            -11.5725,
+            -13.2246
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.2629,
+            0.4188
+          ],
+          "sequence_equal": [
+            0.5133,
+            0.6531
+          ],
+          "pooled_95": [
+            [
+              -0.2256,
+              1.1518
+            ],
+            [
+              -1.6503,
+              3.5715
+            ]
+          ],
+          "ade_sign_p": 0.5625,
+          "seed_ade": [
+            0.1895,
+            0.3518,
+            0.2739,
+            0.307,
+            0.1924
+          ]
+        }
+      }
+    },
+    "disjoint_affected_3": {
+      "n": 9,
+      "sequences": 3,
+      "distinct_tracks": 8,
+      "largest_sequence_n": 4,
+      "median_observed_relative_speed_mps": 1.5638,
+      "median_depth_m": 21.3194,
+      "median_height_px": 57.8259,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        5,
+        2,
+        2,
+        0
+      ],
+      "neighbor_count_nonempty": 9,
+      "cm": {
+        "cv": {
+          "pooled": [
+            99.7811,
+            214.4784
+          ],
+          "sequence_equal": [
+            75.3203,
+            162.5687
+          ]
+        },
+        "ols": {
+          "pooled": [
+            101.6169,
+            222.0366
+          ],
+          "sequence_equal": [
+            76.9718,
+            168.7688
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            102.4786,
+            221.8741
+          ],
+          "sequence_equal": [
+            78.2778,
+            168.4732
+          ]
+        },
+        "ip": {
+          "pooled": [
+            89.7053,
+            191.4764
+          ],
+          "sequence_equal": [
+            67.6632,
+            144.2647
+          ]
+        },
+        "graph": {
+          "pooled": [
+            89.9884,
+            191.7563
+          ],
+          "sequence_equal": [
+            67.9053,
+            144.4621
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -9.7927,
+            -22.722
+          ],
+          "sequence_equal": [
+            -7.415,
+            -18.1065
+          ],
+          "pooled_95": [
+            [
+              -13.1038,
+              -0.282
+            ],
+            [
+              -34.7083,
+              -4.2601
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -10.5251,
+            -9.9824,
+            -8.8098,
+            -8.8623,
+            -10.784
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -11.6285,
+            -30.2803
+          ],
+          "sequence_equal": [
+            -9.0665,
+            -24.3066
+          ],
+          "pooled_95": [
+            [
+              -18.7362,
+              -1.3806
+            ],
+            [
+              -55.4909,
+              -6.3857
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -12.3609,
+            -11.8182,
+            -10.6456,
+            -10.6981,
+            -12.6198
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -10.0758,
+            -23.002
+          ],
+          "sequence_equal": [
+            -7.6572,
+            -18.304
+          ],
+          "pooled_95": [
+            [
+              -13.253,
+              -0.4014
+            ],
+            [
+              -33.7191,
+              -4.2101
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -11.0128,
+            -10.2706,
+            -9.6909,
+            -9.7704,
+            -9.6341
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.283,
+            0.2799
+          ],
+          "sequence_equal": [
+            0.2422,
+            0.1975
+          ],
+          "pooled_95": [
+            [
+              0.1195,
+              0.4578
+            ],
+            [
+              -0.9892,
+              1.6315
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            0.4877,
+            0.2883,
+            0.881,
+            0.9081,
+            -1.1499
+          ]
+        }
+      }
+    },
+    "disjoint_affected_4": {
+      "n": 12,
+      "sequences": 3,
+      "distinct_tracks": 10,
+      "largest_sequence_n": 6,
+      "median_observed_relative_speed_mps": 1.3914,
+      "median_depth_m": 16.0619,
+      "median_height_px": 89.6126,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        3,
+        7,
+        2,
+        0
+      ],
+      "neighbor_count_nonempty": 12,
+      "cm": {
+        "cv": {
+          "pooled": [
+            42.0345,
+            95.9031
+          ],
+          "sequence_equal": [
+            36.7996,
+            83.7396
+          ]
+        },
+        "ols": {
+          "pooled": [
+            40.1029,
+            93.4243
+          ],
+          "sequence_equal": [
+            34.1572,
+            78.9379
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            43.9862,
+            97.8249
+          ],
+          "sequence_equal": [
+            52.9334,
+            114.6251
+          ]
+        },
+        "ip": {
+          "pooled": [
+            42.5474,
+            93.0222
+          ],
+          "sequence_equal": [
+            44.938,
+            95.6853
+          ]
+        },
+        "graph": {
+          "pooled": [
+            42.0904,
+            90.8305
+          ],
+          "sequence_equal": [
+            45.0491,
+            94.8565
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            0.0559,
+            -5.0726
+          ],
+          "sequence_equal": [
+            8.2495,
+            11.117
+          ],
+          "pooled_95": [
+            [
+              -4.5644,
+              29.6269
+            ],
+            [
+              -13.7502,
+              53.4688
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            0.3612,
+            -0.5969,
+            1.3129,
+            -0.9231,
+            0.1253
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            1.9875,
+            -2.5938
+          ],
+          "sequence_equal": [
+            10.892,
+            15.9186
+          ],
+          "pooled_95": [
+            [
+              -3.4119,
+              34.0294
+            ],
+            [
+              -11.5598,
+              64.5863
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            2.2928,
+            1.3347,
+            3.2446,
+            1.0086,
+            2.0569
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            0.5128,
+            -2.8809
+          ],
+          "sequence_equal": [
+            8.1384,
+            11.9457
+          ],
+          "pooled_95": [
+            [
+              -3.593,
+              28.0822
+            ],
+            [
+              -11.1212,
+              50.659
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            0.8446,
+            0.1016,
+            0.8543,
+            -0.2863,
+            1.0498
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.4569,
+            -2.1916
+          ],
+          "sequence_equal": [
+            0.1111,
+            -0.8288
+          ],
+          "pooled_95": [
+            [
+              -0.9713,
+              1.5447
+            ],
+            [
+              -2.6671,
+              2.8098
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -0.4834,
+            -0.6985,
+            0.4586,
+            -0.6368,
+            -0.9245
+          ]
+        }
+      }
+    },
+    "disjoint_affected_5": {
+      "n": 80,
+      "sequences": 8,
+      "distinct_tracks": 53,
+      "largest_sequence_n": 50,
+      "median_observed_relative_speed_mps": 1.5162,
+      "median_depth_m": 16.9672,
+      "median_height_px": 76.8165,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        43,
+        37,
+        0
+      ],
+      "neighbor_count_nonempty": 76,
+      "cm": {
+        "cv": {
+          "pooled": [
+            74.5118,
+            177.4991
+          ],
+          "sequence_equal": [
+            106.8968,
+            265.4039
+          ]
+        },
+        "ols": {
+          "pooled": [
+            78.453,
+            184.6436
+          ],
+          "sequence_equal": [
+            107.9365,
+            267.8447
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            81.927,
+            187.9047
+          ],
+          "sequence_equal": [
+            85.7573,
+            206.3663
+          ]
+        },
+        "ip": {
+          "pooled": [
+            72.2191,
+            167.2791
+          ],
+          "sequence_equal": [
+            81.9472,
+            190.9005
+          ]
+        },
+        "graph": {
+          "pooled": [
+            71.6937,
+            166.3729
+          ],
+          "sequence_equal": [
+            81.1253,
+            190.0738
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -2.8181,
+            -11.1261
+          ],
+          "sequence_equal": [
+            -25.7715,
+            -75.3301
+          ],
+          "pooled_95": [
+            [
+              -46.4959,
+              7.7172
+            ],
+            [
+              -130.5048,
+              17.0582
+            ]
+          ],
+          "ade_sign_p": 0.734375,
+          "seed_ade": [
+            -3.7465,
+            -2.5941,
+            -2.4514,
+            -3.2074,
+            -2.091
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -6.7593,
+            -18.2707
+          ],
+          "sequence_equal": [
+            -26.8112,
+            -77.7709
+          ],
+          "pooled_95": [
+            [
+              -55.0767,
+              4.6709
+            ],
+            [
+              -148.7376,
+              12.2122
+            ]
+          ],
+          "ade_sign_p": 0.515625,
+          "seed_ade": [
+            -7.6877,
+            -6.5353,
+            -6.3926,
+            -7.1486,
+            -6.0322
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -2.2926,
+            -10.22
+          ],
+          "sequence_equal": [
+            -24.9496,
+            -74.5034
+          ],
+          "pooled_95": [
+            [
+              -44.9775,
+              7.9043
+            ],
+            [
+              -127.1682,
+              17.4727
+            ]
+          ],
+          "ade_sign_p": 0.78125,
+          "seed_ade": [
+            -3.134,
+            -2.0783,
+            -2.1081,
+            -2.6103,
+            -1.5325
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.5254,
+            -0.9061
+          ],
+          "sequence_equal": [
+            -0.822,
+            -0.8267
+          ],
+          "pooled_95": [
+            [
+              -2.0027,
+              -0.1116
+            ],
+            [
+              -3.2304,
+              -0.1709
+            ]
+          ],
+          "ade_sign_p": 0.0703125,
+          "seed_ade": [
+            -0.6125,
+            -0.5157,
+            -0.3432,
+            -0.5971,
+            -0.5585
+          ]
+        }
+      }
+    },
+    "first_track_t0_clear": {
+      "n": 49,
+      "sequences": 10,
+      "distinct_tracks": 49,
+      "largest_sequence_n": 24,
+      "median_observed_relative_speed_mps": 2.0442,
+      "median_depth_m": 23.6748,
+      "median_height_px": 53.5835,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        49,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 43,
+      "cm": {
+        "cv": {
+          "pooled": [
+            142.1121,
+            335.8392
+          ],
+          "sequence_equal": [
+            227.0721,
+            547.6784
+          ]
+        },
+        "ols": {
+          "pooled": [
+            157.4331,
+            365.8489
+          ],
+          "sequence_equal": [
+            293.3017,
+            675.0987
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            150.5165,
+            339.102
+          ],
+          "sequence_equal": [
+            174.8712,
+            420.2801
+          ]
+        },
+        "ip": {
+          "pooled": [
+            138.6282,
+            321.7244
+          ],
+          "sequence_equal": [
+            176.2689,
+            381.9025
+          ]
+        },
+        "graph": {
+          "pooled": [
+            138.7136,
+            321.4791
+          ],
+          "sequence_equal": [
+            176.0735,
+            381.3206
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -3.3985,
+            -14.3601
+          ],
+          "sequence_equal": [
+            -50.9986,
+            -166.3578
+          ],
+          "pooled_95": [
+            [
+              -60.2335,
+              31.3018
+            ],
+            [
+              -198.5678,
+              89.9801
+            ]
+          ],
+          "ade_sign_p": 0.861328125,
+          "seed_ade": [
+            -4.5414,
+            -4.415,
+            -4.0813,
+            0.0284,
+            -3.9834
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -18.7196,
+            -44.3697
+          ],
+          "sequence_equal": [
+            -117.2282,
+            -293.7781
+          ],
+          "pooled_95": [
+            [
+              -131.439,
+              26.7347
+            ],
+            [
+              -333.6628,
+              79.3531
+            ]
+          ],
+          "ade_sign_p": 0.40234375,
+          "seed_ade": [
+            -19.8625,
+            -19.736,
+            -19.4023,
+            -15.2927,
+            -19.3044
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -3.4839,
+            -14.1149
+          ],
+          "sequence_equal": [
+            -50.8032,
+            -165.7758
+          ],
+          "pooled_95": [
+            [
+              -59.2791,
+              30.5549
+            ],
+            [
+              -196.0279,
+              88.8755
+            ]
+          ],
+          "ade_sign_p": 0.84765625,
+          "seed_ade": [
+            -4.6286,
+            -4.263,
+            -4.2795,
+            -0.5414,
+            -3.7071
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.0854,
+            -0.2452
+          ],
+          "sequence_equal": [
+            -0.1955,
+            -0.5819
+          ],
+          "pooled_95": [
+            [
+              -1.1204,
+              1.16
+            ],
+            [
+              -3.0913,
+              2.4437
+            ]
+          ],
+          "ade_sign_p": 0.90625,
+          "seed_ade": [
+            0.0872,
+            -0.152,
+            0.1982,
+            0.5698,
+            -0.2763
+          ]
+        }
+      }
+    },
+    "first_track_peak_clear": {
+      "n": 39,
+      "sequences": 10,
+      "distinct_tracks": 39,
+      "largest_sequence_n": 16,
+      "median_observed_relative_speed_mps": 1.8224,
+      "median_depth_m": 24.9995,
+      "median_height_px": 49.6246,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        39,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 34,
+      "cm": {
+        "cv": {
+          "pooled": [
+            120.3227,
+            283.2843
+          ],
+          "sequence_equal": [
+            222.5311,
+            538.9624
+          ]
+        },
+        "ols": {
+          "pooled": [
+            136.6224,
+            314.1982
+          ],
+          "sequence_equal": [
+            287.7571,
+            664.1195
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            140.0928,
+            310.6555
+          ],
+          "sequence_equal": [
+            173.4612,
+            416.6302
+          ]
+        },
+        "ip": {
+          "pooled": [
+            125.126,
+            291.1668
+          ],
+          "sequence_equal": [
+            172.6639,
+            374.008
+          ]
+        },
+        "graph": {
+          "pooled": [
+            125.3682,
+            291.4148
+          ],
+          "sequence_equal": [
+            172.569,
+            373.5625
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            5.0455,
+            8.1305
+          ],
+          "sequence_equal": [
+            -49.9621,
+            -165.3999
+          ],
+          "pooled_95": [
+            [
+              -55.6872,
+              38.1885
+            ],
+            [
+              -184.796,
+              110.824
+            ]
+          ],
+          "ade_sign_p": 0.873046875,
+          "seed_ade": [
+            3.6681,
+            4.0289,
+            4.5577,
+            8.392,
+            4.581
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -11.2542,
+            -22.7834
+          ],
+          "sequence_equal": [
+            -115.1881,
+            -290.5571
+          ],
+          "pooled_95": [
+            [
+              -132.9461,
+              36.5695
+            ],
+            [
+              -330.8504,
+              106.4117
+            ]
+          ],
+          "ade_sign_p": 0.60546875,
+          "seed_ade": [
+            -12.6317,
+            -12.2709,
+            -11.742,
+            -7.9077,
+            -11.7187
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            4.8033,
+            7.8825
+          ],
+          "sequence_equal": [
+            -49.8672,
+            -164.9544
+          ],
+          "pooled_95": [
+            [
+              -55.7223,
+              37.2666
+            ],
+            [
+              -185.6604,
+              109.4872
+            ]
+          ],
+          "ade_sign_p": 0.873046875,
+          "seed_ade": [
+            3.5058,
+            4.1606,
+            4.1993,
+            7.5471,
+            4.6038
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.2422,
+            0.248
+          ],
+          "sequence_equal": [
+            -0.0949,
+            -0.4455
+          ],
+          "pooled_95": [
+            [
+              -0.8659,
+              1.2811
+            ],
+            [
+              -2.451,
+              2.6709
+            ]
+          ],
+          "ade_sign_p": 0.65625,
+          "seed_ade": [
+            0.1622,
+            -0.1318,
+            0.3584,
+            0.845,
+            -0.0228
+          ]
+        }
+      }
+    },
+    "first_track_t0_partial": {
+      "n": 31,
+      "sequences": 8,
+      "distinct_tracks": 31,
+      "largest_sequence_n": 16,
+      "median_observed_relative_speed_mps": 1.6849,
+      "median_depth_m": 21.6012,
+      "median_height_px": 59.5047,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        31,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 29,
+      "cm": {
+        "cv": {
+          "pooled": [
+            86.5926,
+            200.5206
+          ],
+          "sequence_equal": [
+            109.4847,
+            278.2004
+          ]
+        },
+        "ols": {
+          "pooled": [
+            92.5012,
+            210.5177
+          ],
+          "sequence_equal": [
+            113.6366,
+            286.0577
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            92.5374,
+            204.9289
+          ],
+          "sequence_equal": [
+            88.6641,
+            210.3013
+          ]
+        },
+        "ip": {
+          "pooled": [
+            79.7291,
+            177.9469
+          ],
+          "sequence_equal": [
+            86.0572,
+            200.8153
+          ]
+        },
+        "graph": {
+          "pooled": [
+            78.7,
+            177.1992
+          ],
+          "sequence_equal": [
+            85.2768,
+            199.7076
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -7.8926,
+            -23.3214
+          ],
+          "sequence_equal": [
+            -24.2079,
+            -78.4928
+          ],
+          "pooled_95": [
+            [
+              -61.5802,
+              10.868
+            ],
+            [
+              -200.8334,
+              35.7907
+            ]
+          ],
+          "ade_sign_p": 0.5625,
+          "seed_ade": [
+            -9.1095,
+            -8.3621,
+            -8.4697,
+            -7.4976,
+            -6.0241
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -13.8012,
+            -33.3186
+          ],
+          "sequence_equal": [
+            -28.3598,
+            -86.3501
+          ],
+          "pooled_95": [
+            [
+              -70.021,
+              3.926
+            ],
+            [
+              -218.0197,
+              23.7086
+            ]
+          ],
+          "ade_sign_p": 0.359375,
+          "seed_ade": [
+            -15.0181,
+            -14.2707,
+            -14.3783,
+            -13.4063,
+            -11.9327
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -6.8635,
+            -22.5736
+          ],
+          "sequence_equal": [
+            -23.4275,
+            -77.3852
+          ],
+          "pooled_95": [
+            [
+              -60.0748,
+              11.525
+            ],
+            [
+              -198.1908,
+              35.2424
+            ]
+          ],
+          "ade_sign_p": 0.59375,
+          "seed_ade": [
+            -7.7166,
+            -7.7434,
+            -7.747,
+            -6.616,
+            -4.4947
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.0291,
+            -0.7478
+          ],
+          "sequence_equal": [
+            -0.7804,
+            -1.1077
+          ],
+          "pooled_95": [
+            [
+              -1.9594,
+              -0.4289
+            ],
+            [
+              -3.6151,
+              0.9597
+            ]
+          ],
+          "ade_sign_p": 0.109375,
+          "seed_ade": [
+            -1.3929,
+            -0.6187,
+            -0.7228,
+            -0.8817,
+            -1.5294
+          ]
+        }
+      }
+    },
+    "first_track_peak_partial": {
+      "n": 15,
+      "sequences": 7,
+      "distinct_tracks": 15,
+      "largest_sequence_n": 6,
+      "median_observed_relative_speed_mps": 1.4176,
+      "median_depth_m": 23.6379,
+      "median_height_px": 53.5314,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        4,
+        11,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 15,
+      "cm": {
+        "cv": {
+          "pooled": [
+            117.8517,
+            307.6512
+          ],
+          "sequence_equal": [
+            107.3366,
+            281.6884
+          ]
+        },
+        "ols": {
+          "pooled": [
+            134.1849,
+            336.9451
+          ],
+          "sequence_equal": [
+            119.5408,
+            304.4759
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            104.4222,
+            260.8315
+          ],
+          "sequence_equal": [
+            97.3874,
+            240.9443
+          ]
+        },
+        "ip": {
+          "pooled": [
+            99.3787,
+            239.9505
+          ],
+          "sequence_equal": [
+            95.4999,
+            235.401
+          ]
+        },
+        "graph": {
+          "pooled": [
+            97.4953,
+            237.2667
+          ],
+          "sequence_equal": [
+            94.6665,
+            234.2562
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -20.3564,
+            -70.3846
+          ],
+          "sequence_equal": [
+            -12.6701,
+            -47.4322
+          ],
+          "pooled_95": [
+            [
+              -68.61,
+              13.7084
+            ],
+            [
+              -227.4483,
+              37.5683
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -20.3855,
+            -19.5084,
+            -19.2641,
+            -22.5452,
+            -20.0789
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -36.6896,
+            -99.6784
+          ],
+          "sequence_equal": [
+            -24.8744,
+            -70.2196
+          ],
+          "pooled_95": [
+            [
+              -104.554,
+              12.4755
+            ],
+            [
+              -302.264,
+              35.7015
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -36.7187,
+            -35.8416,
+            -35.5973,
+            -38.8783,
+            -36.4121
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -18.4731,
+            -67.7007
+          ],
+          "sequence_equal": [
+            -11.8367,
+            -46.2875
+          ],
+          "pooled_95": [
+            [
+              -65.6276,
+              13.4967
+            ],
+            [
+              -222.7032,
+              37.542
+            ]
+          ],
+          "ade_sign_p": 0.53125,
+          "seed_ade": [
+            -18.9655,
+            -18.05,
+            -17.6913,
+            -19.9879,
+            -17.6705
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.8834,
+            -2.6839
+          ],
+          "sequence_equal": [
+            -0.8335,
+            -1.1447
+          ],
+          "pooled_95": [
+            [
+              -3.1873,
+              0.3697
+            ],
+            [
+              -4.4325,
+              0.6298
+            ]
+          ],
+          "ade_sign_p": 0.453125,
+          "seed_ade": [
+            -1.42,
+            -1.4584,
+            -1.5728,
+            -2.5572,
+            -2.4084
+          ]
+        }
+      }
+    },
+    "first_track_t0_large": {
+      "n": 20,
+      "sequences": 6,
+      "distinct_tracks": 20,
+      "largest_sequence_n": 12,
+      "median_observed_relative_speed_mps": 1.7321,
+      "median_depth_m": 20.9978,
+      "median_height_px": 59.5666,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        0,
+        20,
+        0
+      ],
+      "neighbor_count_nonempty": 19,
+      "cm": {
+        "cv": {
+          "pooled": [
+            79.4738,
+            184.5148
+          ],
+          "sequence_equal": [
+            128.0983,
+            307.3142
+          ]
+        },
+        "ols": {
+          "pooled": [
+            78.8843,
+            184.2289
+          ],
+          "sequence_equal": [
+            127.9345,
+            307.2347
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            87.3346,
+            198.6021
+          ],
+          "sequence_equal": [
+            82.7394,
+            217.8429
+          ]
+        },
+        "ip": {
+          "pooled": [
+            75.0336,
+            171.4364
+          ],
+          "sequence_equal": [
+            83.391,
+            192.6283
+          ]
+        },
+        "graph": {
+          "pooled": [
+            73.8866,
+            168.6822
+          ],
+          "sequence_equal": [
+            80.2415,
+            185.9449
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -5.5871,
+            -15.8325
+          ],
+          "sequence_equal": [
+            -47.8568,
+            -121.3693
+          ],
+          "pooled_95": [
+            [
+              -86.1909,
+              13.9041
+            ],
+            [
+              -224.3784,
+              28.9415
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -6.6246,
+            -4.7963,
+            -4.3501,
+            -6.1528,
+            -6.012
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -4.9977,
+            -15.5467
+          ],
+          "sequence_equal": [
+            -47.6931,
+            -121.2898
+          ],
+          "pooled_95": [
+            [
+              -86.1909,
+              14.7086
+            ],
+            [
+              -224.3779,
+              29.3107
+            ]
+          ],
+          "ade_sign_p": 0.78125,
+          "seed_ade": [
+            -6.0351,
+            -4.2068,
+            -3.7606,
+            -5.5633,
+            -5.4225
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -4.4402,
+            -13.0783
+          ],
+          "sequence_equal": [
+            -44.7073,
+            -114.6858
+          ],
+          "pooled_95": [
+            [
+              -81.085,
+              14.3481
+            ],
+            [
+              -217.6761,
+              29.7119
+            ]
+          ],
+          "ade_sign_p": 0.8125,
+          "seed_ade": [
+            -5.5889,
+            -3.2702,
+            -3.5929,
+            -4.5652,
+            -5.1838
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.1469,
+            -2.7542
+          ],
+          "sequence_equal": [
+            -3.1496,
+            -6.6834
+          ],
+          "pooled_95": [
+            [
+              -6.1769,
+              0.1637
+            ],
+            [
+              -13.7674,
+              0.2346
+            ]
+          ],
+          "ade_sign_p": 0.40625,
+          "seed_ade": [
+            -1.0357,
+            -1.526,
+            -0.7572,
+            -1.5876,
+            -0.8282
+          ]
+        }
+      }
+    },
+    "first_track_peak_large": {
+      "n": 45,
+      "sequences": 6,
+      "distinct_tracks": 45,
+      "largest_sequence_n": 29,
+      "median_observed_relative_speed_mps": 1.7707,
+      "median_depth_m": 21.6646,
+      "median_height_px": 58.2562,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        6,
+        19,
+        20,
+        0
+      ],
+      "neighbor_count_nonempty": 41,
+      "cm": {
+        "cv": {
+          "pooled": [
+            104.168,
+            233.3301
+          ],
+          "sequence_equal": [
+            139.3408,
+            349.096
+          ]
+        },
+        "ols": {
+          "pooled": [
+            105.0885,
+            236.2104
+          ],
+          "sequence_equal": [
+            139.4036,
+            349.9336
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            109.3659,
+            241.4907
+          ],
+          "sequence_equal": [
+            82.4434,
+            225.1208
+          ]
+        },
+        "ip": {
+          "pooled": [
+            96.3293,
+            214.1337
+          ],
+          "sequence_equal": [
+            81.5079,
+            181.3744
+          ]
+        },
+        "graph": {
+          "pooled": [
+            95.6653,
+            212.9332
+          ],
+          "sequence_equal": [
+            79.1167,
+            176.8779
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -8.5027,
+            -20.3969
+          ],
+          "sequence_equal": [
+            -60.2241,
+            -172.2182
+          ],
+          "pooled_95": [
+            [
+              -84.2498,
+              6.6358
+            ],
+            [
+              -234.9658,
+              20.8521
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -9.8821,
+            -8.9546,
+            -8.9975,
+            -6.9629,
+            -7.7162
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -9.4232,
+            -23.2772
+          ],
+          "sequence_equal": [
+            -60.2869,
+            -173.0558
+          ],
+          "pooled_95": [
+            [
+              -83.8341,
+              4.961
+            ],
+            [
+              -235.0735,
+              15.8701
+            ]
+          ],
+          "ade_sign_p": 0.40625,
+          "seed_ade": [
+            -10.8026,
+            -9.875,
+            -9.918,
+            -7.8834,
+            -8.6367
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -7.8387,
+            -19.1964
+          ],
+          "sequence_equal": [
+            -57.8329,
+            -167.7216
+          ],
+          "pooled_95": [
+            [
+              -80.5602,
+              6.5704
+            ],
+            [
+              -228.095,
+              19.922
+            ]
+          ],
+          "ade_sign_p": 0.46875,
+          "seed_ade": [
+            -8.9112,
+            -8.3098,
+            -8.6365,
+            -6.4575,
+            -6.8785
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.664,
+            -1.2005
+          ],
+          "sequence_equal": [
+            -2.3912,
+            -4.4965
+          ],
+          "pooled_95": [
+            [
+              -4.2615,
+              0.3807
+            ],
+            [
+              -8.6747,
+              0.9963
+            ]
+          ],
+          "ade_sign_p": 0.5625,
+          "seed_ade": [
+            -0.971,
+            -0.6448,
+            -0.361,
+            -0.5054,
+            -0.8377
+          ]
+        }
+      }
+    },
+    "first_track_t0_unknown": {
+      "n": 1,
+      "sequences": 1,
+      "distinct_tracks": 1,
+      "largest_sequence_n": 1,
+      "median_observed_relative_speed_mps": 1.151,
+      "median_depth_m": 7.8518,
+      "median_height_px": 173.4791,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "neighbor_count_nonempty": 1,
+      "cm": {
+        "cv": {
+          "pooled": [
+            127.9276,
+            420.8608
+          ],
+          "sequence_equal": [
+            127.9276,
+            420.8608
+          ]
+        },
+        "ols": {
+          "pooled": [
+            127.9271,
+            420.8598
+          ],
+          "sequence_equal": [
+            127.9271,
+            420.8598
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            123.1163,
+            403.4783
+          ],
+          "sequence_equal": [
+            123.1163,
+            403.4783
+          ]
+        },
+        "ip": {
+          "pooled": [
+            124.9238,
+            411.7335
+          ],
+          "sequence_equal": [
+            124.9238,
+            411.7335
+          ]
+        },
+        "graph": {
+          "pooled": [
+            122.2696,
+            404.4367
+          ],
+          "sequence_equal": [
+            122.2696,
+            404.4367
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -5.658,
+            -16.4241
+          ],
+          "sequence_equal": [
+            -5.658,
+            -16.4241
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -5.1205,
+            -5.5734,
+            -8.012,
+            -5.0792,
+            -4.5049
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.6575,
+            -16.4232
+          ],
+          "sequence_equal": [
+            -5.6575,
+            -16.4232
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -5.12,
+            -5.5729,
+            -8.0115,
+            -5.0787,
+            -4.5044
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -3.0038,
+            -9.1272
+          ],
+          "sequence_equal": [
+            -3.0038,
+            -9.1272
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -3.1357,
+            -2.6705,
+            -4.4009,
+            -2.2793,
+            -2.5328
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -2.6541,
+            -7.2969
+          ],
+          "sequence_equal": [
+            -2.6541,
+            -7.2969
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -1.9848,
+            -2.9028,
+            -3.6111,
+            -2.7998,
+            -1.9721
+          ]
+        }
+      }
+    },
+    "first_track_peak_unknown": {
+      "n": 2,
+      "sequences": 1,
+      "distinct_tracks": 2,
+      "largest_sequence_n": 2,
+      "median_observed_relative_speed_mps": 1.5453,
+      "median_depth_m": 9.5648,
+      "median_height_px": 143.8378,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "neighbor_count_nonempty": 2,
+      "cm": {
+        "cv": {
+          "pooled": [
+            108.6738,
+            310.3535
+          ],
+          "sequence_equal": [
+            108.6738,
+            310.3535
+          ]
+        },
+        "ols": {
+          "pooled": [
+            108.6733,
+            310.3527
+          ],
+          "sequence_equal": [
+            108.6733,
+            310.3527
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            81.1798,
+            224.5972
+          ],
+          "sequence_equal": [
+            81.1798,
+            224.5972
+          ]
+        },
+        "ip": {
+          "pooled": [
+            92.2827,
+            265.2669
+          ],
+          "sequence_equal": [
+            92.2827,
+            265.2669
+          ]
+        },
+        "graph": {
+          "pooled": [
+            89.9688,
+            258.7814
+          ],
+          "sequence_equal": [
+            89.9688,
+            258.7814
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -18.705,
+            -51.5721
+          ],
+          "sequence_equal": [
+            -18.705,
+            -51.5721
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -17.558,
+            -19.3012,
+            -20.7297,
+            -17.475,
+            -18.461
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -18.7045,
+            -51.5712
+          ],
+          "sequence_equal": [
+            -18.7045,
+            -51.5712
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -17.5575,
+            -19.3007,
+            -20.7293,
+            -17.4746,
+            -18.4605
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -16.3911,
+            -45.0866
+          ],
+          "sequence_equal": [
+            -16.3911,
+            -45.0866
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -16.0862,
+            -17.2908,
+            -17.9363,
+            -14.5683,
+            -16.0739
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -2.3139,
+            -6.4854
+          ],
+          "sequence_equal": [
+            -2.3139,
+            -6.4854
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -1.4717,
+            -2.0104,
+            -2.7935,
+            -2.9068,
+            -2.3871
+          ]
+        }
+      }
+    },
+    "first_track_affected_0": {
+      "n": 39,
+      "sequences": 10,
+      "distinct_tracks": 39,
+      "largest_sequence_n": 16,
+      "median_observed_relative_speed_mps": 1.8224,
+      "median_depth_m": 24.9995,
+      "median_height_px": 49.6246,
+      "truncation_nonzero": 2,
+      "t0_0_1_2_3": [
+        39,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 34,
+      "cm": {
+        "cv": {
+          "pooled": [
+            120.3227,
+            283.2843
+          ],
+          "sequence_equal": [
+            222.5311,
+            538.9624
+          ]
+        },
+        "ols": {
+          "pooled": [
+            136.6224,
+            314.1982
+          ],
+          "sequence_equal": [
+            287.7571,
+            664.1195
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            140.0928,
+            310.6555
+          ],
+          "sequence_equal": [
+            173.4612,
+            416.6302
+          ]
+        },
+        "ip": {
+          "pooled": [
+            125.126,
+            291.1668
+          ],
+          "sequence_equal": [
+            172.6639,
+            374.008
+          ]
+        },
+        "graph": {
+          "pooled": [
+            125.3682,
+            291.4148
+          ],
+          "sequence_equal": [
+            172.569,
+            373.5625
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            5.0455,
+            8.1305
+          ],
+          "sequence_equal": [
+            -49.9621,
+            -165.3999
+          ],
+          "pooled_95": [
+            [
+              -55.6872,
+              38.1885
+            ],
+            [
+              -184.796,
+              110.824
+            ]
+          ],
+          "ade_sign_p": 0.873046875,
+          "seed_ade": [
+            3.6681,
+            4.0289,
+            4.5577,
+            8.392,
+            4.581
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -11.2542,
+            -22.7834
+          ],
+          "sequence_equal": [
+            -115.1881,
+            -290.5571
+          ],
+          "pooled_95": [
+            [
+              -132.9461,
+              36.5695
+            ],
+            [
+              -330.8504,
+              106.4117
+            ]
+          ],
+          "ade_sign_p": 0.60546875,
+          "seed_ade": [
+            -12.6317,
+            -12.2709,
+            -11.742,
+            -7.9077,
+            -11.7187
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            4.8033,
+            7.8825
+          ],
+          "sequence_equal": [
+            -49.8672,
+            -164.9544
+          ],
+          "pooled_95": [
+            [
+              -55.7223,
+              37.2666
+            ],
+            [
+              -185.6604,
+              109.4872
+            ]
+          ],
+          "ade_sign_p": 0.873046875,
+          "seed_ade": [
+            3.5058,
+            4.1606,
+            4.1993,
+            7.5471,
+            4.6038
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.2422,
+            0.248
+          ],
+          "sequence_equal": [
+            -0.0949,
+            -0.4455
+          ],
+          "pooled_95": [
+            [
+              -0.8659,
+              1.2811
+            ],
+            [
+              -2.451,
+              2.6709
+            ]
+          ],
+          "ade_sign_p": 0.65625,
+          "seed_ade": [
+            0.1622,
+            -0.1318,
+            0.3584,
+            0.845,
+            -0.0228
+          ]
+        }
+      }
+    },
+    "first_track_affected_1": {
+      "n": 6,
+      "sequences": 3,
+      "distinct_tracks": 6,
+      "largest_sequence_n": 3,
+      "median_observed_relative_speed_mps": 1.3921,
+      "median_depth_m": 17.1687,
+      "median_height_px": 95.0375,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 6,
+      "cm": {
+        "cv": {
+          "pooled": [
+            123.8492,
+            323.4505
+          ],
+          "sequence_equal": [
+            160.0263,
+            434.9055
+          ]
+        },
+        "ols": {
+          "pooled": [
+            140.4678,
+            355.5214
+          ],
+          "sequence_equal": [
+            191.3386,
+            495.5691
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            98.2248,
+            256.1711
+          ],
+          "sequence_equal": [
+            106.4812,
+            312.3491
+          ]
+        },
+        "ip": {
+          "pooled": [
+            90.1147,
+            217.7959
+          ],
+          "sequence_equal": [
+            106.7274,
+            261.4459
+          ]
+        },
+        "graph": {
+          "pooled": [
+            86.7668,
+            215.3637
+          ],
+          "sequence_equal": [
+            103.7181,
+            258.4819
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -37.0824,
+            -108.0869
+          ],
+          "sequence_equal": [
+            -56.3082,
+            -176.4236
+          ],
+          "pooled_95": [
+            [
+              -141.5865,
+              -1.1062
+            ],
+            [
+              -466.8616,
+              -5.5678
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -37.8298,
+            -36.9611,
+            -36.9933,
+            -35.9554,
+            -37.6725
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -53.701,
+            -140.1577
+          ],
+          "sequence_equal": [
+            -87.6206,
+            -237.0872
+          ],
+          "pooled_95": [
+            [
+              -230.275,
+              -5.8288
+            ],
+            [
+              -639.4352,
+              -13.9678
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -54.4484,
+            -53.5797,
+            -53.6119,
+            -52.574,
+            -54.2911
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -33.7345,
+            -105.6546
+          ],
+          "sequence_equal": [
+            -53.2989,
+            -173.4596
+          ],
+          "pooled_95": [
+            [
+              -138.1483,
+              -0.9862
+            ],
+            [
+              -461.1361,
+              -4.9363
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -34.4467,
+            -34.2911,
+            -33.9495,
+            -31.1543,
+            -34.8308
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -3.3479,
+            -2.4323
+          ],
+          "sequence_equal": [
+            -3.0093,
+            -2.964
+          ],
+          "pooled_95": [
+            [
+              -5.4699,
+              -0.12
+            ],
+            [
+              -5.7254,
+              -0.6315
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -3.3831,
+            -2.67,
+            -3.0438,
+            -4.8011,
+            -2.8418
+          ]
+        }
+      }
+    },
+    "first_track_affected_2": {
+      "n": 6,
+      "sequences": 4,
+      "distinct_tracks": 6,
+      "largest_sequence_n": 3,
+      "median_observed_relative_speed_mps": 1.5662,
+      "median_depth_m": 22.796,
+      "median_height_px": 56.0256,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "neighbor_count_nonempty": 5,
+      "cm": {
+        "cv": {
+          "pooled": [
+            178.2321,
+            400.9903
+          ],
+          "sequence_equal": [
+            100.6862,
+            225.4357
+          ]
+        },
+        "ols": {
+          "pooled": [
+            178.6064,
+            402.0022
+          ],
+          "sequence_equal": [
+            100.8734,
+            225.9414
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            149.1449,
+            338.2609
+          ],
+          "sequence_equal": [
+            85.0284,
+            193.4292
+          ]
+        },
+        "ip": {
+          "pooled": [
+            159.7654,
+            358.7632
+          ],
+          "sequence_equal": [
+            89.3325,
+            199.061
+          ]
+        },
+        "graph": {
+          "pooled": [
+            159.8869,
+            358.4561
+          ],
+          "sequence_equal": [
+            89.4297,
+            198.3718
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -18.3452,
+            -42.5342
+          ],
+          "sequence_equal": [
+            -11.2565,
+            -27.0639
+          ],
+          "pooled_95": [
+            [
+              -29.2489,
+              2.2577
+            ],
+            [
+              -68.2914,
+              8.9801
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -17.1294,
+            -19.9989,
+            -19.1283,
+            -16.8189,
+            -18.6505
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -18.7196,
+            -43.5461
+          ],
+          "sequence_equal": [
+            -11.4437,
+            -27.5697
+          ],
+          "pooled_95": [
+            [
+              -29.9228,
+              2.2576
+            ],
+            [
+              -69.8091,
+              8.98
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -17.5037,
+            -20.3732,
+            -19.5027,
+            -17.1933,
+            -19.0248
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -18.4666,
+            -42.2271
+          ],
+          "sequence_equal": [
+            -11.3537,
+            -26.3747
+          ],
+          "pooled_95": [
+            [
+              -29.3817,
+              2.2647
+            ],
+            [
+              -67.5463,
+              8.4113
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -17.2106,
+            -20.034,
+            -19.4419,
+            -16.8963,
+            -18.7505
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.1214,
+            -0.3071
+          ],
+          "sequence_equal": [
+            0.0971,
+            -0.6892
+          ],
+          "pooled_95": [
+            [
+              -0.0946,
+              0.2109
+            ],
+            [
+              -3.0991,
+              0.5688
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            0.0812,
+            0.0351,
+            0.3136,
+            0.0773,
+            0.1
+          ]
+        }
+      }
+    },
+    "first_track_affected_3": {
+      "n": 5,
+      "sequences": 2,
+      "distinct_tracks": 5,
+      "largest_sequence_n": 3,
+      "median_observed_relative_speed_mps": 1.7707,
+      "median_depth_m": 22.5132,
+      "median_height_px": 56.7706,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "neighbor_count_nonempty": 5,
+      "cm": {
+        "cv": {
+          "pooled": [
+            124.6294,
+            275.8623
+          ],
+          "sequence_equal": [
+            107.1268,
+            236.4414
+          ]
+        },
+        "ols": {
+          "pooled": [
+            129.148,
+            292.5072
+          ],
+          "sequence_equal": [
+            110.8975,
+            250.3199
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            126.6424,
+            278.4294
+          ],
+          "sequence_equal": [
+            110.7475,
+            245.3048
+          ]
+        },
+        "ip": {
+          "pooled": [
+            114.8117,
+            252.9726
+          ],
+          "sequence_equal": [
+            99.2625,
+            219.0465
+          ]
+        },
+        "graph": {
+          "pooled": [
+            115.2534,
+            253.3133
+          ],
+          "sequence_equal": [
+            99.7611,
+            219.7951
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -9.376,
+            -22.549
+          ],
+          "sequence_equal": [
+            -7.3656,
+            -16.6462
+          ],
+          "pooled_95": [
+            [
+              -17.4173,
+              2.6861
+            ],
+            [
+              -46.1599,
+              12.8674
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -10.4295,
+            -9.4819,
+            -8.5015,
+            -7.2904,
+            -11.1766
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -13.8946,
+            -39.1939
+          ],
+          "sequence_equal": [
+            -11.1364,
+            -30.5248
+          ],
+          "pooled_95": [
+            [
+              -24.9274,
+              2.6547
+            ],
+            [
+              -73.8704,
+              12.8207
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -14.948,
+            -14.0005,
+            -13.0201,
+            -11.809,
+            -15.6952
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -9.8177,
+            -22.8897
+          ],
+          "sequence_equal": [
+            -7.8643,
+            -17.3948
+          ],
+          "pooled_95": [
+            [
+              -17.6313,
+              1.9027
+            ],
+            [
+              -44.8692,
+              10.0796
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -11.3154,
+            -10.0358,
+            -9.6407,
+            -9.0865,
+            -9.0099
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.4417,
+            0.3407
+          ],
+          "sequence_equal": [
+            0.4987,
+            0.7486
+          ],
+          "pooled_95": [
+            [
+              0.2139,
+              0.7834
+            ],
+            [
+              -1.2907,
+              2.7878
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            0.8859,
+            0.554,
+            1.1392,
+            1.7961,
+            -2.1667
+          ]
+        }
+      }
+    },
+    "first_track_affected_4": {
+      "n": 6,
+      "sequences": 2,
+      "distinct_tracks": 6,
+      "largest_sequence_n": 3,
+      "median_observed_relative_speed_mps": 1.3851,
+      "median_depth_m": 19.6979,
+      "median_height_px": 67.529,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        4,
+        2,
+        0
+      ],
+      "neighbor_count_nonempty": 6,
+      "cm": {
+        "cv": {
+          "pooled": [
+            45.0768,
+            97.1103
+          ],
+          "sequence_equal": [
+            45.0768,
+            97.1103
+          ]
+        },
+        "ols": {
+          "pooled": [
+            41.9474,
+            94.0059
+          ],
+          "sequence_equal": [
+            41.9474,
+            94.0059
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            39.2528,
+            80.3522
+          ],
+          "sequence_equal": [
+            39.2528,
+            80.3522
+          ]
+        },
+        "ip": {
+          "pooled": [
+            40.9748,
+            82.7108
+          ],
+          "sequence_equal": [
+            40.9748,
+            82.7108
+          ]
+        },
+        "graph": {
+          "pooled": [
+            40.1339,
+            78.9588
+          ],
+          "sequence_equal": [
+            40.1339,
+            78.9588
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -4.9429,
+            -18.1515
+          ],
+          "sequence_equal": [
+            -4.9429,
+            -18.1515
+          ],
+          "pooled_95": [
+            [
+              -10.3234,
+              0.4376
+            ],
+            [
+              -29.7511,
+              -6.5518
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -4.4841,
+            -5.0098,
+            -5.1708,
+            -4.6657,
+            -5.3843
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -1.8135,
+            -15.0471
+          ],
+          "sequence_equal": [
+            -1.8135,
+            -15.0471
+          ],
+          "pooled_95": [
+            [
+              -8.0182,
+              4.3912
+            ],
+            [
+              -25.3695,
+              -4.7247
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -1.3547,
+            -1.8804,
+            -2.0414,
+            -1.5363,
+            -2.2549
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -4.102,
+            -14.3995
+          ],
+          "sequence_equal": [
+            -4.102,
+            -14.3995
+          ],
+          "pooled_95": [
+            [
+              -8.1972,
+              -0.0069
+            ],
+            [
+              -23.4896,
+              -5.3095
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -3.7184,
+            -4.1618,
+            -5.0521,
+            -3.5354,
+            -4.0424
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.8409,
+            -3.7519
+          ],
+          "sequence_equal": [
+            -0.8409,
+            -3.7519
+          ],
+          "pooled_95": [
+            [
+              -2.1263,
+              0.4445
+            ],
+            [
+              -6.2615,
+              -1.2424
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -0.7657,
+            -0.8479,
+            -0.1187,
+            -1.1303,
+            -1.3419
+          ]
+        }
+      }
+    },
+    "first_track_affected_5": {
+      "n": 37,
+      "sequences": 8,
+      "distinct_tracks": 37,
+      "largest_sequence_n": 23,
+      "median_observed_relative_speed_mps": 2.6442,
+      "median_depth_m": 22.8301,
+      "median_height_px": 58.2562,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        21,
+        16,
+        0
+      ],
+      "neighbor_count_nonempty": 34,
+      "cm": {
+        "cv": {
+          "pooled": [
+            101.3308,
+            238.0001
+          ],
+          "sequence_equal": [
+            134.9783,
+            337.3462
+          ]
+        },
+        "ols": {
+          "pooled": [
+            106.2131,
+            246.2685
+          ],
+          "sequence_equal": [
+            134.7893,
+            337.4032
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            111.7528,
+            252.3973
+          ],
+          "sequence_equal": [
+            102.0595,
+            252.5544
+          ]
+        },
+        "ip": {
+          "pooled": [
+            94.7651,
+            216.616
+          ],
+          "sequence_equal": [
+            98.197,
+            228.4331
+          ]
+        },
+        "graph": {
+          "pooled": [
+            93.7939,
+            215.0745
+          ],
+          "sequence_equal": [
+            95.9808,
+            224.7263
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -7.5368,
+            -22.9257
+          ],
+          "sequence_equal": [
+            -38.9975,
+            -112.6198
+          ],
+          "pooled_95": [
+            [
+              -87.3628,
+              16.0215
+            ],
+            [
+              -255.6485,
+              42.307
+            ]
+          ],
+          "ade_sign_p": 0.640625,
+          "seed_ade": [
+            -9.2343,
+            -7.469,
+            -7.6645,
+            -7.3086,
+            -6.0078
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -12.4191,
+            -31.194
+          ],
+          "sequence_equal": [
+            -38.8085,
+            -112.6769
+          ],
+          "pooled_95": [
+            [
+              -93.5744,
+              10.4257
+            ],
+            [
+              -266.973,
+              33.301
+            ]
+          ],
+          "ade_sign_p": 0.515625,
+          "seed_ade": [
+            -14.1166,
+            -12.3513,
+            -12.5468,
+            -12.1909,
+            -10.8901
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -6.5657,
+            -21.3842
+          ],
+          "sequence_equal": [
+            -36.7814,
+            -108.9131
+          ],
+          "pooled_95": [
+            [
+              -83.265,
+              16.1135
+            ],
+            [
+              -245.8796,
+              41.9856
+            ]
+          ],
+          "ade_sign_p": 0.71875,
+          "seed_ade": [
+            -8.0177,
+            -6.5834,
+            -6.8959,
+            -6.3637,
+            -4.9676
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.9712,
+            -1.5415
+          ],
+          "sequence_equal": [
+            -2.2162,
+            -3.7067
+          ],
+          "pooled_95": [
+            [
+              -5.0539,
+              0.2459
+            ],
+            [
+              -9.6082,
+              0.9535
+            ]
+          ],
+          "ade_sign_p": 0.3203125,
+          "seed_ade": [
+            -1.2167,
+            -0.8855,
+            -0.7686,
+            -0.9449,
+            -1.0402
+          ]
+        }
+      }
+    },
+    "emergence_t0_clear": {
+      "n": 69,
+      "sequences": 6,
+      "distinct_tracks": 50,
+      "largest_sequence_n": 35,
+      "median_observed_relative_speed_mps": 1.5601,
+      "median_depth_m": 16.9679,
+      "median_height_px": 80.9614,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        69,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 67,
+      "cm": {
+        "cv": {
+          "pooled": [
+            85.9061,
+            209.9391
+          ],
+          "sequence_equal": [
+            97.4296,
+            267.7224
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.4135,
+            212.179
+          ],
+          "sequence_equal": [
+            99.4414,
+            268.2625
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            84.5015,
+            201.2437
+          ],
+          "sequence_equal": [
+            99.9355,
+            279.9861
+          ]
+        },
+        "ip": {
+          "pooled": [
+            78.9666,
+            184.6953
+          ],
+          "sequence_equal": [
+            90.8093,
+            246.7953
+          ]
+        },
+        "graph": {
+          "pooled": [
+            78.7666,
+            184.3609
+          ],
+          "sequence_equal": [
+            90.693,
+            246.3652
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -7.1395,
+            -25.5782
+          ],
+          "sequence_equal": [
+            -6.7367,
+            -21.3573
+          ],
+          "pooled_95": [
+            [
+              -30.6379,
+              2.6708
+            ],
+            [
+              -97.5265,
+              8.7881
+            ]
+          ],
+          "ade_sign_p": 0.3125,
+          "seed_ade": [
+            -7.748,
+            -7.1151,
+            -6.8175,
+            -7.0845,
+            -6.9325
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -8.647,
+            -27.8182
+          ],
+          "sequence_equal": [
+            -8.7485,
+            -21.8973
+          ],
+          "pooled_95": [
+            [
+              -34.4005,
+              2.8394
+            ],
+            [
+              -102.0133,
+              10.8405
+            ]
+          ],
+          "ade_sign_p": 0.34375,
+          "seed_ade": [
+            -9.2555,
+            -8.6226,
+            -8.325,
+            -8.592,
+            -8.44
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -6.9395,
+            -25.2437
+          ],
+          "sequence_equal": [
+            -6.6203,
+            -20.9272
+          ],
+          "pooled_95": [
+            [
+              -30.1643,
+              2.6595
+            ],
+            [
+              -96.9153,
+              8.224
+            ]
+          ],
+          "ade_sign_p": 0.34375,
+          "seed_ade": [
+            -7.4725,
+            -6.9955,
+            -6.9034,
+            -6.8714,
+            -6.4545
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.2001,
+            -0.3344
+          ],
+          "sequence_equal": [
+            -0.1164,
+            -0.4301
+          ],
+          "pooled_95": [
+            [
+              -1.3148,
+              0.6719
+            ],
+            [
+              -2.5625,
+              2.1812
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -0.2755,
+            -0.1196,
+            0.0859,
+            -0.2131,
+            -0.478
+          ]
+        }
+      }
+    },
+    "emergence_peak_clear": {
+      "n": 9,
+      "sequences": 4,
+      "distinct_tracks": 8,
+      "largest_sequence_n": 5,
+      "median_observed_relative_speed_mps": 2.2142,
+      "median_depth_m": 22.7974,
+      "median_height_px": 56.2914,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 8,
+      "cm": {
+        "cv": {
+          "pooled": [
+            106.7752,
+            263.7186
+          ],
+          "sequence_equal": [
+            133.6577,
+            342.6278
+          ]
+        },
+        "ols": {
+          "pooled": [
+            113.7117,
+            278.171
+          ],
+          "sequence_equal": [
+            147.8436,
+            370.6855
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            109.4931,
+            254.3054
+          ],
+          "sequence_equal": [
+            102.3392,
+            273.4297
+          ]
+        },
+        "ip": {
+          "pooled": [
+            97.687,
+            216.9299
+          ],
+          "sequence_equal": [
+            103.203,
+            233.6119
+          ]
+        },
+        "graph": {
+          "pooled": [
+            96.5034,
+            214.5253
+          ],
+          "sequence_equal": [
+            102.0957,
+            231.8292
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -10.2717,
+            -49.1933
+          ],
+          "sequence_equal": [
+            -31.562,
+            -110.7987
+          ],
+          "pooled_95": [
+            [
+              -89.843,
+              12.4004
+            ],
+            [
+              -289.2614,
+              14.5342
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.6808,
+            -9.8814,
+            -10.4797,
+            -10.5889,
+            -8.7279
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -17.2083,
+            -63.6457
+          ],
+          "sequence_equal": [
+            -45.7479,
+            -138.8563
+          ],
+          "pooled_95": [
+            [
+              -123.0369,
+              11.2161
+            ],
+            [
+              -353.9247,
+              14.5353
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -18.6174,
+            -16.8179,
+            -17.4162,
+            -17.5255,
+            -15.6644
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -9.0881,
+            -46.7887
+          ],
+          "sequence_equal": [
+            -30.4547,
+            -109.0159
+          ],
+          "pooled_95": [
+            [
+              -88.0639,
+              13.5728
+            ],
+            [
+              -286.955,
+              15.0431
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.2495,
+            -8.6448,
+            -9.3414,
+            -8.9443,
+            -7.2608
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.1836,
+            -2.4046
+          ],
+          "sequence_equal": [
+            -1.1073,
+            -1.7827
+          ],
+          "pooled_95": [
+            [
+              -1.8854,
+              -0.2822
+            ],
+            [
+              -3.6146,
+              0.0155
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -0.4314,
+            -1.2366,
+            -1.1383,
+            -1.6447,
+            -1.467
+          ]
+        }
+      }
+    },
+    "emergence_t0_partial": {
+      "n": 17,
+      "sequences": 4,
+      "distinct_tracks": 17,
+      "largest_sequence_n": 11,
+      "median_observed_relative_speed_mps": 1.718,
+      "median_depth_m": 20.3338,
+      "median_height_px": 67.6987,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        17,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 17,
+      "cm": {
+        "cv": {
+          "pooled": [
+            88.2445,
+            198.4501
+          ],
+          "sequence_equal": [
+            136.7062,
+            347.9526
+          ]
+        },
+        "ols": {
+          "pooled": [
+            95.426,
+            211.0653
+          ],
+          "sequence_equal": [
+            148.239,
+            369.7247
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            107.9739,
+            241.7234
+          ],
+          "sequence_equal": [
+            99.6898,
+            268.1454
+          ]
+        },
+        "ip": {
+          "pooled": [
+            90.9617,
+            204.8216
+          ],
+          "sequence_equal": [
+            100.5257,
+            229.1745
+          ]
+        },
+        "graph": {
+          "pooled": [
+            90.3133,
+            203.2648
+          ],
+          "sequence_equal": [
+            98.0076,
+            222.7622
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            2.0688,
+            4.8147
+          ],
+          "sequence_equal": [
+            -38.6986,
+            -125.1904
+          ],
+          "pooled_95": [
+            [
+              -77.6985,
+              20.6354
+            ],
+            [
+              -254.9461,
+              62.1401
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -0.6733,
+            1.3048,
+            0.1375,
+            4.0476,
+            5.5276
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -5.1126,
+            -7.8005
+          ],
+          "sequence_equal": [
+            -50.2314,
+            -146.9625
+          ],
+          "pooled_95": [
+            [
+              -96.736,
+              13.2792
+            ],
+            [
+              -291.6837,
+              50.0263
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -7.8548,
+            -5.8766,
+            -7.044,
+            -3.1338,
+            -1.6538
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            2.7172,
+            6.3715
+          ],
+          "sequence_equal": [
+            -36.1805,
+            -118.7781
+          ],
+          "pooled_95": [
+            [
+              -74.252,
+              20.1297
+            ],
+            [
+              -246.9119,
+              60.4441
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            0.368,
+            1.6586,
+            0.4967,
+            4.3937,
+            6.669
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.6484,
+            -1.5568
+          ],
+          "sequence_equal": [
+            -2.5181,
+            -6.4123
+          ],
+          "pooled_95": [
+            [
+              -4.1538,
+              0.5057
+            ],
+            [
+              -11.1568,
+              1.696
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -1.0413,
+            -0.3538,
+            -0.3593,
+            -0.3461,
+            -1.1414
+          ]
+        }
+      }
+    },
+    "emergence_peak_partial": {
+      "n": 36,
+      "sequences": 6,
+      "distinct_tracks": 30,
+      "largest_sequence_n": 16,
+      "median_observed_relative_speed_mps": 1.4164,
+      "median_depth_m": 13.2214,
+      "median_height_px": 95.8585,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        31,
+        5,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 35,
+      "cm": {
+        "cv": {
+          "pooled": [
+            87.003,
+            229.4221
+          ],
+          "sequence_equal": [
+            121.1135,
+            337.5658
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.3206,
+            228.5433
+          ],
+          "sequence_equal": [
+            123.003,
+            337.4878
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            79.4937,
+            209.2265
+          ],
+          "sequence_equal": [
+            110.7967,
+            319.7499
+          ]
+        },
+        "ip": {
+          "pooled": [
+            75.7682,
+            189.7428
+          ],
+          "sequence_equal": [
+            103.9246,
+            280.1307
+          ]
+        },
+        "graph": {
+          "pooled": [
+            75.2818,
+            188.2981
+          ],
+          "sequence_equal": [
+            103.5656,
+            278.7096
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -11.7212,
+            -41.124
+          ],
+          "sequence_equal": [
+            -17.5479,
+            -58.8563
+          ],
+          "pooled_95": [
+            [
+              -57.4309,
+              3.672
+            ],
+            [
+              -191.2867,
+              9.6761
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -12.4859,
+            -11.8986,
+            -11.9164,
+            -10.9968,
+            -11.3083
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -12.0387,
+            -40.2452
+          ],
+          "sequence_equal": [
+            -19.4374,
+            -58.7782
+          ],
+          "pooled_95": [
+            [
+              -63.1019,
+              5.2479
+            ],
+            [
+              -198.209,
+              16.4414
+            ]
+          ],
+          "ade_sign_p": 0.46875,
+          "seed_ade": [
+            -12.8034,
+            -12.2162,
+            -12.2339,
+            -11.3143,
+            -11.6258
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -11.2349,
+            -39.6792
+          ],
+          "sequence_equal": [
+            -17.1889,
+            -57.4351
+          ],
+          "pooled_95": [
+            [
+              -56.7131,
+              3.5481
+            ],
+            [
+              -189.0914,
+              10.2972
+            ]
+          ],
+          "ade_sign_p": 0.46875,
+          "seed_ade": [
+            -12.0823,
+            -11.5686,
+            -11.7225,
+            -10.3169,
+            -10.4841
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.4863,
+            -1.4448
+          ],
+          "sequence_equal": [
+            -0.359,
+            -1.4211
+          ],
+          "pooled_95": [
+            [
+              -0.9755,
+              0.1554
+            ],
+            [
+              -2.972,
+              0.6955
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -0.4036,
+            -0.3301,
+            -0.1939,
+            -0.6799,
+            -0.8242
+          ]
+        }
+      }
+    },
+    "emergence_t0_large": {
+      "n": 13,
+      "sequences": 4,
+      "distinct_tracks": 13,
+      "largest_sequence_n": 10,
+      "median_observed_relative_speed_mps": 1.6934,
+      "median_depth_m": 19.3359,
+      "median_height_px": 69.3378,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        0,
+        13,
+        0
+      ],
+      "neighbor_count_nonempty": 13,
+      "cm": {
+        "cv": {
+          "pooled": [
+            88.707,
+            212.7464
+          ],
+          "sequence_equal": [
+            159.7983,
+            397.8103
+          ]
+        },
+        "ols": {
+          "pooled": [
+            87.8529,
+            212.3985
+          ],
+          "sequence_equal": [
+            159.5205,
+            397.6967
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            93.03,
+            203.3397
+          ],
+          "sequence_equal": [
+            94.9138,
+            243.7713
+          ]
+        },
+        "ip": {
+          "pooled": [
+            79.6162,
+            177.2993
+          ],
+          "sequence_equal": [
+            99.6279,
+            222.0747
+          ]
+        },
+        "graph": {
+          "pooled": [
+            77.6845,
+            172.345
+          ],
+          "sequence_equal": [
+            92.9593,
+            206.824
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -11.0225,
+            -40.4014
+          ],
+          "sequence_equal": [
+            -66.839,
+            -190.9864
+          ],
+          "pooled_95": [
+            [
+              -131.9804,
+              10.9698
+            ],
+            [
+              -399.3427,
+              20.6939
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -12.2823,
+            -10.9742,
+            -10.4931,
+            -9.7171,
+            -11.6458
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -10.1684,
+            -40.0535
+          ],
+          "sequence_equal": [
+            -66.5612,
+            -190.8728
+          ],
+          "pooled_95": [
+            [
+              -131.98,
+              11.9791
+            ],
+            [
+              -399.3413,
+              21.105
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -11.4282,
+            -10.1201,
+            -9.639,
+            -8.863,
+            -10.7917
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -9.0908,
+            -35.4471
+          ],
+          "sequence_equal": [
+            -60.1705,
+            -175.7356
+          ],
+          "pooled_95": [
+            [
+              -123.674,
+              11.7425
+            ],
+            [
+              -393.3922,
+              23.325
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -10.6209,
+            -8.5877,
+            -9.0311,
+            -6.9063,
+            -10.3079
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.9317,
+            -4.9543
+          ],
+          "sequence_equal": [
+            -6.6686,
+            -15.2508
+          ],
+          "pooled_95": [
+            [
+              -13.0154,
+              0.0835
+            ],
+            [
+              -30.539,
+              -0.3025
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -1.6614,
+            -2.3865,
+            -1.462,
+            -2.8108,
+            -1.3379
+          ]
+        }
+      }
+    },
+    "emergence_peak_large": {
+      "n": 53,
+      "sequences": 5,
+      "distinct_tracks": 48,
+      "largest_sequence_n": 34,
+      "median_observed_relative_speed_mps": 1.6585,
+      "median_depth_m": 18.9047,
+      "median_height_px": 71.9197,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        28,
+        12,
+        13,
+        0
+      ],
+      "neighbor_count_nonempty": 53,
+      "cm": {
+        "cv": {
+          "pooled": [
+            82.8566,
+            184.5972
+          ],
+          "sequence_equal": [
+            97.2977,
+            244.3004
+          ]
+        },
+        "ols": {
+          "pooled": [
+            85.5196,
+            189.6171
+          ],
+          "sequence_equal": [
+            98.2729,
+            245.5265
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            94.0822,
+            203.2044
+          ],
+          "sequence_equal": [
+            64.7558,
+            171.3133
+          ]
+        },
+        "ip": {
+          "pooled": [
+            82.2132,
+            181.5187
+          ],
+          "sequence_equal": [
+            61.6597,
+            132.1138
+          ]
+        },
+        "graph": {
+          "pooled": [
+            81.8366,
+            180.8549
+          ],
+          "sequence_equal": [
+            60.0778,
+            129.1422
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -1.02,
+            -3.7422
+          ],
+          "sequence_equal": [
+            -37.2199,
+            -115.1582
+          ],
+          "pooled_95": [
+            [
+              -38.0463,
+              6.3951
+            ],
+            [
+              -110.6387,
+              16.159
+            ]
+          ],
+          "ade_sign_p": 0.9375,
+          "seed_ade": [
+            -2.2739,
+            -1.1394,
+            -0.887,
+            -0.4722,
+            -0.3274
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -3.6829,
+            -8.7622
+          ],
+          "sequence_equal": [
+            -38.1951,
+            -116.3843
+          ],
+          "pooled_95": [
+            [
+              -39.5983,
+              2.9213
+            ],
+            [
+              -109.301,
+              9.056
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -4.9368,
+            -3.8024,
+            -3.55,
+            -3.1351,
+            -2.9904
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -0.6434,
+            -3.0784
+          ],
+          "sequence_equal": [
+            -35.638,
+            -112.1866
+          ],
+          "pooled_95": [
+            [
+              -36.7509,
+              5.9391
+            ],
+            [
+              -107.3576,
+              14.8093
+            ]
+          ],
+          "ade_sign_p": 0.9375,
+          "seed_ade": [
+            -1.5377,
+            -0.7388,
+            -0.887,
+            -0.1868,
+            0.1334
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.3766,
+            -0.6638
+          ],
+          "sequence_equal": [
+            -1.5819,
+            -2.9716
+          ],
+          "pooled_95": [
+            [
+              -3.68,
+              0.5968
+            ],
+            [
+              -7.7912,
+              1.5838
+            ]
+          ],
+          "ade_sign_p": 0.5625,
+          "seed_ade": [
+            -0.7362,
+            -0.4006,
+            0.0,
+            -0.2853,
+            -0.4608
+          ]
+        }
+      }
+    },
+    "emergence_peak_unknown": {
+      "n": 1,
+      "sequences": 1,
+      "distinct_tracks": 1,
+      "largest_sequence_n": 1,
+      "median_observed_relative_speed_mps": 1.9397,
+      "median_depth_m": 11.268,
+      "median_height_px": 114.2932,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 1,
+      "cm": {
+        "cv": {
+          "pooled": [
+            96.3813,
+            208.8386
+          ],
+          "sequence_equal": [
+            96.3813,
+            208.8386
+          ]
+        },
+        "ols": {
+          "pooled": [
+            96.3812,
+            208.8386
+          ],
+          "sequence_equal": [
+            96.3812,
+            208.8386
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            41.9853,
+            47.7908
+          ],
+          "sequence_equal": [
+            41.9853,
+            47.7908
+          ]
+        },
+        "ip": {
+          "pooled": [
+            65.9181,
+            127.2317
+          ],
+          "sequence_equal": [
+            65.9181,
+            127.2317
+          ]
+        },
+        "graph": {
+          "pooled": [
+            64.0984,
+            122.117
+          ],
+          "sequence_equal": [
+            64.0984,
+            122.117
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -32.2829,
+            -86.7216
+          ],
+          "sequence_equal": [
+            -32.2829,
+            -86.7216
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -30.5927,
+            -33.7551,
+            -34.1607,
+            -30.137,
+            -32.769
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -32.2828,
+            -86.7215
+          ],
+          "sequence_equal": [
+            -32.2828,
+            -86.7215
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -30.5926,
+            -33.7549,
+            -34.1606,
+            -30.1368,
+            -32.7689
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -30.4632,
+            -81.6069
+          ],
+          "sequence_equal": [
+            -30.4632,
+            -81.6069
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -29.7115,
+            -32.7076,
+            -32.2012,
+            -27.4078,
+            -30.2877
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.8197,
+            -5.1147
+          ],
+          "sequence_equal": [
+            -1.8197,
+            -5.1147
+          ],
+          "pooled_95": null,
+          "ade_sign_p": null,
+          "seed_ade": [
+            -0.8812,
+            -1.0475,
+            -1.9594,
+            -2.7292,
+            -2.4813
+          ]
+        }
+      }
+    },
+    "emergence_affected_0": {
+      "n": 9,
+      "sequences": 4,
+      "distinct_tracks": 8,
+      "largest_sequence_n": 5,
+      "median_observed_relative_speed_mps": 2.2142,
+      "median_depth_m": 22.7974,
+      "median_height_px": 56.2914,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 8,
+      "cm": {
+        "cv": {
+          "pooled": [
+            106.7752,
+            263.7186
+          ],
+          "sequence_equal": [
+            133.6577,
+            342.6278
+          ]
+        },
+        "ols": {
+          "pooled": [
+            113.7117,
+            278.171
+          ],
+          "sequence_equal": [
+            147.8436,
+            370.6855
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            109.4931,
+            254.3054
+          ],
+          "sequence_equal": [
+            102.3392,
+            273.4297
+          ]
+        },
+        "ip": {
+          "pooled": [
+            97.687,
+            216.9299
+          ],
+          "sequence_equal": [
+            103.203,
+            233.6119
+          ]
+        },
+        "graph": {
+          "pooled": [
+            96.5034,
+            214.5253
+          ],
+          "sequence_equal": [
+            102.0957,
+            231.8292
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -10.2717,
+            -49.1933
+          ],
+          "sequence_equal": [
+            -31.562,
+            -110.7987
+          ],
+          "pooled_95": [
+            [
+              -89.843,
+              12.4004
+            ],
+            [
+              -289.2614,
+              14.5342
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.6808,
+            -9.8814,
+            -10.4797,
+            -10.5889,
+            -8.7279
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -17.2083,
+            -63.6457
+          ],
+          "sequence_equal": [
+            -45.7479,
+            -138.8563
+          ],
+          "pooled_95": [
+            [
+              -123.0369,
+              11.2161
+            ],
+            [
+              -353.9247,
+              14.5353
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -18.6174,
+            -16.8179,
+            -17.4162,
+            -17.5255,
+            -15.6644
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -9.0881,
+            -46.7887
+          ],
+          "sequence_equal": [
+            -30.4547,
+            -109.0159
+          ],
+          "pooled_95": [
+            [
+              -88.0639,
+              13.5728
+            ],
+            [
+              -286.955,
+              15.0431
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.2495,
+            -8.6448,
+            -9.3414,
+            -8.9443,
+            -7.2608
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.1836,
+            -2.4046
+          ],
+          "sequence_equal": [
+            -1.1073,
+            -1.7827
+          ],
+          "pooled_95": [
+            [
+              -1.8854,
+              -0.2822
+            ],
+            [
+              -3.6146,
+              0.0155
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -0.4314,
+            -1.2366,
+            -1.1383,
+            -1.6447,
+            -1.467
+          ]
+        }
+      }
+    },
+    "emergence_affected_1": {
+      "n": 4,
+      "sequences": 4,
+      "distinct_tracks": 4,
+      "largest_sequence_n": 1,
+      "median_observed_relative_speed_mps": 2.0429,
+      "median_depth_m": 10.8051,
+      "median_height_px": 133.7763,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 3,
+      "cm": {
+        "cv": {
+          "pooled": [
+            40.3396,
+            90.9608
+          ],
+          "sequence_equal": [
+            40.3396,
+            90.9608
+          ]
+        },
+        "ols": {
+          "pooled": [
+            40.3396,
+            90.9609
+          ],
+          "sequence_equal": [
+            40.3396,
+            90.9609
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            58.9704,
+            122.9368
+          ],
+          "sequence_equal": [
+            58.9704,
+            122.9368
+          ]
+        },
+        "ip": {
+          "pooled": [
+            30.882,
+            72.8541
+          ],
+          "sequence_equal": [
+            30.882,
+            72.8541
+          ]
+        },
+        "graph": {
+          "pooled": [
+            31.0984,
+            72.036
+          ],
+          "sequence_equal": [
+            31.0984,
+            72.036
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -9.2412,
+            -18.9248
+          ],
+          "sequence_equal": [
+            -9.2412,
+            -18.9248
+          ],
+          "pooled_95": [
+            [
+              -44.8124,
+              17.9406
+            ],
+            [
+              -121.5835,
+              67.0368
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.2737,
+            -10.2046,
+            -11.084,
+            -9.7643,
+            -3.8793
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -9.2412,
+            -18.9249
+          ],
+          "sequence_equal": [
+            -9.2412,
+            -18.9249
+          ],
+          "pooled_95": [
+            [
+              -44.8121,
+              17.9397
+            ],
+            [
+              -121.5829,
+              67.0352
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -11.2737,
+            -10.2047,
+            -11.084,
+            -9.7644,
+            -3.8794
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -9.4576,
+            -18.1068
+          ],
+          "sequence_equal": [
+            -9.4576,
+            -18.1068
+          ],
+          "pooled_95": [
+            [
+              -45.6523,
+              18.6194
+            ],
+            [
+              -119.8384,
+              68.8999
+            ]
+          ],
+          "ade_sign_p": 0.75,
+          "seed_ade": [
+            -10.8566,
+            -10.3008,
+            -11.7176,
+            -9.9665,
+            -4.4465
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.2164,
+            -0.818
+          ],
+          "sequence_equal": [
+            0.2164,
+            -0.818
+          ],
+          "pooled_95": [
+            [
+              -2.0365,
+              2.7409
+            ],
+            [
+              -6.5163,
+              5.9253
+            ]
+          ],
+          "ade_sign_p": 1.0,
+          "seed_ade": [
+            -0.4171,
+            0.0961,
+            0.6336,
+            0.2022,
+            0.5672
+          ]
+        }
+      }
+    },
+    "emergence_affected_2": {
+      "n": 8,
+      "sequences": 4,
+      "distinct_tracks": 8,
+      "largest_sequence_n": 4,
+      "median_observed_relative_speed_mps": 1.675,
+      "median_depth_m": 19.7468,
+      "median_height_px": 68.1865,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        7,
+        1,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 8,
+      "cm": {
+        "cv": {
+          "pooled": [
+            143.4925,
+            345.9201
+          ],
+          "sequence_equal": [
+            189.5889,
+            468.2652
+          ]
+        },
+        "ols": {
+          "pooled": [
+            143.2929,
+            344.6063
+          ],
+          "sequence_equal": [
+            189.4848,
+            467.6001
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            107.182,
+            270.4494
+          ],
+          "sequence_equal": [
+            127.6474,
+            335.855
+          ]
+        },
+        "ip": {
+          "pooled": [
+            115.1241,
+            258.6709
+          ],
+          "sequence_equal": [
+            137.5614,
+            304.1052
+          ]
+        },
+        "graph": {
+          "pooled": [
+            115.904,
+            259.8423
+          ],
+          "sequence_equal": [
+            138.0265,
+            303.9601
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -27.5885,
+            -86.0778
+          ],
+          "sequence_equal": [
+            -51.5624,
+            -164.3051
+          ],
+          "pooled_95": [
+            [
+              -110.6467,
+              5.0174
+            ],
+            [
+              -356.4073,
+              8.6986
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -27.8349,
+            -30.1101,
+            -28.4989,
+            -22.0072,
+            -29.4913
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -27.3889,
+            -84.764
+          ],
+          "sequence_equal": [
+            -51.4583,
+            -163.64
+          ],
+          "pooled_95": [
+            [
+              -110.6328,
+              5.2809
+            ],
+            [
+              -356.3817,
+              10.6948
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -27.6353,
+            -29.9105,
+            -28.2993,
+            -21.8076,
+            -29.2918
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -28.3685,
+            -87.2492
+          ],
+          "sequence_equal": [
+            -52.0275,
+            -164.16
+          ],
+          "pooled_95": [
+            [
+              -110.7477,
+              3.8712
+            ],
+            [
+              -356.6797,
+              7.0981
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -28.3163,
+            -30.8199,
+            -29.704,
+            -23.0538,
+            -29.9482
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            0.78,
+            1.1714
+          ],
+          "sequence_equal": [
+            0.4651,
+            -0.1451
+          ],
+          "pooled_95": [
+            [
+              0.1011,
+              1.2688
+            ],
+            [
+              -2.3368,
+              2.7454
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            0.4813,
+            0.7098,
+            1.2051,
+            1.0466,
+            0.4568
+          ]
+        }
+      }
+    },
+    "emergence_affected_3": {
+      "n": 5,
+      "sequences": 2,
+      "distinct_tracks": 5,
+      "largest_sequence_n": 3,
+      "median_observed_relative_speed_mps": 1.6703,
+      "median_depth_m": 18.1349,
+      "median_height_px": 76.6071,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "neighbor_count_nonempty": 5,
+      "cm": {
+        "cv": {
+          "pooled": [
+            123.5429,
+            276.0661
+          ],
+          "sequence_equal": [
+            105.7686,
+            236.6962
+          ]
+        },
+        "ols": {
+          "pooled": [
+            132.1357,
+            301.728
+          ],
+          "sequence_equal": [
+            114.6321,
+            261.8459
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            120.6177,
+            266.7623
+          ],
+          "sequence_equal": [
+            103.2166,
+            230.7209
+          ]
+        },
+        "ip": {
+          "pooled": [
+            111.066,
+            247.6422
+          ],
+          "sequence_equal": [
+            94.5803,
+            212.3835
+          ]
+        },
+        "graph": {
+          "pooled": [
+            112.1608,
+            250.1842
+          ],
+          "sequence_equal": [
+            95.8954,
+            215.8838
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -11.3821,
+            -25.8819
+          ],
+          "sequence_equal": [
+            -9.8733,
+            -20.8124
+          ],
+          "pooled_95": [
+            [
+              -17.4173,
+              -2.3292
+            ],
+            [
+              -46.1599,
+              4.535
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -13.0618,
+            -11.6615,
+            -10.7835,
+            -8.5545,
+            -12.8491
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -19.9749,
+            -51.5438
+          ],
+          "sequence_equal": [
+            -18.7367,
+            -45.9622
+          ],
+          "pooled_95": [
+            [
+              -24.9274,
+              -12.5461
+            ],
+            [
+              -73.8704,
+              -18.0539
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -21.6546,
+            -20.2543,
+            -19.3763,
+            -17.1473,
+            -21.4419
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -12.4769,
+            -28.424
+          ],
+          "sequence_equal": [
+            -11.1883,
+            -24.3127
+          ],
+          "pooled_95": [
+            [
+              -17.6313,
+              -4.7454
+            ],
+            [
+              -44.8692,
+              -3.7561
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -14.1255,
+            -13.1501,
+            -12.4959,
+            -10.8624,
+            -11.7507
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            1.0949,
+            2.542
+          ],
+          "sequence_equal": [
+            1.3151,
+            3.5002
+          ],
+          "pooled_95": [
+            [
+              0.2139,
+              2.4163
+            ],
+            [
+              -1.2907,
+              8.2911
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            1.0637,
+            1.4886,
+            1.7125,
+            2.3079,
+            -1.0984
+          ]
+        }
+      }
+    },
+    "emergence_affected_4": {
+      "n": 46,
+      "sequences": 5,
+      "distinct_tracks": 33,
+      "largest_sequence_n": 24,
+      "median_observed_relative_speed_mps": 1.3862,
+      "median_depth_m": 13.809,
+      "median_height_px": 95.8585,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        43,
+        2,
+        1,
+        0
+      ],
+      "neighbor_count_nonempty": 46,
+      "cm": {
+        "cv": {
+          "pooled": [
+            66.9212,
+            166.0383
+          ],
+          "sequence_equal": [
+            84.8914,
+            245.1764
+          ]
+        },
+        "ols": {
+          "pooled": [
+            66.5328,
+            163.6309
+          ],
+          "sequence_equal": [
+            84.6239,
+            239.9725
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            69.4713,
+            167.2004
+          ],
+          "sequence_equal": [
+            81.0935,
+            237.8262
+          ]
+        },
+        "ip": {
+          "pooled": [
+            65.194,
+            156.4371
+          ],
+          "sequence_equal": [
+            80.5395,
+            230.4748
+          ]
+        },
+        "graph": {
+          "pooled": [
+            64.7458,
+            155.4337
+          ],
+          "sequence_equal": [
+            80.219,
+            229.445
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -2.1754,
+            -10.6046
+          ],
+          "sequence_equal": [
+            -4.6724,
+            -15.7314
+          ],
+          "pooled_95": [
+            [
+              -10.2049,
+              0.5522
+            ],
+            [
+              -28.4692,
+              -5.2804
+            ]
+          ],
+          "ade_sign_p": 0.375,
+          "seed_ade": [
+            -2.4071,
+            -1.6367,
+            -1.4192,
+            -3.2402,
+            -2.1738
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -1.7869,
+            -8.1973
+          ],
+          "sequence_equal": [
+            -4.4049,
+            -10.5275
+          ],
+          "pooled_95": [
+            [
+              -9.6832,
+              0.1459
+            ],
+            [
+              -24.5898,
+              0.6189
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -2.0186,
+            -1.2482,
+            -1.0307,
+            -2.8517,
+            -1.7853
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -1.7272,
+            -9.6012
+          ],
+          "sequence_equal": [
+            -4.3519,
+            -14.7016
+          ],
+          "pooled_95": [
+            [
+              -9.7854,
+              0.7769
+            ],
+            [
+              -29.7793,
+              -3.3412
+            ]
+          ],
+          "ade_sign_p": 0.4375,
+          "seed_ade": [
+            -1.8106,
+            -1.2843,
+            -1.303,
+            -2.6513,
+            -1.5869
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -0.4482,
+            -1.0034
+          ],
+          "sequence_equal": [
+            -0.3205,
+            -1.0297
+          ],
+          "pooled_95": [
+            [
+              -1.7939,
+              0.4757
+            ],
+            [
+              -3.9117,
+              1.3297
+            ]
+          ],
+          "ade_sign_p": 0.5,
+          "seed_ade": [
+            -0.5965,
+            -0.3524,
+            -0.1162,
+            -0.5889,
+            -0.5869
+          ]
+        }
+      }
+    },
+    "emergence_affected_5": {
+      "n": 26,
+      "sequences": 5,
+      "distinct_tracks": 26,
+      "largest_sequence_n": 20,
+      "median_observed_relative_speed_mps": 2.3901,
+      "median_depth_m": 19.8978,
+      "median_height_px": 68.4567,
+      "truncation_nonzero": 0,
+      "t0_0_1_2_3": [
+        0,
+        14,
+        12,
+        0
+      ],
+      "neighbor_count_nonempty": 26,
+      "cm": {
+        "cv": {
+          "pooled": [
+            96.8508,
+            226.6748
+          ],
+          "sequence_equal": [
+            147.415,
+            374.4525
+          ]
+        },
+        "ols": {
+          "pooled": [
+            101.815,
+            235.4196
+          ],
+          "sequence_equal": [
+            152.3398,
+            383.7331
+          ]
+        },
+        "pure_motion": {
+          "pooled": [
+            113.6932,
+            254.6776
+          ],
+          "sequence_equal": [
+            89.8216,
+            240.9685
+          ]
+        },
+        "ip": {
+          "pooled": [
+            95.6223,
+            217.5436
+          ],
+          "sequence_equal": [
+            92.2333,
+            202.471
+          ]
+        },
+        "graph": {
+          "pooled": [
+            94.4904,
+            215.2419
+          ],
+          "sequence_equal": [
+            87.6065,
+            192.1382
+          ]
+        }
+      },
+      "paired_cm": {
+        "graph_minus_cv": {
+          "pooled": [
+            -2.3604,
+            -11.4329
+          ],
+          "sequence_equal": [
+            -59.8084,
+            -182.3143
+          ],
+          "pooled_95": [
+            [
+              -120.7347,
+              16.0968
+            ],
+            [
+              -361.9606,
+              43.2733
+            ]
+          ],
+          "ade_sign_p": 0.8125,
+          "seed_ade": [
+            -4.8538,
+            -2.8248,
+            -3.249,
+            -0.5374,
+            -0.337
+          ]
+        },
+        "graph_minus_ols": {
+          "pooled": [
+            -7.3246,
+            -20.1777
+          ],
+          "sequence_equal": [
+            -64.7333,
+            -191.5949
+          ],
+          "pooled_95": [
+            [
+              -132.2717,
+              12.1116
+            ],
+            [
+              -384.2051,
+              36.4774
+            ]
+          ],
+          "ade_sign_p": 0.625,
+          "seed_ade": [
+            -9.818,
+            -7.789,
+            -8.2132,
+            -5.5017,
+            -5.3012
+          ]
+        },
+        "ip_minus_cv": {
+          "pooled": [
+            -1.2284,
+            -9.1313
+          ],
+          "sequence_equal": [
+            -55.1817,
+            -171.9815
+          ],
+          "pooled_95": [
+            [
+              -113.5208,
+              16.2689
+            ],
+            [
+              -346.3262,
+              43.4506
+            ]
+          ],
+          "ade_sign_p": 0.8125,
+          "seed_ade": [
+            -3.5612,
+            -1.6551,
+            -2.3884,
+            0.7407,
+            0.7218
+          ]
+        },
+        "graph_minus_ip": {
+          "pooled": [
+            -1.132,
+            -2.3017
+          ],
+          "sequence_equal": [
+            -4.6268,
+            -10.3328
+          ],
+          "pooled_95": [
+            [
+              -8.6828,
+              0.1818
+            ],
+            [
+              -19.4007,
+              0.8138
+            ]
+          ],
+          "ade_sign_p": 0.25,
+          "seed_ade": [
+            -1.2926,
+            -1.1697,
+            -0.8605,
+            -1.2782,
+            -1.0588
+          ]
+        }
+      }
+    }
+  },
+  "counts": {
+    "disjoint": 249,
+    "first_track": 101,
+    "emergence": 99,
+    "prior_or_initial_occlusion": 92,
+    "clear_now_earlier_8": 63,
+    "initial_occluded_still_not_clear": 29,
+    "disjoint_recovered_within_5": 17,
+    "disjoint_t0_clear": 145,
+    "disjoint_peak_clear": 128,
+    "disjoint_t0_partial": 61,
+    "disjoint_peak_partial": 41,
+    "disjoint_t0_large": 42,
+    "disjoint_peak_large": 78,
+    "disjoint_t0_unknown": 1,
+    "disjoint_peak_unknown": 2,
+    "disjoint_affected_0": 128,
+    "disjoint_affected_1": 8,
+    "disjoint_affected_2": 10,
+    "disjoint_affected_3": 9,
+    "disjoint_affected_4": 12,
+    "disjoint_affected_5": 80,
+    "first_track_t0_clear": 49,
+    "first_track_peak_clear": 39,
+    "first_track_t0_partial": 31,
+    "first_track_peak_partial": 15,
+    "first_track_t0_large": 20,
+    "first_track_peak_large": 45,
+    "first_track_t0_unknown": 1,
+    "first_track_peak_unknown": 2,
+    "first_track_affected_0": 39,
+    "first_track_affected_1": 6,
+    "first_track_affected_2": 6,
+    "first_track_affected_3": 5,
+    "first_track_affected_4": 6,
+    "first_track_affected_5": 37,
+    "emergence_t0_clear": 69,
+    "emergence_peak_clear": 9,
+    "emergence_t0_partial": 17,
+    "emergence_peak_partial": 36,
+    "emergence_t0_large": 13,
+    "emergence_peak_large": 53,
+    "emergence_t0_unknown": 0,
+    "emergence_peak_unknown": 1,
+    "emergence_affected_0": 9,
+    "emergence_affected_1": 4,
+    "emergence_affected_2": 8,
+    "emergence_affected_3": 5,
+    "emergence_affected_4": 46,
+    "emergence_affected_5": 26
+  },
+  "matched": {
+    "clip": {
+      "t0_large_minus_clear": {
+        "n": 6,
+        "n_sequences": 6,
+        "ADE_cm": {
+          "graph": {
+            "mean": -30.289,
+            "ci95": [
+              -83.6281,
+              7.9327
+            ],
+            "sign_p": 0.3125
+          },
+          "cv": {
+            "mean": -23.1924,
+            "ci95": [
+              -53.9574,
+              5.5571
+            ],
+            "sign_p": 0.25
+          },
+          "graph_minus_cv": {
+            "mean": -7.0966,
+            "ci95": [
+              -58.0562,
+              36.6796
+            ],
+            "sign_p": 0.75
+          },
+          "graph_minus_ip": {
+            "mean": -1.4269,
+            "ci95": [
+              -3.4358,
+              0.2998
+            ],
+            "sign_p": 0.34375
+          }
+        }
+      },
+      "t0_partial_minus_clear": {
+        "n": 7,
+        "n_sequences": 7,
+        "ADE_cm": {
+          "graph": {
+            "mean": -16.7439,
+            "ci95": [
+              -31.4703,
+              -1.7465
+            ],
+            "sign_p": 0.09375
+          },
+          "cv": {
+            "mean": -14.1468,
+            "ci95": [
+              -29.6508,
+              1.2451
+            ],
+            "sign_p": 0.171875
+          },
+          "graph_minus_cv": {
+            "mean": -2.5972,
+            "ci95": [
+              -13.5232,
+              6.3402
+            ],
+            "sign_p": 0.734375
+          },
+          "graph_minus_ip": {
+            "mean": -0.7148,
+            "ci95": [
+              -1.4705,
+              0.1186
+            ],
+            "sign_p": 0.15625
+          }
+        }
+      },
+      "t0_large_minus_partial": {
+        "n": 5,
+        "n_sequences": 5,
+        "ADE_cm": {
+          "graph": {
+            "mean": 11.768,
+            "ci95": [
+              -10.4948,
+              34.1588
+            ],
+            "sign_p": 0.4375
+          },
+          "cv": {
+            "mean": -0.5928,
+            "ci95": [
+              -28.0352,
+              30.6965
+            ],
+            "sign_p": 1.0
+          },
+          "graph_minus_cv": {
+            "mean": 12.3608,
+            "ci95": [
+              -5.7592,
+              41.3402
+            ],
+            "sign_p": 0.5625
+          },
+          "graph_minus_ip": {
+            "mean": -0.996,
+            "ci95": [
+              -4.1142,
+              1.3933
+            ],
+            "sign_p": 0.75
+          }
+        }
+      },
+      "peak_large_minus_clear": {
+        "n": 6,
+        "n_sequences": 6,
+        "ADE_cm": {
+          "graph": {
+            "mean": -25.3741,
+            "ci95": [
+              -80.695,
+              11.4462
+            ],
+            "sign_p": 0.5
+          },
+          "cv": {
+            "mean": -6.9141,
+            "ci95": [
+              -39.4913,
+              26.1189
+            ],
+            "sign_p": 0.65625
+          },
+          "graph_minus_cv": {
+            "mean": -18.46,
+            "ci95": [
+              -63.1784,
+              18.8017
+            ],
+            "sign_p": 0.5625
+          },
+          "graph_minus_ip": {
+            "mean": -1.3919,
+            "ci95": [
+              -2.5124,
+              -0.3259
+            ],
+            "sign_p": 0.125
+          }
+        }
+      },
+      "peak_partial_minus_clear": {
+        "n": 6,
+        "n_sequences": 6,
+        "ADE_cm": {
+          "graph": {
+            "mean": -4.6881,
+            "ci95": [
+              -25.3562,
+              12.8133
+            ],
+            "sign_p": 0.75
+          },
+          "cv": {
+            "mean": 4.8423,
+            "ci95": [
+              -9.3241,
+              19.1702
+            ],
+            "sign_p": 0.53125
+          },
+          "graph_minus_cv": {
+            "mean": -9.5304,
+            "ci95": [
+              -18.6843,
+              -3.3391
+            ],
+            "sign_p": 0.03125
+          },
+          "graph_minus_ip": {
+            "mean": -0.8509,
+            "ci95": [
+              -1.6019,
+              -0.102
+            ],
+            "sign_p": 0.15625
+          }
+        }
+      },
+      "peak_large_minus_partial": {
+        "n": 4,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": 4.3662,
+            "ci95": [
+              -13.056,
+              17.145
+            ],
+            "sign_p": 0.75
+          },
+          "cv": {
+            "mean": 9.4422,
+            "ci95": [
+              -20.7613,
+              35.7108
+            ],
+            "sign_p": 0.625
+          },
+          "graph_minus_cv": {
+            "mean": -5.0759,
+            "ci95": [
+              -18.5659,
+              7.7053
+            ],
+            "sign_p": 0.625
+          },
+          "graph_minus_ip": {
+            "mean": -1.2318,
+            "ci95": [
+              -3.0395,
+              1.0446
+            ],
+            "sign_p": 0.375
+          }
+        }
+      }
+    },
+    "track": {
+      "t0_large_minus_clear": {
+        "n": 19,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": -22.1565,
+            "ci95": [
+              -38.847,
+              12.843
+            ],
+            "sign_p": 1.0
+          },
+          "cv": {
+            "mean": -24.8863,
+            "ci95": [
+              -44.2484,
+              18.852
+            ],
+            "sign_p": 0.875
+          },
+          "graph_minus_cv": {
+            "mean": 2.7298,
+            "ci95": [
+              -6.009,
+              6.7994
+            ],
+            "sign_p": 0.75
+          },
+          "graph_minus_ip": {
+            "mean": -1.1737,
+            "ci95": [
+              -3.0641,
+              -0.4985
+            ],
+            "sign_p": 0.125
+          }
+        }
+      },
+      "t0_partial_minus_clear": {
+        "n": 21,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": -0.9235,
+            "ci95": [
+              -4.9701,
+              6.5776
+            ],
+            "sign_p": 0.875
+          },
+          "cv": {
+            "mean": 4.9581,
+            "ci95": [
+              3.0258,
+              8.8409
+            ],
+            "sign_p": 0.125
+          },
+          "graph_minus_cv": {
+            "mean": -5.8816,
+            "ci95": [
+              -9.5764,
+              -1.0098
+            ],
+            "sign_p": 0.125
+          },
+          "graph_minus_ip": {
+            "mean": -1.9302,
+            "ci95": [
+              -2.6885,
+              -0.7539
+            ],
+            "sign_p": 0.125
+          }
+        }
+      },
+      "t0_large_minus_partial": {
+        "n": 14,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": -1.4314,
+            "ci95": [
+              -15.3755,
+              44.8069
+            ],
+            "sign_p": 1.0
+          },
+          "cv": {
+            "mean": -4.8242,
+            "ci95": [
+              -25.5003,
+              68.1875
+            ],
+            "sign_p": 0.75
+          },
+          "graph_minus_cv": {
+            "mean": 3.3928,
+            "ci95": [
+              -23.3806,
+              10.0378
+            ],
+            "sign_p": 0.625
+          },
+          "graph_minus_ip": {
+            "mean": 1.121,
+            "ci95": [
+              -5.373,
+              2.797
+            ],
+            "sign_p": 0.625
+          }
+        }
+      },
+      "peak_large_minus_clear": {
+        "n": 26,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": 14.6555,
+            "ci95": [
+              -0.2369,
+              19.9504
+            ],
+            "sign_p": 0.25
+          },
+          "cv": {
+            "mean": 23.569,
+            "ci95": [
+              5.5703,
+              30.0498
+            ],
+            "sign_p": 0.25
+          },
+          "graph_minus_cv": {
+            "mean": -8.9135,
+            "ci95": [
+              -10.3474,
+              -4.1341
+            ],
+            "sign_p": 0.125
+          },
+          "graph_minus_ip": {
+            "mean": -1.6436,
+            "ci95": [
+              -3.4473,
+              -0.9456
+            ],
+            "sign_p": 0.125
+          }
+        }
+      },
+      "peak_partial_minus_clear": {
+        "n": 18,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": 18.8507,
+            "ci95": [
+              -5.4454,
+              45.6487
+            ],
+            "sign_p": 0.5
+          },
+          "cv": {
+            "mean": 39.3837,
+            "ci95": [
+              -7.0751,
+              85.2416
+            ],
+            "sign_p": 0.5
+          },
+          "graph_minus_cv": {
+            "mean": -20.5329,
+            "ci95": [
+              -40.3698,
+              1.6297
+            ],
+            "sign_p": 0.5
+          },
+          "graph_minus_ip": {
+            "mean": -1.5195,
+            "ci95": [
+              -2.4993,
+              0.421
+            ],
+            "sign_p": 0.375
+          }
+        }
+      },
+      "peak_large_minus_partial": {
+        "n": 19,
+        "n_sequences": 4,
+        "ADE_cm": {
+          "graph": {
+            "mean": 16.9077,
+            "ci95": [
+              2.0349,
+              23.772
+            ],
+            "sign_p": 0.25
+          },
+          "cv": {
+            "mean": 18.9531,
+            "ci95": [
+              6.7161,
+              25.0686
+            ],
+            "sign_p": 0.125
+          },
+          "graph_minus_cv": {
+            "mean": -2.0455,
+            "ci95": [
+              -6.0205,
+              -0.2329
+            ],
+            "sign_p": 0.25
+          },
+          "graph_minus_ip": {
+            "mean": 0.0545,
+            "ci95": [
+              -4.7404,
+              1.9837
+            ],
+            "sign_p": 1.0
+          }
+        }
+      }
+    }
+  }
+}

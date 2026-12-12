@@ -1,0 +1,364 @@
+"""Wave 49: Homography-Noise-Denoised Inertial-Passivity RIMM-SCPA (HN-IP-RIMM-SCPA).
+
+Tests two zero-leakage physical refinements to Wave 46's candidate generator:
+  1. Camera-homography ray-noise floor (`compute_homography_denoised_innovation`):
+     Subtracts pixel-quantization velocity noise `sigma_v(J) = sqrt(2)*sigma_px*||J||_F / dt`
+     before computing dimensionless kinematic innovation `s_kin_hn`. Since `||Q J||_F = ||J||_F`
+     for every `Q in O(2)`, `s_kin_hn` is exact O(2)-invariant under all rotations/reflections.
+  2. Role-separated Slot-0 inertial passivity & C^1 Hermite smoothstep regime coupler:
+     Keeps Slot-0 strictly dedicated to inertial continuation (removing neighbor-proximity
+     false excitation `s_soc` from Slot-0 while retaining social CPA on maneuver Slots 1-5),
+     and maps out the exact source-calibrated Pareto frontier between all low-displacement
+     windows (`d_hist < 0.50 m`, n=1,121) and newly-unoccluded continuation (`Core-74`).
+"""
+from __future__ import annotations
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from scripts.ppt_mainline_o2_models import local_frenet_with_pose
+from src.models.aid_vccpa_pcr6 import compute_aid_pose_precursor, compute_social_corridor_cpa_gate
+from src.models.deocc_usable_scpa import compute_usable_pose_envelope
+from src.models.emergence_kalman_residual_6slot import compute_split_anatomical_covisibility
+from src.models.ip_rimm_scpa import compute_zigzag_inertial_anchor
+from src.models.rimm_ah_scpa import O2RIMMAdaptiveHorizonSCPA6SlotNet, rimm_ah_scpa_loss
+from src.models.tm_ray_rkr6 import compute_unitless_ray_gain_matrix
+
+
+def compute_homography_denoised_innovation(
+    history: torch.Tensor,
+    obs_dt: torch.Tensor | None = None,
+    jac_uv_world: torch.Tensor | None = None,
+    sigma_px: float = 1.5,
+) -> torch.Tensor:
+    """Exact O(2)-invariant kinematic innovation above camera-ray pixel quantization floor."""
+    bsz, t_obs, _ = history.shape
+    h = history.double()
+    if t_obs < 3:
+        return h.new_zeros(bsz)
+    n_step = max(t_obs - 1, 1)
+    dt = h.new_full((bsz, n_step), 0.1) if obs_dt is None else obs_dt.double().clamp_min(1e-4).expand(bsz, n_step)
+    diffs = h[:, 1:] - h[:, :-1]
+    step_d = torch.linalg.vector_norm(diffs, dim=-1)
+    path_len = step_d.sum(dim=-1)
+    chord_len = torch.linalg.vector_norm(h[:, -1] - h[:, 0], dim=-1)
+    v_last = diffs[:, -1] / dt[:, -1:]
+    v_chord = (h[:, -1] - h[:, 0]) / dt.sum(dim=1, keepdim=True).clamp_min(1e-4)
+
+    if jac_uv_world is not None:
+        j_end = jac_uv_world[:, -1].double() if jac_uv_world.ndim == 4 else jac_uv_world.double()
+        # ||Q @ J||_F == ||J||_F for all Q in O(2), preserving machine-precision O(2) invariance
+        j_frob = torch.linalg.matrix_norm(j_end, ord="fro") / np.sqrt(2.0)
+        sig_pos = float(sigma_px) * j_frob.clamp(0.004, 0.060)
+    else:
+        sig_pos = h.new_full((bsz,), 0.015)
+
+    sig_dv = np.sqrt(2.0) * sig_pos / dt[:, -1].clamp_min(0.05)
+    dv_excess = (torch.linalg.vector_norm(v_last - v_chord, dim=-1) - sig_dv).clamp_min(0.0)
+    i_vel_hn = dv_excess / (torch.linalg.vector_norm(v_last, dim=-1) + torch.linalg.vector_norm(v_chord, dim=-1) + 0.30)
+    excess_arc = (path_len - chord_len - 2.0 * sig_pos).clamp_min(0.0)
+    i_curv_hn = excess_arc / path_len.clamp_min(0.15)
+    return torch.tanh(((2.4 * i_vel_hn + 2.6 * i_curv_hn).clamp(0.0, 4.0)) ** 2)
+
+
+def _smoothstep_torch(x: torch.Tensor, edge0: float, edge1: float) -> torch.Tensor:
+    t = ((x - float(edge0)) / max(float(edge1) - float(edge0), 1e-6)).clamp(0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _smoothstep_np(x: np.ndarray, edge0: float, edge1: float) -> np.ndarray:
+    t = np.clip((x - float(edge0)) / max(float(edge1) - float(edge0), 1e-6), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+class O2HomographyDenoisedPassivitySCPA6SlotNet(O2RIMMAdaptiveHorizonSCPA6SlotNet):
+    """Strict-O(2) 6-slot model with homography-denoised Slot-0 inertial passivity."""
+
+    def __init__(
+        self,
+        use_pose: bool = True,
+        use_interaction: bool = True,
+        use_ray_aniso_gain: bool = True,
+        use_aid_pose: bool = True,
+        use_usable_shutoff: bool = True,
+        sigma_px: float = 1.5,
+        ip_cfg: dict[str, float] | None = None,
+    ) -> None:
+        super().__init__(
+            use_pose=use_pose, use_interaction=use_interaction, use_ray_aniso_gain=use_ray_aniso_gain,
+            use_aid_pose=use_aid_pose, use_usable_shutoff=use_usable_shutoff,
+        )
+        self.sigma_px = float(sigma_px)
+        self.ip_cfg = ip_cfg or {"gamma_zig": 0.0, "d_jit": 0.28, "g_acc": 0.0, "tau_acc": 0.45, "d_acc_min": 0.56, "d_pass": 0.52}
+
+    def forward(
+        self,
+        history: torch.Tensor,
+        bio_even: torch.Tensor | None = None,
+        pose_vec_world: torch.Tensor | None = None,
+        signed_knee: torch.Tensor | None = None,
+        q_vec: torch.Tensor | None = None,
+        m_pose: torch.Tensor | None = None,
+        split_covis: dict[str, torch.Tensor] | None = None,
+        jac_uv_world: torch.Tensor | None = None,
+        bbox_h: torch.Tensor | None = None,
+        ank_conf: torch.Tensor | None = None,
+        edges: torch.Tensor | None = None,
+        is_car: torch.Tensor | None = None,
+        nbr_mask: torch.Tensor | None = None,
+        obs_dt: torch.Tensor | None = None,
+        fut_times_s: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        bsz, t_obs, _ = history.shape
+        use_p = self.use_pose and (m_pose is not None) and (pose_vec_world is not None) and (bio_even is not None)
+        u_env = compute_usable_pose_envelope(m_pose, q_vec, bbox_h) if (use_p and self.use_usable_shutoff) else (m_pose.float() if m_pose is not None else history.new_zeros(bsz).float())
+        m_frenet = (u_env > 1e-6).to(pose_vec_world.dtype) if use_p else None
+        pvw_m = (pose_vec_world * m_frenet[:, None, None, None]) if use_p else None
+        origin, basis, valid = local_frenet_with_pose(history, pvw_m, use_pose_backup=use_p)
+        body = (history - origin) @ basis
+        n_step = max(t_obs - 1, 1)
+        dt_s = history.new_full((bsz, n_step), 0.1) if obs_dt is None else obs_dt.to(history.dtype).clamp_min(1e-4).expand(bsz, n_step)
+        vel = torch.cat((torch.zeros_like(body[:, :1]), (body[:, 1:] - body[:, :-1]) / dt_s[:, :, None]), dim=1)
+        spd = torch.linalg.vector_norm(vel, dim=2, keepdim=True)
+        t_sec = torch.arange(1, 31, dtype=torch.float64, device=history.device)[None, :] * 0.1 if fut_times_s is None else fut_times_s.double()
+        t_max = t_sec[:, -1:].clamp_min(1.0)
+        anc = compute_zigzag_inertial_anchor(history, dt_s, t_sec, **self.ip_cfg)
+        s_kin_hn = compute_homography_denoised_innovation(history, dt_s, jac_uv_world if self.use_ray_aniso_gain else None, sigma_px=self.sigma_px)
+        return self._decode_slots(history, origin, basis, valid, body, vel, spd, dt_s, t_sec, t_max, anc, s_kin_hn, use_p, u_env, bio_even, pose_vec_world, signed_knee, q_vec, m_pose, split_covis, jac_uv_world, edges, is_car, nbr_mask)
+
+    def _decode_slots(
+        self, history, origin, basis, valid, body, vel, spd, dt_s, t_sec, t_max, anc, s_kin_hn,
+        use_p, u_env, bio_even, pose_vec_world, signed_knee, q_vec, m_pose, split_covis, jac_uv_world, edges, is_car, nbr_mask,
+    ) -> dict[str, torch.Tensor]:
+        bsz, t_obs, _ = history.shape
+        anc0_base = torch.einsum("btk,bks->bts", anc["disp_world"], basis.double())
+        v_base_loc = torch.einsum("bk,bks->bs", anc["v_base"], basis.double())
+        v_base_spd = torch.linalg.vector_norm(anc["v_base"], dim=-1)
+        v_ch_spd = torch.linalg.vector_norm(anc["v_chord"], dim=-1)
+        path_len, chord_len = anc["path_len"], anc["chord_len"]
+        a_par = (anc["a_cap"] * basis[:, :, 0].double()).sum(dim=-1)
+        yaw_abs = torch.atan2((vel[:, -2, 0].double() * vel[:, -1, 1].double() - vel[:, -2, 1].double() * vel[:, -1, 0].double()).abs(), (vel[:, -2].double() * vel[:, -1].double()).sum(dim=-1).clamp_min(1e-4)) if t_obs >= 3 else torch.zeros_like(path_len)
+        g_ray = compute_unitless_ray_gain_matrix(jac_uv_world if self.use_ray_aniso_gain else None, basis)
+        kin8 = torch.stack((path_len, chord_len, v_base_spd, v_ch_spd, anc["r_rough"].clamp(0.0, 4.0), a_par, yaw_abs, g_ray[:, 0, 0]), dim=-1).float()
+        aux_emb = self.kin_aux_mlp(kin8)
+        fp = torch.cat((body, vel, spd), dim=2).float()
+        fn = fp * fp.new_tensor([1.0, -1.0, 1.0, -1.0, 1.0])
+        _, hm = self.motion(torch.cat((fp, fn), dim=0))
+        cb = self.ctx_proj(hm[0] + torch.cat((aux_emb, aux_emb), dim=0))
+        c_pos, c_neg = cb[:bsz], cb[bsz:]
+        disp_all = path_len.float()
+        g_up, g_lo = disp_all.new_zeros(bsz), disp_all.new_zeros(bsz)
+        hp_pos, hp_neg = disp_all.new_zeros((bsz, 24)), disp_all.new_zeros((bsz, 24))
+        fc_lat_odd = history.new_zeros(bsz, dtype=torch.float64)
+        if use_p and signed_knee is not None:
+            qv = q_vec if q_vec is not None else disp_all.new_zeros((bsz, 4))
+            sc = split_covis or compute_split_anatomical_covisibility(None, None, bio_even, pose_vec_world, signed_knee, qv)
+            g_up, g_lo = self._split_gates(qv, sc["q_upper"], sc["q_lower"], m_pose)
+            g_up, g_lo = g_up * u_env, g_lo * u_env
+            pv_l = torch.einsum("btvk,bks->btvs", pose_vec_world.double(), basis.double()).float() * u_env[:, None, None, None]
+            fc_p, fl_p = pv_l[:, :, 0], pv_l[:, :, 1]
+            dfc_l = torch.einsum("bk,bks->bs", sc["d_fc"], basis.double()).float() * u_env[:, None]
+            dfl_l = torch.einsum("bk,bks->bs", sc["d_fl"], basis.double()).float() * u_env[:, None]
+            sk_u = signed_knee * u_env[:, None, None]
+            flip = fc_p.new_tensor([1.0, -1.0])
+            pp = torch.cat((bio_even * u_env[:, None, None], fc_p, fl_p, sk_u), dim=-1)
+            pn = torch.cat((bio_even * u_env[:, None, None], fc_p * flip, fl_p * flip, -sk_u), dim=-1)
+            _, hpb = self.pose_gru(F.silu(self.pose_in(torch.cat((pp, pn), dim=0))))
+            de_v = self.dpose_even_mlp(torch.cat((sc["d_bio5"] * u_env[:, None], bio_even[:, -1, 5:8] * u_env[:, None], fc_p[:, -1, :1], dfl_l[:, :1], (sc["head_front"] * u_env)[:, None]), dim=-1))
+            do_v = self.dpose_odd_lin(torch.stack((fc_p[:, -1, 1], dfc_l[:, 1], sc["d_knee"] * u_env), dim=-1))
+            fc_lat_odd, a_pose = compute_aid_pose_precursor(pv_l, dfl_l, sc["d_knee"] * u_env, g_up, use_aid=self.use_aid_pose)
+            g_slot0 = (0.60 * g_up + 0.40 * g_lo)[:, None] * a_pose
+            hp_pos, hp_neg = hpb[0][:bsz] + de_v + do_v, hpb[0][bsz:] + de_v - do_v
+            c_pos, c_neg = c_pos + g_slot0 * self.pose_proj(hp_pos), c_neg + g_slot0 * self.pose_proj(hp_neg)
+        risk_f, w_nbr_act = disp_all.new_zeros((bsz, 5)), disp_all.new_zeros(bsz)
+        if self.use_interaction and edges is not None and is_car is not None and nbr_mask is not None:
+            w_nbr_act, risk_f, edge_cor_w = compute_social_corridor_cpa_gate(edges, is_car, nbr_mask, v_base_spd, horizon_s=float(t_max[0, 0].item()))
+            dp_l = torch.einsum("bmk,bks->bms", edges[:, :, 0:2].double(), basis.double()).float()
+            dv_l = torch.einsum("bmk,bks->bms", edges[:, :, 2:4].double(), basis.double()).float()
+            inv = torch.stack((edges[:, :, 4].float() / 10.0, edges[:, :, 5].float(), edges[:, :, 6].float(), is_car.float()), dim=-1)
+            ep = torch.cat((dp_l, dv_l, inv), dim=-1)
+            en = torch.cat((dp_l * ep.new_tensor([1.0, -1.0]), dv_l * ep.new_tensor([1.0, -1.0]), inv), dim=-1)
+            for s_sgn, c_stream, e_stream in ((1, c_pos, ep), (-1, c_neg, en)):
+                emb = self.edge_mlp(e_stream) * edge_cor_w[:, :, None]
+                att = self.edge_att(torch.cat((c_stream[:, None, :].expand_as(emb), emb), dim=-1)).squeeze(-1).masked_fill(nbr_mask < 0.5, -1e9)
+                w_a = torch.softmax(torch.cat((att, self.null_logit.expand(bsz, 1)), dim=1), dim=1)[:, :12]
+                g_del = w_nbr_act[:, None] * self.graph_proj((w_a[:, :, None] * emb).sum(dim=1))
+                c_pos = c_pos + g_del if s_sgn == 1 else c_pos
+                c_neg = c_neg + g_del if s_sgn == -1 else c_neg
+        return self._finish_slots(history, origin, basis, valid, t_sec, t_max, anc, anc0_base, v_base_loc, v_base_spd, path_len, chord_len, g_ray, s_kin_hn, c_pos, c_neg, hp_pos, hp_neg, g_up, g_lo, fc_lat_odd, w_nbr_act, risk_f)
+
+    def _finish_slots(
+        self, history, origin, basis, valid, t_sec, t_max, anc, anc0_base, v_base_loc, v_base_spd,
+        path_len, chord_len, g_ray, s_kin_hn, c_pos, c_neg, hp_pos, hp_neg, g_up, g_lo, fc_lat_odd, w_nbr_act, risk_f,
+    ) -> dict[str, torch.Tensor]:
+        bsz = history.size(0)
+        c_even, c_odd = 0.5 * (c_pos + c_neg), 0.5 * (c_pos - c_neg)
+        hp_even = 0.5 * (hp_pos + hp_neg)
+        g_m = (0.60 * g_up + 0.40 * g_lo)[:, None]
+        feat_even = torch.cat((c_even, g_m * hp_even, risk_f), dim=-1)
+        feat_pos = torch.cat((c_pos, g_m * hp_pos, risk_f), dim=-1)
+        feat_neg = torch.cat((c_neg, g_m * hp_neg, risk_f), dim=-1)
+        ev_act = self.act_even(feat_even)
+        act_logits = torch.cat((ev_act[:, :2], self.act_turn(feat_pos), self.act_turn(feat_neg), ev_act[:, 2:3]), dim=-1)
+        ev_m = self.even_mode_logits(feat_even)
+        m0_lg = ev_m[:, :1] + F.softplus(self.cv_hold_bias) * (1.0 - _smoothstep_torch(path_len, 0.48, 0.76)).float()[:, None]
+        logits = torch.where(valid[:, None], torch.cat((m0_lg, ev_m[:, 1:3], self.turn_mode_logit(feat_pos), self.turn_mode_logit(feat_neg), ev_m[:, 3:]), dim=1), 0.0)
+
+        kn_idx = ((t_sec / t_max) * 4.0 - 1e-9).floor().long().clamp(0, 3)
+        kn_ph = ((t_sec / t_max) * 4.0 - kn_idx.double())[:, None, :, None]
+        bi = torch.arange(bsz, device=history.device)[:, None]
+        mob_last = torch.tanh((v_base_spd / max(self.v_gate_mps, 0.05)) ** 2)
+        # Role-separated Slot-0 inertial passivity: zero social false-excitation below 0.48 m
+        h_pass = _smoothstep_torch(path_len, 0.48, 0.76)
+        s_pos_hn = torch.tanh(2.0 * fc_lat_odd.abs() * torch.tanh((v_base_spd / 0.50) ** 2))
+        exc_inert = torch.maximum(s_kin_hn, 0.35 * s_pos_hn)
+        g_pass = h_pass + (1.0 - h_pass) * exc_inert
+        turn_boost = self.beta_turn * (h_pass * w_nbr_act.double() + fc_lat_odd.abs()) * t_max.squeeze(-1) * torch.tanh((v_base_spd / 0.20) ** 2)
+        r_cap = (self.alpha_prop * v_base_spd.clamp_max(2.10) * t_max.squeeze(-1) + turn_boost) * mob_last * g_pass
+        k0_x = torch.tanh(self.slot0_dx(c_even).double())
+        k0_y = torch.tanh(self.slot0_dy(c_odd).double() + torch.tanh(self.pose_steer_gain.double()) * fc_lat_odd[:, None])
+        ray_res0 = torch.einsum("bij,bkj->bki", g_ray, torch.stack((k0_x, k0_y), dim=-1)) * r_cap[:, None, None]
+        res0 = torch.cat((torch.zeros((bsz, 1, 2), dtype=torch.float64, device=history.device), ray_res0), dim=1)
+        kn0_ph = kn_ph.squeeze(1)
+        delta0 = (res0[bi, kn_idx] * (1.0 - kn0_ph) + res0[bi, kn_idx + 1] * kn0_ph) * (((t_sec / t_max).clamp(0.0, 1.0) ** self.ramp_power)[:, :, None])
+        s0_raw = anc0_base + delta0
+        slot0_loc = torch.stack((torch.where(anc0_base[:, :, 0] >= 0.0, s0_raw[:, :, 0].clamp_min(0.0), s0_raw[:, :, 0]), s0_raw[:, :, 1]), dim=-1)
+
+        ce_d, co_d, cp_d, cn_d = c_even.detach(), c_odd.detach(), c_pos.detach(), c_neg.detach()
+        s_dx, s_dy = self.slot125_dx(ce_d).view(bsz, 3, 4), self.slot125_dy(co_d).view(bsz, 3, 4)
+        tp_p, tp_n = self.turn_pair_knots(cp_d).view(bsz, 4, 2), self.turn_pair_knots(cn_d).view(bsz, 4, 2)
+        res5 = torch.cat((torch.stack((s_dx[:, :2], s_dy[:, :2]), dim=-1), tp_p[:, None], torch.stack((tp_n[..., 0], -tp_n[..., 1]), dim=-1)[:, None], torch.stack((s_dx[:, 2:], s_dy[:, 2:]), dim=-1)), dim=1).double()
+        res5 = torch.cat((torch.zeros_like(res5[:, :, :1]), res5), dim=2)
+        mi = torch.arange(5, device=history.device)[None, :, None]
+        mob5 = torch.tanh((chord_len / 0.25) ** 2)
+        damp5 = torch.ones((bsz, 5, t_sec.size(1), 2), dtype=torch.float64, device=history.device)
+        damp5[:, 1:] = mob5[:, None, None, None]
+        delta5 = (res5[bi[:, None], mi, kn_idx[:, None, :]] * (1.0 - kn_ph) + res5[bi[:, None], mi, (kn_idx + 1)[:, None, :]] * kn_ph) * damp5
+        v_walk = (0.95 + 0.35 * torch.tanh(self.v_walk_head(ce_d).squeeze(-1))).double()
+        s_acc = (v_walk - v_base_loc[:, 0]).clamp_min(0.45)[:, None] * (t_sec - 0.45 * (1.0 - torch.exp(-t_sec / 0.45)))
+        anc1 = anc0_base + torch.stack((s_acc, 0.45 * fc_lat_odd.detach()[:, None] * s_acc), dim=-1)
+        anc2 = v_base_loc[:, None, :] * (0.55 * (1.0 - torch.exp(-t_sec[:, :, None] / 0.55)))
+        v_st = torch.maximum(v_base_loc[:, 0], 0.65 * mob5)[:, None]
+        th_t = 0.60 * (t_sec / 1.8).clamp(0.0, 1.0)
+        anc3 = torch.stack((v_st * t_sec * torch.cos(0.5 * th_t), v_st * t_sec * torch.sin(0.5 * th_t) + 0.5 * v_base_loc[:, 1:2] * t_sec), dim=-1)
+        anc4 = torch.stack((v_st * t_sec * torch.cos(0.5 * th_t), -v_st * t_sec * torch.sin(0.5 * th_t) + 0.5 * v_base_loc[:, 1:2] * t_sec), dim=-1)
+        anc5 = 0.55 * anc0_base
+        paths_loc = torch.cat((slot0_loc[:, None], torch.stack((anc1, anc2, anc3, anc4, anc5), dim=1) + delta5), dim=1)
+        return {"paths": origin.double()[:, None, :, :] + torch.einsum("bkts,bws->bktw", paths_loc, basis.double()), "logits": logits, "act_logits": act_logits, "valid": valid, "gate_upper": g_up, "gate_lower": g_lo}
+
+
+def fit_hn_ip_rimm_scpa_swa_fold(
+    seed: int, use_pose: bool, sigma_px: float, ip_cfg: dict[str, float], grp_arr: np.ndarray,
+    gd: dict[str, torch.Tensor], split_covis: dict[str, torch.Tensor] | None, jac_t: torch.Tensor | None,
+    tr_ids: np.ndarray, batch_size: int, epochs: int, lr: float, device: torch.device,
+) -> O2HomographyDenoisedPassivitySCPA6SlotNet:
+    torch.manual_seed(seed + (173 if use_pose else 0) + 613)
+    model = O2HomographyDenoisedPassivitySCPA6SlotNet(
+        use_pose=use_pose, use_interaction=True, use_ray_aniso_gain=(jac_t is not None),
+        use_aid_pose=True, use_usable_shutoff=True, sigma_px=sigma_px, ip_cfg=ip_cfg,
+    ).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1.5e-4)
+    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(epochs, 1), eta_min=lr * 0.12)
+    g_tr = grp_arr[tr_ids]
+    u_g = sorted(set(g_tr.tolist()))
+    w_np = np.zeros(len(tr_ids), dtype=np.float64)
+    for g in u_g:
+        m = g_tr == g
+        w_np[m] = len(tr_ids) / (len(u_g) * max(int(m.sum()), 1))
+    w_all = torch.zeros(gd["history"].size(0), dtype=torch.float64, device=device)
+    tr_t = torch.from_numpy(tr_ids).to(device)
+    w_all[tr_t] = torch.from_numpy(w_np).to(device)
+    ya_tr, va_tr = gd["y_act"][tr_t], gd["valid_act"][tr_t]
+    pw = ((va_tr.float().sum(0) - ya_tr.float().sum(0)) / ya_tr.float().sum(0).clamp_min(1.0)).clamp(1.0, 14.0)
+    rng = np.random.default_rng(seed + 251)
+    swa_start = max(epochs - max(4, epochs // 4), 0)
+    swa_sum: dict[str, torch.Tensor] | None = None
+    swa_n = 0
+    for ep in range(epochs):
+        model.train()
+        perm = rng.permutation(tr_ids)
+        for s in range(0, len(perm), batch_size):
+            b_t = torch.from_numpy(perm[s : s + batch_size]).to(device)
+            sc_sub = {k: v[b_t] for k, v in split_covis.items()} if split_covis is not None else None
+            opt.zero_grad(set_to_none=True)
+            out = model(
+                history=gd["history"][b_t], bio_even=gd["bio_even"][b_t], pose_vec_world=gd["pose_vec_world"][b_t],
+                signed_knee=gd["signed_knee"][b_t], q_vec=gd["quality"][b_t], m_pose=gd["m_pose"][b_t],
+                split_covis=sc_sub, jac_uv_world=jac_t[b_t] if jac_t is not None else None,
+                bbox_h=gd["bbox_h"][b_t] if "bbox_h" in gd else None, ank_conf=gd["ank_conf"][b_t] if "ank_conf" in gd else None,
+                edges=gd["edges"][b_t], is_car=gd["is_car"][b_t], nbr_mask=gd["nbr_mask"][b_t],
+                obs_dt=gd["obs_dt"][b_t], fut_times_s=gd["fut_s"][b_t],
+            )
+            loss = rimm_ah_scpa_loss(out, gd["truth"][b_t], gd["history"][b_t], w_all[b_t], gd["y_act"][b_t], gd["valid_act"][b_t], pw)
+            if loss is not None:
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                opt.step()
+        sch.step()
+        if ep >= swa_start:
+            sd = {k: v.detach().clone() for k, v in model.state_dict().items()}
+            swa_sum = sd if swa_sum is None else {k: swa_sum[k] + sd[k] for k in sd}
+            swa_n += 1
+    if swa_sum is not None and swa_n > 0:
+        model.load_state_dict({k: swa_sum[k] / float(swa_n) for k in swa_sum})
+    model.eval()
+    return model
+
+
+def apply_hn_hermite_coupler(
+    kin_path: np.ndarray, slot0_path: np.ndarray, medoid_path: np.ndarray,
+    path_len: np.ndarray, s_kin_hn: np.ndarray, p_man_max: np.ndarray, cfg: dict[str, float],
+) -> np.ndarray:
+    """C^1 Hermite smoothstep coupler with zero tail leakage below edge0 (0.48 m)."""
+    mu = _smoothstep_np(path_len, float(cfg.get("edge0", 0.48)), float(cfg.get("edge1", 0.76)))
+    exc = np.maximum(np.clip(s_kin_hn, 0.0, 1.0), np.clip((p_man_max - float(cfg["tau_man"])) / 0.20, 0.0, 1.0))
+    al = np.clip((1.0 - mu) * (float(cfg["alpha_low0"]) + float(cfg["alpha_low_inn"]) * exc) + mu * float(cfg["alpha_high"]), 0.0, 1.0)[:, None, None]
+    wm = np.clip((1.0 - mu) * (float(cfg["wm_low_inn"]) * exc) + mu * float(cfg["wm_high"]), 0.0, 1.0)[:, None, None]
+    p_base = (1.0 - al) * kin_path + al * slot0_path
+    return (1.0 - wm) * p_base + wm * medoid_path
+
+
+def fit_hn_source_coupler(
+    oof_kin: np.ndarray, oof_s0: np.ndarray, oof_med: np.ndarray, oof_gt: np.ndarray,
+    oof_plen: np.ndarray, oof_skin: np.ndarray, oof_pman: np.ndarray, oof_grp: np.ndarray,
+    strict_zero_innov_fixed_point: bool = False,
+) -> dict[str, float]:
+    """Fit Hermite coupler strictly on source OOF (zero emergence/Core-74 labels)."""
+    u_g = sorted(set(oof_grp.tolist()))
+    low_m = oof_plen < 0.50
+    hi_m = ~low_m
+
+    def _eq(pr: np.ndarray, gt: np.ndarray, gr: np.ndarray) -> float:
+        ade = np.linalg.norm(pr - gt, axis=-1).mean(axis=-1)
+        return float(np.mean([ade[gr == g].mean() for g in u_g if np.any(gr == g)]))
+
+    best_ah, best_wh, best_eh = 1.0, 0.50, np.inf
+    if hi_m.any():
+        for ah in (0.50, 0.80, 1.0):
+            for wh in (0.0, 0.50, 1.0):
+                pr_h = (1.0 - wh) * ((1.0 - ah) * oof_kin[hi_m] + ah * oof_s0[hi_m]) + wh * oof_med[hi_m]
+                eh = _eq(pr_h, oof_gt[hi_m], oof_grp[hi_m])
+                if eh + 1e-7 < best_eh:
+                    best_eh, best_ah, best_wh = eh, float(ah), float(wh)
+
+    q95 = float(np.quantile(oof_pman[low_m], 0.95)) if low_m.any() else 0.65
+    if strict_zero_innov_fixed_point:
+        al0_grid, ali_grid, wmi_grid, tm_grid = (0.0,), (0.0, 0.15), (0.0, 0.15), (max(q95, 0.65),)
+    else:
+        al0_grid, ali_grid, wmi_grid, tm_grid = (0.0, 0.15, 0.35), (0.0, 0.35, 0.70), (0.0, 0.25, 0.50), (0.50, 0.65)
+
+    best_cfg = {"alpha_low0": 0.0, "alpha_low_inn": 0.0, "wm_low_inn": 0.0, "tau_man": tm_grid[0], "alpha_high": best_ah, "wm_high": best_wh, "edge0": 0.48, "edge1": 0.76}
+    p0 = apply_hn_hermite_coupler(oof_kin, oof_s0, oof_med, oof_plen, oof_skin, oof_pman, best_cfg)
+    best_obj = 0.5 * _eq(p0, oof_gt, oof_grp) + (0.5 * _eq(p0[low_m], oof_gt[low_m], oof_grp[low_m]) if low_m.any() else 0.5 * _eq(p0, oof_gt, oof_grp))
+    for al0 in al0_grid:
+        for ali in ali_grid:
+            for wmi in wmi_grid:
+                for tm in tm_grid:
+                    cand = {"alpha_low0": float(al0), "alpha_low_inn": float(ali), "wm_low_inn": float(wmi), "tau_man": float(tm), "alpha_high": best_ah, "wm_high": best_wh, "edge0": 0.48, "edge1": 0.76}
+                    pr = apply_hn_hermite_coupler(oof_kin, oof_s0, oof_med, oof_plen, oof_skin, oof_pman, cand)
+                    sa = _eq(pr, oof_gt, oof_grp)
+                    sl = _eq(pr[low_m], oof_gt[low_m], oof_grp[low_m]) if low_m.any() else sa
+                    if 0.5 * sa + 0.5 * sl + 1e-7 < best_obj:
+                        best_obj, best_cfg = 0.5 * sa + 0.5 * sl, cand
+    return best_cfg

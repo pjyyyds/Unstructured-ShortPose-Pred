@@ -1,0 +1,5518 @@
+{
+  "protocol": "PINNS Wave 93, 4 held-out sites, 5 matched seeds, full vs Slot 0 residual scale zero. Three-second ADE across 30 steps then 5 seeds. Negative means correction helped. Wave 101 full and zero-residual scores and their paired contrast replay exactly in each of the 5 cohorts. Outcome bins use strict +/-1 cm and are retrospective. Feature bins and fixed rules use observations at or before time zero, or the proposed change. Thresholds fixed before inference in this audit. Policy comparisons are exploratory and share the Wave 101 sites. No classifier was trained on cross-fold predictions. Intervals use 5000 paired clip resamples conditional on the observed sites, without multiplicity adjustment or unobserved-site uncertainty. Subgroup intervals can be weak where few independent clips contribute. Pose detection scores are visibility/quality proxies. Radial TTC is observed range divided by radial closing speed, assuming constant closing speed.",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "all_windows": {
+    "n": 1482,
+    "clips": 47,
+    "pooled_cm": -6.9579,
+    "macro_cm": -3.5319,
+    "pooled_ci95_cm": [
+      -11.9192,
+      -0.5267
+    ],
+    "macro_ci95_cm": [
+      -5.2094,
+      -0.4222
+    ],
+    "counts": {
+      "improved": 701,
+      "worsened": 430,
+      "neutral": 351
+    },
+    "sites": {
+      "america_crossroad": {
+        "n": 816,
+        "clips": 14,
+        "cm": -12.3158,
+        "ci95_cm": [
+          -16.0349,
+          -1.883
+        ]
+      },
+      "italy_park": {
+        "n": 84,
+        "clips": 9,
+        "cm": -3.3602,
+        "ci95_cm": [
+          -6.8079,
+          0.3856
+        ]
+      },
+      "japan_crossroad": {
+        "n": 432,
+        "clips": 11,
+        "cm": -0.7516,
+        "ci95_cm": [
+          -1.7661,
+          0.7205
+        ]
+      },
+      "thailand_street": {
+        "n": 150,
+        "clips": 13,
+        "cm": 2.3001,
+        "ci95_cm": [
+          -2.1661,
+          7.3662
+        ]
+      }
+    },
+    "macro_seed_cm": [
+      -3.1612,
+      -3.6305,
+      -3.3116,
+      -4.0649,
+      -3.491
+    ],
+    "all_seeds_improved": 600,
+    "all_seeds_worsened": 322,
+    "both_improved_and_worsened_across_seeds": 107
+  },
+  "by_outcome": {
+    "improved": {
+      "n": 701,
+      "clips": 45,
+      "pooled_cm": -20.5542,
+      "macro_cm": -14.4994,
+      "pooled_ci95_cm": [
+        -27.0348,
+        -9.2638
+      ],
+      "macro_ci95_cm": [
+        -16.9662,
+        -10.2708
+      ],
+      "counts": {
+        "improved": 701,
+        "worsened": 0,
+        "neutral": 0
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 429,
+          "clips": 13,
+          "cm": -28.4461,
+          "ci95_cm": [
+            -31.6792,
+            -13.8151
+          ]
+        },
+        "italy_park": {
+          "n": 32,
+          "clips": 9,
+          "cm": -12.922,
+          "ci95_cm": [
+            -22.0173,
+            -4.8586
+          ]
+        },
+        "japan_crossroad": {
+          "n": 175,
+          "clips": 11,
+          "cm": -6.4605,
+          "ci95_cm": [
+            -7.9644,
+            -4.4696
+          ]
+        },
+        "thailand_street": {
+          "n": 65,
+          "clips": 12,
+          "cm": -10.1689,
+          "ci95_cm": [
+            -15.1011,
+            -5.3515
+          ]
+        }
+      },
+      "macro_seed_cm": [
+        -13.9722,
+        -14.2587,
+        -14.3359,
+        -15.1693,
+        -14.7608
+      ],
+      "all_seeds_improved": 600,
+      "all_seeds_worsened": 0,
+      "both_improved_and_worsened_across_seeds": 29,
+      "feature_summary": {
+        "speed_mps": {
+          "finite_n": 701,
+          "median": 1.0630733747018628,
+          "q25_q75": [
+            0.7984334830936141,
+            1.4186171415942272
+          ]
+        },
+        "net_displacement_m": {
+          "finite_n": 701,
+          "median": 0.4221472512488956,
+          "q25_q75": [
+            0.31876323501934534,
+            0.5748356286800584
+          ]
+        },
+        "speed_change_mps2": {
+          "finite_n": 701,
+          "median": -0.004888203923815171,
+          "q25_q75": [
+            -0.3185969812255468,
+            0.15060949754437947
+          ]
+        },
+        "turn_degrees": {
+          "finite_n": 689,
+          "median": 0.6163847751797049,
+          "q25_q75": [
+            0.0005000107960942898,
+            7.5509040540186065
+          ]
+        },
+        "joint_fraction": {
+          "finite_n": 701,
+          "median": 1.0,
+          "q25_q75": [
+            0.929411768913269,
+            1.0
+          ]
+        },
+        "upper_quality": {
+          "finite_n": 701,
+          "median": 0.9666666388511658,
+          "q25_q75": [
+            0.4211844801902771,
+            1.0
+          ]
+        },
+        "lower_quality": {
+          "finite_n": 701,
+          "median": 1.0,
+          "q25_q75": [
+            0.3508667051792145,
+            1.0
+          ]
+        },
+        "person_distance_m": {
+          "finite_n": 680,
+          "median": 0.9360428323735942,
+          "q25_q75": [
+            0.607016513152933,
+            1.545034958375842
+          ]
+        },
+        "person_radial_ttc_s": {
+          "finite_n": 609,
+          "median": 2.9276699834324713,
+          "q25_q75": [
+            1.4300667980487745,
+            5.611600993503461
+          ]
+        },
+        "car_distance_m": {
+          "finite_n": 272,
+          "median": 5.96167725145774,
+          "q25_q75": [
+            4.547934979494762,
+            7.7774449717310095
+          ]
+        },
+        "car_radial_ttc_s": {
+          "finite_n": 162,
+          "median": 6.462032302375235,
+          "q25_q75": [
+            3.1274478953251807,
+            10.337424008843296
+          ]
+        },
+        "correction_mean_path_m": {
+          "finite_n": 701,
+          "median": 0.1300312462598587,
+          "q25_q75": [
+            0.061627300621089495,
+            0.3565639642340563
+          ]
+        }
+      },
+      "median_delta_cm": -7.8185,
+      "sum_delta_window_cm": -14408.4657
+    },
+    "worsened": {
+      "n": 430,
+      "clips": 43,
+      "pooled_cm": 9.539,
+      "macro_cm": 9.7469,
+      "pooled_ci95_cm": [
+        7.9199,
+        11.4324
+      ],
+      "macro_ci95_cm": [
+        7.8369,
+        11.8752
+      ],
+      "counts": {
+        "improved": 0,
+        "worsened": 430,
+        "neutral": 0
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 222,
+          "clips": 14,
+          "cm": 9.6851,
+          "ci95_cm": [
+            7.9845,
+            11.2237
+          ]
+        },
+        "italy_park": {
+          "n": 22,
+          "clips": 7,
+          "cm": 5.7987,
+          "ci95_cm": [
+            3.318,
+            9.4
+          ]
+        },
+        "japan_crossroad": {
+          "n": 127,
+          "clips": 11,
+          "cm": 6.4325,
+          "ci95_cm": [
+            5.1784,
+            7.6627
+          ]
+        },
+        "thailand_street": {
+          "n": 59,
+          "clips": 11,
+          "cm": 17.0711,
+          "ci95_cm": [
+            10.2876,
+            24.6502
+          ]
+        }
+      },
+      "macro_seed_cm": [
+        9.8554,
+        9.349,
+        10.0971,
+        9.0368,
+        10.396
+      ],
+      "all_seeds_improved": 0,
+      "all_seeds_worsened": 322,
+      "both_improved_and_worsened_across_seeds": 27,
+      "feature_summary": {
+        "speed_mps": {
+          "finite_n": 430,
+          "median": 0.9881812587928999,
+          "q25_q75": [
+            0.7826286329597614,
+            1.1939713478767708
+          ]
+        },
+        "net_displacement_m": {
+          "finite_n": 430,
+          "median": 0.39868057402670454,
+          "q25_q75": [
+            0.3210038586764674,
+            0.49015901511351595
+          ]
+        },
+        "speed_change_mps2": {
+          "finite_n": 430,
+          "median": -0.013942711726523949,
+          "q25_q75": [
+            -0.20870361695830175,
+            0.08591870215420738
+          ]
+        },
+        "turn_degrees": {
+          "finite_n": 423,
+          "median": 0.009398195906870943,
+          "q25_q75": [
+            0.00034556427560787395,
+            5.128521664421773
+          ]
+        },
+        "joint_fraction": {
+          "finite_n": 430,
+          "median": 1.0,
+          "q25_q75": [
+            0.9647058844566345,
+            1.0
+          ]
+        },
+        "upper_quality": {
+          "finite_n": 430,
+          "median": 1.0,
+          "q25_q75": [
+            0.6424092203378677,
+            1.0
+          ]
+        },
+        "lower_quality": {
+          "finite_n": 430,
+          "median": 1.0,
+          "q25_q75": [
+            0.6969787180423737,
+            1.0
+          ]
+        },
+        "person_distance_m": {
+          "finite_n": 412,
+          "median": 0.9432158995736155,
+          "q25_q75": [
+            0.6269108310285944,
+            1.5383528033051426
+          ]
+        },
+        "person_radial_ttc_s": {
+          "finite_n": 367,
+          "median": 3.842384738724758,
+          "q25_q75": [
+            1.9746563056010402,
+            7.418213958996427
+          ]
+        },
+        "car_distance_m": {
+          "finite_n": 192,
+          "median": 5.664621495974979,
+          "q25_q75": [
+            4.008001650703991,
+            7.677606328393426
+          ]
+        },
+        "car_radial_ttc_s": {
+          "finite_n": 114,
+          "median": 7.226419153056771,
+          "q25_q75": [
+            4.057078784535706,
+            16.09338877372741
+          ]
+        },
+        "correction_mean_path_m": {
+          "finite_n": 430,
+          "median": 0.08578668326645167,
+          "q25_q75": [
+            0.04805872378216151,
+            0.18243632534812207
+          ]
+        }
+      },
+      "median_delta_cm": 4.5611,
+      "sum_delta_window_cm": 4101.7869
+    },
+    "neutral": {
+      "n": 351,
+      "clips": 42,
+      "pooled_cm": -0.014,
+      "macro_cm": 0.0033,
+      "pooled_ci95_cm": [
+        -0.0543,
+        0.035
+      ],
+      "macro_ci95_cm": [
+        -0.0754,
+        0.0711
+      ],
+      "counts": {
+        "improved": 0,
+        "worsened": 0,
+        "neutral": 351
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 165,
+          "clips": 13,
+          "cm": 0.022,
+          "ci95_cm": [
+            -0.0124,
+            0.1043
+          ]
+        },
+        "italy_park": {
+          "n": 30,
+          "clips": 8,
+          "cm": 0.1226,
+          "ci95_cm": [
+            -0.0019,
+            0.2319
+          ]
+        },
+        "japan_crossroad": {
+          "n": 130,
+          "clips": 10,
+          "cm": -0.0848,
+          "ci95_cm": [
+            -0.1477,
+            -0.039
+          ]
+        },
+        "thailand_street": {
+          "n": 26,
+          "clips": 11,
+          "cm": -0.0464,
+          "ci95_cm": [
+            -0.3268,
+            0.1806
+          ]
+        }
+      },
+      "macro_seed_cm": [
+        0.0378,
+        -0.0773,
+        0.0547,
+        0.0242,
+        -0.0228
+      ],
+      "all_seeds_improved": 0,
+      "all_seeds_worsened": 0,
+      "both_improved_and_worsened_across_seeds": 51,
+      "feature_summary": {
+        "speed_mps": {
+          "finite_n": 351,
+          "median": 0.18117670931993327,
+          "q25_q75": [
+            0.016574569956186103,
+            0.8273012017546564
+          ]
+        },
+        "net_displacement_m": {
+          "finite_n": 351,
+          "median": 0.08604966850604351,
+          "q25_q75": [
+            0.007245606220103419,
+            0.33927398396587116
+          ]
+        },
+        "speed_change_mps2": {
+          "finite_n": 351,
+          "median": 0.0,
+          "q25_q75": [
+            -0.08747806773423375,
+            0.0018516000768166452
+          ]
+        },
+        "turn_degrees": {
+          "finite_n": 154,
+          "median": 0.0042202457335114235,
+          "q25_q75": [
+            0.000512052688271554,
+            3.741094469293085
+          ]
+        },
+        "joint_fraction": {
+          "finite_n": 351,
+          "median": 1.0,
+          "q25_q75": [
+            0.9882352948188782,
+            1.0
+          ]
+        },
+        "upper_quality": {
+          "finite_n": 351,
+          "median": 0.9453333616256714,
+          "q25_q75": [
+            0.5613333582878113,
+            1.0
+          ]
+        },
+        "lower_quality": {
+          "finite_n": 351,
+          "median": 0.9467140436172485,
+          "q25_q75": [
+            0.5613333582878113,
+            1.0
+          ]
+        },
+        "person_distance_m": {
+          "finite_n": 322,
+          "median": 0.9066409102331743,
+          "q25_q75": [
+            0.6136821342820399,
+            1.955786560921161
+          ]
+        },
+        "person_radial_ttc_s": {
+          "finite_n": 266,
+          "median": 5.954081966784523,
+          "q25_q75": [
+            3.0794587587373585,
+            12.40734761920169
+          ]
+        },
+        "car_distance_m": {
+          "finite_n": 159,
+          "median": 5.293188237715697,
+          "q25_q75": [
+            4.016682724150076,
+            7.040197935189461
+          ]
+        },
+        "car_radial_ttc_s": {
+          "finite_n": 96,
+          "median": 10.02211133149233,
+          "q25_q75": [
+            4.402581700716244,
+            25.47302426353565
+          ]
+        },
+        "correction_mean_path_m": {
+          "finite_n": 351,
+          "median": 0.004580311446429253,
+          "q25_q75": [
+            2.724971700238215e-10,
+            0.02800330051300922
+          ]
+        }
+      },
+      "median_delta_cm": 0.0,
+      "sum_delta_window_cm": -4.9286
+    }
+  },
+  "delete_one_site_sensitivity": {
+    "america_crossroad": {
+      "n": 666,
+      "clips": 33,
+      "pooled_cm": -0.3933,
+      "macro_cm": -0.6039,
+      "pooled_ci95_cm": [
+        -1.7969,
+        1.4837
+      ],
+      "macro_ci95_cm": [
+        -2.4929,
+        1.5861
+      ],
+      "counts": {
+        "improved": 272,
+        "worsened": 208,
+        "neutral": 186
+      },
+      "sites": {
+        "italy_park": {
+          "n": 84,
+          "clips": 9,
+          "cm": -3.3602,
+          "ci95_cm": [
+            -6.8079,
+            0.3856
+          ]
+        },
+        "japan_crossroad": {
+          "n": 432,
+          "clips": 11,
+          "cm": -0.7516,
+          "ci95_cm": [
+            -1.7661,
+            0.7205
+          ]
+        },
+        "thailand_street": {
+          "n": 150,
+          "clips": 13,
+          "cm": 2.3001,
+          "ci95_cm": [
+            -2.1661,
+            7.3662
+          ]
+        }
+      }
+    },
+    "italy_park": {
+      "n": 1398,
+      "clips": 38,
+      "pooled_cm": -7.1741,
+      "macro_cm": -3.5891,
+      "pooled_ci95_cm": [
+        -12.0385,
+        -0.2827
+      ],
+      "macro_ci95_cm": [
+        -5.6263,
+        0.2641
+      ],
+      "counts": {
+        "improved": 669,
+        "worsened": 408,
+        "neutral": 321
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 816,
+          "clips": 14,
+          "cm": -12.3158,
+          "ci95_cm": [
+            -16.0349,
+            -1.883
+          ]
+        },
+        "japan_crossroad": {
+          "n": 432,
+          "clips": 11,
+          "cm": -0.7516,
+          "ci95_cm": [
+            -1.7661,
+            0.7205
+          ]
+        },
+        "thailand_street": {
+          "n": 150,
+          "clips": 13,
+          "cm": 2.3001,
+          "ci95_cm": [
+            -2.1661,
+            7.3662
+          ]
+        }
+      }
+    },
+    "japan_crossroad": {
+      "n": 1050,
+      "clips": 36,
+      "pooled_cm": -9.5114,
+      "macro_cm": -4.4586,
+      "pooled_ci95_cm": [
+        -13.8701,
+        -0.4583
+      ],
+      "macro_ci95_cm": [
+        -6.6846,
+        -0.3755
+      ],
+      "counts": {
+        "improved": 526,
+        "worsened": 303,
+        "neutral": 221
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 816,
+          "clips": 14,
+          "cm": -12.3158,
+          "ci95_cm": [
+            -16.0349,
+            -1.883
+          ]
+        },
+        "italy_park": {
+          "n": 84,
+          "clips": 9,
+          "cm": -3.3602,
+          "ci95_cm": [
+            -6.8079,
+            0.3856
+          ]
+        },
+        "thailand_street": {
+          "n": 150,
+          "clips": 13,
+          "cm": 2.3001,
+          "ci95_cm": [
+            -2.1661,
+            7.3662
+          ]
+        }
+      }
+    },
+    "thailand_street": {
+      "n": 1332,
+      "clips": 34,
+      "pooled_cm": -8.0005,
+      "macro_cm": -5.4758,
+      "pooled_ci95_cm": [
+        -12.7934,
+        -1.2268
+      ],
+      "macro_ci95_cm": [
+        -7.1854,
+        -1.6842
+      ],
+      "counts": {
+        "improved": 636,
+        "worsened": 371,
+        "neutral": 325
+      },
+      "sites": {
+        "america_crossroad": {
+          "n": 816,
+          "clips": 14,
+          "cm": -12.3158,
+          "ci95_cm": [
+            -16.0349,
+            -1.883
+          ]
+        },
+        "italy_park": {
+          "n": 84,
+          "clips": 9,
+          "cm": -3.3602,
+          "ci95_cm": [
+            -6.8079,
+            0.3856
+          ]
+        },
+        "japan_crossroad": {
+          "n": 432,
+          "clips": 11,
+          "cm": -0.7516,
+          "ci95_cm": [
+            -1.7661,
+            0.7205
+          ]
+        }
+      }
+    }
+  },
+  "feature_groups": {
+    "speed_mps": {
+      "[-inf,0.25)": {
+        "n": 200,
+        "clips": 29,
+        "pooled_cm": -0.1329,
+        "macro_cm": -0.0642,
+        "pooled_ci95_cm": [
+          -0.2967,
+          0.0036
+        ],
+        "macro_ci95_cm": [
+          -0.166,
+          0.0214
+        ],
+        "counts": {
+          "improved": 4,
+          "worsened": 2,
+          "neutral": 194
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 102,
+            "clips": 10,
+            "cm": -0.2388,
+            "ci95_cm": [
+              -0.5087,
+              0.026
+            ]
+          },
+          "italy_park": {
+            "n": 17,
+            "clips": 6,
+            "cm": 0.0505,
+            "ci95_cm": [
+              0.0032,
+              0.089
+            ]
+          },
+          "japan_crossroad": {
+            "n": 72,
+            "clips": 8,
+            "cm": -0.0392,
+            "ci95_cm": [
+              -0.0817,
+              -0.0079
+            ]
+          },
+          "thailand_street": {
+            "n": 9,
+            "clips": 5,
+            "cm": -0.0293,
+            "ci95_cm": [
+              -0.3686,
+              0.1655
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.0697,
+          -0.0707,
+          -0.066,
+          -0.0465,
+          -0.0681
+        ],
+        "all_seeds_improved": 3,
+        "all_seeds_worsened": 2,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "[0.25,0.75)": {
+        "n": 289,
+        "clips": 37,
+        "pooled_cm": -0.8718,
+        "macro_cm": -0.9064,
+        "pooled_ci95_cm": [
+          -1.4951,
+          0.016
+        ],
+        "macro_ci95_cm": [
+          -1.6009,
+          -0.2094
+        ],
+        "counts": {
+          "improved": 149,
+          "worsened": 91,
+          "neutral": 49
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 130,
+            "clips": 8,
+            "cm": -0.4323,
+            "ci95_cm": [
+              -1.5581,
+              1.1987
+            ]
+          },
+          "italy_park": {
+            "n": 19,
+            "clips": 7,
+            "cm": -0.8077,
+            "ci95_cm": [
+              -2.0457,
+              0.071
+            ]
+          },
+          "japan_crossroad": {
+            "n": 102,
+            "clips": 9,
+            "cm": -1.4021,
+            "ci95_cm": [
+              -2.1459,
+              -0.4184
+            ]
+          },
+          "thailand_street": {
+            "n": 38,
+            "clips": 13,
+            "cm": -0.9836,
+            "ci95_cm": [
+              -3.1882,
+              0.6135
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.8325,
+          -1.022,
+          -0.8876,
+          -0.8562,
+          -0.9339
+        ],
+        "all_seeds_improved": 114,
+        "all_seeds_worsened": 63,
+        "both_improved_and_worsened_across_seeds": 32
+      },
+      "[0.75,1.5)": {
+        "n": 801,
+        "clips": 44,
+        "pooled_cm": -2.8809,
+        "macro_cm": -1.5539,
+        "pooled_ci95_cm": [
+          -5.553,
+          0.4009
+        ],
+        "macro_ci95_cm": [
+          -2.8736,
+          0.7323
+        ],
+        "counts": {
+          "improved": 394,
+          "worsened": 302,
+          "neutral": 105
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 441,
+            "clips": 14,
+            "cm": -4.9258,
+            "ci95_cm": [
+              -7.5645,
+              1.1154
+            ]
+          },
+          "italy_park": {
+            "n": 45,
+            "clips": 7,
+            "cm": -1.9212,
+            "ci95_cm": [
+              -5.1968,
+              2.9881
+            ]
+          },
+          "japan_crossroad": {
+            "n": 233,
+            "clips": 11,
+            "cm": -0.6662,
+            "ci95_cm": [
+              -1.5068,
+              0.9059
+            ]
+          },
+          "thailand_street": {
+            "n": 82,
+            "clips": 12,
+            "cm": 1.2976,
+            "ci95_cm": [
+              -1.5984,
+              4.4445
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.606,
+          -1.5337,
+          -1.1161,
+          -1.9735,
+          -1.5403
+        ],
+        "all_seeds_improved": 335,
+        "all_seeds_worsened": 225,
+        "both_improved_and_worsened_across_seeds": 70
+      },
+      "[1.5,inf)": {
+        "n": 192,
+        "clips": 32,
+        "pooled_cm": -40.2371,
+        "macro_cm": -25.6877,
+        "pooled_ci95_cm": [
+          -54.218,
+          -4.0768
+        ],
+        "macro_ci95_cm": [
+          -36.8663,
+          -11.5589
+        ],
+        "counts": {
+          "improved": 154,
+          "worsened": 35,
+          "neutral": 3
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 143,
+            "clips": 12,
+            "cm": -54.5235,
+            "ci95_cm": [
+              -63.9893,
+              -14.7906
+            ]
+          },
+          "italy_park": {
+            "n": 3,
+            "clips": 3,
+            "cm": -60.4379,
+            "ci95_cm": [
+              -98.1676,
+              -23.9517
+            ]
+          },
+          "japan_crossroad": {
+            "n": 25,
+            "clips": 10,
+            "cm": -0.9442,
+            "ci95_cm": [
+              -9.5378,
+              9.287
+            ]
+          },
+          "thailand_street": {
+            "n": 21,
+            "clips": 7,
+            "cm": 13.1549,
+            "ci95_cm": [
+              -13.3202,
+              42.2503
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -22.1331,
+          -25.8971,
+          -27.2501,
+          -27.1047,
+          -26.0535
+        ],
+        "all_seeds_improved": 148,
+        "all_seeds_worsened": 32,
+        "both_improved_and_worsened_across_seeds": 5
+      }
+    },
+    "net_displacement_m": {
+      "[-inf,0.1)": {
+        "n": 199,
+        "clips": 29,
+        "pooled_cm": -0.5467,
+        "macro_cm": -0.2683,
+        "pooled_ci95_cm": [
+          -0.9793,
+          -0.0204
+        ],
+        "macro_ci95_cm": [
+          -0.4179,
+          -0.0477
+        ],
+        "counts": {
+          "improved": 9,
+          "worsened": 4,
+          "neutral": 186
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 101,
+            "clips": 10,
+            "cm": -1.0551,
+            "ci95_cm": [
+              -1.5767,
+              -0.0195
+            ]
+          },
+          "italy_park": {
+            "n": 17,
+            "clips": 6,
+            "cm": 0.0505,
+            "ci95_cm": [
+              0.0032,
+              0.089
+            ]
+          },
+          "japan_crossroad": {
+            "n": 72,
+            "clips": 8,
+            "cm": -0.0392,
+            "ci95_cm": [
+              -0.0817,
+              -0.0079
+            ]
+          },
+          "thailand_street": {
+            "n": 9,
+            "clips": 5,
+            "cm": -0.0293,
+            "ci95_cm": [
+              -0.3686,
+              0.1655
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.2659,
+          -0.3199,
+          -0.2475,
+          -0.2523,
+          -0.2557
+        ],
+        "all_seeds_improved": 6,
+        "all_seeds_worsened": 4,
+        "both_improved_and_worsened_across_seeds": 1
+      },
+      "[0.1,0.3)": {
+        "n": 286,
+        "clips": 38,
+        "pooled_cm": -1.957,
+        "macro_cm": -1.6372,
+        "pooled_ci95_cm": [
+          -3.0211,
+          -0.7591
+        ],
+        "macro_ci95_cm": [
+          -2.3611,
+          -0.758
+        ],
+        "counts": {
+          "improved": 147,
+          "worsened": 85,
+          "neutral": 54
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 129,
+            "clips": 8,
+            "cm": -2.8947,
+            "ci95_cm": [
+              -4.1488,
+              -0.1408
+            ]
+          },
+          "italy_park": {
+            "n": 19,
+            "clips": 7,
+            "cm": -1.3466,
+            "ci95_cm": [
+              -2.119,
+              -0.6031
+            ]
+          },
+          "japan_crossroad": {
+            "n": 103,
+            "clips": 10,
+            "cm": -1.1755,
+            "ci95_cm": [
+              -1.9781,
+              -0.0209
+            ]
+          },
+          "thailand_street": {
+            "n": 35,
+            "clips": 13,
+            "cm": -1.1321,
+            "ci95_cm": [
+              -3.5295,
+              0.5112
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.4966,
+          -1.6455,
+          -1.6102,
+          -1.4564,
+          -1.9774
+        ],
+        "all_seeds_improved": 119,
+        "all_seeds_worsened": 59,
+        "both_improved_and_worsened_across_seeds": 23
+      },
+      "[0.3,0.6)": {
+        "n": 801,
+        "clips": 45,
+        "pooled_cm": -2.836,
+        "macro_cm": -1.7674,
+        "pooled_ci95_cm": [
+          -5.54,
+          0.4657
+        ],
+        "macro_ci95_cm": [
+          -3.1842,
+          0.7488
+        ],
+        "counts": {
+          "improved": 389,
+          "worsened": 306,
+          "neutral": 106
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 439,
+            "clips": 14,
+            "cm": -4.5116,
+            "ci95_cm": [
+              -7.6041,
+              1.7882
+            ]
+          },
+          "italy_park": {
+            "n": 45,
+            "clips": 7,
+            "cm": -1.6936,
+            "ci95_cm": [
+              -4.7418,
+              2.9881
+            ]
+          },
+          "japan_crossroad": {
+            "n": 232,
+            "clips": 11,
+            "cm": -0.9616,
+            "ci95_cm": [
+              -1.8823,
+              0.7696
+            ]
+          },
+          "thailand_street": {
+            "n": 85,
+            "clips": 13,
+            "cm": 0.0973,
+            "ci95_cm": [
+              -3.2432,
+              4.1647
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.8418,
+          -1.7123,
+          -1.4054,
+          -2.3032,
+          -1.5742
+        ],
+        "all_seeds_improved": 324,
+        "all_seeds_worsened": 227,
+        "both_improved_and_worsened_across_seeds": 79
+      },
+      "[0.6,inf)": {
+        "n": 196,
+        "clips": 32,
+        "pooled_cm": -37.6096,
+        "macro_cm": -23.3094,
+        "pooled_ci95_cm": [
+          -50.6979,
+          -3.1619
+        ],
+        "macro_ci95_cm": [
+          -33.8733,
+          -10.4469
+        ],
+        "counts": {
+          "improved": 156,
+          "worsened": 35,
+          "neutral": 5
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 147,
+            "clips": 12,
+            "cm": -51.6266,
+            "ci95_cm": [
+              -59.7671,
+              -17.6696
+            ]
+          },
+          "italy_park": {
+            "n": 3,
+            "clips": 3,
+            "cm": -60.4379,
+            "ci95_cm": [
+              -98.1676,
+              -23.9517
+            ]
+          },
+          "japan_crossroad": {
+            "n": 25,
+            "clips": 10,
+            "cm": 0.8922,
+            "ci95_cm": [
+              -7.3709,
+              10.7629
+            ]
+          },
+          "thailand_street": {
+            "n": 21,
+            "clips": 7,
+            "cm": 17.9347,
+            "ci95_cm": [
+              -4.7858,
+              42.0241
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -19.8123,
+          -23.764,
+          -24.6273,
+          -24.4674,
+          -23.8759
+        ],
+        "all_seeds_improved": 151,
+        "all_seeds_worsened": 32,
+        "both_improved_and_worsened_across_seeds": 4
+      }
+    },
+    "speed_change_mps2": {
+      "[-inf,-1)": {
+        "n": 199,
+        "clips": 16,
+        "pooled_cm": -23.2553,
+        "macro_cm": -2.5582,
+        "pooled_ci95_cm": [
+          -27.3965,
+          2.231
+        ],
+        "macro_ci95_cm": [
+          -7.446,
+          4.5396
+        ],
+        "counts": {
+          "improved": 126,
+          "worsened": 43,
+          "neutral": 30
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 178,
+            "clips": 7,
+            "cm": -26.7614,
+            "ci95_cm": [
+              -29.0177,
+              -15.1421
+            ]
+          },
+          "italy_park": {
+            "n": 1,
+            "clips": 1,
+            "cm": -2.112,
+            "ci95_cm": [
+              -2.112,
+              -2.112
+            ]
+          },
+          "japan_crossroad": {
+            "n": 14,
+            "clips": 4,
+            "cm": 3.2501,
+            "ci95_cm": [
+              0.4134,
+              6.884
+            ]
+          },
+          "thailand_street": {
+            "n": 6,
+            "clips": 4,
+            "cm": 15.3903,
+            "ci95_cm": [
+              -2.6752,
+              40.2279
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.9355,
+          -2.2654,
+          -1.7749,
+          -3.4763,
+          -2.3391
+        ],
+        "all_seeds_improved": 112,
+        "all_seeds_worsened": 30,
+        "both_improved_and_worsened_across_seeds": 22
+      },
+      "[-1,1)": {
+        "n": 1189,
+        "clips": 47,
+        "pooled_cm": -1.9794,
+        "macro_cm": -1.3179,
+        "pooled_ci95_cm": [
+          -3.7592,
+          0.0297
+        ],
+        "macro_ci95_cm": [
+          -2.6729,
+          0.4527
+        ],
+        "counts": {
+          "improved": 502,
+          "worsened": 366,
+          "neutral": 321
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 556,
+            "clips": 14,
+            "cm": -3.7885,
+            "ci95_cm": [
+              -5.6214,
+              -0.3628
+            ]
+          },
+          "italy_park": {
+            "n": 82,
+            "clips": 9,
+            "cm": -3.2656,
+            "ci95_cm": [
+              -6.7401,
+              0.4246
+            ]
+          },
+          "japan_crossroad": {
+            "n": 411,
+            "clips": 11,
+            "cm": -0.8447,
+            "ci95_cm": [
+              -1.7276,
+              0.4736
+            ]
+          },
+          "thailand_street": {
+            "n": 140,
+            "clips": 13,
+            "cm": 2.6272,
+            "ci95_cm": [
+              -1.1225,
+              7.0158
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.9806,
+          -1.472,
+          -1.1586,
+          -1.7847,
+          -1.1936
+        ],
+        "all_seeds_improved": 418,
+        "all_seeds_worsened": 276,
+        "both_improved_and_worsened_across_seeds": 80
+      },
+      "[1,inf)": {
+        "n": 94,
+        "clips": 14,
+        "pooled_cm": -35.4284,
+        "macro_cm": -20.802,
+        "pooled_ci95_cm": [
+          -43.7012,
+          -5.276
+        ],
+        "macro_ci95_cm": [
+          -27.4937,
+          -9.9549
+        ],
+        "counts": {
+          "improved": 73,
+          "worsened": 21,
+          "neutral": 0
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 82,
+            "clips": 7,
+            "cm": -38.7776,
+            "ci95_cm": [
+              -47.2677,
+              -2.109
+            ]
+          },
+          "italy_park": {
+            "n": 1,
+            "clips": 1,
+            "cm": -12.3597,
+            "ci95_cm": [
+              -12.3597,
+              -12.3597
+            ]
+          },
+          "japan_crossroad": {
+            "n": 7,
+            "clips": 4,
+            "cm": -3.2873,
+            "ci95_cm": [
+              -27.3975,
+              16.2097
+            ]
+          },
+          "thailand_street": {
+            "n": 4,
+            "clips": 2,
+            "cm": -28.7833,
+            "ci95_cm": [
+              -37.6129,
+              -19.9537
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -21.8068,
+          -18.139,
+          -19.0582,
+          -19.9517,
+          -25.0542
+        ],
+        "all_seeds_improved": 70,
+        "all_seeds_worsened": 16,
+        "both_improved_and_worsened_across_seeds": 5
+      }
+    },
+    "turn_degrees": {
+      "[-inf,15)": {
+        "n": 1131,
+        "clips": 47,
+        "pooled_cm": -7.9132,
+        "macro_cm": -4.3882,
+        "pooled_ci95_cm": [
+          -14.0356,
+          -0.5828
+        ],
+        "macro_ci95_cm": [
+          -6.429,
+          -0.778
+        ],
+        "counts": {
+          "improved": 607,
+          "worsened": 377,
+          "neutral": 147
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 586,
+            "clips": 14,
+            "cm": -14.9747,
+            "ci95_cm": [
+              -19.831,
+              -2.2192
+            ]
+          },
+          "italy_park": {
+            "n": 62,
+            "clips": 9,
+            "cm": -4.5623,
+            "ci95_cm": [
+              -9.1002,
+              -0.2991
+            ]
+          },
+          "japan_crossroad": {
+            "n": 346,
+            "clips": 11,
+            "cm": -0.7831,
+            "ci95_cm": [
+              -1.8001,
+              0.7564
+            ]
+          },
+          "thailand_street": {
+            "n": 137,
+            "clips": 13,
+            "cm": 2.7674,
+            "ci95_cm": [
+              -1.8688,
+              8.1845
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.924,
+          -4.4813,
+          -4.1803,
+          -5.0374,
+          -4.3178
+        ],
+        "all_seeds_improved": 523,
+        "all_seeds_worsened": 288,
+        "both_improved_and_worsened_across_seeds": 80
+      },
+      "[15,35)": {
+        "n": 98,
+        "clips": 16,
+        "pooled_cm": -10.5566,
+        "macro_cm": -8.7091,
+        "pooled_ci95_cm": [
+          -13.7049,
+          -1.3067
+        ],
+        "macro_ci95_cm": [
+          -14.6888,
+          -3.083
+        ],
+        "counts": {
+          "improved": 61,
+          "worsened": 30,
+          "neutral": 7
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 78,
+            "clips": 6,
+            "cm": -11.6208,
+            "ci95_cm": [
+              -14.2222,
+              0.859
+            ]
+          },
+          "italy_park": {
+            "n": 5,
+            "clips": 3,
+            "cm": -0.0499,
+            "ci95_cm": [
+              -25.1789,
+              6.2996
+            ]
+          },
+          "japan_crossroad": {
+            "n": 12,
+            "clips": 5,
+            "cm": -6.4863,
+            "ci95_cm": [
+              -20.7771,
+              2.8657
+            ]
+          },
+          "thailand_street": {
+            "n": 3,
+            "clips": 2,
+            "cm": -16.6793,
+            "ci95_cm": [
+              -19.9537,
+              -10.1306
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -9.5198,
+          -8.4945,
+          -7.3105,
+          -8.7953,
+          -9.4254
+        ],
+        "all_seeds_improved": 50,
+        "all_seeds_worsened": 14,
+        "both_improved_and_worsened_across_seeds": 22
+      },
+      "[35,90)": {
+        "n": 25,
+        "clips": 6,
+        "pooled_cm": 3.7984,
+        "macro_cm": 10.6665,
+        "pooled_ci95_cm": [
+          -1.9864,
+          21.9752
+        ],
+        "macro_ci95_cm": [
+          4.9321,
+          19.7635
+        ],
+        "counts": {
+          "improved": 11,
+          "worsened": 14,
+          "neutral": 0
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 22,
+            "clips": 3,
+            "cm": 2.3573,
+            "ci95_cm": [
+              -2.8686,
+              24.3732
+            ]
+          },
+          "japan_crossroad": {
+            "n": 2,
+            "clips": 2,
+            "cm": 13.4573,
+            "ci95_cm": [
+              1.298,
+              25.6165
+            ]
+          },
+          "thailand_street": {
+            "n": 1,
+            "clips": 1,
+            "cm": 16.1849,
+            "ci95_cm": [
+              16.1849,
+              16.1849
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          11.5104,
+          11.79,
+          8.9622,
+          9.2676,
+          11.8022
+        ],
+        "all_seeds_improved": 8,
+        "all_seeds_worsened": 13,
+        "both_improved_and_worsened_across_seeds": 3
+      },
+      "[90,inf)": {
+        "n": 12,
+        "clips": 2,
+        "pooled_cm": -28.4431,
+        "macro_cm": -28.4431,
+        "pooled_ci95_cm": [
+          -38.4631,
+          -14.4151
+        ],
+        "macro_ci95_cm": [
+          -38.4631,
+          -14.4151
+        ],
+        "counts": {
+          "improved": 10,
+          "worsened": 2,
+          "neutral": 0
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 12,
+            "clips": 2,
+            "cm": -28.4431,
+            "ci95_cm": [
+              -38.4631,
+              -14.4151
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -25.512,
+          -29.1643,
+          -28.3665,
+          -29.7898,
+          -29.3829
+        ],
+        "all_seeds_improved": 10,
+        "all_seeds_worsened": 2,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "unavailable": {
+        "n": 216,
+        "clips": 29,
+        "pooled_cm": -0.3744,
+        "macro_cm": -0.1711,
+        "pooled_ci95_cm": [
+          -0.7475,
+          0.0397
+        ],
+        "macro_ci95_cm": [
+          -0.2912,
+          0.0401
+        ],
+        "counts": {
+          "improved": 12,
+          "worsened": 7,
+          "neutral": 197
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 118,
+            "clips": 10,
+            "cm": -0.6664,
+            "ci95_cm": [
+              -1.0269,
+              0.1406
+            ]
+          },
+          "italy_park": {
+            "n": 17,
+            "clips": 6,
+            "cm": 0.0505,
+            "ci95_cm": [
+              0.0032,
+              0.089
+            ]
+          },
+          "japan_crossroad": {
+            "n": 72,
+            "clips": 8,
+            "cm": -0.0392,
+            "ci95_cm": [
+              -0.0817,
+              -0.0079
+            ]
+          },
+          "thailand_street": {
+            "n": 9,
+            "clips": 5,
+            "cm": -0.0293,
+            "ci95_cm": [
+              -0.3686,
+              0.1655
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.1894,
+          -0.2309,
+          -0.1319,
+          -0.1406,
+          -0.1628
+        ],
+        "all_seeds_improved": 9,
+        "all_seeds_worsened": 5,
+        "both_improved_and_worsened_across_seeds": 2
+      }
+    },
+    "joint_fraction": {
+      "[-inf,0.5)": {
+        "n": 73,
+        "clips": 21,
+        "pooled_cm": -13.5935,
+        "macro_cm": -9.6756,
+        "pooled_ci95_cm": [
+          -27.4084,
+          0.3
+        ],
+        "macro_ci95_cm": [
+          -19.4686,
+          0.7142
+        ],
+        "counts": {
+          "improved": 40,
+          "worsened": 20,
+          "neutral": 13
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 27,
+            "clips": 6,
+            "cm": -33.8477,
+            "ci95_cm": [
+              -71.547,
+              7.2969
+            ]
+          },
+          "italy_park": {
+            "n": 9,
+            "clips": 4,
+            "cm": -3.3863,
+            "ci95_cm": [
+              -14.2896,
+              0.1475
+            ]
+          },
+          "japan_crossroad": {
+            "n": 33,
+            "clips": 9,
+            "cm": -1.4513,
+            "ci95_cm": [
+              -2.3321,
+              0.0851
+            ]
+          },
+          "thailand_street": {
+            "n": 4,
+            "clips": 2,
+            "cm": -0.0173,
+            "ci95_cm": [
+              -3.3132,
+              3.2787
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -8.8467,
+          -9.3063,
+          -10.0643,
+          -10.3904,
+          -9.7704
+        ],
+        "all_seeds_improved": 40,
+        "all_seeds_worsened": 15,
+        "both_improved_and_worsened_across_seeds": 1
+      },
+      "[0.5,0.8)": {
+        "n": 132,
+        "clips": 24,
+        "pooled_cm": -12.4656,
+        "macro_cm": -10.3688,
+        "pooled_ci95_cm": [
+          -24.8057,
+          -2.0828
+        ],
+        "macro_ci95_cm": [
+          -15.8539,
+          -2.999
+        ],
+        "counts": {
+          "improved": 74,
+          "worsened": 36,
+          "neutral": 22
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 45,
+            "clips": 7,
+            "cm": -32.0584,
+            "ci95_cm": [
+              -42.633,
+              -5.1978
+            ]
+          },
+          "italy_park": {
+            "n": 18,
+            "clips": 6,
+            "cm": -5.2745,
+            "ci95_cm": [
+              -25.2524,
+              6.2318
+            ]
+          },
+          "japan_crossroad": {
+            "n": 66,
+            "clips": 9,
+            "cm": -1.5153,
+            "ci95_cm": [
+              -2.4009,
+              -1.2442
+            ]
+          },
+          "thailand_street": {
+            "n": 3,
+            "clips": 2,
+            "cm": -2.6271,
+            "ci95_cm": [
+              -4.6069,
+              1.3323
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -10.43,
+          -10.2053,
+          -9.438,
+          -11.2606,
+          -10.5103
+        ],
+        "all_seeds_improved": 66,
+        "all_seeds_worsened": 32,
+        "both_improved_and_worsened_across_seeds": 7
+      },
+      "[0.8,inf)": {
+        "n": 1277,
+        "clips": 47,
+        "pooled_cm": -6.0093,
+        "macro_cm": -2.7886,
+        "pooled_ci95_cm": [
+          -10.2694,
+          -0.2717
+        ],
+        "macro_ci95_cm": [
+          -4.4278,
+          -0.0547
+        ],
+        "counts": {
+          "improved": 587,
+          "worsened": 374,
+          "neutral": 316
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 744,
+            "clips": 14,
+            "cm": -10.3403,
+            "ci95_cm": [
+              -13.6933,
+              -2.1462
+            ]
+          },
+          "italy_park": {
+            "n": 57,
+            "clips": 9,
+            "cm": -2.7515,
+            "ci95_cm": [
+              -5.9159,
+              -0.1243
+            ]
+          },
+          "japan_crossroad": {
+            "n": 333,
+            "clips": 11,
+            "cm": -0.5309,
+            "ci95_cm": [
+              -1.9144,
+              1.3357
+            ]
+          },
+          "thailand_street": {
+            "n": 143,
+            "clips": 13,
+            "cm": 2.4683,
+            "ci95_cm": [
+              -2.1608,
+              7.8098
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.3335,
+          -2.938,
+          -2.6866,
+          -3.2,
+          -2.7849
+        ],
+        "all_seeds_improved": 494,
+        "all_seeds_worsened": 275,
+        "both_improved_and_worsened_across_seeds": 99
+      }
+    },
+    "upper_quality": {
+      "[-inf,0.01)": {
+        "n": 287,
+        "clips": 30,
+        "pooled_cm": -14.6486,
+        "macro_cm": -9.1844,
+        "pooled_ci95_cm": [
+          -26.7089,
+          -1.2664
+        ],
+        "macro_ci95_cm": [
+          -12.5475,
+          -1.6117
+        ],
+        "counts": {
+          "improved": 160,
+          "worsened": 78,
+          "neutral": 49
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 129,
+            "clips": 10,
+            "cm": -30.5506,
+            "ci95_cm": [
+              -38.2747,
+              -1.8931
+            ]
+          },
+          "italy_park": {
+            "n": 31,
+            "clips": 6,
+            "cm": -3.4348,
+            "ci95_cm": [
+              -15.3022,
+              3.3083
+            ]
+          },
+          "japan_crossroad": {
+            "n": 121,
+            "clips": 11,
+            "cm": -1.2185,
+            "ci95_cm": [
+              -2.2087,
+              0.6071
+            ]
+          },
+          "thailand_street": {
+            "n": 6,
+            "clips": 3,
+            "cm": -1.5339,
+            "ci95_cm": [
+              -3.7684,
+              8.7284
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -8.899,
+          -9.0066,
+          -8.9544,
+          -10.0998,
+          -8.9622
+        ],
+        "all_seeds_improved": 146,
+        "all_seeds_worsened": 63,
+        "both_improved_and_worsened_across_seeds": 20
+      },
+      "[0.01,0.5)": {
+        "n": 65,
+        "clips": 19,
+        "pooled_cm": -5.3853,
+        "macro_cm": -4.3508,
+        "pooled_ci95_cm": [
+          -10.0669,
+          -1.9957
+        ],
+        "macro_ci95_cm": [
+          -7.2132,
+          -2.5289
+        ],
+        "counts": {
+          "improved": 26,
+          "worsened": 11,
+          "neutral": 28
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 22,
+            "clips": 5,
+            "cm": -12.3666,
+            "ci95_cm": [
+              -22.4908,
+              -5.9252
+            ]
+          },
+          "italy_park": {
+            "n": 13,
+            "clips": 7,
+            "cm": -4.8083,
+            "ci95_cm": [
+              -8.1178,
+              -1.582
+            ]
+          },
+          "japan_crossroad": {
+            "n": 26,
+            "clips": 5,
+            "cm": -0.6618,
+            "ci95_cm": [
+              -2.4274,
+              0.9626
+            ]
+          },
+          "thailand_street": {
+            "n": 4,
+            "clips": 2,
+            "cm": 0.4334,
+            "ci95_cm": [
+              -0.8456,
+              1.7124
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -4.2674,
+          -4.1787,
+          -4.1146,
+          -4.7815,
+          -4.4118
+        ],
+        "all_seeds_improved": 20,
+        "all_seeds_worsened": 9,
+        "both_improved_and_worsened_across_seeds": 3
+      },
+      "[0.5,inf)": {
+        "n": 1130,
+        "clips": 46,
+        "pooled_cm": -5.0951,
+        "macro_cm": -2.4131,
+        "pooled_ci95_cm": [
+          -8.6747,
+          -0.0796
+        ],
+        "macro_ci95_cm": [
+          -4.176,
+          0.1869
+        ],
+        "counts": {
+          "improved": 515,
+          "worsened": 341,
+          "neutral": 274
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 665,
+            "clips": 14,
+            "cm": -8.7768,
+            "ci95_cm": [
+              -11.7542,
+              -1.8793
+            ]
+          },
+          "italy_park": {
+            "n": 40,
+            "clips": 8,
+            "cm": -2.8317,
+            "ci95_cm": [
+              -6.9927,
+              0.9682
+            ]
+          },
+          "japan_crossroad": {
+            "n": 285,
+            "clips": 11,
+            "cm": -0.5616,
+            "ci95_cm": [
+              -2.4453,
+              1.3815
+            ]
+          },
+          "thailand_street": {
+            "n": 140,
+            "clips": 13,
+            "cm": 2.5177,
+            "ci95_cm": [
+              -2.2057,
+              7.8652
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.0313,
+          -2.5206,
+          -2.2856,
+          -2.8074,
+          -2.4205
+        ],
+        "all_seeds_improved": 434,
+        "all_seeds_worsened": 250,
+        "both_improved_and_worsened_across_seeds": 84
+      }
+    },
+    "lower_quality": {
+      "[-inf,0.01)": {
+        "n": 315,
+        "clips": 32,
+        "pooled_cm": -13.3087,
+        "macro_cm": -8.422,
+        "pooled_ci95_cm": [
+          -24.0051,
+          -1.4399
+        ],
+        "macro_ci95_cm": [
+          -11.5347,
+          -1.5171
+        ],
+        "counts": {
+          "improved": 175,
+          "worsened": 81,
+          "neutral": 59
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 139,
+            "clips": 10,
+            "cm": -27.5736,
+            "ci95_cm": [
+              -35.6575,
+              -1.1148
+            ]
+          },
+          "italy_park": {
+            "n": 36,
+            "clips": 7,
+            "cm": -3.6788,
+            "ci95_cm": [
+              -12.6032,
+              2.2464
+            ]
+          },
+          "japan_crossroad": {
+            "n": 132,
+            "clips": 11,
+            "cm": -1.674,
+            "ci95_cm": [
+              -2.5569,
+              -0.0672
+            ]
+          },
+          "thailand_street": {
+            "n": 8,
+            "clips": 4,
+            "cm": -0.7614,
+            "ci95_cm": [
+              -2.7359,
+              2.4283
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -8.1774,
+          -8.197,
+          -8.1195,
+          -9.1579,
+          -8.458
+        ],
+        "all_seeds_improved": 158,
+        "all_seeds_worsened": 66,
+        "both_improved_and_worsened_across_seeds": 19
+      },
+      "[0.01,0.5)": {
+        "n": 33,
+        "clips": 12,
+        "pooled_cm": -4.5393,
+        "macro_cm": -4.7182,
+        "pooled_ci95_cm": [
+          -13.462,
+          -0.5856
+        ],
+        "macro_ci95_cm": [
+          -8.8022,
+          -0.638
+        ],
+        "counts": {
+          "improved": 12,
+          "worsened": 4,
+          "neutral": 17
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 8,
+            "clips": 5,
+            "cm": -16.1925,
+            "ci95_cm": [
+              -32.5551,
+              0.0774
+            ]
+          },
+          "italy_park": {
+            "n": 7,
+            "clips": 3,
+            "cm": -1.1105,
+            "ci95_cm": [
+              -2.7642,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 17,
+            "clips": 3,
+            "cm": -0.682,
+            "ci95_cm": [
+              -1.1918,
+              -0.6024
+            ]
+          },
+          "thailand_street": {
+            "n": 1,
+            "clips": 1,
+            "cm": -0.8878,
+            "ci95_cm": [
+              -0.8878,
+              -0.8878
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -4.6778,
+          -4.6632,
+          -4.2218,
+          -5.2426,
+          -4.7856
+        ],
+        "all_seeds_improved": 10,
+        "all_seeds_worsened": 2,
+        "both_improved_and_worsened_across_seeds": 2
+      },
+      "[0.5,inf)": {
+        "n": 1134,
+        "clips": 47,
+        "pooled_cm": -5.2642,
+        "macro_cm": -2.5982,
+        "pooled_ci95_cm": [
+          -9.015,
+          -0.0149
+        ],
+        "macro_ci95_cm": [
+          -4.329,
+          0.1446
+        ],
+        "counts": {
+          "improved": 514,
+          "worsened": 345,
+          "neutral": 275
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 669,
+            "clips": 14,
+            "cm": -9.0993,
+            "ci95_cm": [
+              -12.0168,
+              -1.9391
+            ]
+          },
+          "italy_park": {
+            "n": 41,
+            "clips": 9,
+            "cm": -3.4644,
+            "ci95_cm": [
+              -7.738,
+              0.629
+            ]
+          },
+          "japan_crossroad": {
+            "n": 283,
+            "clips": 11,
+            "cm": -0.3255,
+            "ci95_cm": [
+              -2.2606,
+              1.7083
+            ]
+          },
+          "thailand_street": {
+            "n": 141,
+            "clips": 13,
+            "cm": 2.4964,
+            "ci95_cm": [
+              -2.2439,
+              7.8428
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.1894,
+          -2.711,
+          -2.4937,
+          -3.0063,
+          -2.5905
+        ],
+        "all_seeds_improved": 432,
+        "all_seeds_worsened": 254,
+        "both_improved_and_worsened_across_seeds": 86
+      }
+    },
+    "person_distance_m": {
+      "[-inf,2)": {
+        "n": 1138,
+        "clips": 38,
+        "pooled_cm": -7.8637,
+        "macro_cm": -3.9199,
+        "pooled_ci95_cm": [
+          -12.6683,
+          -0.8509
+        ],
+        "macro_ci95_cm": [
+          -5.7566,
+          -0.4167
+        ],
+        "counts": {
+          "improved": 560,
+          "worsened": 334,
+          "neutral": 244
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 687,
+            "clips": 12,
+            "cm": -12.7397,
+            "ci95_cm": [
+              -16.1153,
+              -2.8272
+            ]
+          },
+          "italy_park": {
+            "n": 45,
+            "clips": 3,
+            "cm": -3.8331,
+            "ci95_cm": [
+              -6.536,
+              1.6513
+            ]
+          },
+          "japan_crossroad": {
+            "n": 289,
+            "clips": 11,
+            "cm": -0.7482,
+            "ci95_cm": [
+              -1.7565,
+              0.7644
+            ]
+          },
+          "thailand_street": {
+            "n": 117,
+            "clips": 12,
+            "cm": 1.6413,
+            "ci95_cm": [
+              -3.5263,
+              7.7495
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.5345,
+          -4.0357,
+          -3.6814,
+          -4.537,
+          -3.811
+        ],
+        "all_seeds_improved": 482,
+        "all_seeds_worsened": 248,
+        "both_improved_and_worsened_across_seeds": 90
+      },
+      "[2,5)": {
+        "n": 206,
+        "clips": 33,
+        "pooled_cm": -4.8891,
+        "macro_cm": -4.633,
+        "pooled_ci95_cm": [
+          -11.031,
+          -0.2747
+        ],
+        "macro_ci95_cm": [
+          -11.8606,
+          0.0007
+        ],
+        "counts": {
+          "improved": 94,
+          "worsened": 61,
+          "neutral": 51
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 74,
+            "clips": 11,
+            "cm": -12.2974,
+            "ci95_cm": [
+              -19.555,
+              -1.9703
+            ]
+          },
+          "italy_park": {
+            "n": 12,
+            "clips": 4,
+            "cm": -8.2268,
+            "ci95_cm": [
+              -36.7032,
+              1.9626
+            ]
+          },
+          "japan_crossroad": {
+            "n": 105,
+            "clips": 9,
+            "cm": -0.3147,
+            "ci95_cm": [
+              -2.0835,
+              1.649
+            ]
+          },
+          "thailand_street": {
+            "n": 15,
+            "clips": 9,
+            "cm": 2.3071,
+            "ci95_cm": [
+              -3.1299,
+              7.2081
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -4.2805,
+          -4.5192,
+          -4.372,
+          -5.3407,
+          -4.6524
+        ],
+        "all_seeds_improved": 76,
+        "all_seeds_worsened": 45,
+        "both_improved_and_worsened_across_seeds": 11
+      },
+      "[5,inf)": {
+        "n": 70,
+        "clips": 25,
+        "pooled_cm": -4.7421,
+        "macro_cm": -3.7384,
+        "pooled_ci95_cm": [
+          -13.3695,
+          3.0937
+        ],
+        "macro_ci95_cm": [
+          -8.5465,
+          3.803
+        ],
+        "counts": {
+          "improved": 26,
+          "worsened": 17,
+          "neutral": 27
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 19,
+            "clips": 6,
+            "cm": -19.1262,
+            "ci95_cm": [
+              -35.7852,
+              7.7427
+            ]
+          },
+          "italy_park": {
+            "n": 9,
+            "clips": 2,
+            "cm": -1.2384,
+            "ci95_cm": [
+              -1.9168,
+              -1.0446
+            ]
+          },
+          "japan_crossroad": {
+            "n": 28,
+            "clips": 8,
+            "cm": -2.3684,
+            "ci95_cm": [
+              -4.2756,
+              0.7177
+            ]
+          },
+          "thailand_street": {
+            "n": 14,
+            "clips": 9,
+            "cm": 7.7795,
+            "ci95_cm": [
+              -0.4646,
+              22.4708
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.0944,
+          -3.7179,
+          -3.5537,
+          -4.4977,
+          -3.8283
+        ],
+        "all_seeds_improved": 22,
+        "all_seeds_worsened": 13,
+        "both_improved_and_worsened_across_seeds": 2
+      },
+      "unavailable": {
+        "n": 68,
+        "clips": 26,
+        "pooled_cm": -0.3475,
+        "macro_cm": 0.1983,
+        "pooled_ci95_cm": [
+          -1.7476,
+          1.4363
+        ],
+        "macro_ci95_cm": [
+          -1.5206,
+          2.7905
+        ],
+        "counts": {
+          "improved": 21,
+          "worsened": 18,
+          "neutral": 29
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 36,
+            "clips": 12,
+            "cm": -0.6697,
+            "ci95_cm": [
+              -2.3596,
+              2.2397
+            ]
+          },
+          "italy_park": {
+            "n": 18,
+            "clips": 5,
+            "cm": 0.0057,
+            "ci95_cm": [
+              -2.0903,
+              3.2476
+            ]
+          },
+          "japan_crossroad": {
+            "n": 10,
+            "clips": 6,
+            "cm": -0.9095,
+            "ci95_cm": [
+              -4.1505,
+              1.5863
+            ]
+          },
+          "thailand_street": {
+            "n": 4,
+            "clips": 3,
+            "cm": 2.3668,
+            "ci95_cm": [
+              -1.4253,
+              12.4691
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.3882,
+          0.2448,
+          0.4647,
+          0.0338,
+          -0.1398
+        ],
+        "all_seeds_improved": 20,
+        "all_seeds_worsened": 16,
+        "both_improved_and_worsened_across_seeds": 4
+      }
+    },
+    "car_distance_m": {
+      "[-inf,2)": {
+        "n": 3,
+        "clips": 3,
+        "pooled_cm": 1.2838,
+        "macro_cm": 1.2838,
+        "pooled_ci95_cm": [
+          -4.805,
+          8.7284
+        ],
+        "macro_ci95_cm": [
+          1.2838,
+          1.2838
+        ],
+        "counts": {
+          "improved": 1,
+          "worsened": 1,
+          "neutral": 1
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 1,
+            "clips": 1,
+            "cm": -0.072,
+            "ci95_cm": [
+              -0.072,
+              -0.072
+            ]
+          },
+          "japan_crossroad": {
+            "n": 1,
+            "clips": 1,
+            "cm": -4.805,
+            "ci95_cm": [
+              -4.805,
+              -4.805
+            ]
+          },
+          "thailand_street": {
+            "n": 1,
+            "clips": 1,
+            "cm": 8.7284,
+            "ci95_cm": [
+              8.7284,
+              8.7284
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          2.9154,
+          0.7199,
+          -0.4996,
+          1.438,
+          1.8453
+        ],
+        "all_seeds_improved": 1,
+        "all_seeds_worsened": 1,
+        "both_improved_and_worsened_across_seeds": 1
+      },
+      "[2,5)": {
+        "n": 231,
+        "clips": 32,
+        "pooled_cm": -2.7408,
+        "macro_cm": -2.9254,
+        "pooled_ci95_cm": [
+          -4.3451,
+          -0.1231
+        ],
+        "macro_ci95_cm": [
+          -4.2237,
+          -0.1039
+        ],
+        "counts": {
+          "improved": 86,
+          "worsened": 76,
+          "neutral": 69
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 123,
+            "clips": 10,
+            "cm": -3.227,
+            "ci95_cm": [
+              -4.5603,
+              1.3593
+            ]
+          },
+          "italy_park": {
+            "n": 24,
+            "clips": 5,
+            "cm": -8.606,
+            "ci95_cm": [
+              -11.4629,
+              -0.046
+            ]
+          },
+          "japan_crossroad": {
+            "n": 59,
+            "clips": 8,
+            "cm": -0.9689,
+            "ci95_cm": [
+              -2.9877,
+              0.8015
+            ]
+          },
+          "thailand_street": {
+            "n": 25,
+            "clips": 9,
+            "cm": 1.1002,
+            "ci95_cm": [
+              -2.3184,
+              6.6428
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.8363,
+          -2.8573,
+          -2.8142,
+          -3.0024,
+          -3.1172
+        ],
+        "all_seeds_improved": 71,
+        "all_seeds_worsened": 58,
+        "both_improved_and_worsened_across_seeds": 23
+      },
+      "[5,inf)": {
+        "n": 389,
+        "clips": 39,
+        "pooled_cm": -6.4987,
+        "macro_cm": -3.2318,
+        "pooled_ci95_cm": [
+          -12.2802,
+          -0.5729
+        ],
+        "macro_ci95_cm": [
+          -6.7374,
+          1.4933
+        ],
+        "counts": {
+          "improved": 185,
+          "worsened": 115,
+          "neutral": 89
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 243,
+            "clips": 14,
+            "cm": -9.3953,
+            "ci95_cm": [
+              -16.4186,
+              -0.1591
+            ]
+          },
+          "italy_park": {
+            "n": 32,
+            "clips": 8,
+            "cm": -2.5316,
+            "ci95_cm": [
+              -13.5606,
+              1.639
+            ]
+          },
+          "japan_crossroad": {
+            "n": 93,
+            "clips": 10,
+            "cm": -1.9851,
+            "ci95_cm": [
+              -5.7313,
+              0.4307
+            ]
+          },
+          "thailand_street": {
+            "n": 21,
+            "clips": 7,
+            "cm": 0.9846,
+            "ci95_cm": [
+              -4.4997,
+              15.053
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.0038,
+          -3.2089,
+          -2.9905,
+          -3.7128,
+          -3.2431
+        ],
+        "all_seeds_improved": 161,
+        "all_seeds_worsened": 84,
+        "both_improved_and_worsened_across_seeds": 27
+      },
+      "unavailable": {
+        "n": 859,
+        "clips": 45,
+        "pooled_cm": -8.3287,
+        "macro_cm": -3.4267,
+        "pooled_ci95_cm": [
+          -14.2231,
+          0.072
+        ],
+        "macro_ci95_cm": [
+          -5.2053,
+          -0.0172
+        ],
+        "counts": {
+          "improved": 429,
+          "worsened": 238,
+          "neutral": 192
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 449,
+            "clips": 14,
+            "cm": -16.4134,
+            "ci95_cm": [
+              -19.4223,
+              -3.098
+            ]
+          },
+          "italy_park": {
+            "n": 28,
+            "clips": 9,
+            "cm": 0.1893,
+            "ci95_cm": [
+              -1.5027,
+              2.2656
+            ]
+          },
+          "japan_crossroad": {
+            "n": 279,
+            "clips": 10,
+            "cm": -0.2799,
+            "ci95_cm": [
+              -1.46,
+              1.155
+            ]
+          },
+          "thailand_street": {
+            "n": 103,
+            "clips": 12,
+            "cm": 2.7971,
+            "ci95_cm": [
+              -3.4061,
+              9.1439
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.9574,
+          -3.6559,
+          -3.1366,
+          -4.0361,
+          -3.3477
+        ],
+        "all_seeds_improved": 367,
+        "all_seeds_worsened": 179,
+        "both_improved_and_worsened_across_seeds": 56
+      }
+    },
+    "person_radial_ttc_s": {
+      "[-inf,2)": {
+        "n": 352,
+        "clips": 21,
+        "pooled_cm": -18.9437,
+        "macro_cm": -9.1039,
+        "pooled_ci95_cm": [
+          -24.0457,
+          -3.235
+        ],
+        "macro_ci95_cm": [
+          -13.9229,
+          -2.037
+        ],
+        "counts": {
+          "improved": 224,
+          "worsened": 92,
+          "neutral": 36
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 258,
+            "clips": 9,
+            "cm": -24.9974,
+            "ci95_cm": [
+              -26.7924,
+              -11.0956
+            ]
+          },
+          "italy_park": {
+            "n": 10,
+            "clips": 2,
+            "cm": -10.7082,
+            "ci95_cm": [
+              -20.6025,
+              4.1332
+            ]
+          },
+          "japan_crossroad": {
+            "n": 65,
+            "clips": 5,
+            "cm": -2.1361,
+            "ci95_cm": [
+              -4.4283,
+              5.2343
+            ]
+          },
+          "thailand_street": {
+            "n": 19,
+            "clips": 5,
+            "cm": 1.426,
+            "ci95_cm": [
+              -9.7107,
+              15.0042
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -8.8149,
+          -8.9538,
+          -9.0662,
+          -10.2905,
+          -8.3942
+        ],
+        "all_seeds_improved": 194,
+        "all_seeds_worsened": 70,
+        "both_improved_and_worsened_across_seeds": 37
+      },
+      "[2,4)": {
+        "n": 308,
+        "clips": 30,
+        "pooled_cm": -4.0116,
+        "macro_cm": -1.9024,
+        "pooled_ci95_cm": [
+          -8.6503,
+          2.3358
+        ],
+        "macro_ci95_cm": [
+          -3.6467,
+          1.7561
+        ],
+        "counts": {
+          "improved": 152,
+          "worsened": 97,
+          "neutral": 59
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 160,
+            "clips": 10,
+            "cm": -9.6208,
+            "ci95_cm": [
+              -12.7907,
+              -0.958
+            ]
+          },
+          "italy_park": {
+            "n": 8,
+            "clips": 2,
+            "cm": -6.6655,
+            "ci95_cm": [
+              -8.5354,
+              -1.056
+            ]
+          },
+          "japan_crossroad": {
+            "n": 102,
+            "clips": 8,
+            "cm": 0.4273,
+            "ci95_cm": [
+              -1.3768,
+              3.8451
+            ]
+          },
+          "thailand_street": {
+            "n": 38,
+            "clips": 10,
+            "cm": 8.2494,
+            "ci95_cm": [
+              2.5185,
+              14.1901
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.6224,
+          -1.8995,
+          -1.0405,
+          -2.7878,
+          -2.1618
+        ],
+        "all_seeds_improved": 129,
+        "all_seeds_worsened": 69,
+        "both_improved_and_worsened_across_seeds": 26
+      },
+      "[4,inf)": {
+        "n": 582,
+        "clips": 37,
+        "pooled_cm": -2.4429,
+        "macro_cm": -1.0351,
+        "pooled_ci95_cm": [
+          -4.921,
+          -0.0516
+        ],
+        "macro_ci95_cm": [
+          -2.6349,
+          0.8648
+        ],
+        "counts": {
+          "improved": 233,
+          "worsened": 178,
+          "neutral": 171
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 269,
+            "clips": 11,
+            "cm": -4.966,
+            "ci95_cm": [
+              -7.6456,
+              -0.5247
+            ]
+          },
+          "italy_park": {
+            "n": 37,
+            "clips": 4,
+            "cm": -0.1687,
+            "ci95_cm": [
+              -1.9767,
+              1.5519
+            ]
+          },
+          "japan_crossroad": {
+            "n": 220,
+            "clips": 11,
+            "cm": -0.8252,
+            "ci95_cm": [
+              -1.685,
+              -0.1946
+            ]
+          },
+          "thailand_street": {
+            "n": 56,
+            "clips": 11,
+            "cm": 1.8195,
+            "ci95_cm": [
+              -4.0845,
+              7.3298
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.8108,
+          -1.1575,
+          -0.9842,
+          -1.2651,
+          -0.9581
+        ],
+        "all_seeds_improved": 202,
+        "all_seeds_worsened": 135,
+        "both_improved_and_worsened_across_seeds": 35
+      },
+      "unavailable_or_no_closing": {
+        "n": 240,
+        "clips": 45,
+        "pooled_cm": -4.1088,
+        "macro_cm": -3.3264,
+        "pooled_ci95_cm": [
+          -7.0647,
+          -0.8025
+        ],
+        "macro_ci95_cm": [
+          -5.9197,
+          -0.1425
+        ],
+        "counts": {
+          "improved": 92,
+          "worsened": 63,
+          "neutral": 85
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 129,
+            "clips": 14,
+            "cm": -5.6215,
+            "ci95_cm": [
+              -9.6312,
+              -0.2973
+            ]
+          },
+          "italy_park": {
+            "n": 29,
+            "clips": 9,
+            "cm": -3.9863,
+            "ci95_cm": [
+              -10.1179,
+              1.2548
+            ]
+          },
+          "japan_crossroad": {
+            "n": 45,
+            "clips": 11,
+            "cm": -1.064,
+            "ci95_cm": [
+              -2.9996,
+              0.6486
+            ]
+          },
+          "thailand_street": {
+            "n": 37,
+            "clips": 11,
+            "cm": -2.6337,
+            "ci95_cm": [
+              -10.1415,
+              7.2201
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.087,
+          -3.5275,
+          -3.0757,
+          -3.5487,
+          -3.3932
+        ],
+        "all_seeds_improved": 75,
+        "all_seeds_worsened": 48,
+        "both_improved_and_worsened_across_seeds": 9
+      }
+    },
+    "car_radial_ttc_s": {
+      "[-inf,2)": {
+        "n": 34,
+        "clips": 16,
+        "pooled_cm": -10.2096,
+        "macro_cm": -11.2215,
+        "pooled_ci95_cm": [
+          -17.8969,
+          -0.972
+        ],
+        "macro_ci95_cm": [
+          -17.224,
+          -0.2867
+        ],
+        "counts": {
+          "improved": 20,
+          "worsened": 8,
+          "neutral": 6
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 8,
+            "clips": 2,
+            "cm": -19.856,
+            "ci95_cm": [
+              -29.5884,
+              9.341
+            ]
+          },
+          "italy_park": {
+            "n": 5,
+            "clips": 3,
+            "cm": -12.8077,
+            "ci95_cm": [
+              -28.8955,
+              -1.6785
+            ]
+          },
+          "japan_crossroad": {
+            "n": 10,
+            "clips": 5,
+            "cm": -10.2041,
+            "ci95_cm": [
+              -22.3287,
+              -1.2551
+            ]
+          },
+          "thailand_street": {
+            "n": 11,
+            "clips": 6,
+            "cm": -2.0182,
+            "ci95_cm": [
+              -7.724,
+              3.1674
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -9.6762,
+          -10.3935,
+          -14.2878,
+          -10.323,
+          -11.427
+        ],
+        "all_seeds_improved": 17,
+        "all_seeds_worsened": 6,
+        "both_improved_and_worsened_across_seeds": 3
+      },
+      "[2,4)": {
+        "n": 65,
+        "clips": 22,
+        "pooled_cm": -8.553,
+        "macro_cm": -5.961,
+        "pooled_ci95_cm": [
+          -19.348,
+          1.4353
+        ],
+        "macro_ci95_cm": [
+          -9.6447,
+          1.1432
+        ],
+        "counts": {
+          "improved": 31,
+          "worsened": 19,
+          "neutral": 15
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 28,
+            "clips": 7,
+            "cm": -19.0624,
+            "ci95_cm": [
+              -30.9699,
+              4.0373
+            ]
+          },
+          "italy_park": {
+            "n": 8,
+            "clips": 4,
+            "cm": -5.1419,
+            "ci95_cm": [
+              -10.6907,
+              2.2146
+            ]
+          },
+          "japan_crossroad": {
+            "n": 23,
+            "clips": 8,
+            "cm": 0.9866,
+            "ci95_cm": [
+              -2.8687,
+              4.9907
+            ]
+          },
+          "thailand_street": {
+            "n": 6,
+            "clips": 3,
+            "cm": -0.6261,
+            "ci95_cm": [
+              -3.3132,
+              3.2787
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -5.9954,
+          -5.7571,
+          -5.6542,
+          -6.6809,
+          -5.7173
+        ],
+        "all_seeds_improved": 27,
+        "all_seeds_worsened": 13,
+        "both_improved_and_worsened_across_seeds": 4
+      },
+      "[4,inf)": {
+        "n": 273,
+        "clips": 31,
+        "pooled_cm": -3.603,
+        "macro_cm": -3.7182,
+        "pooled_ci95_cm": [
+          -5.8359,
+          -0.889
+        ],
+        "macro_ci95_cm": [
+          -8.5518,
+          -0.0712
+        ],
+        "counts": {
+          "improved": 111,
+          "worsened": 87,
+          "neutral": 75
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 181,
+            "clips": 14,
+            "cm": -4.3458,
+            "ci95_cm": [
+              -7.0632,
+              -0.4348
+            ]
+          },
+          "italy_park": {
+            "n": 25,
+            "clips": 6,
+            "cm": -5.0882,
+            "ci95_cm": [
+              -24.9012,
+              1.5202
+            ]
+          },
+          "japan_crossroad": {
+            "n": 60,
+            "clips": 9,
+            "cm": -0.5994,
+            "ci95_cm": [
+              -2.382,
+              2.5873
+            ]
+          },
+          "thailand_street": {
+            "n": 7,
+            "clips": 2,
+            "cm": -4.8395,
+            "ci95_cm": [
+              -8.4429,
+              4.1692
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -4.1465,
+          -4.0199,
+          -2.785,
+          -3.7032,
+          -3.9364
+        ],
+        "all_seeds_improved": 91,
+        "all_seeds_worsened": 62,
+        "both_improved_and_worsened_across_seeds": 25
+      },
+      "unavailable_or_no_closing": {
+        "n": 1110,
+        "clips": 47,
+        "pooled_cm": -7.59,
+        "macro_cm": -3.1992,
+        "pooled_ci95_cm": [
+          -13.0466,
+          0.0741
+        ],
+        "macro_ci95_cm": [
+          -4.7915,
+          0.1152
+        ],
+        "counts": {
+          "improved": 539,
+          "worsened": 316,
+          "neutral": 255
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 599,
+            "clips": 14,
+            "cm": -14.308,
+            "ci95_cm": [
+              -17.6578,
+              -1.7189
+            ]
+          },
+          "italy_park": {
+            "n": 46,
+            "clips": 9,
+            "cm": -1.0842,
+            "ci95_cm": [
+              -2.7096,
+              1.0108
+            ]
+          },
+          "japan_crossroad": {
+            "n": 339,
+            "clips": 11,
+            "cm": -0.6176,
+            "ci95_cm": [
+              -1.6698,
+              1.0062
+            ]
+          },
+          "thailand_street": {
+            "n": 126,
+            "clips": 13,
+            "cm": 3.2131,
+            "ci95_cm": [
+              -1.8656,
+              8.7329
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.7907,
+          -3.3335,
+          -2.8982,
+          -3.8216,
+          -3.1519
+        ],
+        "all_seeds_improved": 465,
+        "all_seeds_worsened": 241,
+        "both_improved_and_worsened_across_seeds": 75
+      }
+    },
+    "correction_mean_path_m": {
+      "[-inf,0.01)": {
+        "n": 195,
+        "clips": 28,
+        "pooled_cm": 0.0008,
+        "macro_cm": 0.0209,
+        "pooled_ci95_cm": [
+          -0.0245,
+          0.0213
+        ],
+        "macro_ci95_cm": [
+          -0.0085,
+          0.0538
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 195
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 97,
+            "clips": 10,
+            "cm": 0.006,
+            "ci95_cm": [
+              -0.0366,
+              0.0264
+            ]
+          },
+          "italy_park": {
+            "n": 17,
+            "clips": 6,
+            "cm": 0.0181,
+            "ci95_cm": [
+              0.0017,
+              0.0574
+            ]
+          },
+          "japan_crossroad": {
+            "n": 73,
+            "clips": 8,
+            "cm": -0.0187,
+            "ci95_cm": [
+              -0.079,
+              0.0164
+            ]
+          },
+          "thailand_street": {
+            "n": 8,
+            "clips": 4,
+            "cm": 0.078,
+            "ci95_cm": [
+              0.0047,
+              0.2073
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0192,
+          0.0202,
+          0.0262,
+          0.0137,
+          0.0249
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "[0.01,0.05)": {
+        "n": 343,
+        "clips": 43,
+        "pooled_cm": 0.0007,
+        "macro_cm": 0.0037,
+        "pooled_ci95_cm": [
+          -0.2613,
+          0.2698
+        ],
+        "macro_ci95_cm": [
+          -0.3577,
+          0.2742
+        ],
+        "counts": {
+          "improved": 116,
+          "worsened": 117,
+          "neutral": 110
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 135,
+            "clips": 12,
+            "cm": 0.3409,
+            "ci95_cm": [
+              0.0369,
+              0.9382
+            ]
+          },
+          "italy_park": {
+            "n": 29,
+            "clips": 8,
+            "cm": 0.3307,
+            "ci95_cm": [
+              -0.8822,
+              1.0384
+            ]
+          },
+          "japan_crossroad": {
+            "n": 135,
+            "clips": 10,
+            "cm": -0.291,
+            "ci95_cm": [
+              -0.587,
+              0.0433
+            ]
+          },
+          "thailand_street": {
+            "n": 44,
+            "clips": 13,
+            "cm": -0.3658,
+            "ci95_cm": [
+              -0.9305,
+              0.1116
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0363,
+          -0.0574,
+          0.0684,
+          -0.0302,
+          0.0014
+        ],
+        "all_seeds_improved": 76,
+        "all_seeds_worsened": 67,
+        "both_improved_and_worsened_across_seeds": 41
+      },
+      "[0.05,0.15)": {
+        "n": 485,
+        "clips": 40,
+        "pooled_cm": -1.4513,
+        "macro_cm": -1.2889,
+        "pooled_ci95_cm": [
+          -2.2903,
+          -0.2686
+        ],
+        "macro_ci95_cm": [
+          -2.1091,
+          -0.2645
+        ],
+        "counts": {
+          "improved": 271,
+          "worsened": 175,
+          "neutral": 39
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 241,
+            "clips": 12,
+            "cm": -1.8501,
+            "ci95_cm": [
+              -2.9475,
+              0.9985
+            ]
+          },
+          "italy_park": {
+            "n": 22,
+            "clips": 5,
+            "cm": -1.3599,
+            "ci95_cm": [
+              -4.0356,
+              1.1115
+            ]
+          },
+          "japan_crossroad": {
+            "n": 170,
+            "clips": 11,
+            "cm": -1.0755,
+            "ci95_cm": [
+              -1.5954,
+              -0.6876
+            ]
+          },
+          "thailand_street": {
+            "n": 52,
+            "clips": 12,
+            "cm": -0.87,
+            "ci95_cm": [
+              -2.1091,
+              0.8288
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.1006,
+          -1.3709,
+          -1.1835,
+          -1.5397,
+          -1.2496
+        ],
+        "all_seeds_improved": 222,
+        "all_seeds_worsened": 130,
+        "both_improved_and_worsened_across_seeds": 50
+      },
+      "[0.15,0.3)": {
+        "n": 196,
+        "clips": 35,
+        "pooled_cm": -3.1332,
+        "macro_cm": -1.6229,
+        "pooled_ci95_cm": [
+          -5.1374,
+          0.8301
+        ],
+        "macro_ci95_cm": [
+          -4.2689,
+          2.6663
+        ],
+        "counts": {
+          "improved": 113,
+          "worsened": 77,
+          "neutral": 6
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 140,
+            "clips": 14,
+            "cm": -4.2441,
+            "ci95_cm": [
+              -6.1813,
+              0.6738
+            ]
+          },
+          "italy_park": {
+            "n": 8,
+            "clips": 5,
+            "cm": -2.5314,
+            "ci95_cm": [
+              -12.105,
+              12.642
+            ]
+          },
+          "japan_crossroad": {
+            "n": 35,
+            "clips": 8,
+            "cm": -0.1529,
+            "ci95_cm": [
+              -3.975,
+              6.7263
+            ]
+          },
+          "thailand_street": {
+            "n": 13,
+            "clips": 8,
+            "cm": 0.4367,
+            "ci95_cm": [
+              -2.7223,
+              4.9539
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.1974,
+          -1.6178,
+          -1.6107,
+          -1.9742,
+          -1.7146
+        ],
+        "all_seeds_improved": 108,
+        "all_seeds_worsened": 70,
+        "both_improved_and_worsened_across_seeds": 7
+      },
+      "[0.3,inf)": {
+        "n": 263,
+        "clips": 29,
+        "pooled_cm": -34.1978,
+        "macro_cm": -16.9454,
+        "pooled_ci95_cm": [
+          -43.0881,
+          -3.9238
+        ],
+        "macro_ci95_cm": [
+          -31.4417,
+          -5.118
+        ],
+        "counts": {
+          "improved": 201,
+          "worsened": 61,
+          "neutral": 1
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 203,
+            "clips": 13,
+            "cm": -44.612,
+            "ci95_cm": [
+              -48.2317,
+              -14.9862
+            ]
+          },
+          "italy_park": {
+            "n": 8,
+            "clips": 3,
+            "cm": -30.2479,
+            "ci95_cm": [
+              -98.1676,
+              1.1539
+            ]
+          },
+          "japan_crossroad": {
+            "n": 19,
+            "clips": 5,
+            "cm": -5.0444,
+            "ci95_cm": [
+              -16.28,
+              20.821
+            ]
+          },
+          "thailand_street": {
+            "n": 33,
+            "clips": 8,
+            "cm": 12.1226,
+            "ci95_cm": [
+              -6.8561,
+              31.6053
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -15.8874,
+          -16.6233,
+          -16.7209,
+          -19.1706,
+          -16.325
+        ],
+        "all_seeds_improved": 194,
+        "all_seeds_worsened": 55,
+        "both_improved_and_worsened_across_seeds": 9
+      }
+    },
+    "agent_types": {
+      "none": {
+        "n": 37,
+        "clips": 19,
+        "pooled_cm": -0.401,
+        "macro_cm": 0.3042,
+        "pooled_ci95_cm": [
+          -3.9488,
+          2.5875
+        ],
+        "macro_ci95_cm": [
+          -2.7023,
+          3.274
+        ],
+        "counts": {
+          "improved": 12,
+          "worsened": 13,
+          "neutral": 12
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 13,
+            "clips": 7,
+            "cm": -2.3639,
+            "ci95_cm": [
+              -9.9547,
+              4.7312
+            ]
+          },
+          "italy_park": {
+            "n": 14,
+            "clips": 5,
+            "cm": 0.3307,
+            "ci95_cm": [
+              -3.0228,
+              3.8808
+            ]
+          },
+          "japan_crossroad": {
+            "n": 7,
+            "clips": 4,
+            "cm": 0.3786,
+            "ci95_cm": [
+              -3.4576,
+              2.0174
+            ]
+          },
+          "thailand_street": {
+            "n": 3,
+            "clips": 3,
+            "cm": 2.8714,
+            "ci95_cm": [
+              -3.7035,
+              12.4691
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.7806,
+          0.4338,
+          0.6253,
+          0.0797,
+          -0.3983
+        ],
+        "all_seeds_improved": 11,
+        "all_seeds_worsened": 12,
+        "both_improved_and_worsened_across_seeds": 1
+      },
+      "people_only": {
+        "n": 822,
+        "clips": 37,
+        "pooled_cm": -8.6855,
+        "macro_cm": -3.5716,
+        "pooled_ci95_cm": [
+          -14.5443,
+          0.0924
+        ],
+        "macro_ci95_cm": [
+          -5.2778,
+          -0.1228
+        ],
+        "counts": {
+          "improved": 417,
+          "worsened": 225,
+          "neutral": 180
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 436,
+            "clips": 12,
+            "cm": -16.8323,
+            "ci95_cm": [
+              -19.704,
+              -5.0804
+            ]
+          },
+          "italy_park": {
+            "n": 14,
+            "clips": 4,
+            "cm": 0.0479,
+            "ci95_cm": [
+              -0.644,
+              1.6011
+            ]
+          },
+          "japan_crossroad": {
+            "n": 272,
+            "clips": 10,
+            "cm": -0.2969,
+            "ci95_cm": [
+              -1.4786,
+              1.2666
+            ]
+          },
+          "thailand_street": {
+            "n": 100,
+            "clips": 11,
+            "cm": 2.7949,
+            "ci95_cm": [
+              -3.6032,
+              9.2593
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.1039,
+          -3.8087,
+          -3.3049,
+          -4.1966,
+          -3.4439
+        ],
+        "all_seeds_improved": 356,
+        "all_seeds_worsened": 167,
+        "both_improved_and_worsened_across_seeds": 55
+      },
+      "car_only": {
+        "n": 31,
+        "clips": 16,
+        "pooled_cm": -0.2838,
+        "macro_cm": -0.9765,
+        "pooled_ci95_cm": [
+          -2.6448,
+          1.2503
+        ],
+        "macro_ci95_cm": [
+          -2.2647,
+          0.1655
+        ],
+        "counts": {
+          "improved": 9,
+          "worsened": 5,
+          "neutral": 17
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 23,
+            "clips": 8,
+            "cm": 0.2879,
+            "ci95_cm": [
+              -2.752,
+              2.2378
+            ]
+          },
+          "italy_park": {
+            "n": 4,
+            "clips": 4,
+            "cm": -1.1318,
+            "ci95_cm": [
+              -4.1129,
+              1.0367
+            ]
+          },
+          "japan_crossroad": {
+            "n": 3,
+            "clips": 3,
+            "cm": -3.9152,
+            "ci95_cm": [
+              -7.1221,
+              0.0002
+            ]
+          },
+          "thailand_street": {
+            "n": 1,
+            "clips": 1,
+            "cm": 0.8529,
+            "ci95_cm": [
+              0.8529,
+              0.8529
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -1.5931,
+          -1.19,
+          -0.7587,
+          -1.24,
+          -0.101
+        ],
+        "all_seeds_improved": 9,
+        "all_seeds_worsened": 4,
+        "both_improved_and_worsened_across_seeds": 3
+      },
+      "both": {
+        "n": 592,
+        "clips": 37,
+        "pooled_cm": -5.3184,
+        "macro_cm": -3.4,
+        "pooled_ci95_cm": [
+          -9.205,
+          -0.819
+        ],
+        "macro_ci95_cm": [
+          -5.9454,
+          -0.4244
+        ],
+        "counts": {
+          "improved": 263,
+          "worsened": 187,
+          "neutral": 142
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 344,
+            "clips": 13,
+            "cm": -7.8101,
+            "ci95_cm": [
+              -11.7609,
+              -0.2658
+            ]
+          },
+          "italy_park": {
+            "n": 52,
+            "clips": 5,
+            "cm": -5.4428,
+            "ci95_cm": [
+              -12.9694,
+              0.4951
+            ]
+          },
+          "japan_crossroad": {
+            "n": 150,
+            "clips": 10,
+            "cm": -1.5656,
+            "ci95_cm": [
+              -4.7596,
+              0.2754
+            ]
+          },
+          "thailand_street": {
+            "n": 46,
+            "clips": 9,
+            "cm": 1.2187,
+            "ci95_cm": [
+              -2.5375,
+              7.0554
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.2028,
+          -3.328,
+          -3.2709,
+          -3.7143,
+          -3.4838
+        ],
+        "all_seeds_improved": 224,
+        "all_seeds_worsened": 139,
+        "both_improved_and_worsened_across_seeds": 48
+      }
+    },
+    "motion_basis": {
+      "available": {
+        "n": 1460,
+        "clips": 47,
+        "pooled_cm": -7.0627,
+        "macro_cm": -3.6366,
+        "pooled_ci95_cm": [
+          -12.0323,
+          -0.5385
+        ],
+        "macro_ci95_cm": [
+          -5.365,
+          -0.4655
+        ],
+        "counts": {
+          "improved": 701,
+          "worsened": 430,
+          "neutral": 329
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 813,
+            "clips": 14,
+            "cm": -12.3612,
+            "ci95_cm": [
+              -16.1071,
+              -1.8897
+            ]
+          },
+          "italy_park": {
+            "n": 76,
+            "clips": 9,
+            "cm": -3.7139,
+            "ci95_cm": [
+              -7.4103,
+              0.4285
+            ]
+          },
+          "japan_crossroad": {
+            "n": 421,
+            "clips": 11,
+            "cm": -0.7712,
+            "ci95_cm": [
+              -1.8162,
+              0.7243
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.3001,
+            "ci95_cm": [
+              -2.1661,
+              7.3662
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.2676,
+          -3.7277,
+          -3.4133,
+          -4.1793,
+          -3.595
+        ],
+        "all_seeds_improved": 600,
+        "all_seeds_worsened": 322,
+        "both_improved_and_worsened_across_seeds": 107
+      },
+      "missing": {
+        "n": 22,
+        "clips": 9,
+        "pooled_cm": 0.0,
+        "macro_cm": 0.0,
+        "pooled_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "macro_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 22
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 3,
+            "clips": 2,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "italy_park": {
+            "n": 8,
+            "clips": 4,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 11,
+            "clips": 3,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      }
+    }
+  },
+  "exploratory_group_differences": {
+    "speed_mps": {
+      "first": "[-inf,0.25)",
+      "second": "[0.75,1.5)",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": 2.7479,
+        "ci95_cm": [
+          -0.4944,
+          5.3112
+        ],
+        "usable_draws": 5000,
+        "clips": 46,
+        "n_a": 200,
+        "n_b": 801
+      },
+      "within_shared_clips": {
+        "shared_clips": 27,
+        "n_a": 191,
+        "n_b": 667,
+        "sites": {
+          "america_crossroad": {
+            "clips": 10,
+            "delta_cm": -0.1383
+          },
+          "italy_park": {
+            "clips": 4,
+            "delta_cm": 1.0806
+          },
+          "japan_crossroad": {
+            "clips": 8,
+            "delta_cm": 0.1737
+          },
+          "thailand_street": {
+            "clips": 5,
+            "delta_cm": -0.6247
+          }
+        },
+        "delta_a_minus_delta_b_cm": 0.1228,
+        "ci95_cm": [
+          -1.5912,
+          1.8599
+        ]
+      }
+    },
+    "joint_fraction": {
+      "first": "[-inf,0.5)",
+      "second": "[0.8,inf)",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": -7.5843,
+        "ci95_cm": [
+          -19.0376,
+          1.6799
+        ],
+        "usable_draws": 5000,
+        "clips": 47,
+        "n_a": 73,
+        "n_b": 1277
+      },
+      "within_shared_clips": {
+        "shared_clips": 21,
+        "n_a": 73,
+        "n_b": 975,
+        "sites": {
+          "america_crossroad": {
+            "clips": 6,
+            "delta_cm": -28.6395
+          },
+          "italy_park": {
+            "clips": 4,
+            "delta_cm": -4.3706
+          },
+          "japan_crossroad": {
+            "clips": 9,
+            "delta_cm": -1.0802
+          },
+          "thailand_street": {
+            "clips": 2,
+            "delta_cm": -8.9804
+          }
+        },
+        "delta_a_minus_delta_b_cm": -10.7677,
+        "ci95_cm": [
+          -22.796,
+          0.0475
+        ]
+      }
+    },
+    "agent_types": {
+      "first": "none",
+      "second": "people_only",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": 8.2845,
+        "ci95_cm": [
+          -0.3225,
+          15.2566
+        ],
+        "usable_draws": 5000,
+        "clips": 45,
+        "n_a": 37,
+        "n_b": 822
+      },
+      "within_shared_clips": {
+        "shared_clips": 11,
+        "n_a": 19,
+        "n_b": 403,
+        "sites": {
+          "america_crossroad": {
+            "clips": 5,
+            "delta_cm": 1.7153
+          },
+          "japan_crossroad": {
+            "clips": 4,
+            "delta_cm": -1.5588
+          },
+          "thailand_street": {
+            "clips": 2,
+            "delta_cm": 12.6509
+          }
+        },
+        "delta_a_minus_delta_b_cm": 4.2691,
+        "ci95_cm": [
+          -1.254,
+          10.0181
+        ]
+      }
+    },
+    "correction_mean_path_m": {
+      "first": "[0.3,inf)",
+      "second": "[0.05,0.15)",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": -32.7465,
+        "ci95_cm": [
+          -40.9462,
+          -2.8646
+        ],
+        "usable_draws": 5000,
+        "clips": 42,
+        "n_a": 263,
+        "n_b": 485
+      },
+      "within_shared_clips": {
+        "shared_clips": 27,
+        "n_a": 261,
+        "n_b": 428,
+        "sites": {
+          "america_crossroad": {
+            "clips": 12,
+            "delta_cm": -17.1343
+          },
+          "italy_park": {
+            "clips": 2,
+            "delta_cm": -16.39
+          },
+          "japan_crossroad": {
+            "clips": 5,
+            "delta_cm": 3.8165
+          },
+          "thailand_street": {
+            "clips": 8,
+            "delta_cm": 14.7109
+          }
+        },
+        "delta_a_minus_delta_b_cm": -3.7492,
+        "ci95_cm": [
+          -12.9654,
+          5.6806
+        ]
+      }
+    },
+    "turn_degrees": {
+      "first": "[35,90)",
+      "second": "[-inf,15)",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": 11.7116,
+        "ci95_cm": [
+          4.3827,
+          26.9491
+        ],
+        "usable_draws": 4992,
+        "clips": 47,
+        "n_a": 25,
+        "n_b": 1131
+      },
+      "within_shared_clips": {
+        "shared_clips": 6,
+        "n_a": 25,
+        "n_b": 550,
+        "sites": {
+          "america_crossroad": {
+            "clips": 3,
+            "delta_cm": 26.6133
+          },
+          "japan_crossroad": {
+            "clips": 2,
+            "delta_cm": 13.8256
+          },
+          "thailand_street": {
+            "clips": 1,
+            "delta_cm": 4.6844
+          }
+        },
+        "delta_a_minus_delta_b_cm": 15.0411,
+        "ci95_cm": [
+          7.8974,
+          22.1847
+        ]
+      }
+    },
+    "speed_change_mps2": {
+      "first": "[1,inf)",
+      "second": "[-1,1)",
+      "pooled": {
+        "delta_a_minus_delta_b_cm": -33.4489,
+        "ci95_cm": [
+          -41.704,
+          -1.9922
+        ],
+        "usable_draws": 5000,
+        "clips": 47,
+        "n_a": 94,
+        "n_b": 1189
+      },
+      "within_shared_clips": {
+        "shared_clips": 14,
+        "n_a": 94,
+        "n_b": 829,
+        "sites": {
+          "america_crossroad": {
+            "clips": 7,
+            "delta_cm": -10.7772
+          },
+          "italy_park": {
+            "clips": 1,
+            "delta_cm": -6.0476
+          },
+          "japan_crossroad": {
+            "clips": 4,
+            "delta_cm": -0.5732
+          },
+          "thailand_street": {
+            "clips": 2,
+            "delta_cm": -26.4523
+          }
+        },
+        "delta_a_minus_delta_b_cm": -10.9626,
+        "ci95_cm": [
+          -18.8221,
+          -3.3543
+        ]
+      }
+    }
+  },
+  "fixed_policies": {
+    "always_correct": {
+      "disabled_all_seeds": 0,
+      "disabled_any_seed": 0,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.0,
+        "macro_cm": 0.0,
+        "pooled_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "macro_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 1482
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -6.9579,
+        "macro_cm": -3.5319,
+        "pooled_ci95_cm": [
+          -11.9192,
+          -0.5267
+        ],
+        "macro_ci95_cm": [
+          -5.2094,
+          -0.4222
+        ],
+        "counts": {
+          "improved": 701,
+          "worsened": 430,
+          "neutral": 351
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -12.3158,
+            "ci95_cm": [
+              -16.0349,
+              -1.883
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -3.3602,
+            "ci95_cm": [
+              -6.8079,
+              0.3856
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.7516,
+            "ci95_cm": [
+              -1.7661,
+              0.7205
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.3001,
+            "ci95_cm": [
+              -2.1661,
+              7.3662
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.1612,
+          -3.6305,
+          -3.3116,
+          -4.0649,
+          -3.491
+        ],
+        "all_seeds_improved": 600,
+        "all_seeds_worsened": 322,
+        "both_improved_and_worsened_across_seeds": 107
+      }
+    },
+    "never_correct": {
+      "disabled_all_seeds": 1482,
+      "disabled_any_seed": 1482,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 6.9579,
+        "macro_cm": 3.5319,
+        "pooled_ci95_cm": [
+          0.5267,
+          11.9192
+        ],
+        "macro_ci95_cm": [
+          0.4222,
+          5.2094
+        ],
+        "counts": {
+          "improved": 430,
+          "worsened": 701,
+          "neutral": 351
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 12.3158,
+            "ci95_cm": [
+              1.883,
+              16.0349
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 3.3602,
+            "ci95_cm": [
+              -0.3856,
+              6.8079
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.7516,
+            "ci95_cm": [
+              -0.7205,
+              1.7661
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": -2.3001,
+            "ci95_cm": [
+              -7.3662,
+              2.1661
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          3.1612,
+          3.6305,
+          3.3116,
+          4.0649,
+          3.491
+        ],
+        "all_seeds_improved": 322,
+        "all_seeds_worsened": 600,
+        "both_improved_and_worsened_across_seeds": 107
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.0,
+        "macro_cm": 0.0,
+        "pooled_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "macro_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 1482
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      }
+    },
+    "skip_invalid_basis": {
+      "disabled_all_seeds": 22,
+      "disabled_any_seed": 22,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.0,
+        "macro_cm": 0.0,
+        "pooled_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "macro_ci95_cm": [
+          0.0,
+          0.0
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 1482
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 0.0,
+            "ci95_cm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -6.9579,
+        "macro_cm": -3.5319,
+        "pooled_ci95_cm": [
+          -11.9192,
+          -0.5267
+        ],
+        "macro_ci95_cm": [
+          -5.2094,
+          -0.4222
+        ],
+        "counts": {
+          "improved": 701,
+          "worsened": 430,
+          "neutral": 351
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -12.3158,
+            "ci95_cm": [
+              -16.0349,
+              -1.883
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -3.3602,
+            "ci95_cm": [
+              -6.8079,
+              0.3856
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.7516,
+            "ci95_cm": [
+              -1.7661,
+              0.7205
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.3001,
+            "ci95_cm": [
+              -2.1661,
+              7.3662
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.1612,
+          -3.6305,
+          -3.3116,
+          -4.0649,
+          -3.491
+        ],
+        "all_seeds_improved": 600,
+        "all_seeds_worsened": 322,
+        "both_improved_and_worsened_across_seeds": 107
+      }
+    },
+    "skip_slow_below_0p25mps": {
+      "disabled_all_seeds": 200,
+      "disabled_any_seed": 200,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.0179,
+        "macro_cm": 0.007,
+        "pooled_ci95_cm": [
+          -0.0006,
+          0.039
+        ],
+        "macro_ci95_cm": [
+          -0.0042,
+          0.0193
+        ],
+        "counts": {
+          "improved": 2,
+          "worsened": 4,
+          "neutral": 1476
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 0.0298,
+            "ci95_cm": [
+              -0.0039,
+              0.0762
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -0.0102,
+            "ci95_cm": [
+              -0.0356,
+              0.0
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.0065,
+            "ci95_cm": [
+              0.0,
+              0.0091
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 0.0018,
+            "ci95_cm": [
+              -0.0092,
+              0.0185
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0078,
+          0.0077,
+          0.0072,
+          0.0051,
+          0.0072
+        ],
+        "all_seeds_improved": 2,
+        "all_seeds_worsened": 3,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -6.94,
+        "macro_cm": -3.5249,
+        "pooled_ci95_cm": [
+          -11.8968,
+          -0.5272
+        ],
+        "macro_ci95_cm": [
+          -5.2016,
+          -0.4155
+        ],
+        "counts": {
+          "improved": 697,
+          "worsened": 428,
+          "neutral": 357
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -12.2859,
+            "ci95_cm": [
+              -15.9983,
+              -1.882
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -3.3704,
+            "ci95_cm": [
+              -6.8095,
+              0.3668
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.745,
+            "ci95_cm": [
+              -1.7648,
+              0.7274
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.3019,
+            "ci95_cm": [
+              -2.1582,
+              7.3738
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.1534,
+          -3.6228,
+          -3.3044,
+          -4.0599,
+          -3.4838
+        ],
+        "all_seeds_improved": 597,
+        "all_seeds_worsened": 320,
+        "both_improved_and_worsened_across_seeds": 107
+      }
+    },
+    "skip_low_pose_below_0p5": {
+      "disabled_all_seeds": 73,
+      "disabled_any_seed": 73,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.6696,
+        "macro_cm": 0.3985,
+        "pooled_ci95_cm": [
+          -0.0313,
+          1.158
+        ],
+        "macro_ci95_cm": [
+          0.0196,
+          0.5707
+        ],
+        "counts": {
+          "improved": 20,
+          "worsened": 40,
+          "neutral": 1422
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 1.12,
+            "ci95_cm": [
+              -0.3064,
+              1.5566
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 0.3628,
+            "ci95_cm": [
+              -0.0145,
+              0.8812
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.1109,
+            "ci95_cm": [
+              -0.0089,
+              0.2099
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 0.0005,
+            "ci95_cm": [
+              -0.1277,
+              0.1136
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.3667,
+          0.3745,
+          0.42,
+          0.4482,
+          0.3832
+        ],
+        "all_seeds_improved": 15,
+        "all_seeds_worsened": 40,
+        "both_improved_and_worsened_across_seeds": 1
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -6.2883,
+        "macro_cm": -3.1333,
+        "pooled_ci95_cm": [
+          -10.7855,
+          -0.5235
+        ],
+        "macro_ci95_cm": [
+          -4.7936,
+          -0.2696
+        ],
+        "counts": {
+          "improved": 661,
+          "worsened": 410,
+          "neutral": 411
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -11.1958,
+            "ci95_cm": [
+              -14.5209,
+              -2.2112
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -2.9973,
+            "ci95_cm": [
+              -6.5379,
+              0.7485
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.6407,
+            "ci95_cm": [
+              -1.6819,
+              0.8048
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.3006,
+            "ci95_cm": [
+              -2.1801,
+              7.3875
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -2.7945,
+          -3.2561,
+          -2.8915,
+          -3.6168,
+          -3.1078
+        ],
+        "all_seeds_improved": 560,
+        "all_seeds_worsened": 307,
+        "both_improved_and_worsened_across_seeds": 106
+      }
+    },
+    "skip_large_change_above_0p30m": {
+      "disabled_all_seeds": 218,
+      "disabled_any_seed": 298,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 6.0172,
+        "macro_cm": 2.8537,
+        "pooled_ci95_cm": [
+          0.3081,
+          10.4916
+        ],
+        "macro_ci95_cm": [
+          0.1925,
+          4.3792
+        ],
+        "counts": {
+          "improved": 76,
+          "worsened": 220,
+          "neutral": 1186
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": 11.0274,
+            "ci95_cm": [
+              2.0575,
+              14.1935
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": 2.8808,
+            "ci95_cm": [
+              -0.0975,
+              6.2427
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.1815,
+            "ci95_cm": [
+              -0.7027,
+              0.758
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": -2.6749,
+            "ci95_cm": [
+              -7.22,
+              1.4987
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          2.6923,
+          2.8949,
+          2.6361,
+          3.2665,
+          2.7788
+        ],
+        "all_seeds_improved": 39,
+        "all_seeds_worsened": 167,
+        "both_improved_and_worsened_across_seeds": 8
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -0.9407,
+        "macro_cm": -0.6782,
+        "pooled_ci95_cm": [
+          -1.499,
+          -0.0686
+        ],
+        "macro_ci95_cm": [
+          -1.0385,
+          -0.0268
+        ],
+        "counts": {
+          "improved": 526,
+          "worsened": 384,
+          "neutral": 572
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -1.2884,
+            "ci95_cm": [
+              -1.8741,
+              0.4837
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -0.4794,
+            "ci95_cm": [
+              -1.447,
+              1.0184
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.5701,
+            "ci95_cm": [
+              -1.0627,
+              0.0809
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": -0.3748,
+            "ci95_cm": [
+              -0.9854,
+              0.4367
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -0.469,
+          -0.7357,
+          -0.6755,
+          -0.7985,
+          -0.7122
+        ],
+        "all_seeds_improved": 386,
+        "all_seeds_worsened": 255,
+        "both_improved_and_worsened_across_seeds": 97
+      }
+    },
+    "skip_tiny_change_below_0p01m": {
+      "disabled_all_seeds": 189,
+      "disabled_any_seed": 225,
+      "matches_full_or_nores_by_seed": "Per-seed hard switch",
+      "vs_always_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": 0.0008,
+        "macro_cm": 0.0002,
+        "pooled_ci95_cm": [
+          -0.0014,
+          0.0041
+        ],
+        "macro_ci95_cm": [
+          -0.002,
+          0.0029
+        ],
+        "counts": {
+          "improved": 0,
+          "worsened": 0,
+          "neutral": 1482
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -0.0003,
+            "ci95_cm": [
+              -0.0028,
+              0.0046
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -0.0022,
+            "ci95_cm": [
+              -0.0036,
+              -0.0009
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": 0.0042,
+            "ci95_cm": [
+              0.0004,
+              0.0093
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": -0.0008,
+            "ci95_cm": [
+              -0.0075,
+              0.008
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          0.0008,
+          0.0009,
+          -0.0027,
+          0.0031,
+          -0.001
+        ],
+        "all_seeds_improved": 0,
+        "all_seeds_worsened": 0,
+        "both_improved_and_worsened_across_seeds": 0
+      },
+      "vs_never_correct": {
+        "n": 1482,
+        "clips": 47,
+        "pooled_cm": -6.9571,
+        "macro_cm": -3.5316,
+        "pooled_ci95_cm": [
+          -11.9201,
+          -0.5251
+        ],
+        "macro_ci95_cm": [
+          -5.21,
+          -0.4227
+        ],
+        "counts": {
+          "improved": 701,
+          "worsened": 430,
+          "neutral": 351
+        },
+        "sites": {
+          "america_crossroad": {
+            "n": 816,
+            "clips": 14,
+            "cm": -12.3161,
+            "ci95_cm": [
+              -16.0373,
+              -1.8834
+            ]
+          },
+          "italy_park": {
+            "n": 84,
+            "clips": 9,
+            "cm": -3.3623,
+            "ci95_cm": [
+              -6.8103,
+              0.3844
+            ]
+          },
+          "japan_crossroad": {
+            "n": 432,
+            "clips": 11,
+            "cm": -0.7474,
+            "ci95_cm": [
+              -1.764,
+              0.7312
+            ]
+          },
+          "thailand_street": {
+            "n": 150,
+            "clips": 13,
+            "cm": 2.2993,
+            "ci95_cm": [
+              -2.166,
+              7.3688
+            ]
+          }
+        },
+        "macro_seed_cm": [
+          -3.1604,
+          -3.6296,
+          -3.3143,
+          -4.0618,
+          -3.492
+        ],
+        "all_seeds_improved": 600,
+        "all_seeds_worsened": 322,
+        "both_improved_and_worsened_across_seeds": 107
+      }
+    }
+  },
+  "oracle_using_future_error_vs_always_correct": {
+    "n": 1482,
+    "clips": 47,
+    "pooled_cm": -2.7951,
+    "macro_cm": -3.2241,
+    "pooled_ci95_cm": [
+      -3.7371,
+      -2.2813
+    ],
+    "macro_ci95_cm": [
+      -4.2695,
+      -2.378
+    ],
+    "counts": {
+      "improved": 430,
+      "worsened": 0,
+      "neutral": 1052
+    },
+    "sites": {
+      "america_crossroad": {
+        "n": 816,
+        "clips": 14,
+        "cm": -2.6616,
+        "ci95_cm": [
+          -3.8655,
+          -2.2759
+        ]
+      },
+      "italy_park": {
+        "n": 84,
+        "clips": 9,
+        "cm": -1.5745,
+        "ci95_cm": [
+          -2.7434,
+          -0.7096
+        ]
+      },
+      "japan_crossroad": {
+        "n": 432,
+        "clips": 11,
+        "cm": -1.9119,
+        "ci95_cm": [
+          -2.5017,
+          -1.4106
+        ]
+      },
+      "thailand_street": {
+        "n": 150,
+        "clips": 13,
+        "cm": -6.7483,
+        "ci95_cm": [
+          -10.4597,
+          -3.404
+        ]
+      }
+    }
+  }
+}

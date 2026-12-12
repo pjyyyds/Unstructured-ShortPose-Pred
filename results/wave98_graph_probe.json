@@ -1,0 +1,3687 @@
+{
+  "protocol": "Same 1,482 PINNS windows, five checkpoints per outer fold, frozen Wave 93 full model including pose and static star. Three training sites fit residual ridges with equal site weights, fixed 0.15 L2 effective penalty and training-only standardization. The backbone's training-site predictions are in-sample. Valid past-pose/motion basis gates every probe at fit and inference, with reflection parity imposed on local lateral corrections. The star uses t0 nodes, latest prior displacement velocity and observed coverage. Temporal features retain the same nodes and use four observed offsets relative to t0, with paired visibility. Two-hop features use directed type-specific pairs between these same present neighbors within 3 m, with optional valid relative velocities. No map used. Negative differences favor the first arm. Fixed-site macro differences, 5000 paired within-site clip bootstrap draws after seed averaging, exploratory cohorts. Turn is retrospective; explicit=audited physical post-occlusion emergence.",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "source_labels_calib_sha256": "0b276b34ab1b01dae91f67c56bfaea5cc931511b05b4fc1c92686a891e6f6801",
+  "pair_radius_m": 3.0,
+  "checkpoint_sha256": {
+    "1024_america_crossroad_full.pt": "29add7bb8d708f061c3bacfd30e88f3b56bf1768de674378f8815de5fcdc03f6",
+    "1024_italy_park_full.pt": "be81020e72614b75ae319c9d8708178b032753aae1010dbc21c436b306c789d2",
+    "1024_japan_crossroad_full.pt": "c3657a0cf1fa877bd6d2d6677b45626fd18d8d1328d8fd8e99c8d7562b580f4b",
+    "1024_thailand_street_full.pt": "9a450303f26ca6c72041c2018f495166acfb8a0a1e158f2161378735c6d44091",
+    "2025_america_crossroad_full.pt": "d5baf7c2ba5b0e4eb42453604f6e58fe9ab0fa40201d8f5b9d0f8d293a4a052a",
+    "2025_italy_park_full.pt": "470a1b9f1d64a6c6df86a892bf543ac8f67d98ee62aad3e9886659b8a28631b3",
+    "2025_japan_crossroad_full.pt": "e69ab9e974f4a1b4580e0c8be8326b138d53813b3d79c456ec906ba20f292ad8",
+    "2025_thailand_street_full.pt": "bdd853a93f197af9903a7575ef29e9a2536d4f24a64afe60c6006125e76c6ccc",
+    "3407_america_crossroad_full.pt": "f611f3f125be7063b57640923ec3dbefa3951e3e35ac1be34d3a9ed0bd254d92",
+    "3407_italy_park_full.pt": "5acc54769508d8fe132706e4d3eca7ed913805f59b6c6296bb2b9ee3bb6dfc4e",
+    "3407_japan_crossroad_full.pt": "a0c5d0cd57244baedcd13d156cde461504ac47134a04c62839385b356d3267e6",
+    "3407_thailand_street_full.pt": "ab939d192e30ba8353fcc2028a006ccbba6f087b66415e5fcfa20ddcf7cae349",
+    "4096_america_crossroad_full.pt": "dd7f67c20a6f5f848cc5a11dcc0f107a6a94393829d47e4e0e2684d01aa96560",
+    "4096_italy_park_full.pt": "58427d06211aae7f249a693163834594c88b20a56f152ac8595614ccfbd92d4c",
+    "4096_japan_crossroad_full.pt": "63ae5d4a02fe20fae4b9813d5cbddb19eb9942f4f82d3b59963c3378a3b957aa",
+    "4096_thailand_street_full.pt": "4920541c2ff93df97b5675c17e894b9f880a91ea11a790324ebb7955e0cf7066",
+    "42_america_crossroad_full.pt": "9dbd452a4ac84dc606649e9dc03ce0f805fa555126840999e1dac68f964d037b",
+    "42_italy_park_full.pt": "f8be7c64c75b9d2ac22d8f01ce63d7f8c4bcede544b785565e78b7fde608d36d",
+    "42_japan_crossroad_full.pt": "457e011ffaaca18a005ae40316cda82469bdbdf8d5abfe07de53a17dca720cc4",
+    "42_thailand_street_full.pt": "18009ddaea689808859565d51406c07eefd84c42520eeeb92483e5b1b0281c7d"
+  },
+  "basis_valid": 1460,
+  "clip_count": 47,
+  "feature_shapes": [
+    [
+      12,
+      4,
+      4
+    ],
+    [
+      24,
+      8,
+      8
+    ],
+    [
+      20,
+      8,
+      8
+    ]
+  ],
+  "groups": {
+    "all_1482": {
+      "n": 1482,
+      "n_clips": 47,
+      "n_two_hop": 1216,
+      "n_valid_basis": 1460,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 44.8921,
+          "ade_ci95_cm": [
+            34.6328,
+            49.0485
+          ],
+          "fde_cm": 99.4164,
+          "fde_ci95_cm": [
+            81.9224,
+            107.5582
+          ],
+          "pooled_ade_cm": 59.02,
+          "seed_ade_delta_cm": [
+            45.2627,
+            44.7934,
+            45.1123,
+            44.359,
+            44.9329
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1436,
+          "site_ade_delta_cm": {
+            "america_crossroad": 81.7719,
+            "italy_park": 33.735,
+            "japan_crossroad": 29.4286,
+            "thailand_street": 34.6328
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 49.9502,
+          "ade_ci95_cm": [
+            40.2791,
+            54.3071
+          ],
+          "fde_cm": 107.7932,
+          "fde_ci95_cm": [
+            91.322,
+            116.3073
+          ],
+          "pooled_ade_cm": 61.4135,
+          "seed_ade_delta_cm": [
+            50.4165,
+            49.6514,
+            50.1874,
+            49.3709,
+            50.1247
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 80.6064,
+            "italy_park": 38.5821,
+            "japan_crossroad": 35.1322,
+            "thailand_street": 45.48
+          }
+        },
+        "static_probe": {
+          "ade_cm": 49.7565,
+          "ade_ci95_cm": [
+            40.1325,
+            54.0039
+          ],
+          "fde_cm": 106.9934,
+          "fde_ci95_cm": [
+            90.6906,
+            115.2836
+          ],
+          "pooled_ade_cm": 61.3988,
+          "seed_ade_delta_cm": [
+            50.1859,
+            49.4488,
+            49.956,
+            49.2143,
+            49.9775
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 80.4388,
+            "italy_park": 37.3924,
+            "japan_crossroad": 35.5841,
+            "thailand_street": 45.6107
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 49.8136,
+          "ade_ci95_cm": [
+            39.8099,
+            54.0633
+          ],
+          "fde_cm": 107.6901,
+          "fde_ci95_cm": [
+            90.3448,
+            116.0912
+          ],
+          "pooled_ade_cm": 62.1546,
+          "seed_ade_delta_cm": [
+            50.25,
+            49.4999,
+            49.9968,
+            49.2503,
+            50.071
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 82.0589,
+            "italy_park": 36.9072,
+            "japan_crossroad": 35.4953,
+            "thailand_street": 44.7931
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 50.5018,
+          "ade_ci95_cm": [
+            40.387,
+            54.8594
+          ],
+          "fde_cm": 108.9721,
+          "fde_ci95_cm": [
+            91.7595,
+            117.3289
+          ],
+          "pooled_ade_cm": 62.6448,
+          "seed_ade_delta_cm": [
+            50.9332,
+            50.1469,
+            50.7451,
+            49.959,
+            50.7246
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 82.5168,
+            "italy_park": 38.1988,
+            "japan_crossroad": 35.8282,
+            "thailand_street": 45.4633
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 50.4789,
+          "ade_ci95_cm": [
+            40.0674,
+            54.8491
+          ],
+          "fde_cm": 109.4707,
+          "fde_ci95_cm": [
+            91.375,
+            117.8876
+          ],
+          "pooled_ade_cm": 63.2631,
+          "seed_ade_delta_cm": [
+            50.9051,
+            50.1361,
+            50.7111,
+            49.9112,
+            50.7309
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 83.9388,
+            "italy_park": 37.7143,
+            "japan_crossroad": 35.6542,
+            "thailand_street": 44.6083
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": -0.1937,
+          "ade_ci95_cm": [
+            -0.8273,
+            0.3602
+          ],
+          "fde_cm": -0.7997,
+          "fde_ci95_cm": [
+            -2.2762,
+            0.5927
+          ],
+          "pooled_ade_cm": -0.0147,
+          "seed_ade_delta_cm": [
+            -0.2306,
+            -0.2026,
+            -0.2313,
+            -0.1567,
+            -0.1472
+          ],
+          "better_gt_1cm": 621,
+          "worse_gt_1cm": 597,
+          "site_ade_delta_cm": {
+            "america_crossroad": -0.1676,
+            "italy_park": -1.1897,
+            "japan_crossroad": 0.4519,
+            "thailand_street": 0.1307
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 0.0571,
+          "ade_ci95_cm": [
+            -0.4322,
+            0.3195
+          ],
+          "fde_cm": 0.6966,
+          "fde_ci95_cm": [
+            -0.5161,
+            1.2526
+          ],
+          "pooled_ade_cm": 0.7559,
+          "seed_ade_delta_cm": [
+            0.0641,
+            0.051,
+            0.0408,
+            0.036,
+            0.0935
+          ],
+          "better_gt_1cm": 456,
+          "worse_gt_1cm": 482,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6201,
+            "italy_park": -0.4852,
+            "japan_crossroad": -0.0888,
+            "thailand_street": -0.8176
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.7453,
+          "ade_ci95_cm": [
+            0.0151,
+            1.1762
+          ],
+          "fde_cm": 1.9787,
+          "fde_ci95_cm": [
+            0.3193,
+            3.0222
+          ],
+          "pooled_ade_cm": 1.2461,
+          "seed_ade_delta_cm": [
+            0.7474,
+            0.698,
+            0.7891,
+            0.7447,
+            0.7471
+          ],
+          "better_gt_1cm": 375,
+          "worse_gt_1cm": 536,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.078,
+            "italy_park": 0.8064,
+            "japan_crossroad": 0.2441,
+            "thailand_street": -0.1474
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 0.7224,
+          "ade_ci95_cm": [
+            -0.2491,
+            1.2223
+          ],
+          "fde_cm": 2.4773,
+          "fde_ci95_cm": [
+            0.2257,
+            3.6494
+          ],
+          "pooled_ade_cm": 1.8643,
+          "seed_ade_delta_cm": [
+            0.7193,
+            0.6873,
+            0.755,
+            0.6969,
+            0.7534
+          ],
+          "better_gt_1cm": 466,
+          "worse_gt_1cm": 602,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.5,
+            "italy_park": 0.3219,
+            "japan_crossroad": 0.0701,
+            "thailand_street": -1.0024
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.6653,
+          "ade_ci95_cm": [
+            -0.0113,
+            1.0728
+          ],
+          "fde_cm": 1.7807,
+          "fde_ci95_cm": [
+            0.2424,
+            2.7174
+          ],
+          "pooled_ade_cm": 1.1084,
+          "seed_ade_delta_cm": [
+            0.6551,
+            0.6362,
+            0.7142,
+            0.6609,
+            0.6599
+          ],
+          "better_gt_1cm": 405,
+          "worse_gt_1cm": 535,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.8799,
+            "italy_park": 0.8071,
+            "japan_crossroad": 0.1589,
+            "thailand_street": -0.1848
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": -0.0229,
+          "ade_ci95_cm": [
+            -0.4896,
+            0.2417
+          ],
+          "fde_cm": 0.4986,
+          "fde_ci95_cm": [
+            -0.6352,
+            1.0779
+          ],
+          "pooled_ade_cm": 0.6182,
+          "seed_ade_delta_cm": [
+            -0.0281,
+            -0.0108,
+            -0.0341,
+            -0.0478,
+            0.0063
+          ],
+          "better_gt_1cm": 471,
+          "worse_gt_1cm": 467,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.422,
+            "italy_park": -0.4846,
+            "japan_crossroad": -0.1739,
+            "thailand_street": -0.855
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 4.8644,
+          "ade_ci95_cm": [
+            3.4186,
+            6.685
+          ],
+          "fde_cm": 7.577,
+          "fde_ci95_cm": [
+            4.5404,
+            11.4321
+          ],
+          "pooled_ade_cm": 2.3788,
+          "seed_ade_delta_cm": [
+            4.9232,
+            4.6555,
+            4.8437,
+            4.8553,
+            5.0446
+          ],
+          "better_gt_1cm": 552,
+          "worse_gt_1cm": 759,
+          "site_ade_delta_cm": {
+            "america_crossroad": -1.3331,
+            "italy_park": 3.6574,
+            "japan_crossroad": 6.1555,
+            "thailand_street": 10.9779
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 4.9215,
+          "ade_ci95_cm": [
+            3.5145,
+            6.5316
+          ],
+          "fde_cm": 8.2736,
+          "fde_ci95_cm": [
+            5.1687,
+            11.8931
+          ],
+          "pooled_ade_cm": 3.1346,
+          "seed_ade_delta_cm": [
+            4.9873,
+            4.7065,
+            4.8845,
+            4.8913,
+            5.1381
+          ],
+          "better_gt_1cm": 572,
+          "worse_gt_1cm": 751,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.287,
+            "italy_park": 3.1721,
+            "japan_crossroad": 6.0667,
+            "thailand_street": 10.1603
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 5.6097,
+          "ade_ci95_cm": [
+            3.8714,
+            7.4194
+          ],
+          "fde_cm": 9.5557,
+          "fde_ci95_cm": [
+            5.9033,
+            13.3181
+          ],
+          "pooled_ade_cm": 3.6248,
+          "seed_ade_delta_cm": [
+            5.6705,
+            5.3535,
+            5.6328,
+            5.6,
+            5.7917
+          ],
+          "better_gt_1cm": 530,
+          "worse_gt_1cm": 787,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.7449,
+            "italy_park": 4.4638,
+            "japan_crossroad": 6.3996,
+            "thailand_street": 10.8305
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 5.5868,
+          "ade_ci95_cm": [
+            3.8356,
+            7.2579
+          ],
+          "fde_cm": 10.0543,
+          "fde_ci95_cm": [
+            6.1874,
+            13.6934
+          ],
+          "pooled_ade_cm": 4.2431,
+          "seed_ade_delta_cm": [
+            5.6424,
+            5.3427,
+            5.5987,
+            5.5522,
+            5.798
+          ],
+          "better_gt_1cm": 547,
+          "worse_gt_1cm": 804,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.1669,
+            "italy_park": 3.9792,
+            "japan_crossroad": 6.2256,
+            "thailand_street": 9.9755
+          }
+        }
+      }
+    },
+    "explicit_118": {
+      "n": 118,
+      "n_clips": 16,
+      "n_two_hop": 102,
+      "n_valid_basis": 117,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 52.4804,
+          "ade_ci95_cm": [
+            43.1973,
+            68.1911
+          ],
+          "fde_cm": 111.6103,
+          "fde_ci95_cm": [
+            95.5971,
+            141.1014
+          ],
+          "pooled_ade_cm": 107.3659,
+          "seed_ade_delta_cm": [
+            52.8097,
+            52.3473,
+            52.5965,
+            52.6567,
+            51.9918
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 131.6344,
+            "italy_park": 35.4332,
+            "japan_crossroad": 15.8586,
+            "thailand_street": 26.9954
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 60.5951,
+          "ade_ci95_cm": [
+            52.2918,
+            75.3331
+          ],
+          "fde_cm": 128.2671,
+          "fde_ci95_cm": [
+            113.5075,
+            156.0126
+          ],
+          "pooled_ade_cm": 106.0899,
+          "seed_ade_delta_cm": [
+            60.87,
+            60.3926,
+            60.6077,
+            60.9403,
+            60.1649
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 129.0304,
+            "italy_park": 55.6833,
+            "japan_crossroad": 18.4288,
+            "thailand_street": 39.2379
+          }
+        },
+        "static_probe": {
+          "ade_cm": 61.7577,
+          "ade_ci95_cm": [
+            53.0291,
+            76.8108
+          ],
+          "fde_cm": 130.1386,
+          "fde_ci95_cm": [
+            114.9833,
+            158.3668
+          ],
+          "pooled_ade_cm": 105.5214,
+          "seed_ade_delta_cm": [
+            62.0157,
+            61.5633,
+            61.8123,
+            62.0018,
+            61.3954
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 128.214,
+            "italy_park": 53.8062,
+            "japan_crossroad": 18.5822,
+            "thailand_street": 46.4284
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 61.7871,
+          "ade_ci95_cm": [
+            52.6834,
+            77.3954
+          ],
+          "fde_cm": 131.4034,
+          "fde_ci95_cm": [
+            115.6139,
+            160.0727
+          ],
+          "pooled_ade_cm": 108.3841,
+          "seed_ade_delta_cm": [
+            62.0497,
+            61.5853,
+            61.8352,
+            61.9593,
+            61.5061
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 132.0281,
+            "italy_park": 49.5297,
+            "japan_crossroad": 17.9813,
+            "thailand_street": 47.6093
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 61.8129,
+          "ade_ci95_cm": [
+            52.855,
+            76.2035
+          ],
+          "fde_cm": 130.9832,
+          "fde_ci95_cm": [
+            115.8848,
+            157.4817
+          ],
+          "pooled_ade_cm": 107.4834,
+          "seed_ade_delta_cm": [
+            62.0153,
+            61.5757,
+            61.8792,
+            62.0671,
+            61.5275
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 130.548,
+            "italy_park": 51.4483,
+            "japan_crossroad": 19.3353,
+            "thailand_street": 45.9202
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 61.8533,
+          "ade_ci95_cm": [
+            52.53,
+            76.7574
+          ],
+          "fde_cm": 132.3436,
+          "fde_ci95_cm": [
+            116.6961,
+            159.3034
+          ],
+          "pooled_ade_cm": 110.2972,
+          "seed_ade_delta_cm": [
+            62.0272,
+            61.6353,
+            61.9115,
+            62.0463,
+            61.6461
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 118,
+          "site_ade_delta_cm": {
+            "america_crossroad": 134.2814,
+            "italy_park": 47.7798,
+            "japan_crossroad": 18.8078,
+            "thailand_street": 46.5442
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": 1.1626,
+          "ade_ci95_cm": [
+            0.197,
+            1.822
+          ],
+          "fde_cm": 1.8715,
+          "fde_ci95_cm": [
+            -0.3183,
+            3.242
+          ],
+          "pooled_ade_cm": -0.5685,
+          "seed_ade_delta_cm": [
+            1.1458,
+            1.1707,
+            1.2046,
+            1.0616,
+            1.2306
+          ],
+          "better_gt_1cm": 55,
+          "worse_gt_1cm": 44,
+          "site_ade_delta_cm": {
+            "america_crossroad": -0.8164,
+            "italy_park": -1.8771,
+            "japan_crossroad": 0.1534,
+            "thailand_street": 7.1905
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 0.0294,
+          "ade_ci95_cm": [
+            -0.7095,
+            0.5785
+          ],
+          "fde_cm": 1.2648,
+          "fde_ci95_cm": [
+            -0.6014,
+            2.0737
+          ],
+          "pooled_ade_cm": 2.8627,
+          "seed_ade_delta_cm": [
+            0.034,
+            0.022,
+            0.0229,
+            -0.0426,
+            0.1107
+          ],
+          "better_gt_1cm": 27,
+          "worse_gt_1cm": 43,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.8141,
+            "italy_park": -4.2765,
+            "japan_crossroad": -0.6009,
+            "thailand_street": 1.1809
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.0552,
+          "ade_ci95_cm": [
+            -0.8548,
+            0.4607
+          ],
+          "fde_cm": 0.8446,
+          "fde_ci95_cm": [
+            -1.4353,
+            1.9065
+          ],
+          "pooled_ade_cm": 1.962,
+          "seed_ade_delta_cm": [
+            -0.0005,
+            0.0124,
+            0.0669,
+            0.0653,
+            0.1321
+          ],
+          "better_gt_1cm": 28,
+          "worse_gt_1cm": 48,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.3339,
+            "italy_park": -2.3578,
+            "japan_crossroad": 0.7531,
+            "thailand_street": -0.5083
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 0.0956,
+          "ade_ci95_cm": [
+            -1.4497,
+            0.4889
+          ],
+          "fde_cm": 2.2049,
+          "fde_ci95_cm": [
+            -2.1193,
+            3.4207
+          ],
+          "pooled_ade_cm": 4.7758,
+          "seed_ade_delta_cm": [
+            0.0115,
+            0.0721,
+            0.0993,
+            0.0445,
+            0.2507
+          ],
+          "better_gt_1cm": 34,
+          "worse_gt_1cm": 54,
+          "site_ade_delta_cm": {
+            "america_crossroad": 6.0674,
+            "italy_park": -6.0264,
+            "japan_crossroad": 0.2256,
+            "thailand_street": 0.1158
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.0662,
+          "ade_ci95_cm": [
+            -0.8533,
+            0.4652
+          ],
+          "fde_cm": 0.9401,
+          "fde_ci95_cm": [
+            -1.3444,
+            1.9964
+          ],
+          "pooled_ade_cm": 1.9131,
+          "seed_ade_delta_cm": [
+            -0.0225,
+            0.0501,
+            0.0764,
+            0.087,
+            0.14
+          ],
+          "better_gt_1cm": 33,
+          "worse_gt_1cm": 48,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.2533,
+            "italy_park": -1.7499,
+            "japan_crossroad": 0.8265,
+            "thailand_street": -1.0651
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": 0.0404,
+          "ade_ci95_cm": [
+            -0.6478,
+            0.5311
+          ],
+          "fde_cm": 1.3603,
+          "fde_ci95_cm": [
+            -0.5624,
+            2.0618
+          ],
+          "pooled_ade_cm": 2.8138,
+          "seed_ade_delta_cm": [
+            0.0119,
+            0.0597,
+            0.0324,
+            -0.0208,
+            0.1186
+          ],
+          "better_gt_1cm": 25,
+          "worse_gt_1cm": 43,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.7334,
+            "italy_park": -3.6685,
+            "japan_crossroad": -0.5275,
+            "thailand_street": 0.624
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 9.2773,
+          "ade_ci95_cm": [
+            8.2364,
+            10.1415
+          ],
+          "fde_cm": 18.5284,
+          "fde_ci95_cm": [
+            16.5585,
+            20.1826
+          ],
+          "pooled_ade_cm": -1.8445,
+          "seed_ade_delta_cm": [
+            9.206,
+            9.216,
+            9.2158,
+            9.3451,
+            9.4036
+          ],
+          "better_gt_1cm": 62,
+          "worse_gt_1cm": 46,
+          "site_ade_delta_cm": {
+            "america_crossroad": -3.4204,
+            "italy_park": 18.373,
+            "japan_crossroad": 2.7236,
+            "thailand_street": 19.433
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 9.3067,
+          "ade_ci95_cm": [
+            8.2172,
+            10.0862
+          ],
+          "fde_cm": 19.7932,
+          "fde_ci95_cm": [
+            17.3288,
+            21.3636
+          ],
+          "pooled_ade_cm": 1.0182,
+          "seed_ade_delta_cm": [
+            9.24,
+            9.238,
+            9.2387,
+            9.3025,
+            9.5143
+          ],
+          "better_gt_1cm": 60,
+          "worse_gt_1cm": 50,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.3937,
+            "italy_park": 14.0965,
+            "japan_crossroad": 2.1227,
+            "thailand_street": 20.6139
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 9.3325,
+          "ade_ci95_cm": [
+            7.5791,
+            10.4046
+          ],
+          "fde_cm": 19.373,
+          "fde_ci95_cm": [
+            15.4806,
+            21.6124
+          ],
+          "pooled_ade_cm": 0.1175,
+          "seed_ade_delta_cm": [
+            9.2055,
+            9.2284,
+            9.2826,
+            9.4104,
+            9.5357
+          ],
+          "better_gt_1cm": 56,
+          "worse_gt_1cm": 53,
+          "site_ade_delta_cm": {
+            "america_crossroad": -1.0864,
+            "italy_park": 16.0152,
+            "japan_crossroad": 3.4767,
+            "thailand_street": 18.9247
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 9.3729,
+          "ade_ci95_cm": [
+            7.5572,
+            10.317
+          ],
+          "fde_cm": 20.7333,
+          "fde_ci95_cm": [
+            16.2168,
+            22.9068
+          ],
+          "pooled_ade_cm": 2.9313,
+          "seed_ade_delta_cm": [
+            9.2175,
+            9.288,
+            9.315,
+            9.3896,
+            9.6543
+          ],
+          "better_gt_1cm": 52,
+          "worse_gt_1cm": 59,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.647,
+            "italy_park": 12.3466,
+            "japan_crossroad": 2.9492,
+            "thailand_street": 19.5488
+          }
+        }
+      }
+    },
+    "core_74": {
+      "n": 74,
+      "n_clips": 14,
+      "n_two_hop": 61,
+      "n_valid_basis": 73,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 37.387,
+          "ade_ci95_cm": [
+            35.2767,
+            40.4575
+          ],
+          "fde_cm": 88.1714,
+          "fde_ci95_cm": [
+            83.9703,
+            97.3005
+          ],
+          "pooled_ade_cm": 52.9588,
+          "seed_ade_delta_cm": [
+            37.3124,
+            37.3063,
+            37.4825,
+            37.576,
+            37.2577
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 71.2607,
+            "italy_park": 35.4332,
+            "japan_crossroad": 15.8586,
+            "thailand_street": 26.9954
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 46.2763,
+          "ade_ci95_cm": [
+            44.4522,
+            49.3471
+          ],
+          "fde_cm": 106.2541,
+          "fde_ci95_cm": [
+            102.1499,
+            115.6916
+          ],
+          "pooled_ade_cm": 54.5241,
+          "seed_ade_delta_cm": [
+            46.2165,
+            46.276,
+            46.3361,
+            46.4514,
+            46.1012
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 71.7551,
+            "italy_park": 55.6833,
+            "japan_crossroad": 18.4288,
+            "thailand_street": 39.2379
+          }
+        },
+        "static_probe": {
+          "ade_cm": 47.8524,
+          "ade_ci95_cm": [
+            45.4844,
+            51.9516
+          ],
+          "fde_cm": 108.9374,
+          "fde_ci95_cm": [
+            104.6197,
+            119.402
+          ],
+          "pooled_ade_cm": 55.1982,
+          "seed_ade_delta_cm": [
+            47.8351,
+            47.8245,
+            47.9794,
+            47.9928,
+            47.6301
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 72.5927,
+            "italy_park": 53.8062,
+            "japan_crossroad": 18.5822,
+            "thailand_street": 46.4284
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 47.232,
+          "ade_ci95_cm": [
+            44.5786,
+            50.9925
+          ],
+          "fde_cm": 108.8103,
+          "fde_ci95_cm": [
+            104.2928,
+            118.4809
+          ],
+          "pooled_ade_cm": 55.7742,
+          "seed_ade_delta_cm": [
+            47.2484,
+            47.2111,
+            47.3078,
+            47.369,
+            47.0238
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 73.8078,
+            "italy_park": 49.5297,
+            "japan_crossroad": 17.9813,
+            "thailand_street": 47.6093
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 48.0695,
+          "ade_ci95_cm": [
+            44.7808,
+            51.2127
+          ],
+          "fde_cm": 109.9126,
+          "fde_ci95_cm": [
+            104.6974,
+            117.7145
+          ],
+          "pooled_ade_cm": 57.3678,
+          "seed_ade_delta_cm": [
+            48.0072,
+            47.9579,
+            48.2434,
+            48.2668,
+            47.8723
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 75.5742,
+            "italy_park": 51.4483,
+            "japan_crossroad": 19.3353,
+            "thailand_street": 45.9202
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 47.4924,
+          "ade_ci95_cm": [
+            43.9329,
+            50.4707
+          ],
+          "fde_cm": 109.9122,
+          "fde_ci95_cm": [
+            103.7466,
+            117.1713
+          ],
+          "pooled_ade_cm": 57.9995,
+          "seed_ade_delta_cm": [
+            47.4353,
+            47.4022,
+            47.6112,
+            47.6943,
+            47.3192
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 74,
+          "site_ade_delta_cm": {
+            "america_crossroad": 76.838,
+            "italy_park": 47.7798,
+            "japan_crossroad": 18.8078,
+            "thailand_street": 46.5442
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": 1.5761,
+          "ade_ci95_cm": [
+            0.4804,
+            2.9086
+          ],
+          "fde_cm": 2.6833,
+          "fde_ci95_cm": [
+            0.3016,
+            4.8315
+          ],
+          "pooled_ade_cm": 0.6741,
+          "seed_ade_delta_cm": [
+            1.6185,
+            1.5485,
+            1.6433,
+            1.5414,
+            1.5289
+          ],
+          "better_gt_1cm": 33,
+          "worse_gt_1cm": 29,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.8376,
+            "italy_park": -1.8771,
+            "japan_crossroad": 0.1534,
+            "thailand_street": 7.1905
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": -0.6204,
+          "ade_ci95_cm": [
+            -1.0204,
+            -0.3951
+          ],
+          "fde_cm": -0.1271,
+          "fde_ci95_cm": [
+            -1.3761,
+            0.5285
+          ],
+          "pooled_ade_cm": 0.576,
+          "seed_ade_delta_cm": [
+            -0.5866,
+            -0.6134,
+            -0.6717,
+            -0.6238,
+            -0.6063
+          ],
+          "better_gt_1cm": 17,
+          "worse_gt_1cm": 17,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.2151,
+            "italy_park": -4.2765,
+            "japan_crossroad": -0.6009,
+            "thailand_street": 1.1809
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.2171,
+          "ade_ci95_cm": [
+            -1.041,
+            0.8498
+          ],
+          "fde_cm": 0.9752,
+          "fde_ci95_cm": [
+            -2.0248,
+            2.6584
+          ],
+          "pooled_ade_cm": 2.1696,
+          "seed_ade_delta_cm": [
+            0.1721,
+            0.1334,
+            0.2639,
+            0.274,
+            0.2421
+          ],
+          "better_gt_1cm": 15,
+          "worse_gt_1cm": 29,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.9815,
+            "italy_park": -2.3578,
+            "japan_crossroad": 0.7531,
+            "thailand_street": -0.5083
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": -0.3599,
+          "ade_ci95_cm": [
+            -1.8878,
+            0.435
+          ],
+          "fde_cm": 0.9749,
+          "fde_ci95_cm": [
+            -2.9095,
+            3.2227
+          ],
+          "pooled_ade_cm": 2.8013,
+          "seed_ade_delta_cm": [
+            -0.3997,
+            -0.4223,
+            -0.3682,
+            -0.2985,
+            -0.3109
+          ],
+          "better_gt_1cm": 23,
+          "worse_gt_1cm": 27,
+          "site_ade_delta_cm": {
+            "america_crossroad": 4.2452,
+            "italy_park": -6.0264,
+            "japan_crossroad": 0.2256,
+            "thailand_street": 0.1158
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.2604,
+          "ade_ci95_cm": [
+            -0.9313,
+            0.8617
+          ],
+          "fde_cm": 1.1019,
+          "fde_ci95_cm": [
+            -1.7761,
+            2.7447
+          ],
+          "pooled_ade_cm": 2.2253,
+          "seed_ade_delta_cm": [
+            0.1869,
+            0.1911,
+            0.3034,
+            0.3253,
+            0.2954
+          ],
+          "better_gt_1cm": 18,
+          "worse_gt_1cm": 29,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.0302,
+            "italy_park": -1.7499,
+            "japan_crossroad": 0.8265,
+            "thailand_street": -1.0651
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": -0.5771,
+          "ade_ci95_cm": [
+            -0.9412,
+            -0.3818
+          ],
+          "fde_cm": -0.0003,
+          "fde_ci95_cm": [
+            -1.2227,
+            0.6105
+          ],
+          "pooled_ade_cm": 0.6317,
+          "seed_ade_delta_cm": [
+            -0.5719,
+            -0.5557,
+            -0.6321,
+            -0.5725,
+            -0.553
+          ],
+          "better_gt_1cm": 17,
+          "worse_gt_1cm": 17,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.2638,
+            "italy_park": -3.6685,
+            "japan_crossroad": -0.5275,
+            "thailand_street": 0.624
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 10.4654,
+          "ade_ci95_cm": [
+            9.6197,
+            11.9793
+          ],
+          "fde_cm": 20.7659,
+          "fde_ci95_cm": [
+            19.132,
+            23.1963
+          ],
+          "pooled_ade_cm": 2.2394,
+          "seed_ade_delta_cm": [
+            10.5226,
+            10.5182,
+            10.4969,
+            10.4168,
+            10.3724
+          ],
+          "better_gt_1cm": 33,
+          "worse_gt_1cm": 34,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.332,
+            "italy_park": 18.373,
+            "japan_crossroad": 2.7236,
+            "thailand_street": 19.433
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 9.845,
+          "ade_ci95_cm": [
+            8.8248,
+            11.0444
+          ],
+          "fde_cm": 20.6389,
+          "fde_ci95_cm": [
+            18.1584,
+            22.5569
+          ],
+          "pooled_ade_cm": 2.8154,
+          "seed_ade_delta_cm": [
+            9.936,
+            9.9048,
+            9.8252,
+            9.793,
+            9.7661
+          ],
+          "better_gt_1cm": 32,
+          "worse_gt_1cm": 37,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.5471,
+            "italy_park": 14.0965,
+            "japan_crossroad": 2.1227,
+            "thailand_street": 20.6139
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 10.6825,
+          "ade_ci95_cm": [
+            8.9373,
+            11.8027
+          ],
+          "fde_cm": 21.7411,
+          "fde_ci95_cm": [
+            17.7018,
+            24.0569
+          ],
+          "pooled_ade_cm": 4.409,
+          "seed_ade_delta_cm": [
+            10.6948,
+            10.6516,
+            10.7608,
+            10.6908,
+            10.6146
+          ],
+          "better_gt_1cm": 31,
+          "worse_gt_1cm": 38,
+          "site_ade_delta_cm": {
+            "america_crossroad": 4.3135,
+            "italy_park": 16.0152,
+            "japan_crossroad": 3.4767,
+            "thailand_street": 18.9247
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 10.1055,
+          "ade_ci95_cm": [
+            8.1609,
+            11.209
+          ],
+          "fde_cm": 21.7408,
+          "fde_ci95_cm": [
+            16.8354,
+            24.4323
+          ],
+          "pooled_ade_cm": 5.0407,
+          "seed_ade_delta_cm": [
+            10.1229,
+            10.0959,
+            10.1287,
+            10.1183,
+            10.0615
+          ],
+          "better_gt_1cm": 29,
+          "worse_gt_1cm": 41,
+          "site_ade_delta_cm": {
+            "america_crossroad": 5.5772,
+            "italy_park": 12.3466,
+            "japan_crossroad": 2.9492,
+            "thailand_street": 19.5488
+          }
+        }
+      }
+    },
+    "car_99": {
+      "n": 99,
+      "n_clips": 27,
+      "n_two_hop": 77,
+      "n_valid_basis": 99,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 56.0555,
+          "ade_ci95_cm": [
+            30.2025,
+            72.4557
+          ],
+          "fde_cm": 123.0579,
+          "fde_ci95_cm": [
+            74.6236,
+            156.1865
+          ],
+          "pooled_ade_cm": 63.4572,
+          "seed_ade_delta_cm": [
+            56.6991,
+            56.4267,
+            55.2778,
+            55.8718,
+            56.0023
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 97,
+          "site_ade_delta_cm": {
+            "america_crossroad": 105.3879,
+            "italy_park": 42.7681,
+            "japan_crossroad": 39.9495,
+            "thailand_street": 36.1167
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 61.3444,
+          "ade_ci95_cm": [
+            36.7053,
+            76.6605
+          ],
+          "fde_cm": 131.8481,
+          "fde_ci95_cm": [
+            85.9117,
+            162.2299
+          ],
+          "pooled_ade_cm": 67.3418,
+          "seed_ade_delta_cm": [
+            61.996,
+            61.714,
+            60.3909,
+            61.113,
+            61.5083
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 99,
+          "site_ade_delta_cm": {
+            "america_crossroad": 104.9305,
+            "italy_park": 56.1326,
+            "japan_crossroad": 45.3916,
+            "thailand_street": 38.9231
+          }
+        },
+        "static_probe": {
+          "ade_cm": 61.5894,
+          "ade_ci95_cm": [
+            39.316,
+            75.5967
+          ],
+          "fde_cm": 133.3375,
+          "fde_ci95_cm": [
+            93.8443,
+            160.7847
+          ],
+          "pooled_ade_cm": 67.2472,
+          "seed_ade_delta_cm": [
+            62.2222,
+            61.9525,
+            60.5123,
+            61.4616,
+            61.7984
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 99,
+          "site_ade_delta_cm": {
+            "america_crossroad": 102.5396,
+            "italy_park": 54.6764,
+            "japan_crossroad": 46.2406,
+            "thailand_street": 42.9009
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 61.9171,
+          "ade_ci95_cm": [
+            39.2945,
+            76.292
+          ],
+          "fde_cm": 134.0583,
+          "fde_ci95_cm": [
+            93.1284,
+            162.5987
+          ],
+          "pooled_ade_cm": 67.8868,
+          "seed_ade_delta_cm": [
+            62.5308,
+            62.3523,
+            60.7342,
+            61.7482,
+            62.2199
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 99,
+          "site_ade_delta_cm": {
+            "america_crossroad": 104.2018,
+            "italy_park": 53.3005,
+            "japan_crossroad": 46.4877,
+            "thailand_street": 43.6784
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 62.2679,
+          "ade_ci95_cm": [
+            39.9238,
+            76.2948
+          ],
+          "fde_cm": 135.9519,
+          "fde_ci95_cm": [
+            95.5535,
+            163.5161
+          ],
+          "pooled_ade_cm": 68.059,
+          "seed_ade_delta_cm": [
+            62.8416,
+            62.5866,
+            61.2438,
+            62.0902,
+            62.5775
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 99,
+          "site_ade_delta_cm": {
+            "america_crossroad": 104.4271,
+            "italy_park": 55.1742,
+            "japan_crossroad": 46.263,
+            "thailand_street": 43.2076
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 62.6198,
+          "ade_ci95_cm": [
+            39.8215,
+            76.9441
+          ],
+          "fde_cm": 136.509,
+          "fde_ci95_cm": [
+            94.7591,
+            164.8316
+          ],
+          "pooled_ade_cm": 68.6963,
+          "seed_ade_delta_cm": [
+            63.1705,
+            63.0138,
+            61.4985,
+            62.3978,
+            63.0183
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 99,
+          "site_ade_delta_cm": {
+            "america_crossroad": 106.1488,
+            "italy_park": 54.2294,
+            "japan_crossroad": 46.4297,
+            "thailand_street": 43.6713
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": 0.2449,
+          "ade_ci95_cm": [
+            -1.7297,
+            3.6056
+          ],
+          "fde_cm": 1.4894,
+          "fde_ci95_cm": [
+            -3.3467,
+            9.94
+          ],
+          "pooled_ade_cm": -0.0946,
+          "seed_ade_delta_cm": [
+            0.2262,
+            0.2385,
+            0.1214,
+            0.3486,
+            0.29
+          ],
+          "better_gt_1cm": 39,
+          "worse_gt_1cm": 52,
+          "site_ade_delta_cm": {
+            "america_crossroad": -2.3909,
+            "italy_park": -1.4562,
+            "japan_crossroad": 0.849,
+            "thailand_street": 3.9779
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 0.3277,
+          "ade_ci95_cm": [
+            -0.6141,
+            1.3078
+          ],
+          "fde_cm": 0.7208,
+          "fde_ci95_cm": [
+            -1.9949,
+            2.9694
+          ],
+          "pooled_ade_cm": 0.6396,
+          "seed_ade_delta_cm": [
+            0.3086,
+            0.3999,
+            0.2218,
+            0.2866,
+            0.4216
+          ],
+          "better_gt_1cm": 30,
+          "worse_gt_1cm": 39,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6622,
+            "italy_park": -1.3759,
+            "japan_crossroad": 0.2471,
+            "thailand_street": 0.7775
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.6785,
+          "ade_ci95_cm": [
+            -1.0683,
+            2.2503
+          ],
+          "fde_cm": 2.6144,
+          "fde_ci95_cm": [
+            -1.249,
+            6.7491
+          ],
+          "pooled_ade_cm": 0.8118,
+          "seed_ade_delta_cm": [
+            0.6193,
+            0.6341,
+            0.7314,
+            0.6287,
+            0.7791
+          ],
+          "better_gt_1cm": 28,
+          "worse_gt_1cm": 43,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.8875,
+            "italy_park": 0.4978,
+            "japan_crossroad": 0.0223,
+            "thailand_street": 0.3066
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 1.0304,
+          "ade_ci95_cm": [
+            -0.8185,
+            2.5216
+          ],
+          "fde_cm": 3.1715,
+          "fde_ci95_cm": [
+            -1.9985,
+            7.559
+          ],
+          "pooled_ade_cm": 1.449,
+          "seed_ade_delta_cm": [
+            0.9483,
+            1.0613,
+            0.9862,
+            0.9362,
+            1.22
+          ],
+          "better_gt_1cm": 27,
+          "worse_gt_1cm": 52,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.6092,
+            "italy_park": -0.447,
+            "japan_crossroad": 0.1891,
+            "thailand_street": 0.7703
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.7027,
+          "ade_ci95_cm": [
+            -0.9454,
+            2.1089
+          ],
+          "fde_cm": 2.4506,
+          "fde_ci95_cm": [
+            -1.4561,
+            6.2607
+          ],
+          "pooled_ade_cm": 0.8094,
+          "seed_ade_delta_cm": [
+            0.6397,
+            0.6615,
+            0.7644,
+            0.6496,
+            0.7984
+          ],
+          "better_gt_1cm": 27,
+          "worse_gt_1cm": 41,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.947,
+            "italy_park": 0.9289,
+            "japan_crossroad": -0.058,
+            "thailand_street": -0.0072
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": 0.3519,
+          "ade_ci95_cm": [
+            -0.6879,
+            1.3531
+          ],
+          "fde_cm": 0.5571,
+          "fde_ci95_cm": [
+            -2.2864,
+            2.8478
+          ],
+          "pooled_ade_cm": 0.6372,
+          "seed_ade_delta_cm": [
+            0.329,
+            0.4272,
+            0.2548,
+            0.3075,
+            0.4408
+          ],
+          "better_gt_1cm": 32,
+          "worse_gt_1cm": 37,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.7217,
+            "italy_park": -0.9448,
+            "japan_crossroad": 0.1667,
+            "thailand_street": 0.4637
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 5.5338,
+          "ade_ci95_cm": [
+            1.4128,
+            10.7214
+          ],
+          "fde_cm": 10.2796,
+          "fde_ci95_cm": [
+            1.0758,
+            23.0532
+          ],
+          "pooled_ade_cm": 3.79,
+          "seed_ade_delta_cm": [
+            5.5231,
+            5.5258,
+            5.2345,
+            5.5897,
+            5.7961
+          ],
+          "better_gt_1cm": 38,
+          "worse_gt_1cm": 52,
+          "site_ade_delta_cm": {
+            "america_crossroad": -2.8483,
+            "italy_park": 11.9083,
+            "japan_crossroad": 6.2911,
+            "thailand_street": 6.7842
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 5.8616,
+          "ade_ci95_cm": [
+            1.932,
+            10.8995
+          ],
+          "fde_cm": 11.0004,
+          "fde_ci95_cm": [
+            2.0251,
+            23.1662
+          ],
+          "pooled_ade_cm": 4.4296,
+          "seed_ade_delta_cm": [
+            5.8317,
+            5.9257,
+            5.4563,
+            5.8764,
+            6.2177
+          ],
+          "better_gt_1cm": 42,
+          "worse_gt_1cm": 52,
+          "site_ade_delta_cm": {
+            "america_crossroad": -1.1861,
+            "italy_park": 10.5324,
+            "japan_crossroad": 6.5382,
+            "thailand_street": 7.5617
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 6.2124,
+          "ade_ci95_cm": [
+            1.3403,
+            12.1777
+          ],
+          "fde_cm": 12.894,
+          "fde_ci95_cm": [
+            1.7373,
+            27.4757
+          ],
+          "pooled_ade_cm": 4.6018,
+          "seed_ade_delta_cm": [
+            6.1424,
+            6.1599,
+            5.9659,
+            6.2184,
+            6.5752
+          ],
+          "better_gt_1cm": 39,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": -0.9608,
+            "italy_park": 12.4061,
+            "japan_crossroad": 6.3134,
+            "thailand_street": 7.0908
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 6.5642,
+          "ade_ci95_cm": [
+            1.9662,
+            12.0619
+          ],
+          "fde_cm": 13.4511,
+          "fde_ci95_cm": [
+            2.5269,
+            27.4231
+          ],
+          "pooled_ade_cm": 5.239,
+          "seed_ade_delta_cm": [
+            6.4714,
+            6.5871,
+            6.2207,
+            6.526,
+            7.016
+          ],
+          "better_gt_1cm": 39,
+          "worse_gt_1cm": 57,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.7609,
+            "italy_park": 11.4613,
+            "japan_crossroad": 6.4802,
+            "thailand_street": 7.5546
+          }
+        }
+      }
+    },
+    "turn_55": {
+      "n": 55,
+      "n_clips": 8,
+      "n_two_hop": 52,
+      "n_valid_basis": 55,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 98.2132,
+          "ade_ci95_cm": [
+            83.6872,
+            150.0711
+          ],
+          "fde_cm": 186.8919,
+          "fde_ci95_cm": [
+            156.6255,
+            281.2411
+          ],
+          "pooled_ade_cm": 152.7595,
+          "seed_ade_delta_cm": [
+            99.6046,
+            97.6732,
+            98.7974,
+            98.4133,
+            96.5777
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 162.0439,
+            "japan_crossroad": 34.3825
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 95.2402,
+          "ade_ci95_cm": [
+            80.8502,
+            145.6022
+          ],
+          "fde_cm": 180.7994,
+          "fde_ci95_cm": [
+            149.176,
+            272.2451
+          ],
+          "pooled_ade_cm": 150.0024,
+          "seed_ade_delta_cm": [
+            96.4074,
+            94.4594,
+            95.7324,
+            95.6374,
+            93.9646
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 159.3236,
+            "japan_crossroad": 31.1569
+          }
+        },
+        "static_probe": {
+          "ade_cm": 93.1469,
+          "ade_ci95_cm": [
+            78.6819,
+            146.6445
+          ],
+          "fde_cm": 174.7671,
+          "fde_ci95_cm": [
+            144.6769,
+            269.842
+          ],
+          "pooled_ade_cm": 147.1565,
+          "seed_ade_delta_cm": [
+            94.0389,
+            92.4408,
+            93.613,
+            93.2132,
+            92.4288
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 156.3497,
+            "japan_crossroad": 29.9442
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 95.2935,
+          "ade_ci95_cm": [
+            79.4407,
+            151.5426
+          ],
+          "fde_cm": 180.6887,
+          "fde_ci95_cm": [
+            147.5765,
+            281.6149
+          ],
+          "pooled_ade_cm": 151.8487,
+          "seed_ade_delta_cm": [
+            96.1152,
+            94.5702,
+            95.8058,
+            95.0812,
+            94.8949
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 161.4751,
+            "japan_crossroad": 29.1118
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 94.638,
+          "ade_ci95_cm": [
+            80.7105,
+            145.2719
+          ],
+          "fde_cm": 181.0739,
+          "fde_ci95_cm": [
+            153.5801,
+            269.0573
+          ],
+          "pooled_ade_cm": 149.2622,
+          "seed_ade_delta_cm": [
+            95.4422,
+            93.9057,
+            95.1233,
+            94.6566,
+            94.062
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 158.5599,
+            "japan_crossroad": 30.716
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 96.7421,
+          "ade_ci95_cm": [
+            81.5931,
+            149.6837
+          ],
+          "fde_cm": 187.2019,
+          "fde_ci95_cm": [
+            157.2612,
+            280.3879
+          ],
+          "pooled_ade_cm": 153.9928,
+          "seed_ade_delta_cm": [
+            97.4446,
+            96.0527,
+            97.256,
+            96.5248,
+            96.4325
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 55,
+          "site_ade_delta_cm": {
+            "america_crossroad": 163.7377,
+            "japan_crossroad": 29.7465
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": -2.0933,
+          "ade_ci95_cm": [
+            -3.8176,
+            1.0422
+          ],
+          "fde_cm": -6.0323,
+          "fde_ci95_cm": [
+            -11.5841,
+            1.7755
+          ],
+          "pooled_ade_cm": -2.8458,
+          "seed_ade_delta_cm": [
+            -2.3685,
+            -2.0186,
+            -2.1194,
+            -2.4242,
+            -1.5358
+          ],
+          "better_gt_1cm": 34,
+          "worse_gt_1cm": 16,
+          "site_ade_delta_cm": {
+            "america_crossroad": -2.9739,
+            "japan_crossroad": -1.2127
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 2.1465,
+          "ade_ci95_cm": [
+            0.3338,
+            5.7539
+          ],
+          "fde_cm": 5.9217,
+          "fde_ci95_cm": [
+            0.6454,
+            12.5352
+          ],
+          "pooled_ade_cm": 4.6922,
+          "seed_ade_delta_cm": [
+            2.0763,
+            2.1294,
+            2.1928,
+            1.868,
+            2.4661
+          ],
+          "better_gt_1cm": 12,
+          "worse_gt_1cm": 26,
+          "site_ade_delta_cm": {
+            "america_crossroad": 5.1255,
+            "japan_crossroad": -0.8324
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 1.491,
+          "ade_ci95_cm": [
+            -1.164,
+            2.6352
+          ],
+          "fde_cm": 6.3068,
+          "fde_ci95_cm": [
+            -0.8348,
+            10.5791
+          ],
+          "pooled_ade_cm": 2.1056,
+          "seed_ade_delta_cm": [
+            1.4033,
+            1.4649,
+            1.5103,
+            1.4434,
+            1.6332
+          ],
+          "better_gt_1cm": 16,
+          "worse_gt_1cm": 25,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.2102,
+            "japan_crossroad": 0.7718
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 3.5952,
+          "ade_ci95_cm": [
+            1.4165,
+            4.2913
+          ],
+          "fde_cm": 12.4349,
+          "fde_ci95_cm": [
+            4.6128,
+            14.3319
+          ],
+          "pooled_ade_cm": 6.8363,
+          "seed_ade_delta_cm": [
+            3.4057,
+            3.6119,
+            3.643,
+            3.3116,
+            4.0037
+          ],
+          "better_gt_1cm": 15,
+          "worse_gt_1cm": 29,
+          "site_ade_delta_cm": {
+            "america_crossroad": 7.388,
+            "japan_crossroad": -0.1977
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 1.4486,
+          "ade_ci95_cm": [
+            -1.8008,
+            2.6467
+          ],
+          "fde_cm": 6.5132,
+          "fde_ci95_cm": [
+            -1.4264,
+            10.941
+          ],
+          "pooled_ade_cm": 2.1441,
+          "seed_ade_delta_cm": [
+            1.3294,
+            1.4825,
+            1.4502,
+            1.4436,
+            1.5375
+          ],
+          "better_gt_1cm": 15,
+          "worse_gt_1cm": 25,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.2625,
+            "japan_crossroad": 0.6348
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": 2.1041,
+          "ade_ci95_cm": [
+            0.3138,
+            5.195
+          ],
+          "fde_cm": 6.128,
+          "fde_ci95_cm": [
+            1.0399,
+            11.9357
+          ],
+          "pooled_ade_cm": 4.7307,
+          "seed_ade_delta_cm": [
+            2.0024,
+            2.147,
+            2.1327,
+            1.8681,
+            2.3704
+          ],
+          "better_gt_1cm": 9,
+          "worse_gt_1cm": 28,
+          "site_ade_delta_cm": {
+            "america_crossroad": 5.1778,
+            "japan_crossroad": -0.9695
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": -5.0663,
+          "ade_ci95_cm": [
+            -6.6822,
+            -4.2121
+          ],
+          "fde_cm": -12.1248,
+          "fde_ci95_cm": [
+            -18.7407,
+            -9.0793
+          ],
+          "pooled_ade_cm": -5.6029,
+          "seed_ade_delta_cm": [
+            -5.5657,
+            -5.2324,
+            -5.1844,
+            -5.2001,
+            -4.1489
+          ],
+          "better_gt_1cm": 38,
+          "worse_gt_1cm": 16,
+          "site_ade_delta_cm": {
+            "america_crossroad": -5.6943,
+            "japan_crossroad": -4.4383
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": -2.9198,
+          "ade_ci95_cm": [
+            -5.6329,
+            0.7426
+          ],
+          "fde_cm": -6.2031,
+          "fde_ci95_cm": [
+            -13.8443,
+            1.5625
+          ],
+          "pooled_ade_cm": -0.9107,
+          "seed_ade_delta_cm": [
+            -3.4894,
+            -3.103,
+            -2.9916,
+            -3.3321,
+            -1.6827
+          ],
+          "better_gt_1cm": 36,
+          "worse_gt_1cm": 18,
+          "site_ade_delta_cm": {
+            "america_crossroad": -0.5688,
+            "japan_crossroad": -5.2708
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": -3.5753,
+          "ade_ci95_cm": [
+            -6.6307,
+            -2.3102
+          ],
+          "fde_cm": -5.8179,
+          "fde_ci95_cm": [
+            -15.2305,
+            -0.3815
+          ],
+          "pooled_ade_cm": -3.4973,
+          "seed_ade_delta_cm": [
+            -4.1624,
+            -3.7675,
+            -3.6741,
+            -3.7566,
+            -2.5156
+          ],
+          "better_gt_1cm": 34,
+          "worse_gt_1cm": 19,
+          "site_ade_delta_cm": {
+            "america_crossroad": -3.484,
+            "japan_crossroad": -3.6665
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": -1.4711,
+          "ade_ci95_cm": [
+            -4.7543,
+            -0.2759
+          ],
+          "fde_cm": 0.3101,
+          "fde_ci95_cm": [
+            -10.1727,
+            4.3323
+          ],
+          "pooled_ade_cm": 1.2334,
+          "seed_ade_delta_cm": [
+            -2.16,
+            -1.6205,
+            -1.5414,
+            -1.8885,
+            -0.1452
+          ],
+          "better_gt_1cm": 31,
+          "worse_gt_1cm": 23,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6937,
+            "japan_crossroad": -4.636
+          }
+        }
+      }
+    },
+    "low_displacement_lt_0p5m": {
+      "n": 1133,
+      "n_clips": 46,
+      "n_two_hop": 925,
+      "n_valid_basis": 1111,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 34.559,
+          "ade_ci95_cm": [
+            30.252,
+            37.5519
+          ],
+          "fde_cm": 80.202,
+          "fde_ci95_cm": [
+            71.741,
+            87.4607
+          ],
+          "pooled_ade_cm": 39.5496,
+          "seed_ade_delta_cm": [
+            34.5738,
+            34.5896,
+            34.7069,
+            34.3551,
+            34.5696
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1087,
+          "site_ade_delta_cm": {
+            "america_crossroad": 51.2634,
+            "italy_park": 33.0816,
+            "japan_crossroad": 27.0719,
+            "thailand_street": 26.8191
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 37.6874,
+          "ade_ci95_cm": [
+            33.7101,
+            40.8012
+          ],
+          "fde_cm": 84.8154,
+          "fde_ci95_cm": [
+            77.3215,
+            91.947
+          ],
+          "pooled_ade_cm": 41.8549,
+          "seed_ade_delta_cm": [
+            37.7924,
+            37.6422,
+            37.8561,
+            37.408,
+            37.7385
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1124,
+          "site_ade_delta_cm": {
+            "america_crossroad": 51.4378,
+            "italy_park": 36.9033,
+            "japan_crossroad": 31.8653,
+            "thailand_street": 30.5433
+          }
+        },
+        "static_probe": {
+          "ade_cm": 37.6907,
+          "ade_ci95_cm": [
+            33.8121,
+            40.7705
+          ],
+          "fde_cm": 84.4044,
+          "fde_ci95_cm": [
+            77.1312,
+            91.5673
+          ],
+          "pooled_ade_cm": 42.07,
+          "seed_ade_delta_cm": [
+            37.7943,
+            37.6379,
+            37.796,
+            37.4753,
+            37.7499
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1124,
+          "site_ade_delta_cm": {
+            "america_crossroad": 51.6027,
+            "italy_park": 35.379,
+            "japan_crossroad": 32.2655,
+            "thailand_street": 31.5156
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 37.7196,
+          "ade_ci95_cm": [
+            33.7491,
+            40.7626
+          ],
+          "fde_cm": 84.9605,
+          "fde_ci95_cm": [
+            77.4874,
+            92.0556
+          ],
+          "pooled_ade_cm": 42.4152,
+          "seed_ade_delta_cm": [
+            37.8389,
+            37.6649,
+            37.7931,
+            37.5027,
+            37.7983
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1124,
+          "site_ade_delta_cm": {
+            "america_crossroad": 52.359,
+            "italy_park": 34.7854,
+            "japan_crossroad": 32.315,
+            "thailand_street": 31.419
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 38.5592,
+          "ade_ci95_cm": [
+            34.1813,
+            41.5313
+          ],
+          "fde_cm": 86.6066,
+          "fde_ci95_cm": [
+            78.4779,
+            93.4571
+          ],
+          "pooled_ade_cm": 43.3648,
+          "seed_ade_delta_cm": [
+            38.6758,
+            38.4422,
+            38.7104,
+            38.351,
+            38.6167
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1124,
+          "site_ade_delta_cm": {
+            "america_crossroad": 53.9516,
+            "italy_park": 36.3532,
+            "japan_crossroad": 32.4399,
+            "thailand_street": 31.4922
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 38.5097,
+          "ade_ci95_cm": [
+            34.0604,
+            41.4522
+          ],
+          "fde_cm": 86.9471,
+          "fde_ci95_cm": [
+            78.5168,
+            93.9169
+          ],
+          "pooled_ade_cm": 43.5568,
+          "seed_ade_delta_cm": [
+            38.6377,
+            38.4023,
+            38.63,
+            38.2944,
+            38.584
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1124,
+          "site_ade_delta_cm": {
+            "america_crossroad": 54.4439,
+            "italy_park": 35.7438,
+            "japan_crossroad": 32.4153,
+            "thailand_street": 31.4356
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": 0.0033,
+          "ade_ci95_cm": [
+            -0.651,
+            0.661
+          ],
+          "fde_cm": -0.411,
+          "fde_ci95_cm": [
+            -1.9435,
+            1.2269
+          ],
+          "pooled_ade_cm": 0.2151,
+          "seed_ade_delta_cm": [
+            0.002,
+            -0.0042,
+            -0.0601,
+            0.0673,
+            0.0115
+          ],
+          "better_gt_1cm": 445,
+          "worse_gt_1cm": 473,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.1649,
+            "italy_park": -1.5243,
+            "japan_crossroad": 0.4002,
+            "thailand_street": 0.9723
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 0.0289,
+          "ade_ci95_cm": [
+            -0.3617,
+            0.3277
+          ],
+          "fde_cm": 0.5561,
+          "fde_ci95_cm": [
+            -0.2582,
+            1.1145
+          ],
+          "pooled_ade_cm": 0.3453,
+          "seed_ade_delta_cm": [
+            0.0445,
+            0.0269,
+            -0.0029,
+            0.0274,
+            0.0483
+          ],
+          "better_gt_1cm": 354,
+          "worse_gt_1cm": 351,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.7563,
+            "italy_park": -0.5936,
+            "japan_crossroad": 0.0494,
+            "thailand_street": -0.0966
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.8685,
+          "ade_ci95_cm": [
+            -0.002,
+            1.4473
+          ],
+          "fde_cm": 2.2022,
+          "fde_ci95_cm": [
+            0.2826,
+            3.5347
+          ],
+          "pooled_ade_cm": 1.2948,
+          "seed_ade_delta_cm": [
+            0.8815,
+            0.8043,
+            0.9143,
+            0.8757,
+            0.8668
+          ],
+          "better_gt_1cm": 283,
+          "worse_gt_1cm": 399,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.3489,
+            "italy_park": 0.9742,
+            "japan_crossroad": 0.1744,
+            "thailand_street": -0.0234
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 0.819,
+          "ade_ci95_cm": [
+            -0.1463,
+            1.4228
+          ],
+          "fde_cm": 2.5427,
+          "fde_ci95_cm": [
+            0.3942,
+            3.8725
+          ],
+          "pooled_ade_cm": 1.4868,
+          "seed_ade_delta_cm": [
+            0.8434,
+            0.7644,
+            0.834,
+            0.8191,
+            0.834
+          ],
+          "better_gt_1cm": 352,
+          "worse_gt_1cm": 436,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.8412,
+            "italy_park": 0.3648,
+            "japan_crossroad": 0.1498,
+            "thailand_street": -0.08
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.7901,
+          "ade_ci95_cm": [
+            0.0206,
+            1.2931
+          ],
+          "fde_cm": 1.9866,
+          "fde_ci95_cm": [
+            0.2629,
+            3.1274
+          ],
+          "pooled_ade_cm": 1.1415,
+          "seed_ade_delta_cm": [
+            0.7988,
+            0.7374,
+            0.8369,
+            0.7916,
+            0.7857
+          ],
+          "better_gt_1cm": 306,
+          "worse_gt_1cm": 403,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.0849,
+            "italy_park": 0.9585,
+            "japan_crossroad": 0.1004,
+            "thailand_street": 0.0166
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": -0.0496,
+          "ade_ci95_cm": [
+            -0.408,
+            0.2754
+          ],
+          "fde_cm": 0.3405,
+          "fde_ci95_cm": [
+            -0.3983,
+            0.9498
+          ],
+          "pooled_ade_cm": 0.192,
+          "seed_ade_delta_cm": [
+            -0.0381,
+            -0.0399,
+            -0.0803,
+            -0.0566,
+            -0.0328
+          ],
+          "better_gt_1cm": 364,
+          "worse_gt_1cm": 333,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.4923,
+            "italy_park": -0.6093,
+            "japan_crossroad": -0.0246,
+            "thailand_street": -0.0566
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 3.1317,
+          "ade_ci95_cm": [
+            2.0536,
+            4.7173
+          ],
+          "fde_cm": 4.2023,
+          "fde_ci95_cm": [
+            1.9444,
+            7.5976
+          ],
+          "pooled_ade_cm": 2.5204,
+          "seed_ade_delta_cm": [
+            3.2205,
+            3.0483,
+            3.0891,
+            3.1202,
+            3.1803
+          ],
+          "better_gt_1cm": 380,
+          "worse_gt_1cm": 603,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.3393,
+            "italy_park": 2.2974,
+            "japan_crossroad": 5.1936,
+            "thailand_street": 4.6965
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 3.1606,
+          "ade_ci95_cm": [
+            2.1061,
+            4.585
+          ],
+          "fde_cm": 4.7585,
+          "fde_ci95_cm": [
+            2.3263,
+            7.9736
+          ],
+          "pooled_ade_cm": 2.8656,
+          "seed_ade_delta_cm": [
+            3.2651,
+            3.0753,
+            3.0862,
+            3.1477,
+            3.2286
+          ],
+          "better_gt_1cm": 412,
+          "worse_gt_1cm": 586,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.0956,
+            "italy_park": 1.7037,
+            "japan_crossroad": 5.2431,
+            "thailand_street": 4.5999
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 4.0002,
+          "ade_ci95_cm": [
+            2.4971,
+            5.6034
+          ],
+          "fde_cm": 6.4046,
+          "fde_ci95_cm": [
+            3.2034,
+            9.854
+          ],
+          "pooled_ade_cm": 3.8152,
+          "seed_ade_delta_cm": [
+            4.102,
+            3.8526,
+            4.0034,
+            3.9959,
+            4.0471
+          ],
+          "better_gt_1cm": 374,
+          "worse_gt_1cm": 620,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.6882,
+            "italy_park": 3.2715,
+            "japan_crossroad": 5.368,
+            "thailand_street": 4.6731
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 3.9507,
+          "ade_ci95_cm": [
+            2.4443,
+            5.4403
+          ],
+          "fde_cm": 6.7451,
+          "fde_ci95_cm": [
+            3.378,
+            10.1569
+          ],
+          "pooled_ade_cm": 4.0072,
+          "seed_ade_delta_cm": [
+            4.0639,
+            3.8127,
+            3.9231,
+            3.9393,
+            4.0143
+          ],
+          "better_gt_1cm": 395,
+          "worse_gt_1cm": 625,
+          "site_ade_delta_cm": {
+            "america_crossroad": 3.1805,
+            "italy_park": 2.6622,
+            "japan_crossroad": 5.3434,
+            "thailand_street": 4.6165
+          }
+        }
+      }
+    },
+    "has_two_hop": {
+      "n": 1216,
+      "n_clips": 35,
+      "n_two_hop": 1216,
+      "n_valid_basis": 1205,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 47.1918,
+          "ade_ci95_cm": [
+            37.5567,
+            50.7362
+          ],
+          "fde_cm": 103.3058,
+          "fde_ci95_cm": [
+            87.6032,
+            110.0288
+          ],
+          "pooled_ade_cm": 64.8266,
+          "seed_ade_delta_cm": [
+            47.6385,
+            47.1654,
+            47.3374,
+            46.4886,
+            47.3293
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1199,
+          "site_ade_delta_cm": {
+            "america_crossroad": 89.1486,
+            "italy_park": 34.5022,
+            "japan_crossroad": 30.4138,
+            "thailand_street": 34.7029
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 51.9672,
+          "ade_ci95_cm": [
+            42.7491,
+            56.0226
+          ],
+          "fde_cm": 111.0203,
+          "fde_ci95_cm": [
+            96.0872,
+            118.7568
+          ],
+          "pooled_ade_cm": 66.671,
+          "seed_ade_delta_cm": [
+            52.4724,
+            51.7314,
+            52.1421,
+            51.2571,
+            52.2327
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1213,
+          "site_ade_delta_cm": {
+            "america_crossroad": 87.6324,
+            "italy_park": 38.95,
+            "japan_crossroad": 35.6291,
+            "thailand_street": 45.6571
+          }
+        },
+        "static_probe": {
+          "ade_cm": 51.8755,
+          "ade_ci95_cm": [
+            42.4831,
+            55.8566
+          ],
+          "fde_cm": 110.1928,
+          "fde_ci95_cm": [
+            94.659,
+            118.0274
+          ],
+          "pooled_ade_cm": 66.7574,
+          "seed_ade_delta_cm": [
+            52.3587,
+            51.6236,
+            51.9871,
+            51.2325,
+            52.1754
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1213,
+          "site_ade_delta_cm": {
+            "america_crossroad": 87.3887,
+            "italy_park": 37.3367,
+            "japan_crossroad": 36.3675,
+            "thailand_street": 46.409
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 52.0865,
+          "ade_ci95_cm": [
+            42.3375,
+            56.1058
+          ],
+          "fde_cm": 111.1671,
+          "fde_ci95_cm": [
+            94.5839,
+            118.9997
+          ],
+          "pooled_ade_cm": 67.7525,
+          "seed_ade_delta_cm": [
+            52.5908,
+            51.8212,
+            52.1761,
+            51.4034,
+            52.4409
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1213,
+          "site_ade_delta_cm": {
+            "america_crossroad": 89.2599,
+            "italy_park": 37.1409,
+            "japan_crossroad": 36.3748,
+            "thailand_street": 45.5703
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 52.8257,
+          "ade_ci95_cm": [
+            42.8425,
+            56.9296
+          ],
+          "fde_cm": 112.7926,
+          "fde_ci95_cm": [
+            96.1303,
+            120.5529
+          ],
+          "pooled_ade_cm": 68.234,
+          "seed_ade_delta_cm": [
+            53.3155,
+            52.5139,
+            52.9919,
+            52.1608,
+            53.1465
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1213,
+          "site_ade_delta_cm": {
+            "america_crossroad": 89.7526,
+            "italy_park": 38.6792,
+            "japan_crossroad": 36.6453,
+            "thailand_street": 46.2257
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 52.9599,
+          "ade_ci95_cm": [
+            42.6622,
+            57.0969
+          ],
+          "fde_cm": 113.5565,
+          "fde_ci95_cm": [
+            95.9881,
+            121.4347
+          ],
+          "pooled_ade_cm": 69.0766,
+          "seed_ade_delta_cm": [
+            53.4588,
+            52.6537,
+            53.1093,
+            52.2451,
+            53.3324
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 1213,
+          "site_ade_delta_cm": {
+            "america_crossroad": 91.4062,
+            "italy_park": 38.4627,
+            "japan_crossroad": 36.5533,
+            "thailand_street": 45.4173
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": -0.0917,
+          "ade_ci95_cm": [
+            -0.8108,
+            0.5769
+          ],
+          "fde_cm": -0.8275,
+          "fde_ci95_cm": [
+            -2.6349,
+            1.0275
+          ],
+          "pooled_ade_cm": 0.0864,
+          "seed_ade_delta_cm": [
+            -0.1137,
+            -0.1078,
+            -0.1551,
+            -0.0246,
+            -0.0573
+          ],
+          "better_gt_1cm": 510,
+          "worse_gt_1cm": 521,
+          "site_ade_delta_cm": {
+            "america_crossroad": -0.2438,
+            "italy_park": -1.6134,
+            "japan_crossroad": 0.7384,
+            "thailand_street": 0.752
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": 0.211,
+          "ade_ci95_cm": [
+            -0.3108,
+            0.4894
+          ],
+          "fde_cm": 0.9743,
+          "fde_ci95_cm": [
+            -0.2951,
+            1.5417
+          ],
+          "pooled_ade_cm": 0.995,
+          "seed_ade_delta_cm": [
+            0.2321,
+            0.1976,
+            0.189,
+            0.171,
+            0.2655
+          ],
+          "better_gt_1cm": 387,
+          "worse_gt_1cm": 430,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.8712,
+            "italy_park": -0.1958,
+            "japan_crossroad": 0.0073,
+            "thailand_street": -0.8387
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.9502,
+          "ade_ci95_cm": [
+            0.0643,
+            1.4104
+          ],
+          "fde_cm": 2.5998,
+          "fde_ci95_cm": [
+            0.5753,
+            3.7469
+          ],
+          "pooled_ade_cm": 1.4766,
+          "seed_ade_delta_cm": [
+            0.9568,
+            0.8903,
+            1.0048,
+            0.9283,
+            0.971
+          ],
+          "better_gt_1cm": 346,
+          "worse_gt_1cm": 475,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.3639,
+            "italy_park": 1.3425,
+            "japan_crossroad": 0.2778,
+            "thailand_street": -0.1833
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": 1.0844,
+          "ade_ci95_cm": [
+            -0.033,
+            1.5852
+          ],
+          "fde_cm": 3.3637,
+          "fde_ci95_cm": [
+            0.8894,
+            4.4613
+          ],
+          "pooled_ade_cm": 2.3191,
+          "seed_ade_delta_cm": [
+            1.1001,
+            1.0301,
+            1.1222,
+            1.0126,
+            1.157
+          ],
+          "better_gt_1cm": 395,
+          "worse_gt_1cm": 537,
+          "site_ade_delta_cm": {
+            "america_crossroad": 4.0176,
+            "italy_park": 1.126,
+            "japan_crossroad": 0.1858,
+            "thailand_street": -0.9918
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.8734,
+          "ade_ci95_cm": [
+            0.0614,
+            1.2947
+          ],
+          "fde_cm": 2.3893,
+          "fde_ci95_cm": [
+            0.5554,
+            3.3814
+          ],
+          "pooled_ade_cm": 1.3241,
+          "seed_ade_delta_cm": [
+            0.868,
+            0.8326,
+            0.9332,
+            0.8416,
+            0.8916
+          ],
+          "better_gt_1cm": 364,
+          "worse_gt_1cm": 478,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.1463,
+            "italy_park": 1.3218,
+            "japan_crossroad": 0.1785,
+            "thailand_street": -0.1531
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": 0.1342,
+          "ade_ci95_cm": [
+            -0.3335,
+            0.417
+          ],
+          "fde_cm": 0.7639,
+          "fde_ci95_cm": [
+            -0.4102,
+            1.3714
+          ],
+          "pooled_ade_cm": 0.8426,
+          "seed_ade_delta_cm": [
+            0.1433,
+            0.1398,
+            0.1174,
+            0.0843,
+            0.186
+          ],
+          "better_gt_1cm": 403,
+          "worse_gt_1cm": 421,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6537,
+            "italy_park": -0.2165,
+            "japan_crossroad": -0.092,
+            "thailand_street": -0.8085
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 4.6836,
+          "ade_ci95_cm": [
+            2.9685,
+            6.5288
+          ],
+          "fde_cm": 6.8869,
+          "fde_ci95_cm": [
+            3.2308,
+            10.9552
+          ],
+          "pooled_ade_cm": 1.9308,
+          "seed_ade_delta_cm": [
+            4.7202,
+            4.4582,
+            4.6497,
+            4.7439,
+            4.8461
+          ],
+          "better_gt_1cm": 486,
+          "worse_gt_1cm": 606,
+          "site_ade_delta_cm": {
+            "america_crossroad": -1.7599,
+            "italy_park": 2.8345,
+            "japan_crossroad": 5.9537,
+            "thailand_street": 11.7062
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 4.8946,
+          "ade_ci95_cm": [
+            3.1952,
+            6.6355
+          ],
+          "fde_cm": 7.8613,
+          "fde_ci95_cm": [
+            3.9635,
+            11.9273
+          ],
+          "pooled_ade_cm": 2.9258,
+          "seed_ade_delta_cm": [
+            4.9523,
+            4.6558,
+            4.8387,
+            4.9149,
+            5.1115
+          ],
+          "better_gt_1cm": 497,
+          "worse_gt_1cm": 603,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.1113,
+            "italy_park": 2.6387,
+            "japan_crossroad": 5.9611,
+            "thailand_street": 10.8675
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 5.6339,
+          "ade_ci95_cm": [
+            3.5817,
+            7.42
+          ],
+          "fde_cm": 9.4867,
+          "fde_ci95_cm": [
+            5.1299,
+            13.339
+          ],
+          "pooled_ade_cm": 3.4074,
+          "seed_ade_delta_cm": [
+            5.677,
+            5.3485,
+            5.6545,
+            5.6722,
+            5.8171
+          ],
+          "better_gt_1cm": 462,
+          "worse_gt_1cm": 635,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.604,
+            "italy_park": 4.177,
+            "japan_crossroad": 6.2315,
+            "thailand_street": 11.5229
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 5.768,
+          "ade_ci95_cm": [
+            3.6713,
+            7.5371
+          ],
+          "fde_cm": 10.2506,
+          "fde_ci95_cm": [
+            5.549,
+            14.2142
+          ],
+          "pooled_ade_cm": 4.2499,
+          "seed_ade_delta_cm": [
+            5.8203,
+            5.4883,
+            5.7719,
+            5.7565,
+            6.0031
+          ],
+          "better_gt_1cm": 473,
+          "worse_gt_1cm": 652,
+          "site_ade_delta_cm": {
+            "america_crossroad": 2.2576,
+            "italy_park": 3.9606,
+            "japan_crossroad": 6.1395,
+            "thailand_street": 10.7144
+          }
+        }
+      }
+    },
+    "no_two_hop": {
+      "n": 266,
+      "n_clips": 43,
+      "n_two_hop": 0,
+      "n_valid_basis": 255,
+      "scores": {
+        "checkpoint": {
+          "ade_cm": 32.2201,
+          "ade_ci95_cm": [
+            26.76,
+            38.0515
+          ],
+          "fde_cm": 77.1105,
+          "fde_ci95_cm": [
+            64.8238,
+            89.8961
+          ],
+          "pooled_ade_cm": 32.4754,
+          "seed_ade_delta_cm": [
+            32.3606,
+            31.9759,
+            32.5047,
+            32.1364,
+            32.1229
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 237,
+          "site_ade_delta_cm": {
+            "america_crossroad": 36.8058,
+            "italy_park": 32.8499,
+            "japan_crossroad": 24.8138,
+            "thailand_street": 34.4108
+          }
+        },
+        "motion_probe": {
+          "ade_cm": 38.4149,
+          "ade_ci95_cm": [
+            32.4944,
+            44.2533
+          ],
+          "fde_cm": 88.1864,
+          "fde_ci95_cm": [
+            75.3391,
+            100.654
+          ],
+          "pooled_ade_cm": 37.3792,
+          "seed_ade_delta_cm": [
+            38.7508,
+            38.0633,
+            38.7454,
+            38.1043,
+            38.4105
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 260,
+          "site_ade_delta_cm": {
+            "america_crossroad": 37.7777,
+            "italy_park": 38.1577,
+            "japan_crossroad": 32.805,
+            "thailand_street": 44.9191
+          }
+        },
+        "static_probe": {
+          "ade_cm": 37.6322,
+          "ade_ci95_cm": [
+            32.1408,
+            42.99
+          ],
+          "fde_cm": 86.7736,
+          "fde_ci95_cm": [
+            74.7386,
+            98.5674
+          ],
+          "pooled_ade_cm": 36.9019,
+          "seed_ade_delta_cm": [
+            37.9184,
+            37.2615,
+            37.9407,
+            37.3805,
+            37.6599
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 260,
+          "site_ade_delta_cm": {
+            "america_crossroad": 38.0748,
+            "italy_park": 37.4567,
+            "japan_crossroad": 31.9146,
+            "thailand_street": 43.0826
+          }
+        },
+        "temporal_probe": {
+          "ade_cm": 37.1271,
+          "ade_ci95_cm": [
+            31.8563,
+            42.3859
+          ],
+          "fde_cm": 86.1398,
+          "fde_ci95_cm": [
+            74.4283,
+            97.6473
+          ],
+          "pooled_ade_cm": 36.5646,
+          "seed_ade_delta_cm": [
+            37.3943,
+            36.7576,
+            37.427,
+            36.9174,
+            37.1393
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 260,
+          "site_ade_delta_cm": {
+            "america_crossroad": 38.1639,
+            "italy_park": 36.6375,
+            "japan_crossroad": 31.3754,
+            "thailand_street": 42.3317
+          }
+        },
+        "two_hop_probe": {
+          "ade_cm": 37.7759,
+          "ade_ci95_cm": [
+            32.3235,
+            43.174
+          ],
+          "fde_cm": 87.0728,
+          "fde_ci95_cm": [
+            75.0773,
+            98.665
+          ],
+          "pooled_ade_cm": 37.0943,
+          "seed_ade_delta_cm": [
+            38.0413,
+            37.3966,
+            38.1179,
+            37.5291,
+            37.7948
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 260,
+          "site_ade_delta_cm": {
+            "america_crossroad": 38.41,
+            "italy_park": 37.6445,
+            "japan_crossroad": 32.0006,
+            "thailand_street": 43.0487
+          }
+        },
+        "joint_probe": {
+          "ade_cm": 37.1899,
+          "ade_ci95_cm": [
+            31.9503,
+            42.3236
+          ],
+          "fde_cm": 86.3203,
+          "fde_ci95_cm": [
+            74.8491,
+            97.6399
+          ],
+          "pooled_ade_cm": 36.6871,
+          "seed_ade_delta_cm": [
+            37.4345,
+            36.8199,
+            37.5299,
+            36.978,
+            37.1871
+          ],
+          "better_gt_1cm": 0,
+          "worse_gt_1cm": 260,
+          "site_ade_delta_cm": {
+            "america_crossroad": 38.4197,
+            "italy_park": 36.8507,
+            "japan_crossroad": 31.4429,
+            "thailand_street": 42.0464
+          }
+        }
+      },
+      "contrasts": {
+        "static_probe_minus_motion_probe": {
+          "ade_cm": -0.7827,
+          "ade_ci95_cm": [
+            -1.543,
+            0.0871
+          ],
+          "fde_cm": -1.4128,
+          "fde_ci95_cm": [
+            -3.2956,
+            0.7009
+          ],
+          "pooled_ade_cm": -0.4773,
+          "seed_ade_delta_cm": [
+            -0.8324,
+            -0.8019,
+            -0.8048,
+            -0.7239,
+            -0.7505
+          ],
+          "better_gt_1cm": 111,
+          "worse_gt_1cm": 76,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.297,
+            "italy_park": -0.7009,
+            "japan_crossroad": -0.8904,
+            "thailand_street": -1.8365
+          }
+        },
+        "temporal_probe_minus_static_probe": {
+          "ade_cm": -0.5051,
+          "ade_ci95_cm": [
+            -0.986,
+            -0.0441
+          ],
+          "fde_cm": -0.6339,
+          "fde_ci95_cm": [
+            -1.6744,
+            0.2785
+          ],
+          "pooled_ade_cm": -0.3373,
+          "seed_ade_delta_cm": [
+            -0.5241,
+            -0.5038,
+            -0.5136,
+            -0.4631,
+            -0.5206
+          ],
+          "better_gt_1cm": 69,
+          "worse_gt_1cm": 52,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.0891,
+            "italy_park": -0.8192,
+            "japan_crossroad": -0.5392,
+            "thailand_street": -0.751
+          }
+        },
+        "two_hop_probe_minus_static_probe": {
+          "ade_cm": 0.1438,
+          "ade_ci95_cm": [
+            -0.0846,
+            0.3652
+          ],
+          "fde_cm": 0.2991,
+          "fde_ci95_cm": [
+            -0.2249,
+            0.7978
+          ],
+          "pooled_ade_cm": 0.1924,
+          "seed_ade_delta_cm": [
+            0.1229,
+            0.1352,
+            0.1772,
+            0.1486,
+            0.1348
+          ],
+          "better_gt_1cm": 29,
+          "worse_gt_1cm": 61,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.3352,
+            "italy_park": 0.1878,
+            "japan_crossroad": 0.086,
+            "thailand_street": -0.0339
+          }
+        },
+        "joint_probe_minus_static_probe": {
+          "ade_cm": -0.4423,
+          "ade_ci95_cm": [
+            -0.8489,
+            -0.0083
+          ],
+          "fde_cm": -0.4533,
+          "fde_ci95_cm": [
+            -1.3862,
+            0.4935
+          ],
+          "pooled_ade_cm": -0.2148,
+          "seed_ade_delta_cm": [
+            -0.4839,
+            -0.4416,
+            -0.4107,
+            -0.4025,
+            -0.4728
+          ],
+          "better_gt_1cm": 71,
+          "worse_gt_1cm": 65,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.3449,
+            "italy_park": -0.606,
+            "japan_crossroad": -0.4717,
+            "thailand_street": -1.0362
+          }
+        },
+        "joint_probe_minus_temporal_probe": {
+          "ade_cm": 0.0628,
+          "ade_ci95_cm": [
+            -0.2025,
+            0.3183
+          ],
+          "fde_cm": 0.1805,
+          "fde_ci95_cm": [
+            -0.418,
+            0.7523
+          ],
+          "pooled_ade_cm": 0.1225,
+          "seed_ade_delta_cm": [
+            0.0402,
+            0.0623,
+            0.1029,
+            0.0606,
+            0.0478
+          ],
+          "better_gt_1cm": 41,
+          "worse_gt_1cm": 57,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.2557,
+            "italy_park": 0.2131,
+            "japan_crossroad": 0.0675,
+            "thailand_street": -0.2853
+          }
+        },
+        "joint_probe_minus_two_hop_probe": {
+          "ade_cm": -0.586,
+          "ade_ci95_cm": [
+            -1.0507,
+            -0.1245
+          ],
+          "fde_cm": -0.7525,
+          "fde_ci95_cm": [
+            -1.7527,
+            0.1581
+          ],
+          "pooled_ade_cm": -0.4072,
+          "seed_ade_delta_cm": [
+            -0.6068,
+            -0.5767,
+            -0.5879,
+            -0.5511,
+            -0.6076
+          ],
+          "better_gt_1cm": 68,
+          "worse_gt_1cm": 46,
+          "site_ade_delta_cm": {
+            "america_crossroad": 0.0097,
+            "italy_park": -0.7939,
+            "japan_crossroad": -0.5577,
+            "thailand_street": -1.0023
+          }
+        },
+        "static_probe_minus_checkpoint": {
+          "ade_cm": 5.4121,
+          "ade_ci95_cm": [
+            3.1177,
+            7.6238
+          ],
+          "fde_cm": 9.6631,
+          "fde_ci95_cm": [
+            4.8588,
+            14.3413
+          ],
+          "pooled_ade_cm": 4.4265,
+          "seed_ade_delta_cm": [
+            5.5578,
+            5.2856,
+            5.436,
+            5.2441,
+            5.5371
+          ],
+          "better_gt_1cm": 66,
+          "worse_gt_1cm": 153,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.2689,
+            "italy_park": 4.6068,
+            "japan_crossroad": 7.1008,
+            "thailand_street": 8.6719
+          }
+        },
+        "temporal_probe_minus_checkpoint": {
+          "ade_cm": 4.9071,
+          "ade_ci95_cm": [
+            2.9187,
+            6.8001
+          ],
+          "fde_cm": 9.0293,
+          "fde_ci95_cm": [
+            4.7681,
+            13.1175
+          ],
+          "pooled_ade_cm": 4.0892,
+          "seed_ade_delta_cm": [
+            5.0337,
+            4.7817,
+            4.9223,
+            4.781,
+            5.0165
+          ],
+          "better_gt_1cm": 75,
+          "worse_gt_1cm": 148,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.3581,
+            "italy_park": 3.7876,
+            "japan_crossroad": 6.5616,
+            "thailand_street": 7.9209
+          }
+        },
+        "two_hop_probe_minus_checkpoint": {
+          "ade_cm": 5.5559,
+          "ade_ci95_cm": [
+            3.1243,
+            7.9037
+          ],
+          "fde_cm": 9.9623,
+          "fde_ci95_cm": [
+            4.8459,
+            14.9209
+          ],
+          "pooled_ade_cm": 4.6189,
+          "seed_ade_delta_cm": [
+            5.6808,
+            5.4208,
+            5.6132,
+            5.3928,
+            5.6719
+          ],
+          "better_gt_1cm": 68,
+          "worse_gt_1cm": 152,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6041,
+            "italy_park": 4.7946,
+            "japan_crossroad": 7.1868,
+            "thailand_street": 8.6379
+          }
+        },
+        "joint_probe_minus_checkpoint": {
+          "ade_cm": 4.9698,
+          "ade_ci95_cm": [
+            2.8545,
+            6.9631
+          ],
+          "fde_cm": 9.2098,
+          "fde_ci95_cm": [
+            4.5792,
+            13.5734
+          ],
+          "pooled_ade_cm": 4.2117,
+          "seed_ade_delta_cm": [
+            5.0739,
+            4.844,
+            5.0252,
+            4.8417,
+            5.0643
+          ],
+          "better_gt_1cm": 74,
+          "worse_gt_1cm": 152,
+          "site_ade_delta_cm": {
+            "america_crossroad": 1.6138,
+            "italy_park": 4.0008,
+            "japan_crossroad": 6.6291,
+            "thailand_street": 7.6357
+          }
+        }
+      }
+    }
+  }
+}

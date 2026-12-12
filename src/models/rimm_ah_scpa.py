@@ -158,6 +158,7 @@ class O2RIMMAdaptiveHorizonSCPA6SlotNet(nn.Module):
         use_ray_aniso_gain: bool = True,
         use_aid_pose: bool = True,
         use_usable_shutoff: bool = True,
+        skeleton_only_reach: bool = False,
         rimm_cfg: dict[str, float] | None = None,
         v_gate_mps: float = 0.34,
         alpha_prop: float = 0.58,
@@ -170,6 +171,7 @@ class O2RIMMAdaptiveHorizonSCPA6SlotNet(nn.Module):
         self.use_ray_aniso_gain = bool(use_ray_aniso_gain)
         self.use_aid_pose = bool(use_aid_pose)
         self.use_usable_shutoff = bool(use_usable_shutoff)
+        self.skeleton_only_reach = bool(skeleton_only_reach)
         self.rimm_cfg = rimm_cfg or {"g_acc": 0.0, "tau_acc": 0.45, "tau_rough": 0.85, "w_rough": 0.80, "d_acc_min": 0.52}
         self.v_gate_mps = float(v_gate_mps)
         self.alpha_prop = float(alpha_prop)
@@ -345,7 +347,10 @@ class O2RIMMAdaptiveHorizonSCPA6SlotNet(nn.Module):
         bi = torch.arange(bsz, device=history.device)[:, None]
         mob_last = torch.tanh((v_base_spd / max(self.v_gate_mps, 0.05)) ** 2)
         turn_boost = self.beta_turn * (w_nbr_act.double() + fc_lat_odd.abs()) * t_max.squeeze(-1) * torch.tanh((v_base_spd / 0.20) ** 2)
-        r_cap = (self.alpha_prop * v_base_spd.clamp_max(2.10) * t_max.squeeze(-1) + turn_boost) * mob_last * float(slot0_res_scale)
+        if self.skeleton_only_reach:
+            r_cap = (2.10 * t_max.squeeze(-1)).expand(bsz) * float(slot0_res_scale)
+        else:
+            r_cap = (self.alpha_prop * v_base_spd.clamp_max(2.10) * t_max.squeeze(-1) + turn_boost) * mob_last * float(slot0_res_scale)
         k0_x = torch.tanh(self.slot0_dx(c_even).double())
         k0_y = torch.tanh(self.slot0_dy(c_odd).double() + torch.tanh(self.pose_steer_gain.double()) * fc_lat_odd[:, None])
         ray_res0 = torch.einsum("bij,bkj->bki", g_ray, torch.stack((k0_x, k0_y), dim=-1)) * r_cap[:, None, None]
@@ -353,7 +358,10 @@ class O2RIMMAdaptiveHorizonSCPA6SlotNet(nn.Module):
         kn0_ph = kn_ph.squeeze(1)
         delta0 = (res0[bi, kn_idx] * (1.0 - kn0_ph) + res0[bi, kn_idx + 1] * kn0_ph) * (((t_sec / t_max).clamp(0.0, 1.0) ** self.ramp_power)[:, :, None])
         s0_raw = anc0_base + delta0
-        slot0_loc = torch.stack((torch.where(anc0_base[:, :, 0] >= 0.0, s0_raw[:, :, 0].clamp_min(0.0), s0_raw[:, :, 0]), s0_raw[:, :, 1]), dim=-1)
+        if self.skeleton_only_reach:
+            slot0_loc = s0_raw
+        else:
+            slot0_loc = torch.stack((torch.where(anc0_base[:, :, 0] >= 0.0, s0_raw[:, :, 0].clamp_min(0.0), s0_raw[:, :, 0]), s0_raw[:, :, 1]), dim=-1)
 
         ce_d, co_d, cp_d, cn_d = c_even.detach(), c_odd.detach(), c_pos.detach(), c_neg.detach()
         s_dx, s_dy = self.slot125_dx(ce_d).view(bsz, 3, 4), self.slot125_dy(co_d).view(bsz, 3, 4)

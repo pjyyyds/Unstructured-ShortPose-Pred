@@ -1,0 +1,1502 @@
+{
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "protocol": "Wave93 5-frame PINNS 4-site LOSO, 30 epochs. Default direct Slot0, three-second horizon. Full = original. No labels = remove both label-guided slot assignment and action classification, with all trajectory losses and inputs retained. Slots only = retain label-guided slots without action BCE. First fold replay matched weights exactly per seed. Full action heads zeroed at inference, all six paths compared. Errors averaged across seeds, then windows within site, then observed sites. Paired 95% intervals resample whole clips within sites, 5000 draws. Exploratory subgroups can overlap, actions are retrospective motion rules. Pooled AP averages within-seed AP over eligible windows without cross-site score calibration. Known-turn direction assumes a turn occurs, excluding non-turn windows.",
+  "max_inference_change_m": 0.0,
+  "groups": {
+    "all_1482": {
+      "n": 1482,
+      "n_clips": 47,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 1482,
+          "ade_cm": 44.8921,
+          "fde_cm": 99.4164,
+          "pooled_ade_cm": 59.02,
+          "pooled_p90_cm": 129.6256
+        },
+        "no_labels": {
+          "n": 1482,
+          "ade_cm": 44.318,
+          "fde_cm": 98.617,
+          "pooled_ade_cm": 58.4584,
+          "pooled_p90_cm": 129.2176
+        },
+        "slots_only": {
+          "n": 1482,
+          "ade_cm": 44.2845,
+          "fde_cm": 98.4743,
+          "pooled_ade_cm": 58.4449,
+          "pooled_p90_cm": 130.4142
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.574,
+          "ci95_cm": [
+            0.3198,
+            0.8295
+          ],
+          "pooled_ade_cm": 0.5616,
+          "pooled_ci95_cm": [
+            0.2465,
+            0.832
+          ],
+          "seed_delta_cm": [
+            0.681,
+            0.413,
+            0.8332,
+            0.4659,
+            0.4771
+          ],
+          "better_over_1cm": 310,
+          "worse_over_1cm": 347,
+          "site_delta_cm": {
+            "america_crossroad": 0.7583,
+            "italy_park": 0.2738,
+            "japan_crossroad": 0.003,
+            "thailand_street": 1.261
+          },
+          "fde_cm": 0.7994,
+          "fde_ci95_cm": [
+            0.3493,
+            1.3069
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.6076,
+          "ci95_cm": [
+            0.3119,
+            0.8836
+          ],
+          "pooled_ade_cm": 0.5751,
+          "pooled_ci95_cm": [
+            0.213,
+            0.861
+          ],
+          "seed_delta_cm": [
+            0.7457,
+            0.4501,
+            0.9019,
+            0.4258,
+            0.5143
+          ],
+          "better_over_1cm": 293,
+          "worse_over_1cm": 331,
+          "site_delta_cm": {
+            "america_crossroad": 0.7741,
+            "italy_park": 0.2935,
+            "japan_crossroad": -0.0297,
+            "thailand_street": 1.3923
+          },
+          "fde_cm": 0.9422,
+          "fde_ci95_cm": [
+            0.392,
+            1.4915
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.0335,
+          "ci95_cm": [
+            -0.0774,
+            0.0312
+          ],
+          "pooled_ade_cm": -0.0136,
+          "pooled_ci95_cm": [
+            -0.0682,
+            0.052
+          ],
+          "seed_delta_cm": [
+            -0.0647,
+            -0.0371,
+            -0.0687,
+            0.0402,
+            -0.0372
+          ],
+          "better_over_1cm": 97,
+          "worse_over_1cm": 101,
+          "site_delta_cm": {
+            "america_crossroad": -0.0158,
+            "italy_park": -0.0197,
+            "japan_crossroad": 0.0327,
+            "thailand_street": -0.1313
+          },
+          "fde_cm": -0.1427,
+          "fde_ci95_cm": [
+            -0.2618,
+            0.0443
+          ]
+        }
+      }
+    },
+    "explicit_118": {
+      "n": 118,
+      "n_clips": 16,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 118,
+          "ade_cm": 52.4804,
+          "fde_cm": 111.6103,
+          "pooled_ade_cm": 107.3659,
+          "pooled_p90_cm": 220.5868
+        },
+        "no_labels": {
+          "n": 118,
+          "ade_cm": 52.4924,
+          "fde_cm": 112.3883,
+          "pooled_ade_cm": 107.106,
+          "pooled_p90_cm": 218.2435
+        },
+        "slots_only": {
+          "n": 118,
+          "ade_cm": 52.3385,
+          "fde_cm": 111.836,
+          "pooled_ade_cm": 106.705,
+          "pooled_p90_cm": 217.7213
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": -0.012,
+          "ci95_cm": [
+            -0.3289,
+            0.7149
+          ],
+          "pooled_ade_cm": 0.2599,
+          "pooled_ci95_cm": [
+            -0.7483,
+            2.1329
+          ],
+          "seed_delta_cm": [
+            0.0085,
+            -0.0443,
+            -0.2041,
+            0.5427,
+            -0.3624
+          ],
+          "better_over_1cm": 34,
+          "worse_over_1cm": 22,
+          "site_delta_cm": {
+            "america_crossroad": 0.3388,
+            "italy_park": -0.0847,
+            "japan_crossroad": -0.0205,
+            "thailand_street": -0.2814
+          },
+          "fde_cm": -0.778,
+          "fde_ci95_cm": [
+            -1.476,
+            0.665
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.1419,
+          "ci95_cm": [
+            -0.1405,
+            0.7898
+          ],
+          "pooled_ade_cm": 0.661,
+          "pooled_ci95_cm": [
+            -0.1928,
+            2.2715
+          ],
+          "seed_delta_cm": [
+            0.2214,
+            0.1429,
+            -0.0875,
+            0.6986,
+            -0.266
+          ],
+          "better_over_1cm": 29,
+          "worse_over_1cm": 25,
+          "site_delta_cm": {
+            "america_crossroad": 0.8461,
+            "italy_park": -0.0244,
+            "japan_crossroad": -0.0188,
+            "thailand_street": -0.2353
+          },
+          "fde_cm": -0.2257,
+          "fde_ci95_cm": [
+            -0.8086,
+            0.9371
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.1538,
+          "ci95_cm": [
+            -0.1982,
+            -0.0517
+          ],
+          "pooled_ade_cm": -0.401,
+          "pooled_ci95_cm": [
+            -0.5983,
+            -0.0381
+          ],
+          "seed_delta_cm": [
+            -0.2129,
+            -0.1872,
+            -0.1166,
+            -0.1559,
+            -0.0965
+          ],
+          "better_over_1cm": 25,
+          "worse_over_1cm": 13,
+          "site_delta_cm": {
+            "america_crossroad": -0.5073,
+            "italy_park": -0.0603,
+            "japan_crossroad": -0.0016,
+            "thailand_street": -0.0461
+          },
+          "fde_cm": -0.5523,
+          "fde_ci95_cm": [
+            -0.6941,
+            -0.1836
+          ]
+        }
+      }
+    },
+    "core_74": {
+      "n": 74,
+      "n_clips": 14,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 74,
+          "ade_cm": 37.387,
+          "fde_cm": 88.1714,
+          "pooled_ade_cm": 52.9588,
+          "pooled_p90_cm": 134.3867
+        },
+        "no_labels": {
+          "n": 74,
+          "ade_cm": 37.5198,
+          "fde_cm": 88.8613,
+          "pooled_ade_cm": 53.066,
+          "pooled_p90_cm": 136.7335
+        },
+        "slots_only": {
+          "n": 74,
+          "ade_cm": 37.3667,
+          "fde_cm": 88.4332,
+          "pooled_ade_cm": 52.7301,
+          "pooled_p90_cm": 135.5076
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": -0.1329,
+          "ci95_cm": [
+            -0.4118,
+            0.8942
+          ],
+          "pooled_ade_cm": -0.1072,
+          "pooled_ci95_cm": [
+            -0.9055,
+            1.7182
+          ],
+          "seed_delta_cm": [
+            -0.1271,
+            -0.1665,
+            -0.2465,
+            0.2757,
+            -0.3999
+          ],
+          "better_over_1cm": 13,
+          "worse_over_1cm": 8,
+          "site_delta_cm": {
+            "america_crossroad": -0.1448,
+            "italy_park": -0.0847,
+            "japan_crossroad": -0.0205,
+            "thailand_street": -0.2814
+          },
+          "fde_cm": -0.6899,
+          "fde_ci95_cm": [
+            -1.1882,
+            1.0783
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.0203,
+          "ci95_cm": [
+            -0.2441,
+            0.9661
+          ],
+          "pooled_ade_cm": 0.2288,
+          "pooled_ci95_cm": [
+            -0.4306,
+            1.8755
+          ],
+          "seed_delta_cm": [
+            0.0402,
+            0.0037,
+            -0.1526,
+            0.3993,
+            -0.1893
+          ],
+          "better_over_1cm": 7,
+          "worse_over_1cm": 10,
+          "site_delta_cm": {
+            "america_crossroad": 0.3596,
+            "italy_park": -0.0244,
+            "japan_crossroad": -0.0188,
+            "thailand_street": -0.2353
+          },
+          "fde_cm": -0.2618,
+          "fde_ci95_cm": [
+            -0.7156,
+            1.2523
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.1531,
+          "ci95_cm": [
+            -0.1916,
+            -0.0455
+          ],
+          "pooled_ade_cm": -0.336,
+          "pooled_ci95_cm": [
+            -0.5334,
+            -0.0089
+          ],
+          "seed_delta_cm": [
+            -0.1672,
+            -0.1702,
+            -0.0939,
+            -0.1236,
+            -0.2106
+          ],
+          "better_over_1cm": 11,
+          "worse_over_1cm": 3,
+          "site_delta_cm": {
+            "america_crossroad": -0.5044,
+            "italy_park": -0.0603,
+            "japan_crossroad": -0.0016,
+            "thailand_street": -0.0461
+          },
+          "fde_cm": -0.4281,
+          "fde_ci95_cm": [
+            -0.5327,
+            -0.1524
+          ]
+        }
+      }
+    },
+    "car_99": {
+      "n": 99,
+      "n_clips": 27,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 99,
+          "ade_cm": 56.0555,
+          "fde_cm": 123.0579,
+          "pooled_ade_cm": 63.4572,
+          "pooled_p90_cm": 144.8028
+        },
+        "no_labels": {
+          "n": 99,
+          "ade_cm": 55.3451,
+          "fde_cm": 121.8451,
+          "pooled_ade_cm": 62.5389,
+          "pooled_p90_cm": 143.1486
+        },
+        "slots_only": {
+          "n": 99,
+          "ade_cm": 55.2885,
+          "fde_cm": 121.607,
+          "pooled_ade_cm": 62.4911,
+          "pooled_p90_cm": 140.4491
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.7105,
+          "ci95_cm": [
+            -0.1963,
+            1.1874
+          ],
+          "pooled_ade_cm": 0.9183,
+          "pooled_ci95_cm": [
+            -0.116,
+            1.9361
+          ],
+          "seed_delta_cm": [
+            0.6882,
+            0.8668,
+            0.6806,
+            1.0397,
+            0.277
+          ],
+          "better_over_1cm": 19,
+          "worse_over_1cm": 23,
+          "site_delta_cm": {
+            "america_crossroad": 2.2298,
+            "italy_park": 0.6012,
+            "japan_crossroad": 0.1651,
+            "thailand_street": -0.1543
+          },
+          "fde_cm": 1.2128,
+          "fde_ci95_cm": [
+            -0.5326,
+            2.0777
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.767,
+          "ci95_cm": [
+            -0.2368,
+            1.3104
+          ],
+          "pooled_ade_cm": 0.9661,
+          "pooled_ci95_cm": [
+            -0.1667,
+            2.1076
+          ],
+          "seed_delta_cm": [
+            0.7759,
+            0.8931,
+            0.7471,
+            1.0806,
+            0.3385
+          ],
+          "better_over_1cm": 16,
+          "worse_over_1cm": 19,
+          "site_delta_cm": {
+            "america_crossroad": 2.3458,
+            "italy_park": 0.7357,
+            "japan_crossroad": 0.1165,
+            "thailand_street": -0.1298
+          },
+          "fde_cm": 1.4509,
+          "fde_ci95_cm": [
+            -0.6189,
+            2.5214
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.0566,
+          "ci95_cm": [
+            -0.1444,
+            0.0926
+          ],
+          "pooled_ade_cm": -0.0478,
+          "pooled_ci95_cm": [
+            -0.2034,
+            0.1313
+          ],
+          "seed_delta_cm": [
+            -0.0877,
+            -0.0263,
+            -0.0665,
+            -0.0409,
+            -0.0615
+          ],
+          "better_over_1cm": 8,
+          "worse_over_1cm": 7,
+          "site_delta_cm": {
+            "america_crossroad": -0.116,
+            "italy_park": -0.1345,
+            "japan_crossroad": 0.0487,
+            "thailand_street": -0.0245
+          },
+          "fde_cm": -0.2381,
+          "fde_ci95_cm": [
+            -0.5053,
+            0.2568
+          ]
+        }
+      }
+    },
+    "turn_55": {
+      "n": 55,
+      "n_clips": 8,
+      "n_sites": 2,
+      "models": {
+        "full": {
+          "n": 55,
+          "ade_cm": 98.2132,
+          "fde_cm": 186.8919,
+          "pooled_ade_cm": 152.7595,
+          "pooled_p90_cm": 261.1264
+        },
+        "no_labels": {
+          "n": 55,
+          "ade_cm": 98.623,
+          "fde_cm": 188.5787,
+          "pooled_ade_cm": 153.3424,
+          "pooled_p90_cm": 260.8225
+        },
+        "slots_only": {
+          "n": 55,
+          "ade_cm": 98.156,
+          "fde_cm": 186.7642,
+          "pooled_ade_cm": 152.4984,
+          "pooled_p90_cm": 258.8633
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": -0.4098,
+          "ci95_cm": [
+            -2.0792,
+            2.1114
+          ],
+          "pooled_ade_cm": -0.583,
+          "pooled_ci95_cm": [
+            -1.9432,
+            3.165
+          ],
+          "seed_delta_cm": [
+            0.1284,
+            -0.7445,
+            -0.8295,
+            1.1165,
+            -1.7198
+          ],
+          "better_over_1cm": 28,
+          "worse_over_1cm": 12,
+          "site_delta_cm": {
+            "america_crossroad": -0.6124,
+            "japan_crossroad": -0.2072
+          },
+          "fde_cm": -1.6869,
+          "fde_ci95_cm": [
+            -5.1929,
+            3.5344
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.0572,
+          "ci95_cm": [
+            -1.5966,
+            2.3278
+          ],
+          "pooled_ade_cm": 0.2611,
+          "pooled_ci95_cm": [
+            -0.9244,
+            3.5366
+          ],
+          "seed_delta_cm": [
+            0.7162,
+            -0.019,
+            -0.4711,
+            1.3343,
+            -1.2745
+          ],
+          "better_over_1cm": 26,
+          "worse_over_1cm": 15,
+          "site_delta_cm": {
+            "america_crossroad": 0.2958,
+            "japan_crossroad": -0.1814
+          },
+          "fde_cm": 0.1276,
+          "fde_ci95_cm": [
+            -2.96,
+            4.2088
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.467,
+          "ci95_cm": [
+            -0.5721,
+            -0.1714
+          ],
+          "pooled_ade_cm": -0.844,
+          "pooled_ci95_cm": [
+            -1.072,
+            -0.1654
+          ],
+          "seed_delta_cm": [
+            -0.5878,
+            -0.7256,
+            -0.3585,
+            -0.2179,
+            -0.4453
+          ],
+          "better_over_1cm": 24,
+          "worse_over_1cm": 11,
+          "site_delta_cm": {
+            "america_crossroad": -0.9082,
+            "japan_crossroad": -0.0258
+          },
+          "fde_cm": -1.8145,
+          "fde_ci95_cm": [
+            -2.2712,
+            -0.5486
+          ]
+        }
+      }
+    },
+    "all_turns": {
+      "n": 422,
+      "n_clips": 37,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 422,
+          "ade_cm": 68.2437,
+          "fde_cm": 149.6648,
+          "pooled_ade_cm": 107.0804,
+          "pooled_p90_cm": 224.9565
+        },
+        "no_labels": {
+          "n": 422,
+          "ade_cm": 67.6763,
+          "fde_cm": 149.1186,
+          "pooled_ade_cm": 106.4441,
+          "pooled_p90_cm": 224.9683
+        },
+        "slots_only": {
+          "n": 422,
+          "ade_cm": 67.6074,
+          "fde_cm": 148.8446,
+          "pooled_ade_cm": 106.2752,
+          "pooled_p90_cm": 228.0342
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.5674,
+          "ci95_cm": [
+            0.1979,
+            1.0681
+          ],
+          "pooled_ade_cm": 0.6363,
+          "pooled_ci95_cm": [
+            0.0854,
+            1.5996
+          ],
+          "seed_delta_cm": [
+            0.7195,
+            0.7814,
+            1.1117,
+            0.13,
+            0.0942
+          ],
+          "better_over_1cm": 137,
+          "worse_over_1cm": 122,
+          "site_delta_cm": {
+            "america_crossroad": 0.7395,
+            "italy_park": 1.1386,
+            "japan_crossroad": 0.2396,
+            "thailand_street": 0.1518
+          },
+          "fde_cm": 0.5462,
+          "fde_ci95_cm": [
+            -0.272,
+            1.3079
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.6363,
+          "ci95_cm": [
+            0.162,
+            1.0937
+          ],
+          "pooled_ade_cm": 0.8052,
+          "pooled_ci95_cm": [
+            0.0632,
+            1.6423
+          ],
+          "seed_delta_cm": [
+            0.742,
+            0.8882,
+            1.19,
+            0.0741,
+            0.287
+          ],
+          "better_over_1cm": 124,
+          "worse_over_1cm": 124,
+          "site_delta_cm": {
+            "america_crossroad": 0.9787,
+            "italy_park": 1.2614,
+            "japan_crossroad": 0.191,
+            "thailand_street": 0.114
+          },
+          "fde_cm": 0.8202,
+          "fde_ci95_cm": [
+            -0.0915,
+            1.4022
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.0689,
+          "ci95_cm": [
+            -0.17,
+            0.1518
+          ],
+          "pooled_ade_cm": -0.1689,
+          "pooled_ci95_cm": [
+            -0.2848,
+            0.0701
+          ],
+          "seed_delta_cm": [
+            -0.0225,
+            -0.1068,
+            -0.0783,
+            0.056,
+            -0.1929
+          ],
+          "better_over_1cm": 72,
+          "worse_over_1cm": 60,
+          "site_delta_cm": {
+            "america_crossroad": -0.2392,
+            "italy_park": -0.1228,
+            "japan_crossroad": 0.0487,
+            "thailand_street": 0.0378
+          },
+          "fde_cm": -0.274,
+          "fde_ci95_cm": [
+            -0.5506,
+            0.3394
+          ]
+        }
+      }
+    },
+    "start": {
+      "n": 49,
+      "n_clips": 20,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 49,
+          "ade_cm": 60.6164,
+          "fde_cm": 150.7626,
+          "pooled_ade_cm": 68.6032,
+          "pooled_p90_cm": 159.0747
+        },
+        "no_labels": {
+          "n": 49,
+          "ade_cm": 60.5867,
+          "fde_cm": 150.7021,
+          "pooled_ade_cm": 68.5491,
+          "pooled_p90_cm": 159.3601
+        },
+        "slots_only": {
+          "n": 49,
+          "ade_cm": 60.5993,
+          "fde_cm": 150.7192,
+          "pooled_ade_cm": 68.5753,
+          "pooled_p90_cm": 159.0576
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.0297,
+          "ci95_cm": [
+            -0.0041,
+            0.0567
+          ],
+          "pooled_ade_cm": 0.054,
+          "pooled_ci95_cm": [
+            -0.0089,
+            0.1087
+          ],
+          "seed_delta_cm": [
+            -0.0384,
+            0.0241,
+            0.0954,
+            0.0137,
+            0.0536
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.0895,
+            "italy_park": 0.029,
+            "japan_crossroad": -0.0,
+            "thailand_street": 0.0002
+          },
+          "fde_cm": 0.0605,
+          "fde_ci95_cm": [
+            -0.0154,
+            0.1496
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.0171,
+          "ci95_cm": [
+            -0.0064,
+            0.0357
+          ],
+          "pooled_ade_cm": 0.0278,
+          "pooled_ci95_cm": [
+            -0.0152,
+            0.0625
+          ],
+          "seed_delta_cm": [
+            -0.0439,
+            0.0089,
+            0.0783,
+            0.0054,
+            0.0368
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.043,
+            "italy_park": 0.0254,
+            "japan_crossroad": -0.0,
+            "thailand_street": 0.0001
+          },
+          "fde_cm": 0.0434,
+          "fde_ci95_cm": [
+            -0.0295,
+            0.1268
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": 0.0126,
+          "ci95_cm": [
+            0.0012,
+            0.0229
+          ],
+          "pooled_ade_cm": 0.0262,
+          "pooled_ci95_cm": [
+            -0.0,
+            0.0478
+          ],
+          "seed_delta_cm": [
+            0.0056,
+            0.0151,
+            0.0171,
+            0.0083,
+            0.0168
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.0465,
+            "italy_park": 0.0037,
+            "japan_crossroad": 0.0,
+            "thailand_street": 0.0001
+          },
+          "fde_cm": 0.0171,
+          "fde_ci95_cm": [
+            0.0062,
+            0.0284
+          ]
+        }
+      }
+    },
+    "stop": {
+      "n": 53,
+      "n_clips": 15,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 53,
+          "ade_cm": 101.0802,
+          "fde_cm": 224.5107,
+          "pooled_ade_cm": 155.9378,
+          "pooled_p90_cm": 317.771
+        },
+        "no_labels": {
+          "n": 53,
+          "ade_cm": 99.8622,
+          "fde_cm": 222.6274,
+          "pooled_ade_cm": 153.5755,
+          "pooled_p90_cm": 298.9711
+        },
+        "slots_only": {
+          "n": 53,
+          "ade_cm": 99.9323,
+          "fde_cm": 222.5735,
+          "pooled_ade_cm": 153.7055,
+          "pooled_p90_cm": 300.0544
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 1.218,
+          "ci95_cm": [
+            0.3966,
+            1.7158
+          ],
+          "pooled_ade_cm": 2.3623,
+          "pooled_ci95_cm": [
+            0.6437,
+            3.3412
+          ],
+          "seed_delta_cm": [
+            0.4546,
+            1.3313,
+            0.8334,
+            1.721,
+            1.7495
+          ],
+          "better_over_1cm": 9,
+          "worse_over_1cm": 16,
+          "site_delta_cm": {
+            "america_crossroad": 3.1972,
+            "italy_park": 0.2884,
+            "japan_crossroad": 0.9197,
+            "thailand_street": 0.4666
+          },
+          "fde_cm": 1.8833,
+          "fde_ci95_cm": [
+            -1.1165,
+            3.5244
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 1.1479,
+          "ci95_cm": [
+            0.3618,
+            1.616
+          ],
+          "pooled_ade_cm": 2.2323,
+          "pooled_ci95_cm": [
+            0.5924,
+            3.145
+          ],
+          "seed_delta_cm": [
+            0.4111,
+            1.1637,
+            0.8648,
+            1.5976,
+            1.7024
+          ],
+          "better_over_1cm": 7,
+          "worse_over_1cm": 15,
+          "site_delta_cm": {
+            "america_crossroad": 3.0082,
+            "italy_park": 0.228,
+            "japan_crossroad": 0.9196,
+            "thailand_street": 0.4359
+          },
+          "fde_cm": 1.9372,
+          "fde_ci95_cm": [
+            -0.9683,
+            3.5329
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": 0.07,
+          "ci95_cm": [
+            0.0066,
+            0.1355
+          ],
+          "pooled_ade_cm": 0.13,
+          "pooled_ci95_cm": [
+            0.0085,
+            0.2089
+          ],
+          "seed_delta_cm": [
+            0.0435,
+            0.1676,
+            -0.0314,
+            0.1233,
+            0.0471
+          ],
+          "better_over_1cm": 3,
+          "worse_over_1cm": 5,
+          "site_delta_cm": {
+            "america_crossroad": 0.189,
+            "italy_park": 0.0604,
+            "japan_crossroad": 0.0001,
+            "thailand_street": 0.0307
+          },
+          "fde_cm": -0.0539,
+          "fde_ci95_cm": [
+            -0.2337,
+            0.1119
+          ]
+        }
+      }
+    },
+    "none_of_four": {
+      "n": 975,
+      "n_clips": 47,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 975,
+          "ade_cm": 31.6425,
+          "fde_cm": 70.9327,
+          "pooled_ade_cm": 35.6528,
+          "pooled_p90_cm": 68.2324
+        },
+        "no_labels": {
+          "n": 975,
+          "ade_cm": 31.1134,
+          "fde_cm": 70.0575,
+          "pooled_ade_cm": 35.1772,
+          "pooled_p90_cm": 67.2635
+        },
+        "slots_only": {
+          "n": 975,
+          "ade_cm": 31.1102,
+          "fde_cm": 70.028,
+          "pooled_ade_cm": 35.2224,
+          "pooled_p90_cm": 67.0022
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.5291,
+          "ci95_cm": [
+            0.2575,
+            0.8264
+          ],
+          "pooled_ade_cm": 0.4756,
+          "pooled_ci95_cm": [
+            0.1946,
+            0.7581
+          ],
+          "seed_delta_cm": [
+            0.6004,
+            0.3094,
+            0.7126,
+            0.411,
+            0.6121
+          ],
+          "better_over_1cm": 165,
+          "worse_over_1cm": 211,
+          "site_delta_cm": {
+            "america_crossroad": 0.6609,
+            "italy_park": 0.0447,
+            "japan_crossroad": -0.0777,
+            "thailand_street": 1.4884
+          },
+          "fde_cm": 0.8753,
+          "fde_ci95_cm": [
+            0.3515,
+            1.5015
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.5323,
+          "ci95_cm": [
+            0.23,
+            0.8541
+          ],
+          "pooled_ade_cm": 0.4304,
+          "pooled_ci95_cm": [
+            0.1514,
+            0.722
+          ],
+          "seed_delta_cm": [
+            0.6473,
+            0.3076,
+            0.7549,
+            0.3649,
+            0.5868
+          ],
+          "better_over_1cm": 164,
+          "worse_over_1cm": 194,
+          "site_delta_cm": {
+            "america_crossroad": 0.5436,
+            "italy_park": 0.0407,
+            "japan_crossroad": -0.1095,
+            "thailand_street": 1.6544
+          },
+          "fde_cm": 0.9047,
+          "fde_ci95_cm": [
+            0.3074,
+            1.5863
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.0032,
+          "ci95_cm": [
+            -0.0458,
+            0.0402
+          ],
+          "pooled_ade_cm": 0.0452,
+          "pooled_ci95_cm": [
+            -0.0048,
+            0.0825
+          ],
+          "seed_delta_cm": [
+            -0.0469,
+            0.0017,
+            -0.0423,
+            0.0462,
+            0.0252
+          ],
+          "better_over_1cm": 22,
+          "worse_over_1cm": 36,
+          "site_delta_cm": {
+            "america_crossroad": 0.1173,
+            "italy_park": 0.004,
+            "japan_crossroad": 0.0318,
+            "thailand_street": -0.1659
+          },
+          "fde_cm": -0.0294,
+          "fde_ci95_cm": [
+            -0.1354,
+            0.0812
+          ]
+        }
+      }
+    },
+    "start_eligible": {
+      "n": 178,
+      "n_clips": 28,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 178,
+          "ade_cm": 23.761,
+          "fde_cm": 59.2934,
+          "pooled_ade_cm": 23.6922,
+          "pooled_p90_cm": 70.1864
+        },
+        "no_labels": {
+          "n": 178,
+          "ade_cm": 23.7514,
+          "fde_cm": 59.2684,
+          "pooled_ade_cm": 23.6765,
+          "pooled_p90_cm": 70.1864
+        },
+        "slots_only": {
+          "n": 178,
+          "ade_cm": 23.7556,
+          "fde_cm": 59.2739,
+          "pooled_ade_cm": 23.6843,
+          "pooled_p90_cm": 70.1864
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.0096,
+          "ci95_cm": [
+            -0.0025,
+            0.0212
+          ],
+          "pooled_ade_cm": 0.0156,
+          "pooled_ci95_cm": [
+            -0.0028,
+            0.0343
+          ],
+          "seed_delta_cm": [
+            -0.0113,
+            0.0126,
+            0.0269,
+            0.0033,
+            0.0163
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.0314,
+            "italy_park": 0.0115,
+            "japan_crossroad": -0.0005,
+            "thailand_street": -0.0042
+          },
+          "fde_cm": 0.025,
+          "fde_ci95_cm": [
+            -0.0036,
+            0.0581
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.0054,
+          "ci95_cm": [
+            -0.0039,
+            0.0152
+          ],
+          "pooled_ade_cm": 0.0079,
+          "pooled_ci95_cm": [
+            -0.0052,
+            0.0198
+          ],
+          "seed_delta_cm": [
+            -0.0132,
+            0.0077,
+            0.0212,
+            -0.0004,
+            0.0115
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.0156,
+            "italy_park": 0.0106,
+            "japan_crossroad": -0.001,
+            "thailand_street": -0.0038
+          },
+          "fde_cm": 0.0194,
+          "fde_ci95_cm": [
+            -0.0087,
+            0.0472
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": 0.0042,
+          "ci95_cm": [
+            0.0006,
+            0.0064
+          ],
+          "pooled_ade_cm": 0.0078,
+          "pooled_ci95_cm": [
+            0.0006,
+            0.0151
+          ],
+          "seed_delta_cm": [
+            0.0019,
+            0.0049,
+            0.0057,
+            0.0037,
+            0.0048
+          ],
+          "better_over_1cm": 0,
+          "worse_over_1cm": 0,
+          "site_delta_cm": {
+            "america_crossroad": 0.0158,
+            "italy_park": 0.001,
+            "japan_crossroad": 0.0004,
+            "thailand_street": -0.0004
+          },
+          "fde_cm": 0.0055,
+          "fde_ci95_cm": [
+            0.001,
+            0.0116
+          ]
+        }
+      }
+    },
+    "stop_eligible": {
+      "n": 1139,
+      "n_clips": 46,
+      "n_sites": 4,
+      "models": {
+        "full": {
+          "n": 1139,
+          "ade_cm": 48.5126,
+          "fde_cm": 105.7802,
+          "pooled_ade_cm": 66.1122,
+          "pooled_p90_cm": 138.747
+        },
+        "no_labels": {
+          "n": 1139,
+          "ade_cm": 47.7441,
+          "fde_cm": 104.6669,
+          "pooled_ade_cm": 65.3376,
+          "pooled_p90_cm": 138.6403
+        },
+        "slots_only": {
+          "n": 1139,
+          "ade_cm": 47.7045,
+          "fde_cm": 104.4963,
+          "pooled_ade_cm": 65.3187,
+          "pooled_p90_cm": 138.0258
+        }
+      },
+      "contrasts": {
+        "full_minus_no_labels": {
+          "ade_cm": 0.7684,
+          "ci95_cm": [
+            0.4471,
+            1.1075
+          ],
+          "pooled_ade_cm": 0.7746,
+          "pooled_ci95_cm": [
+            0.3643,
+            1.146
+          ],
+          "seed_delta_cm": [
+            0.8536,
+            0.5861,
+            1.157,
+            0.5728,
+            0.6728
+          ],
+          "better_over_1cm": 288,
+          "worse_over_1cm": 337,
+          "site_delta_cm": {
+            "america_crossroad": 0.999,
+            "italy_park": 0.4679,
+            "japan_crossroad": 0.0685,
+            "thailand_street": 1.5384
+          },
+          "fde_cm": 1.1134,
+          "fde_ci95_cm": [
+            0.5523,
+            1.7833
+          ]
+        },
+        "full_minus_slots_only": {
+          "ade_cm": 0.8081,
+          "ci95_cm": [
+            0.4367,
+            1.1655
+          ],
+          "pooled_ade_cm": 0.7935,
+          "pooled_ci95_cm": [
+            0.3233,
+            1.1594
+          ],
+          "seed_delta_cm": [
+            0.9284,
+            0.6288,
+            1.243,
+            0.5238,
+            0.7167
+          ],
+          "better_over_1cm": 270,
+          "worse_over_1cm": 320,
+          "site_delta_cm": {
+            "america_crossroad": 1.0178,
+            "italy_park": 0.4891,
+            "japan_crossroad": 0.0342,
+            "thailand_street": 1.6914
+          },
+          "fde_cm": 1.2839,
+          "fde_ci95_cm": [
+            0.5913,
+            1.9793
+          ]
+        },
+        "slots_only_minus_no_labels": {
+          "ade_cm": -0.0397,
+          "ci95_cm": [
+            -0.0957,
+            0.0523
+          ],
+          "pooled_ade_cm": -0.0189,
+          "pooled_ci95_cm": [
+            -0.087,
+            0.069
+          ],
+          "seed_delta_cm": [
+            -0.0748,
+            -0.0427,
+            -0.086,
+            0.049,
+            -0.0439
+          ],
+          "better_over_1cm": 95,
+          "worse_over_1cm": 101,
+          "site_delta_cm": {
+            "america_crossroad": -0.0188,
+            "italy_park": -0.0212,
+            "japan_crossroad": 0.0343,
+            "thailand_street": -0.153
+          },
+          "fde_cm": -0.1705,
+          "fde_ci95_cm": [
+            -0.3193,
+            0.0785
+          ]
+        }
+      }
+    }
+  },
+  "action_diagnostics": {
+    "start": {
+      "eligible": 178,
+      "positive": 49,
+      "pooled_fraction": 0.2752808988764045,
+      "full": {
+        "mean_pooled_ap": 0.26687
+      },
+      "motion_only": {
+        "mean_pooled_ap": 0.23978
+      }
+    },
+    "stop": {
+      "eligible": 1139,
+      "positive": 53,
+      "pooled_fraction": 0.046532045654082525,
+      "full": {
+        "mean_pooled_ap": 0.08134
+      },
+      "motion_only": {
+        "mean_pooled_ap": 0.11484
+      }
+    },
+    "left": {
+      "eligible": 1482,
+      "positive": 214,
+      "pooled_fraction": 0.14439946018893388,
+      "full": {
+        "mean_pooled_ap": 0.35301
+      },
+      "motion_only": {
+        "mean_pooled_ap": 0.43518
+      }
+    },
+    "right": {
+      "eligible": 1482,
+      "positive": 208,
+      "pooled_fraction": 0.14035087719298245,
+      "full": {
+        "mean_pooled_ap": 0.34639
+      },
+      "motion_only": {
+        "mean_pooled_ap": 0.37932
+      }
+    },
+    "none_of_four": {
+      "eligible": 1482,
+      "positive": 975,
+      "pooled_fraction": 0.6578947368421053,
+      "full": {
+        "mean_pooled_ap": 0.74513
+      },
+      "motion_only": {
+        "mean_pooled_ap": 0.73029
+      }
+    },
+    "turn_detection": {
+      "all_1482": {
+        "n": 1482,
+        "positive": 422,
+        "positive_fraction": 0.28475033738191635,
+        "rule": "maximum of left and right logits, average precision, no threshold",
+        "full": 0.5645497302597707,
+        "motion_only": 0.5633466661253067
+      },
+      "explicit_118": {
+        "n": 118,
+        "positive": 55,
+        "positive_fraction": 0.4661016949152542,
+        "rule": "maximum of left and right logits, average precision, no threshold",
+        "full": 0.8391459204320084,
+        "motion_only": 0.8947588052721234
+      }
+    },
+    "known_turn_direction": {
+      "all_1482": {
+        "full": {
+          "n": 422,
+          "left": 214,
+          "right": 208,
+          "balanced_accuracy": 0.7296549245147377,
+          "accuracy": 0.7298578199052133
+        },
+        "motion_only": {
+          "n": 422,
+          "left": 214,
+          "right": 208,
+          "balanced_accuracy": 0.6983824586628324,
+          "accuracy": 0.6985781990521327
+        }
+      },
+      "turn_55": {
+        "full": {
+          "n": 55,
+          "left": 25,
+          "right": 30,
+          "balanced_accuracy": 0.8873333333333333,
+          "accuracy": 0.8836363636363637
+        },
+        "motion_only": {
+          "n": 55,
+          "left": 25,
+          "right": 30,
+          "balanced_accuracy": 0.9299999999999999,
+          "accuracy": 0.9272727272727272
+        }
+      }
+    }
+  }
+}

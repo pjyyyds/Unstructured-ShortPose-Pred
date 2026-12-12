@@ -1,0 +1,9267 @@
+{
+  "method": "ViTE (AAAI 2026) official inference architecture, PINNS single-head adapter",
+  "upstream": "https://github.com/Carrotsniper/ViTE-AAAI2026/tree/04370e2e9d3184de1f88f556010fb04b389364cf",
+  "paper": "https://arxiv.org/abs/2511.12214",
+  "upstream_sha256": {
+    "model/ViTE_model.py": "5102c45e17b39968760fddca923fc764d229e6031a501f9b3a374fd0caf0a06e",
+    "configs/ethucy.yaml": "79d59ef3570461852dda29bdfc1f9a17ad5ee9949172156b6c1432efec8d1593",
+    "utils/RT_layer.py": "5a1c623a602ae51a00e9dc39a919abab7f63f4c1c6f1474c9057d492b38e6836"
+  },
+  "publication": "https://www.hubertshum.com/pbl_aaai2026trajectory.htm",
+  "n_observed_ped_neighbors_0_1_2plus": [
+    69,
+    128,
+    1285
+  ],
+  "torch": "2.10.0",
+  "torch_geometric": "2.8.1",
+  "seeds": [
+    42,
+    1024,
+    2025,
+    3407,
+    4096
+  ],
+  "adaptation": [
+    "Released source provides test code only. New training here. No paper scores or paper checkpoints.",
+    "ETH/UCY YAML 8->12, K=20 changed to 5->30 at 10 Hz, K=1. Deterministic output, no oracle selection.",
+    "Original velocity input and cumulative decoder. Duplicate first displacement. Align to ego chord, scale relative coordinates by 4, invert for scoring.",
+    "CPU only. Vectorize disjoint graph and virtual edges. Check base-forward parity and batch invariance on N=1..3.",
+    "Social: target plus up to two nearest other pedestrians within 10m at t0, requiring five real past steps. No padding, no future selection or neighbor supervision. Solo: only target. No pose or car inputs.",
+    "Group equal-size graphs. Four disjoint site holdouts. 30 fixed epochs AdamW lr .002 to .0001 cosine, decay .0001, grad clip 1, batch 128, equal-site weighted focal ADE + .25 FDE in meters, .01 router loss.",
+    "Wave 107 pure_motion is trajectory only. Full ip has additional sensor inputs. Wave 108 tuned CV grid selected on the three source sites only."
+  ],
+  "protocol": "Centimeters [ADE,FDE] over 3s. Equal contributing sites and pooled separately. Differences first minus second. Errors averaged over seeds per window. 95% paired percentile CIs, 10,000 resamples of calibration groups within sites. Sites with one condition contribute no resampling variance. Null CI if all such. Turn-55 is a post-hoc diagnostic using future labels only for scoring. Exploratory, no adjustment for multiplicity or reuse of these sites.",
+  "groups": {
+    "all_1482": {
+      "n": 1482,
+      "n_conditions": 22,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 4,
+        "japan_crossroad": 5,
+        "thailand_street": 6
+      },
+      "site_counts": {
+        "america_crossroad": 816,
+        "italy_park": 84,
+        "japan_crossroad": 432,
+        "thailand_street": 150
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            44.191,
+            98.4748
+          ],
+          "pooled": [
+            58.6006,
+            121.3723
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            45.427,
+            101.6654
+          ],
+          "pooled": [
+            61.1614,
+            128.1917
+          ]
+        },
+        "solo": {
+          "macro": [
+            48.2286,
+            104.1073
+          ],
+          "pooled": [
+            64.854,
+            131.1335
+          ]
+        },
+        "social": {
+          "macro": [
+            48.4704,
+            104.1455
+          ],
+          "pooled": [
+            64.7362,
+            130.6024
+          ]
+        },
+        "cv": {
+          "macro": [
+            48.3874,
+            110.4559
+          ],
+          "pooled": [
+            66.117,
+            141.4915
+          ]
+        },
+        "tuned": {
+          "macro": [
+            42.9559,
+            96.3353
+          ],
+          "pooled": [
+            55.981,
+            117.9063
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -4.2794,
+            -5.6707
+          ],
+          "macro_ci": [
+            [
+              -5.7678,
+              -2.0561
+            ],
+            [
+              -8.275,
+              -1.855
+            ]
+          ],
+          "pooled": [
+            -6.1356,
+            -9.2301
+          ],
+          "pooled_ci": [
+            [
+              -8.3519,
+              -2.6745
+            ],
+            [
+              -12.7314,
+              -3.3385
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -7.902,
+              -12.2909
+            ],
+            "italy_park": [
+              -3.8125,
+              -4.3954
+            ],
+            "japan_crossroad": [
+              -5.3697,
+              -8.4431
+            ],
+            "thailand_street": [
+              -0.0336,
+              2.4466
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.1505,
+              -5.7487
+            ],
+            [
+              -4.9558,
+              -7.0992
+            ],
+            [
+              -4.1019,
+              -5.1625
+            ],
+            [
+              -4.356,
+              -5.4972
+            ],
+            [
+              -3.8329,
+              -4.846
+            ]
+          ],
+          "wins_gt_1cm": 877,
+          "losses_gt_1cm": 432
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -2.8017,
+            -2.4419
+          ],
+          "macro_ci": [
+            [
+              -3.5971,
+              -1.4093
+            ],
+            [
+              -3.6698,
+              -0.5256
+            ]
+          ],
+          "pooled": [
+            -3.6926,
+            -2.9418
+          ],
+          "pooled_ci": [
+            [
+              -5.212,
+              -1.5783
+            ],
+            [
+              -4.0536,
+              -1.0409
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.1554,
+              -3.8066
+            ],
+            "italy_park": [
+              -3.1966,
+              -3.9768
+            ],
+            "japan_crossroad": [
+              -2.0172,
+              -2.2052
+            ],
+            "thailand_street": [
+              -0.8375,
+              0.2211
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.8212,
+              -2.0743
+            ],
+            [
+              -2.7209,
+              -2.6164
+            ],
+            [
+              -2.6506,
+              -2.3313
+            ],
+            [
+              -3.1596,
+              -3.0327
+            ],
+            [
+              -2.6561,
+              -2.1547
+            ]
+          ],
+          "wins_gt_1cm": 757,
+          "losses_gt_1cm": 392
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.2418,
+            0.0382
+          ],
+          "macro_ci": [
+            [
+              -0.4089,
+              1.1494
+            ],
+            [
+              -1.2544,
+              1.7702
+            ]
+          ],
+          "pooled": [
+            -0.1179,
+            -0.5311
+          ],
+          "pooled_ci": [
+            [
+              -1.0002,
+              1.3247
+            ],
+            [
+              -2.0999,
+              1.9921
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.2392,
+              -2.544
+            ],
+            "italy_park": [
+              0.0329,
+              -0.2055
+            ],
+            "japan_crossroad": [
+              1.8005,
+              3.0879
+            ],
+            "thailand_street": [
+              0.3731,
+              -0.1856
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.1768,
+              -0.3084
+            ],
+            [
+              0.6275,
+              0.4502
+            ],
+            [
+              0.4258,
+              0.2221
+            ],
+            [
+              0.0601,
+              -0.1809
+            ],
+            [
+              0.2725,
+              0.008
+            ]
+          ],
+          "wins_gt_1cm": 521,
+          "losses_gt_1cm": 402
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -3.0435,
+            -2.4801
+          ],
+          "macro_ci": [
+            [
+              -4.2569,
+              -1.6278
+            ],
+            [
+              -4.497,
+              -0.4146
+            ]
+          ],
+          "pooled": [
+            -3.5747,
+            -2.4107
+          ],
+          "pooled_ci": [
+            [
+              -4.8419,
+              -1.6741
+            ],
+            [
+              -4.7245,
+              -0.6312
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.9162,
+              -1.2626
+            ],
+            "italy_park": [
+              -3.2294,
+              -3.7713
+            ],
+            "japan_crossroad": [
+              -3.8177,
+              -5.2932
+            ],
+            "thailand_street": [
+              -1.2105,
+              0.4067
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.6444,
+              -1.7658
+            ],
+            [
+              -3.3483,
+              -3.0666
+            ],
+            [
+              -3.0764,
+              -2.5535
+            ],
+            [
+              -3.2197,
+              -2.8518
+            ],
+            [
+              -2.9285,
+              -2.1627
+            ]
+          ],
+          "wins_gt_1cm": 770,
+          "losses_gt_1cm": 481
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -5.5146,
+            -7.8102
+          ],
+          "macro_ci": [
+            [
+              -7.2527,
+              -2.171
+            ],
+            [
+              -10.5624,
+              -2.9848
+            ]
+          ],
+          "pooled": [
+            -8.7552,
+            -12.6962
+          ],
+          "pooled_ci": [
+            [
+              -13.2493,
+              -2.2501
+            ],
+            [
+              -19.0053,
+              -3.2632
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -13.0012,
+              -18.6397
+            ],
+            "italy_park": [
+              -3.6731,
+              -3.8199
+            ],
+            "japan_crossroad": [
+              -4.4329,
+              -6.9777
+            ],
+            "thailand_street": [
+              -0.9511,
+              -1.8038
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.341,
+              -7.7141
+            ],
+            [
+              -5.9032,
+              -8.5079
+            ],
+            [
+              -5.2911,
+              -7.3119
+            ],
+            [
+              -5.6406,
+              -8.0206
+            ],
+            [
+              -5.3971,
+              -7.4968
+            ]
+          ],
+          "wins_gt_1cm": 811,
+          "losses_gt_1cm": 508
+        },
+        "cv_vs_social": {
+          "macro": [
+            -0.0831,
+            6.3104
+          ],
+          "macro_ci": [
+            [
+              -2.4449,
+              1.3896
+            ],
+            [
+              -0.6752,
+              9.6908
+            ]
+          ],
+          "pooled": [
+            1.3809,
+            10.8891
+          ],
+          "pooled_ci": [
+            [
+              -3.5594,
+              4.7559
+            ],
+            [
+              -3.1665,
+              21.4164
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              4.9775,
+              21.216
+            ],
+            "italy_park": [
+              -0.656,
+              4.8772
+            ],
+            "japan_crossroad": [
+              -4.4752,
+              -5.165
+            ],
+            "thailand_street": [
+              -0.1785,
+              4.3133
+            ]
+          },
+          "by_seed_macro": [
+            [
+              0.0906,
+              6.4065
+            ],
+            [
+              -0.4716,
+              5.6127
+            ],
+            [
+              0.1404,
+              6.8087
+            ],
+            [
+              -0.2091,
+              6.1
+            ],
+            [
+              0.0345,
+              6.6238
+            ]
+          ],
+          "wins_gt_1cm": 763,
+          "losses_gt_1cm": 568
+        }
+      }
+    },
+    "explicit_118": {
+      "n": 118,
+      "n_conditions": 12,
+      "conditions_by_site": {
+        "america_crossroad": 6,
+        "italy_park": 1,
+        "japan_crossroad": 4,
+        "thailand_street": 1
+      },
+      "site_counts": {
+        "america_crossroad": 93,
+        "italy_park": 1,
+        "japan_crossroad": 23,
+        "thailand_street": 1
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            51.6026,
+            109.5402
+          ],
+          "pooled": [
+            107.7029,
+            196.5782
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            54.7774,
+            118.3381
+          ],
+          "pooled": [
+            114.0646,
+            213.5837
+          ]
+        },
+        "solo": {
+          "macro": [
+            63.3754,
+            133.8142
+          ],
+          "pooled": [
+            137.3628,
+            252.7822
+          ]
+        },
+        "social": {
+          "macro": [
+            64.1999,
+            136.7298
+          ],
+          "pooled": [
+            134.738,
+            247.1035
+          ]
+        },
+        "cv": {
+          "macro": [
+            56.8901,
+            121.9945
+          ],
+          "pooled": [
+            125.4145,
+            239.5157
+          ]
+        },
+        "tuned": {
+          "macro": [
+            49.8332,
+            108.4971
+          ],
+          "pooled": [
+            101.9019,
+            192.7778
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -12.5973,
+            -27.1896
+          ],
+          "macro_ci": [
+            [
+              -15.3228,
+              -4.9426
+            ],
+            [
+              -32.7662,
+              -12.4875
+            ]
+          ],
+          "pooled": [
+            -27.0351,
+            -50.5253
+          ],
+          "pooled_ci": [
+            [
+              -39.1303,
+              -3.5831
+            ],
+            [
+              -74.9931,
+              -4.755
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -33.218,
+              -62.5492
+            ],
+            "italy_park": [
+              -0.3588,
+              -4.0777
+            ],
+            "japan_crossroad": [
+              -3.8044,
+              -4.4864
+            ],
+            "thailand_street": [
+              -13.008,
+              -37.6452
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -10.6844,
+              -23.3557
+            ],
+            [
+              -13.856,
+              -29.1657
+            ],
+            [
+              -10.6905,
+              -23.3269
+            ],
+            [
+              -13.5705,
+              -28.486
+            ],
+            [
+              -14.1851,
+              -31.6137
+            ]
+          ],
+          "wins_gt_1cm": 88,
+          "losses_gt_1cm": 23
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -8.5979,
+            -15.4761
+          ],
+          "macro_ci": [
+            [
+              -11.1944,
+              -1.5526
+            ],
+            [
+              -20.5645,
+              -2.11
+            ]
+          ],
+          "pooled": [
+            -23.2982,
+            -39.1984
+          ],
+          "pooled_ci": [
+            [
+              -34.8842,
+              -1.1525
+            ],
+            [
+              -61.1205,
+              1.972
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -29.2259,
+              -49.4267
+            ],
+            "italy_park": [
+              -0.8069,
+              -1.8886
+            ],
+            "japan_crossroad": [
+              -1.1822,
+              -0.7387
+            ],
+            "thailand_street": [
+              -3.1767,
+              -9.8503
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.934,
+              -16.0217
+            ],
+            [
+              -7.7641,
+              -14.3528
+            ],
+            [
+              -6.7841,
+              -11.9013
+            ],
+            [
+              -10.1402,
+              -18.2319
+            ],
+            [
+              -9.3673,
+              -16.8726
+            ]
+          ],
+          "wins_gt_1cm": 85,
+          "losses_gt_1cm": 18
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.8246,
+            2.9156
+          ],
+          "macro_ci": [
+            [
+              -0.007,
+              1.8546
+            ],
+            [
+              0.9011,
+              4.9268
+            ]
+          ],
+          "pooled": [
+            -2.6248,
+            -5.6787
+          ],
+          "pooled_ci": [
+            [
+              -3.8398,
+              1.2494
+            ],
+            [
+              -8.6509,
+              1.6632
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.7638,
+              -7.7496
+            ],
+            "italy_park": [
+              -3.0341,
+              -3.8947
+            ],
+            "japan_crossroad": [
+              1.5113,
+              1.4192
+            ],
+            "thailand_street": [
+              8.5848,
+              21.8874
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.3577,
+              -1.4227
+            ],
+            [
+              2.6167,
+              4.9509
+            ],
+            [
+              1.2382,
+              4.2622
+            ],
+            [
+              0.451,
+              2.3447
+            ],
+            [
+              1.1746,
+              4.4428
+            ]
+          ],
+          "wins_gt_1cm": 63,
+          "losses_gt_1cm": 23
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -9.4225,
+            -18.3917
+          ],
+          "macro_ci": [
+            [
+              -12.034,
+              -2.241
+            ],
+            [
+              -23.5753,
+              -3.7087
+            ]
+          ],
+          "pooled": [
+            -20.6734,
+            -33.5198
+          ],
+          "pooled_ci": [
+            [
+              -31.7586,
+              0.9682
+            ],
+            [
+              -54.8146,
+              10.0816
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -25.4621,
+              -41.6771
+            ],
+            "italy_park": [
+              2.2272,
+              2.0061
+            ],
+            "japan_crossroad": [
+              -2.6935,
+              -2.1579
+            ],
+            "thailand_street": [
+              -11.7615,
+              -31.7377
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -7.5763,
+              -14.599
+            ],
+            [
+              -10.3807,
+              -19.3037
+            ],
+            [
+              -8.0223,
+              -16.1634
+            ],
+            [
+              -10.5912,
+              -20.5767
+            ],
+            [
+              -10.5419,
+              -21.3154
+            ]
+          ],
+          "wins_gt_1cm": 81,
+          "losses_gt_1cm": 31
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -14.3667,
+            -28.2327
+          ],
+          "macro_ci": [
+            [
+              -15.7137,
+              -4.3364
+            ],
+            [
+              -30.4624,
+              -12.2287
+            ]
+          ],
+          "pooled": [
+            -32.836,
+            -54.3257
+          ],
+          "pooled_ci": [
+            [
+              -40.9321,
+              -2.3612
+            ],
+            [
+              -67.8403,
+              -4.7223
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -40.7117,
+              -67.4407
+            ],
+            "italy_park": [
+              -1.1964,
+              -5.391
+            ],
+            "japan_crossroad": [
+              -3.2597,
+              -4.2255
+            ],
+            "thailand_street": [
+              -12.2991,
+              -35.8735
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -12.8057,
+              -25.1175
+            ],
+            [
+              -15.7063,
+              -29.789
+            ],
+            [
+              -12.6,
+              -25.1396
+            ],
+            [
+              -15.4064,
+              -30.2158
+            ],
+            [
+              -15.3152,
+              -30.9016
+            ]
+          ],
+          "wins_gt_1cm": 89,
+          "losses_gt_1cm": 21
+        },
+        "cv_vs_social": {
+          "macro": [
+            -7.3098,
+            -14.7353
+          ],
+          "macro_ci": [
+            [
+              -9.6903,
+              0.0841
+            ],
+            [
+              -19.7369,
+              0.681
+            ]
+          ],
+          "pooled": [
+            -9.3235,
+            -7.5878
+          ],
+          "pooled_ci": [
+            [
+              -18.0179,
+              11.1941
+            ],
+            [
+              -23.4528,
+              33.5299
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -10.6489,
+              -7.6598
+            ],
+            "italy_park": [
+              -0.2437,
+              -3.8609
+            ],
+            "japan_crossroad": [
+              -4.147,
+              -5.9872
+            ],
+            "thailand_street": [
+              -14.1998,
+              -41.4332
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.7488,
+              -11.6201
+            ],
+            [
+              -8.6495,
+              -16.2916
+            ],
+            [
+              -5.5431,
+              -11.6421
+            ],
+            [
+              -8.3495,
+              -16.7184
+            ],
+            [
+              -8.2583,
+              -17.4042
+            ]
+          ],
+          "wins_gt_1cm": 75,
+          "losses_gt_1cm": 36
+        }
+      }
+    },
+    "core_74": {
+      "n": 74,
+      "n_conditions": 11,
+      "conditions_by_site": {
+        "america_crossroad": 5,
+        "italy_park": 1,
+        "japan_crossroad": 4,
+        "thailand_street": 1
+      },
+      "site_counts": {
+        "america_crossroad": 49,
+        "italy_park": 1,
+        "japan_crossroad": 23,
+        "thailand_street": 1
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            36.3497,
+            85.7615
+          ],
+          "pooled": [
+            52.6215,
+            109.3756
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            37.9104,
+            90.4618
+          ],
+          "pooled": [
+            53.879,
+            113.229
+          ]
+        },
+        "solo": {
+          "macro": [
+            43.0542,
+            99.6006
+          ],
+          "pooled": [
+            64.5038,
+            129.5604
+          ]
+        },
+        "social": {
+          "macro": [
+            44.4639,
+            103.4395
+          ],
+          "pooled": [
+            64.1062,
+            127.5587
+          ]
+        },
+        "cv": {
+          "macro": [
+            35.9904,
+            84.9646
+          ],
+          "pooled": [
+            52.4887,
+            110.1088
+          ]
+        },
+        "tuned": {
+          "macro": [
+            36.4176,
+            86.2308
+          ],
+          "pooled": [
+            52.6934,
+            110.2298
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -8.1142,
+            -17.678
+          ],
+          "macro_ci": [
+            [
+              -8.6509,
+              -4.726
+            ],
+            [
+              -19.0945,
+              -12.9022
+            ]
+          ],
+          "pooled": [
+            -11.4846,
+            -18.1831
+          ],
+          "pooled_ci": [
+            [
+              -14.9182,
+              -3.3289
+            ],
+            [
+              -24.079,
+              -5.4058
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.2855,
+              -24.5028
+            ],
+            "italy_park": [
+              -0.3588,
+              -4.0777
+            ],
+            "japan_crossroad": [
+              -3.8044,
+              -4.4864
+            ],
+            "thailand_street": [
+              -13.008,
+              -37.6452
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.1283,
+              -17.7334
+            ],
+            [
+              -7.5214,
+              -15.8648
+            ],
+            [
+              -7.5138,
+              -16.9283
+            ],
+            [
+              -8.247,
+              -17.0942
+            ],
+            [
+              -9.1606,
+              -20.7695
+            ]
+          ],
+          "wins_gt_1cm": 49,
+          "losses_gt_1cm": 18
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -5.1438,
+            -9.1388
+          ],
+          "macro_ci": [
+            [
+              -6.2624,
+              -1.3791
+            ],
+            [
+              -11.6307,
+              -3.2538
+            ]
+          ],
+          "pooled": [
+            -10.6248,
+            -16.3315
+          ],
+          "pooled_ci": [
+            [
+              -14.6978,
+              -0.9551
+            ],
+            [
+              -23.339,
+              -0.822
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.4094,
+              -24.0775
+            ],
+            "italy_park": [
+              -0.8069,
+              -1.8886
+            ],
+            "japan_crossroad": [
+              -1.1822,
+              -0.7387
+            ],
+            "thailand_street": [
+              -3.1767,
+              -9.8503
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.1284,
+              -9.4033
+            ],
+            [
+              -4.5079,
+              -7.957
+            ],
+            [
+              -4.3318,
+              -7.4071
+            ],
+            [
+              -5.9444,
+              -10.4375
+            ],
+            [
+              -5.8065,
+              -10.4889
+            ]
+          ],
+          "wins_gt_1cm": 48,
+          "losses_gt_1cm": 11
+        },
+        "social_vs_solo": {
+          "macro": [
+            1.4097,
+            3.8389
+          ],
+          "macro_ci": [
+            [
+              0.3132,
+              1.9737
+            ],
+            [
+              1.3725,
+              5.0821
+            ]
+          ],
+          "pooled": [
+            -0.3977,
+            -2.0017
+          ],
+          "pooled_ci": [
+            [
+              -2.5051,
+              1.4415
+            ],
+            [
+              -6.7377,
+              1.8407
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.4232,
+              -4.0564
+            ],
+            "italy_park": [
+              -3.0341,
+              -3.8947
+            ],
+            "japan_crossroad": [
+              1.5113,
+              1.4192
+            ],
+            "thailand_street": [
+              8.5848,
+              21.8874
+            ]
+          },
+          "by_seed_macro": [
+            [
+              1.2888,
+              3.1212
+            ],
+            [
+              1.4706,
+              2.9764
+            ],
+            [
+              1.7251,
+              5.1055
+            ],
+            [
+              0.9894,
+              3.0486
+            ],
+            [
+              1.5747,
+              4.9427
+            ]
+          ],
+          "wins_gt_1cm": 31,
+          "losses_gt_1cm": 20
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -6.5535,
+            -12.9777
+          ],
+          "macro_ci": [
+            [
+              -7.124,
+              -3.0979
+            ],
+            [
+              -14.0034,
+              -7.8795
+            ]
+          ],
+          "pooled": [
+            -10.2271,
+            -14.3297
+          ],
+          "pooled_ci": [
+            [
+              -13.4529,
+              -2.0616
+            ],
+            [
+              -19.2274,
+              -2.1843
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -13.9862,
+              -20.0212
+            ],
+            "italy_park": [
+              2.2272,
+              2.0061
+            ],
+            "japan_crossroad": [
+              -2.6935,
+              -2.1579
+            ],
+            "thailand_street": [
+              -11.7615,
+              -31.7377
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -6.4172,
+              -12.5245
+            ],
+            [
+              -5.9784,
+              -10.9335
+            ],
+            [
+              -6.0569,
+              -12.5126
+            ],
+            [
+              -6.9338,
+              -13.4861
+            ],
+            [
+              -7.3812,
+              -15.4316
+            ]
+          ],
+          "wins_gt_1cm": 46,
+          "losses_gt_1cm": 23
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -8.0463,
+            -17.2087
+          ],
+          "macro_ci": [
+            [
+              -8.6215,
+              -4.499
+            ],
+            [
+              -18.4856,
+              -13.1045
+            ]
+          ],
+          "pooled": [
+            -11.4128,
+            -17.3289
+          ],
+          "pooled_ci": [
+            [
+              -14.8909,
+              -2.838
+            ],
+            [
+              -22.3415,
+              -5.7436
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.4302,
+              -23.3446
+            ],
+            "italy_park": [
+              -1.1964,
+              -5.391
+            ],
+            "japan_crossroad": [
+              -3.2597,
+              -4.2255
+            ],
+            "thailand_street": [
+              -12.2991,
+              -35.8735
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.1094,
+              -17.1448
+            ],
+            [
+              -7.5573,
+              -15.3058
+            ],
+            [
+              -7.5212,
+              -16.5741
+            ],
+            [
+              -8.2123,
+              -17.3585
+            ],
+            [
+              -8.8315,
+              -19.66
+            ]
+          ],
+          "wins_gt_1cm": 49,
+          "losses_gt_1cm": 18
+        },
+        "cv_vs_social": {
+          "macro": [
+            -8.4735,
+            -18.4749
+          ],
+          "macro_ci": [
+            [
+              -9.1178,
+              -5.3452
+            ],
+            [
+              -20.3165,
+              -14.9959
+            ]
+          ],
+          "pooled": [
+            -11.6175,
+            -17.4499
+          ],
+          "pooled_ci": [
+            [
+              -14.7918,
+              -3.7584
+            ],
+            [
+              -21.9551,
+              -7.4347
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.3035,
+              -22.6182
+            ],
+            "italy_park": [
+              -0.2437,
+              -3.8609
+            ],
+            "japan_crossroad": [
+              -4.147,
+              -5.9872
+            ],
+            "thailand_street": [
+              -14.1998,
+              -41.4332
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.5365,
+              -18.411
+            ],
+            [
+              -7.9845,
+              -16.572
+            ],
+            [
+              -7.9483,
+              -17.8404
+            ],
+            [
+              -8.6395,
+              -18.6248
+            ],
+            [
+              -9.2586,
+              -20.9263
+            ]
+          ],
+          "wins_gt_1cm": 50,
+          "losses_gt_1cm": 19
+        }
+      }
+    },
+    "car_99": {
+      "n": 99,
+      "n_conditions": 18,
+      "conditions_by_site": {
+        "america_crossroad": 6,
+        "italy_park": 3,
+        "japan_crossroad": 4,
+        "thailand_street": 5
+      },
+      "site_counts": {
+        "america_crossroad": 36,
+        "italy_park": 13,
+        "japan_crossroad": 33,
+        "thailand_street": 17
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            55.8616,
+            123.6943
+          ],
+          "pooled": [
+            63.0565,
+            135.3228
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            57.5152,
+            128.3242
+          ],
+          "pooled": [
+            65.4407,
+            142.4279
+          ]
+        },
+        "solo": {
+          "macro": [
+            65.5918,
+            137.028
+          ],
+          "pooled": [
+            76.7255,
+            154.3365
+          ]
+        },
+        "social": {
+          "macro": [
+            66.5666,
+            138.4969
+          ],
+          "pooled": [
+            77.2917,
+            155.3839
+          ]
+        },
+        "cv": {
+          "macro": [
+            64.1206,
+            144.8726
+          ],
+          "pooled": [
+            72.9256,
+            160.7566
+          ]
+        },
+        "tuned": {
+          "macro": [
+            56.3111,
+            122.6926
+          ],
+          "pooled": [
+            63.6405,
+            134.4374
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -10.705,
+            -14.8026
+          ],
+          "macro_ci": [
+            [
+              -16.7481,
+              -0.8275
+            ],
+            [
+              -22.8065,
+              -1.957
+            ]
+          ],
+          "pooled": [
+            -14.2352,
+            -20.0611
+          ],
+          "pooled_ci": [
+            [
+              -29.9816,
+              -0.478
+            ],
+            [
+              -39.2755,
+              -2.6003
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -34.5543,
+              -46.0142
+            ],
+            "italy_park": [
+              -4.0746,
+              -4.4514
+            ],
+            "japan_crossroad": [
+              -2.5696,
+              -7.6882
+            ],
+            "thailand_street": [
+              -1.6216,
+              -1.0568
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.6739,
+              -13.2286
+            ],
+            [
+              -11.588,
+              -16.7224
+            ],
+            [
+              -10.605,
+              -13.8167
+            ],
+            [
+              -10.4832,
+              -13.7878
+            ],
+            [
+              -11.175,
+              -16.4577
+            ]
+          ],
+          "wins_gt_1cm": 64,
+          "losses_gt_1cm": 24
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -8.0766,
+            -8.7038
+          ],
+          "macro_ci": [
+            [
+              -13.164,
+              0.4665
+            ],
+            [
+              -14.176,
+              1.1321
+            ]
+          ],
+          "pooled": [
+            -11.2848,
+            -11.9086
+          ],
+          "pooled_ci": [
+            [
+              -25.6281,
+              1.2555
+            ],
+            [
+              -26.3984,
+              1.6011
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -30.5111,
+              -30.8323
+            ],
+            "italy_park": [
+              -1.6344,
+              -3.0761
+            ],
+            "japan_crossroad": [
+              0.3243,
+              -0.8489
+            ],
+            "thailand_street": [
+              -0.4852,
+              -0.0579
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.1974,
+              -8.6831
+            ],
+            [
+              -7.8076,
+              -8.2494
+            ],
+            [
+              -7.2282,
+              -7.076
+            ],
+            [
+              -8.9235,
+              -10.4573
+            ],
+            [
+              -8.2263,
+              -9.0533
+            ]
+          ],
+          "wins_gt_1cm": 47,
+          "losses_gt_1cm": 24
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.9747,
+            1.4689
+          ],
+          "macro_ci": [
+            [
+              -0.5385,
+              3.3878
+            ],
+            [
+              -2.0287,
+              6.6396
+            ]
+          ],
+          "pooled": [
+            0.5662,
+            1.0475
+          ],
+          "pooled_ci": [
+            [
+              -1.3357,
+              3.3481
+            ],
+            [
+              -2.9042,
+              6.868
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.8946,
+              -3.2712
+            ],
+            "italy_park": [
+              2.7373,
+              3.7401
+            ],
+            "japan_crossroad": [
+              2.2949,
+              5.0577
+            ],
+            "thailand_street": [
+              0.7614,
+              0.349
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.2255,
+              -0.2779
+            ],
+            [
+              1.9975,
+              3.1152
+            ],
+            [
+              1.6256,
+              2.1865
+            ],
+            [
+              0.554,
+              0.5315
+            ],
+            [
+              0.9221,
+              1.7892
+            ]
+          ],
+          "wins_gt_1cm": 31,
+          "losses_gt_1cm": 31
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -9.0513,
+            -10.1727
+          ],
+          "macro_ci": [
+            [
+              -13.7628,
+              -1.1456
+            ],
+            [
+              -15.3174,
+              -1.3998
+            ]
+          ],
+          "pooled": [
+            -11.851,
+            -12.9561
+          ],
+          "pooled_ci": [
+            [
+              -24.7383,
+              -0.8874
+            ],
+            [
+              -24.8104,
+              -1.7018
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -28.6166,
+              -27.5612
+            ],
+            "italy_park": [
+              -4.3717,
+              -6.8162
+            ],
+            "japan_crossroad": [
+              -1.9706,
+              -5.9067
+            ],
+            "thailand_street": [
+              -1.2465,
+              -0.4069
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -7.972,
+              -8.4052
+            ],
+            [
+              -9.8051,
+              -11.3646
+            ],
+            [
+              -8.8538,
+              -9.2625
+            ],
+            [
+              -9.4775,
+              -10.9888
+            ],
+            [
+              -9.1484,
+              -10.8425
+            ]
+          ],
+          "wins_gt_1cm": 56,
+          "losses_gt_1cm": 25
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -10.2555,
+            -15.8043
+          ],
+          "macro_ci": [
+            [
+              -16.2637,
+              -0.3465
+            ],
+            [
+              -23.1076,
+              -3.622
+            ]
+          ],
+          "pooled": [
+            -13.6512,
+            -20.9465
+          ],
+          "pooled_ci": [
+            [
+              -29.5214,
+              0.2201
+            ],
+            [
+              -40.6433,
+              -3.465
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -33.6017,
+              -48.5798
+            ],
+            "italy_park": [
+              -4.2615,
+              -7.91
+            ],
+            "japan_crossroad": [
+              -2.0445,
+              -6.7274
+            ],
+            "thailand_street": [
+              -1.1141,
+              0.0001
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.4661,
+              -14.7336
+            ],
+            [
+              -11.1817,
+              -17.4242
+            ],
+            [
+              -9.7239,
+              -14.4728
+            ],
+            [
+              -10.5451,
+              -16.1907
+            ],
+            [
+              -10.3605,
+              -16.2001
+            ]
+          ],
+          "wins_gt_1cm": 59,
+          "losses_gt_1cm": 26
+        },
+        "cv_vs_social": {
+          "macro": [
+            -2.4459,
+            6.3757
+          ],
+          "macro_ci": [
+            [
+              -7.8232,
+              3.6254
+            ],
+            [
+              -6.8033,
+              14.2988
+            ]
+          ],
+          "pooled": [
+            -4.3661,
+            5.3727
+          ],
+          "pooled_ci": [
+            [
+              -11.3942,
+              3.2214
+            ],
+            [
+              -4.1984,
+              12.4418
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -13.4252,
+              6.9813
+            ],
+            "italy_park": [
+              4.2462,
+              15.8203
+            ],
+            "japan_crossroad": [
+              0.384,
+              1.8116
+            ],
+            "thailand_street": [
+              -0.9887,
+              0.8897
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.6566,
+              7.4464
+            ],
+            [
+              -3.3722,
+              4.7558
+            ],
+            [
+              -1.9144,
+              7.7072
+            ],
+            [
+              -2.7355,
+              5.9893
+            ],
+            [
+              -2.551,
+              5.9799
+            ]
+          ],
+          "wins_gt_1cm": 56,
+          "losses_gt_1cm": 31
+        }
+      }
+    },
+    "turn_55": {
+      "n": 55,
+      "n_conditions": 7,
+      "conditions_by_site": {
+        "america_crossroad": 4,
+        "japan_crossroad": 3
+      },
+      "site_counts": {
+        "america_crossroad": 51,
+        "japan_crossroad": 4
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            98.6902,
+            188.5521
+          ],
+          "pooled": [
+            153.8913,
+            274.979
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            106.6689,
+            209.7412
+          ],
+          "pooled": [
+            165.6195,
+            305.9442
+          ]
+        },
+        "solo": {
+          "macro": [
+            131.1273,
+            253.5171
+          ],
+          "pooled": [
+            208.7273,
+            382.238
+          ]
+        },
+        "social": {
+          "macro": [
+            130.0574,
+            250.3867
+          ],
+          "pooled": [
+            204.878,
+            374.3575
+          ]
+        },
+        "cv": {
+          "macro": [
+            115.9496,
+            230.4465
+          ],
+          "pooled": [
+            184.9015,
+            350.5861
+          ]
+        },
+        "tuned": {
+          "macro": [
+            100.0934,
+            198.5048
+          ],
+          "pooled": [
+            155.4721,
+            291.8994
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -31.3672,
+            -61.8346
+          ],
+          "macro_ci": [
+            [
+              -40.2608,
+              -4.162
+            ],
+            [
+              -80.2747,
+              -10.4773
+            ]
+          ],
+          "pooled": [
+            -50.9867,
+            -99.3785
+          ],
+          "pooled_ci": [
+            [
+              -60.6793,
+              -4.8883
+            ],
+            [
+              -117.6342,
+              -11.8998
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -54.3262,
+              -105.7689
+            ],
+            "japan_crossroad": [
+              -8.4082,
+              -17.9003
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -26.1854,
+              -52.0159
+            ],
+            [
+              -34.9193,
+              -70.3821
+            ],
+            [
+              -29.1301,
+              -56.0975
+            ],
+            [
+              -34.054,
+              -65.3237
+            ],
+            [
+              -32.5471,
+              -65.3539
+            ]
+          ],
+          "wins_gt_1cm": 48,
+          "losses_gt_1cm": 6
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -24.4585,
+            -43.7759
+          ],
+          "macro_ci": [
+            [
+              -29.3569,
+              -1.9063
+            ],
+            [
+              -53.0043,
+              -4.2476
+            ]
+          ],
+          "pooled": [
+            -43.1078,
+            -76.2939
+          ],
+          "pooled_ci": [
+            [
+              -53.6502,
+              -1.7668
+            ],
+            [
+              -95.4797,
+              -4.3544
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -46.2822,
+              -81.8288
+            ],
+            "japan_crossroad": [
+              -2.6348,
+              -5.723
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -25.5105,
+              -44.1142
+            ],
+            [
+              -22.6666,
+              -41.6956
+            ],
+            [
+              -22.1078,
+              -39.6769
+            ],
+            [
+              -26.8241,
+              -48.4491
+            ],
+            [
+              -25.1834,
+              -44.9439
+            ]
+          ],
+          "wins_gt_1cm": 46,
+          "losses_gt_1cm": 7
+        },
+        "social_vs_solo": {
+          "macro": [
+            -1.07,
+            -3.1304
+          ],
+          "macro_ci": [
+            [
+              -6.3813,
+              5.4067
+            ],
+            [
+              -16.5907,
+              9.3437
+            ]
+          ],
+          "pooled": [
+            -3.8494,
+            -7.8806
+          ],
+          "pooled_ci": [
+            [
+              -4.9999,
+              1.8613
+            ],
+            [
+              -9.9839,
+              2.6872
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -4.3224,
+              -8.6891
+            ],
+            "japan_crossroad": [
+              2.1825,
+              2.4283
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -7.0267,
+              -13.412
+            ],
+            [
+              3.9037,
+              6.047
+            ],
+            [
+              0.6967,
+              0.6362
+            ],
+            [
+              -0.5347,
+              -2.0692
+            ],
+            [
+              -2.3887,
+              -6.8541
+            ]
+          ],
+          "wins_gt_1cm": 31,
+          "losses_gt_1cm": 9
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -23.3885,
+            -40.6455
+          ],
+          "macro_ci": [
+            [
+              -31.0857,
+              -1.5426
+            ],
+            [
+              -55.8548,
+              0.7104
+            ]
+          ],
+          "pooled": [
+            -39.2585,
+            -68.4133
+          ],
+          "pooled_ci": [
+            [
+              -48.9507,
+              -2.6312
+            ],
+            [
+              -85.982,
+              -3.8186
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -41.9598,
+              -73.1397
+            ],
+            "japan_crossroad": [
+              -4.8173,
+              -8.1513
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -18.4837,
+              -30.7022
+            ],
+            [
+              -26.5703,
+              -47.7426
+            ],
+            [
+              -22.8045,
+              -40.3131
+            ],
+            [
+              -26.2895,
+              -46.3799
+            ],
+            [
+              -22.7947,
+              -38.0899
+            ]
+          ],
+          "wins_gt_1cm": 46,
+          "losses_gt_1cm": 9
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -29.964,
+            -51.8819
+          ],
+          "macro_ci": [
+            [
+              -39.9447,
+              -2.8035
+            ],
+            [
+              -73.6281,
+              -0.0825
+            ]
+          ],
+          "pooled": [
+            -49.4058,
+            -82.4581
+          ],
+          "pooled_ci": [
+            [
+              -59.8836,
+              -2.5089
+            ],
+            [
+              -101.45,
+              -3.2363
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -52.7151,
+              -87.6626
+            ],
+            "japan_crossroad": [
+              -7.2129,
+              -16.1013
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -25.8488,
+              -43.8285
+            ],
+            [
+              -33.8206,
+              -59.8592
+            ],
+            [
+              -27.9299,
+              -48.4138
+            ],
+            [
+              -33.0336,
+              -57.9031
+            ],
+            [
+              -29.187,
+              -49.405
+            ]
+          ],
+          "wins_gt_1cm": 49,
+          "losses_gt_1cm": 5
+        },
+        "cv_vs_social": {
+          "macro": [
+            -14.1078,
+            -19.9402
+          ],
+          "macro_ci": [
+            [
+              -24.2334,
+              9.5433
+            ],
+            [
+              -43.05,
+              29.8394
+            ]
+          ],
+          "pooled": [
+            -19.9765,
+            -23.7713
+          ],
+          "pooled_ci": [
+            [
+              -29.1941,
+              13.0545
+            ],
+            [
+              -41.0914,
+              40.9019
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -20.9754,
+              -24.4234
+            ],
+            "japan_crossroad": [
+              -7.2401,
+              -15.4569
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.9926,
+              -11.8868
+            ],
+            [
+              -17.9644,
+              -27.9175
+            ],
+            [
+              -12.0737,
+              -16.472
+            ],
+            [
+              -17.1774,
+              -25.9613
+            ],
+            [
+              -13.3308,
+              -17.4632
+            ]
+          ],
+          "wins_gt_1cm": 39,
+          "losses_gt_1cm": 14
+        }
+      }
+    },
+    "explicit_other44": {
+      "n": 44,
+      "n_conditions": 4,
+      "conditions_by_site": {
+        "america_crossroad": 4
+      },
+      "site_counts": {
+        "america_crossroad": 44
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            200.3397,
+            343.2372
+          ],
+          "pooled": [
+            200.3397,
+            343.2372
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            215.2857,
+            382.3622
+          ],
+          "pooled": [
+            215.2857,
+            382.3622
+          ]
+        },
+        "solo": {
+          "macro": [
+            259.8982,
+            460.0187
+          ],
+          "pooled": [
+            259.8982,
+            460.0187
+          ]
+        },
+        "social": {
+          "macro": [
+            253.5278,
+            448.1562
+          ],
+          "pooled": [
+            253.5278,
+            448.1562
+          ]
+        },
+        "cv": {
+          "macro": [
+            248.0624,
+            457.1546
+          ],
+          "pooled": [
+            248.0624,
+            457.1546
+          ]
+        },
+        "tuned": {
+          "macro": [
+            184.6618,
+            331.6085
+          ],
+          "pooled": [
+            184.6618,
+            331.6085
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -53.1881,
+            -104.919
+          ],
+          "macro_ci": [
+            [
+              -68.9319,
+              12.0788
+            ],
+            [
+              -136.4426,
+              26.8655
+            ]
+          ],
+          "pooled": [
+            -53.1881,
+            -104.919
+          ],
+          "pooled_ci": [
+            [
+              -68.9319,
+              12.0788
+            ],
+            [
+              -136.4426,
+              26.8655
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -53.1881,
+              -104.919
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -35.8252,
+              -69.5759
+            ],
+            [
+              -70.016,
+              -140.2082
+            ],
+            [
+              -42.2282,
+              -79.2817
+            ],
+            [
+              -60.0592,
+              -119.8486
+            ],
+            [
+              -57.8122,
+              -115.6805
+            ]
+          ],
+          "wins_gt_1cm": 39,
+          "losses_gt_1cm": 5
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -44.6125,
+            -77.6565
+          ],
+          "macro_ci": [
+            [
+              -61.3688,
+              27.004
+            ],
+            [
+              -111.2486,
+              68.9895
+            ]
+          ],
+          "pooled": [
+            -44.6125,
+            -77.6565
+          ],
+          "pooled_ci": [
+            [
+              -61.3688,
+              27.004
+            ],
+            [
+              -111.2486,
+              68.9895
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -44.6125,
+              -77.6565
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -47.5448,
+              -79.5539
+            ],
+            [
+              -41.7153,
+              -76.0302
+            ],
+            [
+              -35.5238,
+              -61.0006
+            ],
+            [
+              -51.7942,
+              -91.7521
+            ],
+            [
+              -46.4845,
+              -79.9458
+            ]
+          ],
+          "wins_gt_1cm": 37,
+          "losses_gt_1cm": 7
+        },
+        "social_vs_solo": {
+          "macro": [
+            -6.3704,
+            -11.8625
+          ],
+          "macro_ci": [
+            [
+              -6.946,
+              -0.6147
+            ],
+            [
+              -13.4041,
+              -1.1452
+            ]
+          ],
+          "pooled": [
+            -6.3704,
+            -11.8625
+          ],
+          "pooled_ci": [
+            [
+              -6.946,
+              -0.6147
+            ],
+            [
+              -13.4041,
+              -1.1452
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -6.3704,
+              -11.8625
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -25.143,
+              -45.3462
+            ],
+            [
+              11.0038,
+              18.2308
+            ],
+            [
+              -4.4545,
+              -8.7084
+            ],
+            [
+              -6.894,
+              -11.4017
+            ],
+            [
+              -6.3642,
+              -12.0871
+            ]
+          ],
+          "wins_gt_1cm": 32,
+          "losses_gt_1cm": 3
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -38.2421,
+            -65.794
+          ],
+          "macro_ci": [
+            [
+              -54.6387,
+              33.2168
+            ],
+            [
+              -99.0083,
+              81.9983
+            ]
+          ],
+          "pooled": [
+            -38.2421,
+            -65.794
+          ],
+          "pooled_ci": [
+            [
+              -54.6387,
+              33.2168
+            ],
+            [
+              -99.0083,
+              81.9983
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -38.2421,
+              -65.794
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -22.4017,
+              -34.2077
+            ],
+            [
+              -52.7191,
+              -94.2609
+            ],
+            [
+              -31.0692,
+              -52.2921
+            ],
+            [
+              -44.9002,
+              -80.3504
+            ],
+            [
+              -40.1203,
+              -67.8586
+            ]
+          ],
+          "wins_gt_1cm": 35,
+          "losses_gt_1cm": 8
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -68.866,
+            -116.5477
+          ],
+          "macro_ci": [
+            [
+              -91.2301,
+              -0.1251
+            ],
+            [
+              -146.1736,
+              0.3626
+            ]
+          ],
+          "pooled": [
+            -68.866,
+            -116.5477
+          ],
+          "pooled_ci": [
+            [
+              -91.2301,
+              -0.1251
+            ],
+            [
+              -146.1736,
+              0.3626
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -68.866,
+              -116.5477
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -54.2511,
+              -88.535
+            ],
+            [
+              -85.9264,
+              -149.0192
+            ],
+            [
+              -58.4485,
+              -96.1906
+            ],
+            [
+              -75.826,
+              -131.6226
+            ],
+            [
+              -69.8782,
+              -117.3709
+            ]
+          ],
+          "wins_gt_1cm": 40,
+          "losses_gt_1cm": 3
+        },
+        "cv_vs_social": {
+          "macro": [
+            -5.4654,
+            8.9984
+          ],
+          "macro_ci": [
+            [
+              -23.2181,
+              80.5572
+            ],
+            [
+              -28.141,
+              194.1225
+            ]
+          ],
+          "pooled": [
+            -5.4654,
+            8.9984
+          ],
+          "pooled_ci": [
+            [
+              -23.2181,
+              80.5572
+            ],
+            [
+              -28.141,
+              194.1225
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.4654,
+              8.9984
+            ]
+          },
+          "by_seed_macro": [
+            [
+              9.1495,
+              37.011
+            ],
+            [
+              -22.5258,
+              -23.4731
+            ],
+            [
+              4.9522,
+              29.3555
+            ],
+            [
+              -12.4253,
+              -6.0766
+            ],
+            [
+              -6.4775,
+              8.1752
+            ]
+          ],
+          "wins_gt_1cm": 25,
+          "losses_gt_1cm": 17
+        }
+      }
+    },
+    "explicit_nonturn63": {
+      "n": 63,
+      "n_conditions": 11,
+      "conditions_by_site": {
+        "america_crossroad": 5,
+        "italy_park": 1,
+        "japan_crossroad": 4,
+        "thailand_street": 1
+      },
+      "site_counts": {
+        "america_crossroad": 42,
+        "italy_park": 1,
+        "japan_crossroad": 19,
+        "thailand_street": 1
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            41.201,
+            91.2529
+          ],
+          "pooled": [
+            67.3797,
+            128.1331
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            42.8457,
+            96.0912
+          ],
+          "pooled": [
+            69.0563,
+            132.9516
+          ]
+        },
+        "solo": {
+          "macro": [
+            46.1894,
+            101.4686
+          ],
+          "pooled": [
+            75.0604,
+            139.7651
+          ]
+        },
+        "social": {
+          "macro": [
+            47.1482,
+            104.6163
+          ],
+          "pooled": [
+            73.5046,
+            136.0088
+          ]
+        },
+        "cv": {
+          "macro": [
+            43.136,
+            95.4683
+          ],
+          "pooled": [
+            73.4814,
+            142.5494
+          ]
+        },
+        "tuned": {
+          "macro": [
+            36.6334,
+            83.1474
+          ],
+          "pooled": [
+            55.1343,
+            106.2431
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -5.9472,
+            -13.3633
+          ],
+          "macro_ci": [
+            [
+              -8.0921,
+              -1.5201
+            ],
+            [
+              -18.1295,
+              -3.1641
+            ]
+          ],
+          "pooled": [
+            -6.1249,
+            -7.8757
+          ],
+          "pooled_ci": [
+            [
+              -13.0983,
+              4.8785
+            ],
+            [
+              -22.8872,
+              16.8456
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -7.5865,
+              -10.068
+            ],
+            "italy_park": [
+              -0.3588,
+              -4.0777
+            ],
+            "japan_crossroad": [
+              -2.8352,
+              -1.6624
+            ],
+            "thailand_street": [
+              -13.008,
+              -37.6452
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.6568,
+              -10.9821
+            ],
+            [
+              -6.6996,
+              -13.9325
+            ],
+            [
+              -4.3572,
+              -10.2469
+            ],
+            [
+              -6.8784,
+              -14.8423
+            ],
+            [
+              -7.1438,
+              -16.8129
+            ]
+          ],
+          "wins_gt_1cm": 40,
+          "losses_gt_1cm": 17
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -3.3437,
+            -5.3774
+          ],
+          "macro_ci": [
+            [
+              -4.9086,
+              -0.4496
+            ],
+            [
+              -8.9014,
+              1.6435
+            ]
+          ],
+          "pooled": [
+            -6.004,
+            -6.8135
+          ],
+          "pooled_ci": [
+            [
+              -11.9024,
+              1.4476
+            ],
+            [
+              -18.7535,
+              10.6223
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -8.5147,
+              -10.0813
+            ],
+            "italy_park": [
+              -0.8069,
+              -1.8886
+            ],
+            "japan_crossroad": [
+              -0.8764,
+              0.3106
+            ],
+            "thailand_street": [
+              -3.1767,
+              -9.8503
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.6507,
+              -6.1465
+            ],
+            [
+              -2.7136,
+              -4.4897
+            ],
+            [
+              -1.7945,
+              -2.1836
+            ],
+            [
+              -4.7523,
+              -7.8662
+            ],
+            [
+              -3.8075,
+              -6.2009
+            ]
+          ],
+          "wins_gt_1cm": 39,
+          "losses_gt_1cm": 11
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.9588,
+            3.1477
+          ],
+          "macro_ci": [
+            [
+              -0.5246,
+              1.7802
+            ],
+            [
+              -0.3473,
+              4.9153
+            ]
+          ],
+          "pooled": [
+            -1.5557,
+            -3.7563
+          ],
+          "pooled_ci": [
+            [
+              -4.7753,
+              1.125
+            ],
+            [
+              -11.1457,
+              1.6306
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.0855,
+              -6.6088
+            ],
+            "italy_park": [
+              -3.0341,
+              -3.8947
+            ],
+            "japan_crossroad": [
+              1.37,
+              1.2067
+            ],
+            "thailand_street": [
+              8.5848,
+              21.8874
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.7803,
+              -0.4435
+            ],
+            [
+              2.1471,
+              3.9393
+            ],
+            [
+              1.1451,
+              3.9565
+            ],
+            [
+              0.6379,
+              2.727
+            ],
+            [
+              1.6442,
+              5.5589
+            ]
+          ],
+          "wins_gt_1cm": 32,
+          "losses_gt_1cm": 14
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -4.3025,
+            -8.5251
+          ],
+          "macro_ci": [
+            [
+              -6.3469,
+              0.014
+            ],
+            [
+              -13.1448,
+              1.6861
+            ]
+          ],
+          "pooled": [
+            -4.4483,
+            -3.0572
+          ],
+          "pooled_ci": [
+            [
+              -10.9201,
+              6.1953
+            ],
+            [
+              -16.8943,
+              21.7625
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.4292,
+              -3.4726
+            ],
+            "italy_park": [
+              2.2272,
+              2.0061
+            ],
+            "japan_crossroad": [
+              -2.2463,
+              -0.8961
+            ],
+            "thailand_street": [
+              -11.7615,
+              -31.7377
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.8704,
+              -5.7031
+            ],
+            [
+              -4.8607,
+              -8.429
+            ],
+            [
+              -2.9395,
+              -6.1401
+            ],
+            [
+              -5.3901,
+              -10.5932
+            ],
+            [
+              -5.4517,
+              -11.7599
+            ]
+          ],
+          "wins_gt_1cm": 35,
+          "losses_gt_1cm": 22
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -10.5148,
+            -21.4689
+          ],
+          "macro_ci": [
+            [
+              -18.7158,
+              -4.0818
+            ],
+            [
+              -35.8463,
+              -12.6972
+            ]
+          ],
+          "pooled": [
+            -18.3703,
+            -29.7657
+          ],
+          "pooled_ci": [
+            [
+              -37.9575,
+              -1.9842
+            ],
+            [
+              -64.3485,
+              -4.7231
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -26.1361,
+              -42.8855
+            ],
+            "italy_park": [
+              -1.1964,
+              -5.391
+            ],
+            "japan_crossroad": [
+              -2.4274,
+              -1.7254
+            ],
+            "thailand_street": [
+              -12.2991,
+              -35.8735
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.3015,
+              -19.1136
+            ],
+            [
+              -11.3144,
+              -21.7666
+            ],
+            [
+              -9.0184,
+              -18.7546
+            ],
+            [
+              -11.3734,
+              -23.1179
+            ],
+            [
+              -11.566,
+              -24.5918
+            ]
+          ],
+          "wins_gt_1cm": 40,
+          "losses_gt_1cm": 16
+        },
+        "cv_vs_social": {
+          "macro": [
+            -4.0122,
+            -9.1479
+          ],
+          "macro_ci": [
+            [
+              -6.1307,
+              0.5287
+            ],
+            [
+              -17.0341,
+              1.2565
+            ]
+          ],
+          "pooled": [
+            -0.0232,
+            6.5406
+          ],
+          "pooled_ci": [
+            [
+              -5.1114,
+              10.7461
+            ],
+            [
+              -11.1153,
+              30.7217
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              1.8905,
+              12.696
+            ],
+            "italy_park": [
+              -0.2437,
+              -3.8609
+            ],
+            "japan_crossroad": [
+              -3.4958,
+              -3.9935
+            ],
+            "thailand_street": [
+              -14.1998,
+              -41.4332
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.799,
+              -6.7926
+            ],
+            [
+              -4.8119,
+              -9.4456
+            ],
+            [
+              -2.5158,
+              -6.4337
+            ],
+            [
+              -4.8709,
+              -10.7969
+            ],
+            [
+              -5.0634,
+              -12.2708
+            ]
+          ],
+          "wins_gt_1cm": 36,
+          "losses_gt_1cm": 22
+        }
+      }
+    },
+    "audit_veh": {
+      "n": 32,
+      "n_conditions": 4,
+      "conditions_by_site": {
+        "america_crossroad": 2,
+        "italy_park": 1,
+        "thailand_street": 1
+      },
+      "site_counts": {
+        "america_crossroad": 30,
+        "italy_park": 1,
+        "thailand_street": 1
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            76.8688,
+            151.9265
+          ],
+          "pooled": [
+            162.3893,
+            283.3876
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            80.308,
+            161.7547
+          ],
+          "pooled": [
+            168.5889,
+            300.1624
+          ]
+        },
+        "solo": {
+          "macro": [
+            95.0548,
+            188.5941
+          ],
+          "pooled": [
+            206.454,
+            365.0098
+          ]
+        },
+        "social": {
+          "macro": [
+            94.7335,
+            190.0112
+          ],
+          "pooled": [
+            200.5201,
+            352.6894
+          ]
+        },
+        "cv": {
+          "macro": [
+            84.6487,
+            170.6922
+          ],
+          "pooled": [
+            185.2458,
+            339.4028
+          ]
+        },
+        "tuned": {
+          "macro": [
+            68.223,
+            138.9167
+          ],
+          "pooled": [
+            138.1896,
+            246.3822
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -17.8647,
+            -38.0847
+          ],
+          "macro_ci": [
+            [
+              -25.0631,
+              -1.0684
+            ],
+            [
+              -53.1236,
+              -2.9939
+            ]
+          ],
+          "pooled": [
+            -38.1308,
+            -69.3019
+          ],
+          "pooled_ci": [
+            [
+              -59.3161,
+              8.4771
+            ],
+            [
+              -113.2486,
+              27.3809
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -40.2272,
+              -72.5312
+            ],
+            "italy_park": [
+              -0.3588,
+              -4.0777
+            ],
+            "thailand_street": [
+              -13.008,
+              -37.6452
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -12.6884,
+              -27.4599
+            ],
+            [
+              -21.9213,
+              -46.1356
+            ],
+            [
+              -13.8762,
+              -29.7026
+            ],
+            [
+              -20.2496,
+              -42.4289
+            ],
+            [
+              -20.5881,
+              -44.6965
+            ]
+          ],
+          "wins_gt_1cm": 24,
+          "losses_gt_1cm": 7
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -14.7468,
+            -26.8394
+          ],
+          "macro_ci": [
+            [
+              -21.1423,
+              0.1762
+            ],
+            [
+              -40.0904,
+              4.0797
+            ]
+          ],
+          "pooled": [
+            -37.8651,
+            -64.8474
+          ],
+          "pooled_ci": [
+            [
+              -56.832,
+              3.8619
+            ],
+            [
+              -103.8658,
+              20.9932
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -40.2567,
+              -68.7792
+            ],
+            "italy_park": [
+              -0.8069,
+              -1.8886
+            ],
+            "thailand_street": [
+              -3.1767,
+              -9.8503
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -15.4024,
+              -27.3506
+            ],
+            [
+              -13.5236,
+              -25.1531
+            ],
+            [
+              -10.8791,
+              -19.2489
+            ],
+            [
+              -17.7062,
+              -32.9104
+            ],
+            [
+              -16.2225,
+              -29.5338
+            ]
+          ],
+          "wins_gt_1cm": 23,
+          "losses_gt_1cm": 7
+        },
+        "social_vs_solo": {
+          "macro": [
+            -0.3213,
+            1.4171
+          ],
+          "macro_ci": [
+            [
+              -1.3071,
+              0.1012
+            ],
+            [
+              -0.7591,
+              2.3497
+            ]
+          ],
+          "pooled": [
+            -5.9339,
+            -12.3203
+          ],
+          "pooled_ci": [
+            [
+              -8.2473,
+              -4.8824
+            ],
+            [
+              -17.3434,
+              -10.0372
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -6.5146,
+              -13.7415
+            ],
+            "italy_park": [
+              -3.0341,
+              -3.8947
+            ],
+            "thailand_street": [
+              8.5848,
+              21.8874
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.9654,
+              -9.4719
+            ],
+            [
+              4.6228,
+              9.8188
+            ],
+            [
+              0.4001,
+              3.2091
+            ],
+            [
+              -1.0077,
+              0.2225
+            ],
+            [
+              0.3437,
+              3.3071
+            ]
+          ],
+          "wins_gt_1cm": 19,
+          "losses_gt_1cm": 4
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -14.4255,
+            -28.2565
+          ],
+          "macro_ci": [
+            [
+              -21.2436,
+              1.4833
+            ],
+            [
+              -42.4401,
+              4.8388
+            ]
+          ],
+          "pooled": [
+            -31.9312,
+            -52.527
+          ],
+          "pooled_ci": [
+            [
+              -51.9495,
+              12.1092
+            ],
+            [
+              -93.8286,
+              38.3365
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -33.7421,
+              -55.0378
+            ],
+            "italy_park": [
+              2.2272,
+              2.0061
+            ],
+            "thailand_street": [
+              -11.7615,
+              -31.7377
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.437,
+              -17.8786
+            ],
+            [
+              -18.1464,
+              -34.9719
+            ],
+            [
+              -11.2792,
+              -22.458
+            ],
+            [
+              -16.6985,
+              -33.1329
+            ],
+            [
+              -16.5663,
+              -32.8409
+            ]
+          ],
+          "wins_gt_1cm": 22,
+          "losses_gt_1cm": 10
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -26.5105,
+            -51.0945
+          ],
+          "macro_ci": [
+            [
+              -29.0299,
+              -25.4308
+            ],
+            [
+              -55.1071,
+              -49.3748
+            ]
+          ],
+          "pooled": [
+            -62.3305,
+            -106.3072
+          ],
+          "pooled_ci": [
+            [
+              -66.9097,
+              -60.2491
+            ],
+            [
+              -113.7144,
+              -102.9403
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -66.036,
+              -112.0189
+            ],
+            "italy_park": [
+              -1.1964,
+              -5.391
+            ],
+            "thailand_street": [
+              -12.2991,
+              -35.8735
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -21.9816,
+              -42.0202
+            ],
+            [
+              -30.9391,
+              -59.0681
+            ],
+            [
+              -22.7261,
+              -43.9577
+            ],
+            [
+              -28.6356,
+              -55.5161
+            ],
+            [
+              -28.2703,
+              -54.9103
+            ]
+          ],
+          "wins_gt_1cm": 25,
+          "losses_gt_1cm": 7
+        },
+        "cv_vs_social": {
+          "macro": [
+            -10.0848,
+            -19.3189
+          ],
+          "macro_ci": [
+            [
+              -16.0856,
+              3.9169
+            ],
+            [
+              -31.288,
+              8.6089
+            ]
+          ],
+          "pooled": [
+            -15.2743,
+            -13.2867
+          ],
+          "pooled_ci": [
+            [
+              -32.6047,
+              22.8526
+            ],
+            [
+              -47.3915,
+              61.744
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.8111,
+              -12.6627
+            ],
+            "italy_park": [
+              -0.2437,
+              -3.8609
+            ],
+            "thailand_street": [
+              -14.1998,
+              -41.4332
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.5559,
+              -10.2446
+            ],
+            [
+              -14.5134,
+              -27.2926
+            ],
+            [
+              -6.3004,
+              -12.1822
+            ],
+            [
+              -12.2099,
+              -23.7406
+            ],
+            [
+              -11.8447,
+              -23.1348
+            ]
+          ],
+          "wins_gt_1cm": 20,
+          "losses_gt_1cm": 10
+        }
+      }
+    },
+    "audit_static": {
+      "n": 66,
+      "n_conditions": 10,
+      "conditions_by_site": {
+        "america_crossroad": 6,
+        "japan_crossroad": 4
+      },
+      "site_counts": {
+        "america_crossroad": 43,
+        "japan_crossroad": 23
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            45.0466,
+            94.998
+          ],
+          "pooled": [
+            54.2591,
+            111.0415
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            48.633,
+            104.1739
+          ],
+          "pooled": [
+            58.5956,
+            122.2923
+          ]
+        },
+        "solo": {
+          "macro": [
+            57.6818,
+            118.1802
+          ],
+          "pooled": [
+            70.0283,
+            140.3192
+          ]
+        },
+        "social": {
+          "macro": [
+            57.8128,
+            117.7566
+          ],
+          "pooled": [
+            69.741,
+            139.3371
+          ]
+        },
+        "cv": {
+          "macro": [
+            51.3861,
+            109.2197
+          ],
+          "pooled": [
+            62.6235,
+            130.0275
+          ]
+        },
+        "tuned": {
+          "macro": [
+            47.7145,
+            101.7817
+          ],
+          "pooled": [
+            57.5703,
+            119.8017
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -12.7662,
+            -22.7586
+          ],
+          "macro_ci": [
+            [
+              -15.7346,
+              -3.2017
+            ],
+            [
+              -28.9477,
+              -6.0257
+            ]
+          ],
+          "pooled": [
+            -15.4819,
+            -28.2956
+          ],
+          "pooled_ci": [
+            [
+              -23.2076,
+              -3.4069
+            ],
+            [
+              -43.4148,
+              -4.9238
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -21.7279,
+              -41.0308
+            ],
+            "japan_crossroad": [
+              -3.8044,
+              -4.4864
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -12.6517,
+              -22.8529
+            ],
+            [
+              -13.4631,
+              -23.3357
+            ],
+            [
+              -11.9675,
+              -21.2243
+            ],
+            [
+              -12.8136,
+              -22.1518
+            ],
+            [
+              -12.935,
+              -24.2285
+            ]
+          ],
+          "wins_gt_1cm": 46,
+          "losses_gt_1cm": 14
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -9.0489,
+            -14.0064
+          ],
+          "macro_ci": [
+            [
+              -11.5516,
+              -1.1134
+            ],
+            [
+              -18.4753,
+              -1.325
+            ]
+          ],
+          "pooled": [
+            -11.4327,
+            -18.0269
+          ],
+          "pooled_ci": [
+            [
+              -17.9471,
+              -1.1131
+            ],
+            [
+              -28.7116,
+              -1.0239
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -16.9156,
+              -27.274
+            ],
+            "japan_crossroad": [
+              -1.1822,
+              -0.7387
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.5748,
+              -15.1926
+            ],
+            [
+              -8.2081,
+              -13.2128
+            ],
+            [
+              -8.5192,
+              -12.9779
+            ],
+            [
+              -9.5999,
+              -14.1796
+            ],
+            [
+              -9.3423,
+              -14.4691
+            ]
+          ],
+          "wins_gt_1cm": 45,
+          "losses_gt_1cm": 9
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.131,
+            -0.4236
+          ],
+          "macro_ci": [
+            [
+              -1.6681,
+              1.0351
+            ],
+            [
+              -6.4966,
+              1.1306
+            ]
+          ],
+          "pooled": [
+            -0.2873,
+            -0.982
+          ],
+          "pooled_ci": [
+            [
+              -1.4245,
+              1.3374
+            ],
+            [
+              -4.3113,
+              1.3939
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.2494,
+              -2.2664
+            ],
+            "japan_crossroad": [
+              1.5113,
+              1.4192
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.4796,
+              -1.3233
+            ],
+            [
+              1.4091,
+              0.1763
+            ],
+            [
+              0.6239,
+              1.0652
+            ],
+            [
+              -0.0756,
+              -0.3883
+            ],
+            [
+              -0.823,
+              -1.6479
+            ]
+          ],
+          "wins_gt_1cm": 31,
+          "losses_gt_1cm": 14
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -9.1798,
+            -13.5828
+          ],
+          "macro_ci": [
+            [
+              -11.5884,
+              -1.4562
+            ],
+            [
+              -17.8587,
+              -0.4363
+            ]
+          ],
+          "pooled": [
+            -11.1454,
+            -17.0449
+          ],
+          "pooled_ci": [
+            [
+              -16.9402,
+              -1.6912
+            ],
+            [
+              -27.1776,
+              -0.7926
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -15.6662,
+              -25.0077
+            ],
+            "japan_crossroad": [
+              -2.6935,
+              -2.1579
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.0953,
+              -13.8693
+            ],
+            [
+              -9.6172,
+              -13.389
+            ],
+            [
+              -9.1431,
+              -14.0431
+            ],
+            [
+              -9.5242,
+              -13.7913
+            ],
+            [
+              -8.5193,
+              -12.8212
+            ]
+          ],
+          "wins_gt_1cm": 42,
+          "losses_gt_1cm": 18
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -10.0983,
+            -15.975
+          ],
+          "macro_ci": [
+            [
+              -12.6735,
+              -1.923
+            ],
+            [
+              -20.3382,
+              -3.3599
+            ]
+          ],
+          "pooled": [
+            -12.1706,
+            -19.5354
+          ],
+          "pooled_ci": [
+            [
+              -18.4334,
+              -2.1138
+            ],
+            [
+              -29.8683,
+              -3.3964
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -16.937,
+              -27.7244
+            ],
+            "japan_crossroad": [
+              -3.2597,
+              -4.2255
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -10.1321,
+              -16.2985
+            ],
+            [
+              -10.7315,
+              -15.8334
+            ],
+            [
+              -9.7634,
+              -15.7586
+            ],
+            [
+              -10.4012,
+              -16.3753
+            ],
+            [
+              -9.4635,
+              -15.609
+            ]
+          ],
+          "wins_gt_1cm": 45,
+          "losses_gt_1cm": 13
+        },
+        "cv_vs_social": {
+          "macro": [
+            -6.4267,
+            -8.537
+          ],
+          "macro_ci": [
+            [
+              -8.2002,
+              -0.318
+            ],
+            [
+              -12.5033,
+              1.8024
+            ]
+          ],
+          "pooled": [
+            -7.1175,
+            -9.3096
+          ],
+          "pooled_ci": [
+            [
+              -10.1521,
+              -1.1764
+            ],
+            [
+              -13.8528,
+              -0.1304
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -8.7064,
+              -11.0868
+            ],
+            "japan_crossroad": [
+              -4.147,
+              -5.9872
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -6.4604,
+              -8.8605
+            ],
+            [
+              -7.0599,
+              -8.3954
+            ],
+            [
+              -6.0918,
+              -8.3206
+            ],
+            [
+              -6.7295,
+              -8.9373
+            ],
+            [
+              -5.7919,
+              -8.171
+            ]
+          ],
+          "wins_gt_1cm": 42,
+          "losses_gt_1cm": 20
+        }
+      }
+    },
+    "audit_pers": {
+      "n": 20,
+      "n_conditions": 2,
+      "conditions_by_site": {
+        "america_crossroad": 2
+      },
+      "site_counts": {
+        "america_crossroad": 20
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            196.569,
+            339.9544
+          ],
+          "pooled": [
+            196.569,
+            339.9544
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            209.8733,
+            376.3195
+          ],
+          "pooled": [
+            209.8733,
+            376.3195
+          ]
+        },
+        "solo": {
+          "macro": [
+            249.0204,
+            444.3459
+          ],
+          "pooled": [
+            249.0204,
+            444.3459
+          ]
+        },
+        "social": {
+          "macro": [
+            243.9766,
+            433.795
+          ],
+          "pooled": [
+            243.9766,
+            433.795
+          ]
+        },
+        "cv": {
+          "macro": [
+            236.8946,
+            441.0073
+          ],
+          "pooled": [
+            236.8946,
+            441.0073
+          ]
+        },
+        "tuned": {
+          "macro": [
+            190.1359,
+            347.8316
+          ],
+          "pooled": [
+            190.1359,
+            347.8316
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -47.4076,
+            -93.8406
+          ],
+          "macro_ci": [
+            [
+              -56.5111,
+              -26.166
+            ],
+            [
+              -110.216,
+              -55.6312
+            ]
+          ],
+          "pooled": [
+            -47.4076,
+            -93.8406
+          ],
+          "pooled_ci": [
+            [
+              -56.5111,
+              -26.166
+            ],
+            [
+              -110.216,
+              -55.6312
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -47.4076,
+              -93.8406
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -32.8509,
+              -63.6107
+            ],
+            [
+              -59.801,
+              -122.2312
+            ],
+            [
+              -40.7952,
+              -76.9987
+            ],
+            [
+              -52.9157,
+              -106.2669
+            ],
+            [
+              -50.6752,
+              -100.0954
+            ]
+          ],
+          "wins_gt_1cm": 18,
+          "losses_gt_1cm": 2
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -39.1471,
+            -68.0263
+          ],
+          "macro_ci": [
+            [
+              -51.8807,
+              -9.4352
+            ],
+            [
+              -91.2522,
+              -13.8327
+            ]
+          ],
+          "pooled": [
+            -39.1471,
+            -68.0263
+          ],
+          "pooled_ci": [
+            [
+              -51.8807,
+              -9.4352
+            ],
+            [
+              -91.2522,
+              -13.8327
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -39.1471,
+              -68.0263
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -40.5282,
+              -66.7878
+            ],
+            [
+              -36.9144,
+              -66.9094
+            ],
+            [
+              -33.3893,
+              -58.3671
+            ],
+            [
+              -44.9897,
+              -79.91
+            ],
+            [
+              -39.9138,
+              -68.1575
+            ]
+          ],
+          "wins_gt_1cm": 17,
+          "losses_gt_1cm": 2
+        },
+        "social_vs_solo": {
+          "macro": [
+            -5.0438,
+            -10.5508
+          ],
+          "macro_ci": [
+            [
+              -6.7355,
+              -1.0966
+            ],
+            [
+              -14.2308,
+              -1.9641
+            ]
+          ],
+          "pooled": [
+            -5.0438,
+            -10.5508
+          ],
+          "pooled_ci": [
+            [
+              -6.7355,
+              -1.0966
+            ],
+            [
+              -14.2308,
+              -1.9641
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.0438,
+              -10.5508
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -19.9477,
+              -37.6093
+            ],
+            [
+              7.562,
+              12.2756
+            ],
+            [
+              -3.3912,
+              -7.896
+            ],
+            [
+              -4.9482,
+              -8.8442
+            ],
+            [
+              -4.494,
+              -10.6802
+            ]
+          ],
+          "wins_gt_1cm": 13,
+          "losses_gt_1cm": 5
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -34.1033,
+            -57.4755
+          ],
+          "macro_ci": [
+            [
+              -45.1453,
+              -8.3386
+            ],
+            [
+              -77.0213,
+              -11.8686
+            ]
+          ],
+          "pooled": [
+            -34.1033,
+            -57.4755
+          ],
+          "pooled_ci": [
+            [
+              -45.1453,
+              -8.3386
+            ],
+            [
+              -77.0213,
+              -11.8686
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -34.1033,
+              -57.4755
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -20.5804,
+              -29.1784
+            ],
+            [
+              -44.4763,
+              -79.185
+            ],
+            [
+              -29.9981,
+              -50.471
+            ],
+            [
+              -40.0416,
+              -71.0658
+            ],
+            [
+              -35.4199,
+              -57.4774
+            ]
+          ],
+          "wins_gt_1cm": 17,
+          "losses_gt_1cm": 3
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -53.8407,
+            -85.9634
+          ],
+          "macro_ci": [
+            [
+              -66.3868,
+              -24.5665
+            ],
+            [
+              -108.5935,
+              -33.1598
+            ]
+          ],
+          "pooled": [
+            -53.8407,
+            -85.9634
+          ],
+          "pooled_ci": [
+            [
+              -66.3868,
+              -24.5665
+            ],
+            [
+              -108.5935,
+              -33.1598
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -53.8407,
+              -85.9634
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -42.1641,
+              -62.9648
+            ],
+            [
+              -66.4312,
+              -111.105
+            ],
+            [
+              -46.1923,
+              -70.6584
+            ],
+            [
+              -59.6264,
+              -99.193
+            ],
+            [
+              -54.7895,
+              -85.8957
+            ]
+          ],
+          "wins_gt_1cm": 19,
+          "losses_gt_1cm": 1
+        },
+        "cv_vs_social": {
+          "macro": [
+            -7.082,
+            7.2123
+          ],
+          "macro_ci": [
+            [
+              -19.6659,
+              22.2805
+            ],
+            [
+              -16.5576,
+              62.6753
+            ]
+          ],
+          "pooled": [
+            -7.082,
+            7.2123
+          ],
+          "pooled_ci": [
+            [
+              -19.6659,
+              22.2805
+            ],
+            [
+              -16.5576,
+              62.6753
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -7.082,
+              7.2123
+            ]
+          },
+          "by_seed_macro": [
+            [
+              4.5947,
+              30.2108
+            ],
+            [
+              -19.6724,
+              -17.9293
+            ],
+            [
+              0.5665,
+              22.5173
+            ],
+            [
+              -12.8677,
+              -6.0173
+            ],
+            [
+              -8.0308,
+              7.2799
+            ]
+          ],
+          "wins_gt_1cm": 13,
+          "losses_gt_1cm": 6
+        }
+      }
+    },
+    "audit_open": {
+      "n": 91,
+      "n_conditions": 12,
+      "conditions_by_site": {
+        "america_crossroad": 4,
+        "japan_crossroad": 5,
+        "thailand_street": 3
+      },
+      "site_counts": {
+        "america_crossroad": 73,
+        "japan_crossroad": 10,
+        "thailand_street": 8
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            59.7205,
+            119.6364
+          ],
+          "pooled": [
+            103.6742,
+            189.8009
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            61.4655,
+            124.4736
+          ],
+          "pooled": [
+            106.7507,
+            198.2217
+          ]
+        },
+        "solo": {
+          "macro": [
+            70.2709,
+            140.0445
+          ],
+          "pooled": [
+            126.7626,
+            234.4957
+          ]
+        },
+        "social": {
+          "macro": [
+            69.6072,
+            138.7284
+          ],
+          "pooled": [
+            124.0394,
+            229.4026
+          ]
+        },
+        "cv": {
+          "macro": [
+            69.1587,
+            145.2686
+          ],
+          "pooled": [
+            121.9195,
+            234.9559
+          ]
+        },
+        "tuned": {
+          "macro": [
+            55.9658,
+            113.9011
+          ],
+          "pooled": [
+            92.1768,
+            173.843
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -9.8867,
+            -19.092
+          ],
+          "macro_ci": [
+            [
+              -12.9578,
+              -0.4155
+            ],
+            [
+              -22.917,
+              0.2984
+            ]
+          ],
+          "pooled": [
+            -20.3652,
+            -39.6017
+          ],
+          "pooled_ci": [
+            [
+              -27.7433,
+              -0.8991
+            ],
+            [
+              -48.3335,
+              -1.0406
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -24.7184,
+              -48.2071
+            ],
+            "japan_crossroad": [
+              -4.6284,
+              -6.0409
+            ],
+            "thailand_street": [
+              -0.3132,
+              -3.0279
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.5142,
+              -17.2532
+            ],
+            [
+              -11.0386,
+              -20.4779
+            ],
+            [
+              -7.8247,
+              -13.5204
+            ],
+            [
+              -11.9304,
+              -23.413
+            ],
+            [
+              -10.1255,
+              -20.7954
+            ]
+          ],
+          "wins_gt_1cm": 58,
+          "losses_gt_1cm": 24
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -8.8055,
+            -15.5709
+          ],
+          "macro_ci": [
+            [
+              -10.7783,
+              -0.4738
+            ],
+            [
+              -17.5225,
+              0.3447
+            ]
+          ],
+          "pooled": [
+            -20.0119,
+            -36.274
+          ],
+          "pooled_ci": [
+            [
+              -27.4464,
+              -0.5144
+            ],
+            [
+              -44.6983,
+              0.3067
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -24.7578,
+              -45.0935
+            ],
+            "japan_crossroad": [
+              -0.2471,
+              1.9211
+            ],
+            "thailand_street": [
+              -1.4115,
+              -3.5404
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.2702,
+              -15.353
+            ],
+            [
+              -8.4055,
+              -16.0007
+            ],
+            [
+              -7.2825,
+              -13.0107
+            ],
+            [
+              -10.1775,
+              -17.8062
+            ],
+            [
+              -8.8916,
+              -15.6841
+            ]
+          ],
+          "wins_gt_1cm": 57,
+          "losses_gt_1cm": 22
+        },
+        "social_vs_solo": {
+          "macro": [
+            -0.6637,
+            -1.3161
+          ],
+          "macro_ci": [
+            [
+              -1.9826,
+              2.3308
+            ],
+            [
+              -3.6695,
+              2.9458
+            ]
+          ],
+          "pooled": [
+            -2.7232,
+            -5.0931
+          ],
+          "pooled_ci": [
+            [
+              -3.992,
+              1.2915
+            ],
+            [
+              -7.6512,
+              2.2032
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.6554,
+              -6.8499
+            ],
+            "japan_crossroad": [
+              2.8607,
+              6.6781
+            ],
+            "thailand_street": [
+              -1.1966,
+              -3.7765
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.6578,
+              -4.4111
+            ],
+            [
+              0.0277,
+              -1.3944
+            ],
+            [
+              -0.6176,
+              -2.4595
+            ],
+            [
+              0.1957,
+              1.6348
+            ],
+            [
+              -0.2667,
+              0.0497
+            ]
+          ],
+          "wins_gt_1cm": 50,
+          "losses_gt_1cm": 19
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -8.1417,
+            -14.2548
+          ],
+          "macro_ci": [
+            [
+              -11.1834,
+              -0.5582
+            ],
+            [
+              -17.0151,
+              0.4707
+            ]
+          ],
+          "pooled": [
+            -17.2887,
+            -31.1809
+          ],
+          "pooled_ci": [
+            [
+              -23.5579,
+              -0.6822
+            ],
+            [
+              -37.2704,
+              -0.3774
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -21.1024,
+              -38.2436
+            ],
+            "japan_crossroad": [
+              -3.1079,
+              -4.757
+            ],
+            "thailand_street": [
+              -0.2149,
+              0.2361
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -6.6125,
+              -10.9419
+            ],
+            [
+              -8.4331,
+              -14.6063
+            ],
+            [
+              -6.665,
+              -10.5512
+            ],
+            [
+              -10.3732,
+              -19.441
+            ],
+            [
+              -8.6248,
+              -15.7338
+            ]
+          ],
+          "wins_gt_1cm": 61,
+          "losses_gt_1cm": 25
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -13.6413,
+            -24.8273
+          ],
+          "macro_ci": [
+            [
+              -17.532,
+              -1.1534
+            ],
+            [
+              -28.4277,
+              -4.9498
+            ]
+          ],
+          "pooled": [
+            -31.8626,
+            -55.5596
+          ],
+          "pooled_ci": [
+            [
+              -42.8633,
+              -1.0673
+            ],
+            [
+              -69.2402,
+              -4.8731
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -39.4904,
+              -68.3788
+            ],
+            "japan_crossroad": [
+              -2.6136,
+              -7.7236
+            ],
+            "thailand_street": [
+              1.18,
+              1.6205
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -12.3084,
+              -22.2754
+            ],
+            [
+              -14.6466,
+              -26.2423
+            ],
+            [
+              -11.6847,
+              -20.2019
+            ],
+            [
+              -15.7099,
+              -29.6481
+            ],
+            [
+              -13.8571,
+              -25.7688
+            ]
+          ],
+          "wins_gt_1cm": 63,
+          "losses_gt_1cm": 23
+        },
+        "cv_vs_social": {
+          "macro": [
+            -0.4485,
+            6.5402
+          ],
+          "macro_ci": [
+            [
+              -4.7789,
+              3.568
+            ],
+            [
+              -3.6986,
+              12.4003
+            ]
+          ],
+          "pooled": [
+            -2.1199,
+            5.5533
+          ],
+          "pooled_ci": [
+            [
+              -4.8298,
+              4.665
+            ],
+            [
+              -6.8718,
+              9.7177
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -2.6527,
+              5.5049
+            ],
+            "japan_crossroad": [
+              -4.8593,
+              -4.7156
+            ],
+            "thailand_street": [
+              6.1666,
+              18.8312
+            ]
+          },
+          "by_seed_macro": [
+            [
+              0.8845,
+              9.0921
+            ],
+            [
+              -1.4538,
+              5.1252
+            ],
+            [
+              1.5081,
+              11.1655
+            ],
+            [
+              -2.517,
+              1.7194
+            ],
+            [
+              -0.6642,
+              5.5986
+            ]
+          ],
+          "wins_gt_1cm": 51,
+          "losses_gt_1cm": 36
+        }
+      }
+    },
+    "car_no_ped": {
+      "n": 3,
+      "n_conditions": 2,
+      "conditions_by_site": {
+        "america_crossroad": 1,
+        "japan_crossroad": 1
+      },
+      "site_counts": {
+        "america_crossroad": 2,
+        "japan_crossroad": 1
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            34.721,
+            74.2884
+          ],
+          "pooled": [
+            30.1143,
+            68.757
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            39.1547,
+            83.5456
+          ],
+          "pooled": [
+            32.6114,
+            74.4037
+          ]
+        },
+        "solo": {
+          "macro": [
+            41.4959,
+            84.1803
+          ],
+          "pooled": [
+            36.7608,
+            77.4178
+          ]
+        },
+        "social": {
+          "macro": [
+            41.5668,
+            84.0133
+          ],
+          "pooled": [
+            36.5367,
+            76.722
+          ]
+        },
+        "cv": {
+          "macro": [
+            30.2444,
+            62.0334
+          ],
+          "pooled": [
+            24.6305,
+            53.3718
+          ]
+        },
+        "tuned": {
+          "macro": [
+            30.7171,
+            62.7981
+          ],
+          "pooled": [
+            25.1638,
+            54.2001
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -6.8458,
+            -9.7249
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -6.4224,
+            -7.965
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -5.5754,
+              -4.4452
+            ],
+            "japan_crossroad": [
+              -8.1162,
+              -15.0046
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -6.3271,
+              -7.9521
+            ],
+            [
+              -5.1899,
+              -6.2742
+            ],
+            [
+              -7.9924,
+              -12.1108
+            ],
+            [
+              -7.6959,
+              -11.1915
+            ],
+            [
+              -7.0241,
+              -11.096
+            ]
+          ],
+          "wins_gt_1cm": 2,
+          "losses_gt_1cm": 1
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -2.3412,
+            -0.6347
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -4.1494,
+            -3.0141
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -7.7657,
+              -7.7729
+            ],
+            "japan_crossroad": [
+              3.0833,
+              6.5036
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.7909,
+              -3.0794
+            ],
+            [
+              -2.3994,
+              -0.9033
+            ],
+            [
+              -0.2502,
+              2.7667
+            ],
+            [
+              -2.7856,
+              -1.0121
+            ],
+            [
+              -2.4799,
+              -0.9453
+            ]
+          ],
+          "wins_gt_1cm": 2,
+          "losses_gt_1cm": 1
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.0709,
+            -0.167
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -0.2241,
+            -0.6958
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -0.8141,
+              -1.7536
+            ],
+            "japan_crossroad": [
+              0.9559,
+              1.4196
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.355,
+              -3.008
+            ],
+            [
+              -0.8464,
+              -1.6631
+            ],
+            [
+              2.4505,
+              3.984
+            ],
+            [
+              0.677,
+              1.3527
+            ],
+            [
+              -0.5716,
+              -1.5004
+            ]
+          ],
+          "wins_gt_1cm": 1,
+          "losses_gt_1cm": 0
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -2.4121,
+            -0.4677
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -3.9253,
+            -2.3183
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -6.9516,
+              -6.0194
+            ],
+            "japan_crossroad": [
+              2.1274,
+              5.084
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.4359,
+              -0.0714
+            ],
+            [
+              -1.553,
+              0.7598
+            ],
+            [
+              -2.7008,
+              -1.2173
+            ],
+            [
+              -3.4626,
+              -2.3648
+            ],
+            [
+              -1.9083,
+              0.5552
+            ]
+          ],
+          "wins_gt_1cm": 1,
+          "losses_gt_1cm": 2
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -10.8497,
+            -21.2152
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -11.373,
+            -22.5219
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -12.4194,
+              -25.1353
+            ],
+            "japan_crossroad": [
+              -9.2801,
+              -17.2951
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -10.2924,
+              -19.8995
+            ],
+            [
+              -10.0109,
+              -19.5882
+            ],
+            [
+              -10.7314,
+              -20.772
+            ],
+            [
+              -12.0219,
+              -23.7336
+            ],
+            [
+              -11.1921,
+              -22.0828
+            ]
+          ],
+          "wins_gt_1cm": 3,
+          "losses_gt_1cm": 0
+        },
+        "cv_vs_social": {
+          "macro": [
+            -11.3224,
+            -21.9799
+          ],
+          "macro_ci": null,
+          "pooled": [
+            -11.9062,
+            -23.3502
+          ],
+          "pooled_ci": null,
+          "by_site": {
+            "america_crossroad": [
+              -13.0739,
+              -26.0909
+            ],
+            "japan_crossroad": [
+              -9.571,
+              -17.8688
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -10.765,
+              -20.6641
+            ],
+            [
+              -10.4835,
+              -20.3529
+            ],
+            [
+              -11.2041,
+              -21.5367
+            ],
+            [
+              -12.4946,
+              -24.4982
+            ],
+            [
+              -11.6648,
+              -22.8474
+            ]
+          ],
+          "wins_gt_1cm": 3,
+          "losses_gt_1cm": 0
+        }
+      }
+    },
+    "car_and_ped": {
+      "n": 96,
+      "n_conditions": 18,
+      "conditions_by_site": {
+        "america_crossroad": 6,
+        "italy_park": 3,
+        "japan_crossroad": 4,
+        "thailand_street": 5
+      },
+      "site_counts": {
+        "america_crossroad": 34,
+        "italy_park": 13,
+        "japan_crossroad": 32,
+        "thailand_street": 17
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            57.0256,
+            125.9027
+          ],
+          "pooled": [
+            64.0859,
+            137.403
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            58.7115,
+            130.6841
+          ],
+          "pooled": [
+            66.4666,
+            144.5536
+          ]
+        },
+        "solo": {
+          "macro": [
+            67.1441,
+            139.7845
+          ],
+          "pooled": [
+            77.9744,
+            156.7402
+          ]
+        },
+        "social": {
+          "macro": [
+            68.1135,
+            141.2595
+          ],
+          "pooled": [
+            78.5653,
+            157.8421
+          ]
+        },
+        "cv": {
+          "macro": [
+            65.7401,
+            148.2753
+          ],
+          "pooled": [
+            74.4348,
+            164.1124
+          ]
+        },
+        "tuned": {
+          "macro": [
+            57.603,
+            125.193
+          ],
+          "pooled": [
+            64.8429,
+            136.9448
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -11.0878,
+            -15.3568
+          ],
+          "macro_ci": [
+            [
+              -16.7213,
+              -0.4702
+            ],
+            [
+              -22.7644,
+              -1.8214
+            ]
+          ],
+          "pooled": [
+            -14.4794,
+            -20.4391
+          ],
+          "pooled_ci": [
+            [
+              -30.1922,
+              -0.1475
+            ],
+            [
+              -39.6732,
+              -2.381
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -36.2589,
+              -48.4594
+            ],
+            "italy_park": [
+              -4.0746,
+              -4.4514
+            ],
+            "japan_crossroad": [
+              -2.3963,
+              -7.4595
+            ],
+            "thailand_street": [
+              -1.6216,
+              -1.0568
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.992,
+              -13.6801
+            ],
+            [
+              -12.0669,
+              -17.4725
+            ],
+            [
+              -10.9182,
+              -14.2007
+            ],
+            [
+              -10.8757,
+              -14.3764
+            ],
+            [
+              -11.5864,
+              -17.0543
+            ]
+          ],
+          "wins_gt_1cm": 62,
+          "losses_gt_1cm": 23
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -8.4326,
+            -9.1004
+          ],
+          "macro_ci": [
+            [
+              -13.1671,
+              0.7409
+            ],
+            [
+              -14.2227,
+              1.2453
+            ]
+          ],
+          "pooled": [
+            -11.5078,
+            -12.1866
+          ],
+          "pooled_ci": [
+            [
+              -25.9106,
+              1.4858
+            ],
+            [
+              -26.6533,
+              1.7196
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -31.8491,
+              -32.1888
+            ],
+            "italy_park": [
+              -1.6344,
+              -3.0761
+            ],
+            "japan_crossroad": [
+              0.2381,
+              -1.0787
+            ],
+            "thailand_street": [
+              -0.4852,
+              -0.0579
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.5264,
+              -9.0257
+            ],
+            [
+              -8.151,
+              -8.6287
+            ],
+            [
+              -7.5708,
+              -7.4346
+            ],
+            [
+              -9.3096,
+              -10.9289
+            ],
+            [
+              -8.6054,
+              -9.484
+            ]
+          ],
+          "wins_gt_1cm": 45,
+          "losses_gt_1cm": 23
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.9693,
+            1.475
+          ],
+          "macro_ci": [
+            [
+              -0.5543,
+              3.4492
+            ],
+            [
+              -2.0418,
+              6.7985
+            ]
+          ],
+          "pooled": [
+            0.5909,
+            1.1019
+          ],
+          "pooled_ci": [
+            [
+              -1.3419,
+              3.5101
+            ],
+            [
+              -2.9091,
+              7.2252
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.9581,
+              -3.3604
+            ],
+            "italy_park": [
+              2.7373,
+              3.7401
+            ],
+            "japan_crossroad": [
+              2.3368,
+              5.1714
+            ],
+            "thailand_street": [
+              0.7614,
+              0.349
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.283,
+              -0.3595
+            ],
+            [
+              2.0728,
+              3.2468
+            ],
+            [
+              1.5955,
+              2.1417
+            ],
+            [
+              0.5389,
+              0.5266
+            ],
+            [
+              0.9224,
+              1.8195
+            ]
+          ],
+          "wins_gt_1cm": 30,
+          "losses_gt_1cm": 31
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -9.402,
+            -10.5754
+          ],
+          "macro_ci": [
+            [
+              -13.8008,
+              -0.8736
+            ],
+            [
+              -15.4699,
+              -1.2801
+            ]
+          ],
+          "pooled": [
+            -12.0987,
+            -13.2885
+          ],
+          "pooled_ci": [
+            [
+              -24.9765,
+              -0.6054
+            ],
+            [
+              -25.093,
+              -1.5444
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -29.891,
+              -28.8283
+            ],
+            "italy_park": [
+              -4.3717,
+              -6.8162
+            ],
+            "japan_crossroad": [
+              -2.0987,
+              -6.2501
+            ],
+            "thailand_street": [
+              -1.2465,
+              -0.4069
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -8.2434,
+              -8.6662
+            ],
+            [
+              -10.2238,
+              -11.8755
+            ],
+            [
+              -9.1663,
+              -9.5763
+            ],
+            [
+              -9.8484,
+              -11.4555
+            ],
+            [
+              -9.5278,
+              -11.3034
+            ]
+          ],
+          "wins_gt_1cm": 55,
+          "losses_gt_1cm": 23
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -10.5104,
+            -16.0665
+          ],
+          "macro_ci": [
+            [
+              -16.2149,
+              0.4464
+            ],
+            [
+              -23.0325,
+              -2.6626
+            ]
+          ],
+          "pooled": [
+            -13.7224,
+            -20.8973
+          ],
+          "pooled_ci": [
+            [
+              -29.7044,
+              1.062
+            ],
+            [
+              -40.8587,
+              -2.3622
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -34.8477,
+              -49.9589
+            ],
+            "italy_park": [
+              -4.2615,
+              -7.91
+            ],
+            "japan_crossroad": [
+              -1.8184,
+              -6.3972
+            ],
+            "thailand_street": [
+              -1.1141,
+              0.0001
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -9.6706,
+              -14.9098
+            ],
+            [
+              -11.5165,
+              -17.8304
+            ],
+            [
+              -9.936,
+              -14.6564
+            ],
+            [
+              -10.8102,
+              -16.4777
+            ],
+            [
+              -10.6189,
+              -16.4583
+            ]
+          ],
+          "wins_gt_1cm": 56,
+          "losses_gt_1cm": 26
+        },
+        "cv_vs_social": {
+          "macro": [
+            -2.3733,
+            7.0158
+          ],
+          "macro_ci": [
+            [
+              -7.8024,
+              4.3692
+            ],
+            [
+              -6.3778,
+              14.8012
+            ]
+          ],
+          "pooled": [
+            -4.1305,
+            6.2703
+          ],
+          "pooled_ci": [
+            [
+              -11.3958,
+              4.054
+            ],
+            [
+              -3.4505,
+              13.0507
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -13.4458,
+              8.9267
+            ],
+            "italy_park": [
+              4.2462,
+              15.8203
+            ],
+            "japan_crossroad": [
+              0.6951,
+              2.4266
+            ],
+            "thailand_street": [
+              -0.9887,
+              0.8897
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.5335,
+              8.1725
+            ],
+            [
+              -3.3794,
+              5.2519
+            ],
+            [
+              -1.7989,
+              8.426
+            ],
+            [
+              -2.6731,
+              6.6046
+            ],
+            [
+              -2.4818,
+              6.624
+            ]
+          ],
+          "wins_gt_1cm": 53,
+          "losses_gt_1cm": 31
+        }
+      }
+    },
+    "entire_outside_US": {
+      "n": 666,
+      "n_conditions": 15,
+      "conditions_by_site": {
+        "italy_park": 4,
+        "japan_crossroad": 5,
+        "thailand_street": 6
+      },
+      "site_counts": {
+        "italy_park": 84,
+        "japan_crossroad": 432,
+        "thailand_street": 150
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            31.626,
+            77.7532
+          ],
+          "pooled": [
+            30.0707,
+            73.2609
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            31.9454,
+            78.3312
+          ],
+          "pooled": [
+            30.8858,
+            74.9234
+          ]
+        },
+        "solo": {
+          "macro": [
+            33.9625,
+            80.3182
+          ],
+          "pooled": [
+            32.7861,
+            76.8056
+          ]
+        },
+        "social": {
+          "macro": [
+            34.698,
+            81.2171
+          ],
+          "pooled": [
+            34.0422,
+            78.7409
+          ]
+        },
+        "cv": {
+          "macro": [
+            32.928,
+            82.5589
+          ],
+          "pooled": [
+            31.0164,
+            76.9772
+          ]
+        },
+        "tuned": {
+          "macro": [
+            31.6789,
+            77.0167
+          ],
+          "pooled": [
+            30.4893,
+            73.3268
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -3.0719,
+            -3.464
+          ],
+          "macro_ci": [
+            [
+              -5.1077,
+              -0.9612
+            ],
+            [
+              -7.1759,
+              0.3925
+            ]
+          ],
+          "pooled": [
+            -3.9714,
+            -5.4799
+          ],
+          "pooled_ci": [
+            [
+              -6.9223,
+              -0.8645
+            ],
+            [
+              -10.8181,
+              0.4218
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              -3.8125,
+              -4.3954
+            ],
+            "japan_crossroad": [
+              -5.3697,
+              -8.4431
+            ],
+            "thailand_street": [
+              -0.0336,
+              2.4466
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.875,
+              -5.5838
+            ],
+            [
+              -3.2854,
+              -3.9539
+            ],
+            [
+              -3.2861,
+              -3.8182
+            ],
+            [
+              -2.6482,
+              -2.07
+            ],
+            [
+              -2.265,
+              -1.8939
+            ]
+          ],
+          "wins_gt_1cm": 398,
+          "losses_gt_1cm": 176
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -2.0171,
+            -1.987
+          ],
+          "macro_ci": [
+            [
+              -3.0112,
+              -0.7514
+            ],
+            [
+              -3.6703,
+              0.2637
+            ]
+          ],
+          "pooled": [
+            -1.9003,
+            -1.8822
+          ],
+          "pooled_ci": [
+            [
+              -3.1815,
+              -0.8428
+            ],
+            [
+              -3.9249,
+              -0.0492
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              -3.1966,
+              -3.9768
+            ],
+            "japan_crossroad": [
+              -2.0172,
+              -2.2052
+            ],
+            "thailand_street": [
+              -0.8375,
+              0.2211
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.0862,
+              -1.9397
+            ],
+            [
+              -1.992,
+              -2.0044
+            ],
+            [
+              -2.0816,
+              -2.2502
+            ],
+            [
+              -2.0344,
+              -1.826
+            ],
+            [
+              -1.8913,
+              -1.9146
+            ]
+          ],
+          "wins_gt_1cm": 309,
+          "losses_gt_1cm": 144
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.7355,
+            0.8989
+          ],
+          "macro_ci": [
+            [
+              -0.1654,
+              1.8761
+            ],
+            [
+              -0.8989,
+              3.0973
+            ]
+          ],
+          "pooled": [
+            1.2561,
+            1.9353
+          ],
+          "pooled_ci": [
+            [
+              -0.0848,
+              2.8736
+            ],
+            [
+              -0.5691,
+              4.8187
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              0.0329,
+              -0.2055
+            ],
+            "japan_crossroad": [
+              1.8005,
+              3.0879
+            ],
+            "thailand_street": [
+              0.3731,
+              -0.1856
+            ]
+          },
+          "by_seed_macro": [
+            [
+              1.1298,
+              2.1378
+            ],
+            [
+              0.5655,
+              0.4407
+            ],
+            [
+              0.9606,
+              1.1885
+            ],
+            [
+              0.4559,
+              0.3076
+            ],
+            [
+              0.5656,
+              0.4201
+            ]
+          ],
+          "wins_gt_1cm": 187,
+          "losses_gt_1cm": 256
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -2.7526,
+            -2.8859
+          ],
+          "macro_ci": [
+            [
+              -4.4436,
+              -1.256
+            ],
+            [
+              -5.6939,
+              -0.2522
+            ]
+          ],
+          "pooled": [
+            -3.1563,
+            -3.8175
+          ],
+          "pooled_ci": [
+            [
+              -5.9178,
+              -1.1272
+            ],
+            [
+              -8.5285,
+              -0.1943
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              -3.2294,
+              -3.7713
+            ],
+            "japan_crossroad": [
+              -3.8177,
+              -5.2932
+            ],
+            "thailand_street": [
+              -1.2105,
+              0.4067
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.216,
+              -4.0774
+            ],
+            [
+              -2.5575,
+              -2.4452
+            ],
+            [
+              -3.0421,
+              -3.4387
+            ],
+            [
+              -2.4903,
+              -2.1336
+            ],
+            [
+              -2.457,
+              -2.3347
+            ]
+          ],
+          "wins_gt_1cm": 351,
+          "losses_gt_1cm": 190
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -3.019,
+            -4.2004
+          ],
+          "macro_ci": [
+            [
+              -5.0135,
+              -1.2857
+            ],
+            [
+              -7.4995,
+              -1.6781
+            ]
+          ],
+          "pooled": [
+            -3.5529,
+            -5.4141
+          ],
+          "pooled_ci": [
+            [
+              -6.7698,
+              -1.1181
+            ],
+            [
+              -10.8709,
+              -1.6549
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              -3.6731,
+              -3.8199
+            ],
+            "japan_crossroad": [
+              -4.4329,
+              -6.9777
+            ],
+            "thailand_street": [
+              -0.9511,
+              -1.8038
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.5761,
+              -5.6169
+            ],
+            [
+              -2.7664,
+              -3.6863
+            ],
+            [
+              -3.1987,
+              -4.4787
+            ],
+            [
+              -2.8056,
+              -3.5695
+            ],
+            [
+              -2.7484,
+              -3.6507
+            ]
+          ],
+          "wins_gt_1cm": 359,
+          "losses_gt_1cm": 216
+        },
+        "cv_vs_social": {
+          "macro": [
+            -1.7699,
+            1.3418
+          ],
+          "macro_ci": [
+            [
+              -3.6072,
+              0.1728
+            ],
+            [
+              -2.3628,
+              5.265
+            ]
+          ],
+          "pooled": [
+            -3.0258,
+            -1.7637
+          ],
+          "pooled_ci": [
+            [
+              -5.754,
+              0.2807
+            ],
+            [
+              -6.4255,
+              5.1858
+            ]
+          ],
+          "by_site": {
+            "italy_park": [
+              -0.656,
+              4.8772
+            ],
+            "japan_crossroad": [
+              -4.4752,
+              -5.165
+            ],
+            "thailand_street": [
+              -0.1785,
+              4.3133
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.327,
+              -0.0746
+            ],
+            [
+              -1.5173,
+              1.8559
+            ],
+            [
+              -1.9496,
+              1.0635
+            ],
+            [
+              -1.5564,
+              1.9727
+            ],
+            [
+              -1.4993,
+              1.8916
+            ]
+          ],
+          "wins_gt_1cm": 373,
+          "losses_gt_1cm": 208
+        }
+      }
+    },
+    "short": {
+      "n": 1121,
+      "n_conditions": 21,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 3,
+        "japan_crossroad": 5,
+        "thailand_street": 6
+      },
+      "site_counts": {
+        "america_crossroad": 555,
+        "italy_park": 75,
+        "japan_crossroad": 372,
+        "thailand_street": 119
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            34.0334,
+            80.0038
+          ],
+          "pooled": [
+            38.7057,
+            86.0444
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            34.853,
+            82.0461
+          ],
+          "pooled": [
+            39.6954,
+            88.7345
+          ]
+        },
+        "solo": {
+          "macro": [
+            36.9112,
+            84.0138
+          ],
+          "pooled": [
+            41.9211,
+            91.1514
+          ]
+        },
+        "social": {
+          "macro": [
+            37.3066,
+            84.419
+          ],
+          "pooled": [
+            42.3986,
+            91.6902
+          ]
+        },
+        "cv": {
+          "macro": [
+            35.1322,
+            84.0724
+          ],
+          "pooled": [
+            40.0599,
+            90.683
+          ]
+        },
+        "tuned": {
+          "macro": [
+            34.7832,
+            82.652
+          ],
+          "pooled": [
+            39.6493,
+            89.3297
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -3.2732,
+            -4.4152
+          ],
+          "macro_ci": [
+            [
+              -4.1548,
+              -2.1209
+            ],
+            [
+              -6.0476,
+              -2.3275
+            ]
+          ],
+          "pooled": [
+            -3.6929,
+            -5.6458
+          ],
+          "pooled_ci": [
+            [
+              -4.668,
+              -2.2648
+            ],
+            [
+              -7.4354,
+              -2.8576
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -4.0314,
+              -6.5026
+            ],
+            "italy_park": [
+              -3.16,
+              -3.2301
+            ],
+            "japan_crossroad": [
+              -3.8064,
+              -6.0645
+            ],
+            "thailand_street": [
+              -2.095,
+              -1.8636
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.5693,
+              -5.0788
+            ],
+            [
+              -2.9804,
+              -3.7365
+            ],
+            [
+              -3.4093,
+              -4.7318
+            ],
+            [
+              -3.2446,
+              -4.2964
+            ],
+            [
+              -3.1624,
+              -4.2324
+            ]
+          ],
+          "wins_gt_1cm": 635,
+          "losses_gt_1cm": 328
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -2.0582,
+            -1.9677
+          ],
+          "macro_ci": [
+            [
+              -2.505,
+              -1.3627
+            ],
+            [
+              -2.4923,
+              -0.9498
+            ]
+          ],
+          "pooled": [
+            -2.2258,
+            -2.4169
+          ],
+          "pooled_ci": [
+            [
+              -3.1705,
+              -1.1631
+            ],
+            [
+              -3.6678,
+              -0.6705
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.2713,
+              -3.9898
+            ],
+            "italy_park": [
+              -2.4034,
+              -1.7796
+            ],
+            "japan_crossroad": [
+              -0.7701,
+              -0.4404
+            ],
+            "thailand_street": [
+              -1.7879,
+              -1.661
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.0367,
+              -1.8464
+            ],
+            [
+              -2.0013,
+              -1.8969
+            ],
+            [
+              -2.0375,
+              -2.0221
+            ],
+            [
+              -2.2186,
+              -2.0998
+            ],
+            [
+              -1.9968,
+              -1.9733
+            ]
+          ],
+          "wins_gt_1cm": 540,
+          "losses_gt_1cm": 281
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.3955,
+            0.4052
+          ],
+          "macro_ci": [
+            [
+              -0.257,
+              1.3062
+            ],
+            [
+              -0.787,
+              2.1024
+            ]
+          ],
+          "pooled": [
+            0.4774,
+            0.5389
+          ],
+          "pooled_ci": [
+            [
+              -0.3142,
+              1.6262
+            ],
+            [
+              -0.9339,
+              2.5705
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -0.372,
+              -1.039
+            ],
+            "italy_park": [
+              0.0263,
+              0.1802
+            ],
+            "japan_crossroad": [
+              2.0171,
+              3.447
+            ],
+            "thailand_street": [
+              -0.0895,
+              -0.9673
+            ]
+          },
+          "by_seed_macro": [
+            [
+              0.5939,
+              0.8467
+            ],
+            [
+              0.1879,
+              -0.1394
+            ],
+            [
+              0.6338,
+              0.9252
+            ],
+            [
+              0.1837,
+              0.2141
+            ],
+            [
+              0.3781,
+              0.1795
+            ]
+          ],
+          "wins_gt_1cm": 328,
+          "losses_gt_1cm": 317
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -2.4537,
+            -2.3729
+          ],
+          "macro_ci": [
+            [
+              -3.3659,
+              -1.5825
+            ],
+            [
+              -4.0522,
+              -0.8938
+            ]
+          ],
+          "pooled": [
+            -2.7032,
+            -2.9557
+          ],
+          "pooled_ci": [
+            [
+              -3.5467,
+              -1.6157
+            ],
+            [
+              -4.5309,
+              -1.1149
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -2.8992,
+              -2.9508
+            ],
+            "italy_park": [
+              -2.4297,
+              -1.9597
+            ],
+            "japan_crossroad": [
+              -2.7873,
+              -3.8875
+            ],
+            "thailand_street": [
+              -1.6984,
+              -0.6937
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.6307,
+              -2.6931
+            ],
+            [
+              -2.1892,
+              -1.7575
+            ],
+            [
+              -2.6713,
+              -2.9473
+            ],
+            [
+              -2.4023,
+              -2.3139
+            ],
+            [
+              -2.3749,
+              -2.1528
+            ]
+          ],
+          "wins_gt_1cm": 557,
+          "losses_gt_1cm": 355
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -2.5235,
+            -1.767
+          ],
+          "macro_ci": [
+            [
+              -3.5211,
+              -1.5489
+            ],
+            [
+              -3.7928,
+              -0.2698
+            ]
+          ],
+          "pooled": [
+            -2.7493,
+            -2.3606
+          ],
+          "pooled_ci": [
+            [
+              -3.6398,
+              -1.722
+            ],
+            [
+              -4.8019,
+              -0.5835
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -2.4868,
+              -1.0848
+            ],
+            "italy_park": [
+              -2.252,
+              -0.3049
+            ],
+            "japan_crossroad": [
+              -3.5398,
+              -5.3183
+            ],
+            "thailand_street": [
+              -1.8152,
+              -0.3601
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.811,
+              -2.3268
+            ],
+            [
+              -2.2387,
+              -1.1021
+            ],
+            [
+              -2.7254,
+              -2.2687
+            ],
+            [
+              -2.439,
+              -1.658
+            ],
+            [
+              -2.4033,
+              -1.4795
+            ]
+          ],
+          "wins_gt_1cm": 587,
+          "losses_gt_1cm": 386
+        },
+        "cv_vs_social": {
+          "macro": [
+            -2.1745,
+            -0.3467
+          ],
+          "macro_ci": [
+            [
+              -3.004,
+              -1.3839
+            ],
+            [
+              -2.4542,
+              1.3089
+            ]
+          ],
+          "pooled": [
+            -2.3387,
+            -1.0073
+          ],
+          "pooled_ci": [
+            [
+              -3.1893,
+              -1.5839
+            ],
+            [
+              -3.6838,
+              1.0836
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.8974,
+              0.5176
+            ],
+            "italy_park": [
+              -1.7788,
+              1.2962
+            ],
+            "japan_crossroad": [
+              -3.3108,
+              -4.4774
+            ],
+            "thailand_street": [
+              -1.7111,
+              1.2769
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.462,
+              -0.9064
+            ],
+            [
+              -1.8897,
+              0.3182
+            ],
+            [
+              -2.3764,
+              -0.8483
+            ],
+            [
+              -2.09,
+              -0.2376
+            ],
+            [
+              -2.0543,
+              -0.0591
+            ]
+          ],
+          "wins_gt_1cm": 598,
+          "losses_gt_1cm": 380
+        }
+      }
+    },
+    "long": {
+      "n": 361,
+      "n_conditions": 19,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 3,
+        "japan_crossroad": 5,
+        "thailand_street": 4
+      },
+      "site_counts": {
+        "america_crossroad": 261,
+        "italy_park": 9,
+        "japan_crossroad": 60,
+        "thailand_street": 31
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            71.7905,
+            149.0538
+          ],
+          "pooled": [
+            120.3793,
+            231.0747
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            73.5523,
+            153.3002
+          ],
+          "pooled": [
+            127.8192,
+            250.7167
+          ]
+        },
+        "solo": {
+          "macro": [
+            80.0289,
+            161.1516
+          ],
+          "pooled": [
+            136.0667,
+            255.2886
+          ]
+        },
+        "social": {
+          "macro": [
+            79.9315,
+            159.7797
+          ],
+          "pooled": [
+            134.1003,
+            251.4351
+          ]
+        },
+        "cv": {
+          "macro": [
+            85.5082,
+            186.402
+          ],
+          "pooled": [
+            147.0314,
+            299.2654
+          ]
+        },
+        "tuned": {
+          "macro": [
+            65.3118,
+            131.3568
+          ],
+          "pooled": [
+            106.695,
+            206.6441
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -8.1411,
+            -10.7259
+          ],
+          "macro_ci": [
+            [
+              -12.0434,
+              -1.929
+            ],
+            [
+              -17.627,
+              -0.2217
+            ]
+          ],
+          "pooled": [
+            -13.721,
+            -20.3604
+          ],
+          "pooled_ci": [
+            [
+              -17.5112,
+              -3.9844
+            ],
+            [
+              -26.3358,
+              -4.9682
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -16.1325,
+              -24.5995
+            ],
+            "italy_park": [
+              -9.2496,
+              -14.1058
+            ],
+            "japan_crossroad": [
+              -15.0616,
+              -23.1905
+            ],
+            "thailand_street": [
+              7.8794,
+              18.9921
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -7.8377,
+              -12.1013
+            ],
+            [
+              -11.9864,
+              -19.264
+            ],
+            [
+              -7.2895,
+              -8.4214
+            ],
+            [
+              -7.2558,
+              -6.3629
+            ],
+            [
+              -6.3358,
+              -7.48
+            ]
+          ],
+          "wins_gt_1cm": 242,
+          "losses_gt_1cm": 104
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -6.4766,
+            -7.8513
+          ],
+          "macro_ci": [
+            [
+              -10.2078,
+              -1.107
+            ],
+            [
+              -16.0455,
+              2.3905
+            ]
+          ],
+          "pooled": [
+            -8.2474,
+            -4.5718
+          ],
+          "pooled_ci": [
+            [
+              -10.502,
+              -2.4117
+            ],
+            [
+              -8.684,
+              -0.0538
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -9.1619,
+              -3.4171
+            ],
+            "italy_park": [
+              -9.8061,
+              -22.2874
+            ],
+            "japan_crossroad": [
+              -9.7492,
+              -13.1469
+            ],
+            "thailand_street": [
+              2.8108,
+              7.446
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -6.5786,
+              -6.7069
+            ],
+            [
+              -6.3685,
+              -8.6747
+            ],
+            [
+              -6.0752,
+              -7.7141
+            ],
+            [
+              -7.0335,
+              -8.6228
+            ],
+            [
+              -6.3271,
+              -7.5382
+            ]
+          ],
+          "wins_gt_1cm": 217,
+          "losses_gt_1cm": 111
+        },
+        "social_vs_solo": {
+          "macro": [
+            -0.0974,
+            -1.3719
+          ],
+          "macro_ci": [
+            [
+              -1.3844,
+              2.0529
+            ],
+            [
+              -4.1661,
+              3.7436
+            ]
+          ],
+          "pooled": [
+            -1.9664,
+            -3.8535
+          ],
+          "pooled_ci": [
+            [
+              -3.0073,
+              0.4151
+            ],
+            [
+              -5.6114,
+              0.2973
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.0832,
+              -5.7444
+            ],
+            "italy_park": [
+              0.0875,
+              -3.4197
+            ],
+            "japan_crossroad": [
+              0.4573,
+              0.8615
+            ],
+            "thailand_street": [
+              2.1488,
+              2.8151
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.4425,
+              -1.7293
+            ],
+            [
+              2.0009,
+              1.9476
+            ],
+            [
+              -0.1288,
+              -2.6374
+            ],
+            [
+              -0.5532,
+              -2.8225
+            ],
+            [
+              -0.3634,
+              -1.6177
+            ]
+          ],
+          "wins_gt_1cm": 193,
+          "losses_gt_1cm": 85
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -6.3792,
+            -6.4795
+          ],
+          "macro_ci": [
+            [
+              -10.035,
+              -1.1186
+            ],
+            [
+              -14.3436,
+              3.8045
+            ]
+          ],
+          "pooled": [
+            -6.281,
+            -0.7184
+          ],
+          "pooled_ci": [
+            [
+              -8.571,
+              -1.6592
+            ],
+            [
+              -8.2698,
+              3.0038
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -6.0787,
+              2.3273
+            ],
+            "italy_park": [
+              -9.8936,
+              -18.8677
+            ],
+            "japan_crossroad": [
+              -10.2065,
+              -14.0084
+            ],
+            "thailand_street": [
+              0.6621,
+              4.6309
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.1362,
+              -4.9776
+            ],
+            [
+              -8.3695,
+              -10.6223
+            ],
+            [
+              -5.9464,
+              -5.0767
+            ],
+            [
+              -6.4802,
+              -5.8004
+            ],
+            [
+              -5.9637,
+              -5.9205
+            ]
+          ],
+          "wins_gt_1cm": 213,
+          "losses_gt_1cm": 126
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -14.6197,
+            -28.4229
+          ],
+          "macro_ci": [
+            [
+              -19.2995,
+              -4.0154
+            ],
+            [
+              -35.9608,
+              -11.8408
+            ]
+          ],
+          "pooled": [
+            -27.4053,
+            -44.7911
+          ],
+          "pooled_ci": [
+            [
+              -37.7184,
+              -2.5178
+            ],
+            [
+              -60.3959,
+              -9.4493
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -35.3594,
+              -55.969
+            ],
+            "italy_park": [
+              -15.5154,
+              -33.1112
+            ],
+            "japan_crossroad": [
+              -9.9701,
+              -17.2659
+            ],
+            "thailand_street": [
+              2.3662,
+              -7.3454
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -13.7785,
+              -28.3361
+            ],
+            [
+              -16.8603,
+              -33.0032
+            ],
+            [
+              -13.2741,
+              -25.0611
+            ],
+            [
+              -14.8587,
+              -27.8889
+            ],
+            [
+              -14.3267,
+              -27.8251
+            ]
+          ],
+          "wins_gt_1cm": 224,
+          "losses_gt_1cm": 122
+        },
+        "cv_vs_social": {
+          "macro": [
+            5.5767,
+            26.6223
+          ],
+          "macro_ci": [
+            [
+              -2.051,
+              11.381
+            ],
+            [
+              4.5177,
+              39.6153
+            ]
+          ],
+          "pooled": [
+            12.9311,
+            47.8303
+          ],
+          "pooled_ci": [
+            [
+              -5.7884,
+              20.9309
+            ],
+            [
+              -4.1627,
+              70.6284
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              19.5964,
+              65.2297
+            ],
+            "italy_park": [
+              8.7009,
+              34.7191
+            ],
+            "japan_crossroad": [
+              -11.695,
+              -9.4284
+            ],
+            "thailand_street": [
+              5.7045,
+              15.9689
+            ]
+          },
+          "by_seed_macro": [
+            [
+              6.4179,
+              26.7091
+            ],
+            [
+              3.3361,
+              22.042
+            ],
+            [
+              6.9223,
+              29.9841
+            ],
+            [
+              5.3376,
+              27.1563
+            ],
+            [
+              5.8697,
+              27.2201
+            ]
+          ],
+          "wins_gt_1cm": 165,
+          "losses_gt_1cm": 188
+        }
+      }
+    },
+    "no_complete_ped": {
+      "n": 69,
+      "n_conditions": 18,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 3,
+        "japan_crossroad": 5,
+        "thailand_street": 3
+      },
+      "site_counts": {
+        "america_crossroad": 37,
+        "italy_park": 18,
+        "japan_crossroad": 10,
+        "thailand_street": 4
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            34.3135,
+            83.8832
+          ],
+          "pooled": [
+            32.4803,
+            75.301
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            35.8047,
+            88.4148
+          ],
+          "pooled": [
+            33.5698,
+            78.6028
+          ]
+        },
+        "solo": {
+          "macro": [
+            39.4701,
+            93.9647
+          ],
+          "pooled": [
+            37.2891,
+            84.7273
+          ]
+        },
+        "social": {
+          "macro": [
+            38.0894,
+            90.0752
+          ],
+          "pooled": [
+            36.4644,
+            82.4481
+          ]
+        },
+        "cv": {
+          "macro": [
+            34.3276,
+            83.4453
+          ],
+          "pooled": [
+            33.2991,
+            76.9692
+          ]
+        },
+        "tuned": {
+          "macro": [
+            36.6811,
+            85.2098
+          ],
+          "pooled": [
+            33.468,
+            75.51
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -3.7759,
+            -6.192
+          ],
+          "macro_ci": [
+            [
+              -5.7969,
+              -0.7839
+            ],
+            [
+              -10.1888,
+              -0.0273
+            ]
+          ],
+          "pooled": [
+            -3.9841,
+            -7.1471
+          ],
+          "pooled_ci": [
+            [
+              -5.9034,
+              -1.7267
+            ],
+            [
+              -11.142,
+              -2.3251
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.7229,
+              -11.4562
+            ],
+            "italy_park": [
+              -0.8238,
+              -1.0409
+            ],
+            "japan_crossroad": [
+              -2.3503,
+              -0.2421
+            ],
+            "thailand_street": [
+              -6.2067,
+              -12.0288
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.3742,
+              -6.5871
+            ],
+            [
+              -3.2337,
+              -4.9443
+            ],
+            [
+              -4.8327,
+              -8.8637
+            ],
+            [
+              -2.3903,
+              -3.4228
+            ],
+            [
+              -4.0487,
+              -7.142
+            ]
+          ],
+          "wins_gt_1cm": 40,
+          "losses_gt_1cm": 14
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -3.6655,
+            -5.5499
+          ],
+          "macro_ci": [
+            [
+              -5.1857,
+              -1.1646
+            ],
+            [
+              -8.5188,
+              -0.7222
+            ]
+          ],
+          "pooled": [
+            -3.7193,
+            -6.1245
+          ],
+          "pooled_ci": [
+            [
+              -6.5131,
+              -1.0566
+            ],
+            [
+              -12.524,
+              -0.3602
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.6896,
+              -10.5185
+            ],
+            "italy_park": [
+              -0.1897,
+              0.5094
+            ],
+            "japan_crossroad": [
+              -1.2615,
+              1.0313
+            ],
+            "thailand_street": [
+              -7.5211,
+              -13.2219
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.8529,
+              -5.5735
+            ],
+            [
+              -3.5543,
+              -5.2997
+            ],
+            [
+              -3.2951,
+              -5.0896
+            ],
+            [
+              -3.4993,
+              -4.8628
+            ],
+            [
+              -4.1257,
+              -6.924
+            ]
+          ],
+          "wins_gt_1cm": 42,
+          "losses_gt_1cm": 11
+        },
+        "social_vs_solo": {
+          "macro": [
+            -1.3807,
+            -3.8895
+          ],
+          "macro_ci": [
+            [
+              -2.404,
+              -0.5591
+            ],
+            [
+              -6.4513,
+              -1.6425
+            ]
+          ],
+          "pooled": [
+            -0.8247,
+            -2.2792
+          ],
+          "pooled_ci": [
+            [
+              -1.3081,
+              -0.3581
+            ],
+            [
+              -3.9,
+              -0.8783
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -0.7779,
+              -1.6915
+            ],
+            "italy_park": [
+              -0.2484,
+              -1.2922
+            ],
+            "japan_crossroad": [
+              -0.9435,
+              -3.5203
+            ],
+            "thailand_street": [
+              -3.5529,
+              -9.054
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -1.1261,
+              -4.2909
+            ],
+            [
+              -1.829,
+              -4.9846
+            ],
+            [
+              0.001,
+              -0.9703
+            ],
+            [
+              -2.7169,
+              -6.0054
+            ],
+            [
+              -1.2324,
+              -3.1963
+            ]
+          ],
+          "wins_gt_1cm": 19,
+          "losses_gt_1cm": 7
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -2.2848,
+            -1.6604
+          ],
+          "macro_ci": [
+            [
+              -3.7905,
+              0.1073
+            ],
+            [
+              -4.588,
+              3.1138
+            ]
+          ],
+          "pooled": [
+            -2.8946,
+            -3.8453
+          ],
+          "pooled_ci": [
+            [
+              -5.4738,
+              -0.3739
+            ],
+            [
+              -9.8199,
+              2.1242
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -4.9117,
+              -8.827
+            ],
+            "italy_park": [
+              0.0587,
+              1.8016
+            ],
+            "japan_crossroad": [
+              -0.3179,
+              4.5517
+            ],
+            "thailand_street": [
+              -3.9681,
+              -4.1679
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.7268,
+              -1.2826
+            ],
+            [
+              -1.7253,
+              -0.3151
+            ],
+            [
+              -3.296,
+              -4.1193
+            ],
+            [
+              -0.7824,
+              1.1426
+            ],
+            [
+              -2.8933,
+              -3.7277
+            ]
+          ],
+          "wins_gt_1cm": 37,
+          "losses_gt_1cm": 19
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -1.4084,
+            -4.8654
+          ],
+          "macro_ci": [
+            [
+              -4.6213,
+              4.0296
+            ],
+            [
+              -10.2843,
+              3.6665
+            ]
+          ],
+          "pooled": [
+            -2.9964,
+            -6.9381
+          ],
+          "pooled_ci": [
+            [
+              -5.2527,
+              -0.2981
+            ],
+            [
+              -11.3814,
+              -1.5744
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.1452,
+              -10.6365
+            ],
+            "italy_park": [
+              -0.7683,
+              -1.1615
+            ],
+            "japan_crossroad": [
+              -0.611,
+              -5.6028
+            ],
+            "thailand_street": [
+              0.891,
+              -2.0606
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.0086,
+              -4.9959
+            ],
+            [
+              -0.9335,
+              -3.666
+            ],
+            [
+              -2.2739,
+              -7.1083
+            ],
+            [
+              -0.002,
+              -2.2118
+            ],
+            [
+              -1.8239,
+              -6.345
+            ]
+          ],
+          "wins_gt_1cm": 37,
+          "losses_gt_1cm": 17
+        },
+        "cv_vs_social": {
+          "macro": [
+            -3.7618,
+            -6.6298
+          ],
+          "macro_ci": [
+            [
+              -5.8024,
+              -0.8382
+            ],
+            [
+              -11.7742,
+              0.8168
+            ]
+          ],
+          "pooled": [
+            -3.1653,
+            -5.4789
+          ],
+          "pooled_ci": [
+            [
+              -4.8531,
+              -1.1184
+            ],
+            [
+              -9.3722,
+              -0.4477
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -4.1303,
+              -8.4451
+            ],
+            "italy_park": [
+              -0.852,
+              -0.8434
+            ],
+            "japan_crossroad": [
+              -1.6648,
+              3.0888
+            ],
+            "thailand_street": [
+              -8.4002,
+              -20.3195
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.3621,
+              -6.7603
+            ],
+            [
+              -3.2869,
+              -5.4304
+            ],
+            [
+              -4.6273,
+              -8.8727
+            ],
+            [
+              -2.3554,
+              -3.9762
+            ],
+            [
+              -4.1774,
+              -8.1094
+            ]
+          ],
+          "wins_gt_1cm": 42,
+          "losses_gt_1cm": 14
+        }
+      }
+    },
+    "complete_ped": {
+      "n": 1413,
+      "n_conditions": 21,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 3,
+        "japan_crossroad": 5,
+        "thailand_street": 6
+      },
+      "site_counts": {
+        "america_crossroad": 779,
+        "italy_park": 66,
+        "japan_crossroad": 422,
+        "thailand_street": 146
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            45.1315,
+            100.2626
+          ],
+          "pooled": [
+            59.8761,
+            123.6221
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            46.3584,
+            103.3242
+          ],
+          "pooled": [
+            62.5088,
+            130.6132
+          ]
+        },
+        "solo": {
+          "macro": [
+            49.3175,
+            105.9193
+          ],
+          "pooled": [
+            66.2001,
+            133.3996
+          ]
+        },
+        "social": {
+          "macro": [
+            49.6161,
+            106.1214
+          ],
+          "pooled": [
+            66.1167,
+            132.9539
+          ]
+        },
+        "cv": {
+          "macro": [
+            49.6943,
+            113.2938
+          ],
+          "pooled": [
+            67.7196,
+            144.6423
+          ]
+        },
+        "tuned": {
+          "macro": [
+            43.775,
+            98.0285
+          ],
+          "pooled": [
+            57.0803,
+            119.9766
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -4.4847,
+            -5.8588
+          ],
+          "macro_ci": [
+            [
+              -5.9978,
+              -2.3616
+            ],
+            [
+              -8.5922,
+              -2.1639
+            ]
+          ],
+          "pooled": [
+            -6.2407,
+            -9.3318
+          ],
+          "pooled_ci": [
+            [
+              -8.4547,
+              -2.6559
+            ],
+            [
+              -12.8815,
+              -3.286
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -8.0055,
+              -12.3306
+            ],
+            "italy_park": [
+              -4.6276,
+              -5.3102
+            ],
+            "japan_crossroad": [
+              -5.4412,
+              -8.6374
+            ],
+            "thailand_street": [
+              0.1355,
+              2.8432
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.3641,
+              -6.0038
+            ],
+            [
+              -5.2139,
+              -7.4179
+            ],
+            [
+              -4.3022,
+              -5.2996
+            ],
+            [
+              -4.5786,
+              -5.6447
+            ],
+            [
+              -3.9647,
+              -4.9279
+            ]
+          ],
+          "wins_gt_1cm": 837,
+          "losses_gt_1cm": 418
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -2.959,
+            -2.5952
+          ],
+          "macro_ci": [
+            [
+              -3.6823,
+              -1.6329
+            ],
+            [
+              -3.7171,
+              -0.7291
+            ]
+          ],
+          "pooled": [
+            -3.6913,
+            -2.7864
+          ],
+          "pooled_ci": [
+            [
+              -5.2268,
+              -1.5344
+            ],
+            [
+              -3.9687,
+              -0.8717
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.1301,
+              -3.4878
+            ],
+            "italy_park": [
+              -4.0166,
+              -5.2004
+            ],
+            "japan_crossroad": [
+              -2.0351,
+              -2.2819
+            ],
+            "thailand_street": [
+              -0.6544,
+              0.5894
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.9787,
+              -2.2229
+            ],
+            [
+              -2.8652,
+              -2.7634
+            ],
+            [
+              -2.8202,
+              -2.518
+            ],
+            [
+              -3.3391,
+              -3.2322
+            ],
+            [
+              -2.792,
+              -2.2394
+            ]
+          ],
+          "wins_gt_1cm": 715,
+          "losses_gt_1cm": 381
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.2987,
+            0.2021
+          ],
+          "macro_ci": [
+            [
+              -0.3539,
+              1.4825
+            ],
+            [
+              -1.0217,
+              2.5464
+            ]
+          ],
+          "pooled": [
+            -0.0833,
+            -0.4457
+          ],
+          "pooled_ci": [
+            [
+              -0.9935,
+              1.4606
+            ],
+            [
+              -2.0554,
+              2.2959
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.2611,
+              -2.5845
+            ],
+            "italy_park": [
+              0.1096,
+              0.0908
+            ],
+            "japan_crossroad": [
+              1.8655,
+              3.2445
+            ],
+            "thailand_street": [
+              0.4806,
+              0.0574
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.1435,
+              -0.1608
+            ],
+            [
+              0.7395,
+              0.7106
+            ],
+            [
+              0.4859,
+              0.3666
+            ],
+            [
+              0.1455,
+              0.0094
+            ],
+            [
+              0.2659,
+              0.0845
+            ]
+          ],
+          "wins_gt_1cm": 502,
+          "losses_gt_1cm": 395
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -3.2577,
+            -2.7972
+          ],
+          "macro_ci": [
+            [
+              -4.5787,
+              -1.9218
+            ],
+            [
+              -4.996,
+              -1.055
+            ]
+          ],
+          "pooled": [
+            -3.6079,
+            -2.3407
+          ],
+          "pooled_ci": [
+            [
+              -4.9235,
+              -1.6238
+            ],
+            [
+              -4.9613,
+              -0.5348
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -3.8689,
+              -0.9033
+            ],
+            "italy_park": [
+              -4.1262,
+              -5.2912
+            ],
+            "japan_crossroad": [
+              -3.9007,
+              -5.5265
+            ],
+            "thailand_street": [
+              -1.135,
+              0.5321
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.8351,
+              -2.0622
+            ],
+            [
+              -3.6047,
+              -3.474
+            ],
+            [
+              -3.3061,
+              -2.8845
+            ],
+            [
+              -3.4846,
+              -3.2415
+            ],
+            [
+              -3.0579,
+              -2.3239
+            ]
+          ],
+          "wins_gt_1cm": 733,
+          "losses_gt_1cm": 462
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -5.8412,
+            -8.0929
+          ],
+          "macro_ci": [
+            [
+              -7.6991,
+              -2.4859
+            ],
+            [
+              -11.044,
+              -3.2023
+            ]
+          ],
+          "pooled": [
+            -9.0364,
+            -12.9774
+          ],
+          "pooled_ci": [
+            [
+              -13.4758,
+              -2.3577
+            ],
+            [
+              -19.3431,
+              -3.303
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -13.3743,
+              -19.0198
+            ],
+            "italy_park": [
+              -4.4653,
+              -4.5449
+            ],
+            "japan_crossroad": [
+              -4.5235,
+              -7.0102
+            ],
+            "thailand_street": [
+              -1.0016,
+              -1.7967
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.6591,
+              -8.0097
+            ],
+            [
+              -6.2718,
+              -8.887
+            ],
+            [
+              -5.6183,
+              -7.559
+            ],
+            [
+              -6.0141,
+              -8.3692
+            ],
+            [
+              -5.6426,
+              -7.6395
+            ]
+          ],
+          "wins_gt_1cm": 774,
+          "losses_gt_1cm": 491
+        },
+        "cv_vs_social": {
+          "macro": [
+            0.0781,
+            7.1724
+          ],
+          "macro_ci": [
+            [
+              -2.5178,
+              1.5302
+            ],
+            [
+              -0.2409,
+              10.4266
+            ]
+          ],
+          "pooled": [
+            1.6029,
+            11.6884
+          ],
+          "pooled_ci": [
+            [
+              -3.6361,
+              5.003
+            ],
+            [
+              -3.0869,
+              22.2845
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              5.4101,
+              22.6248
+            ],
+            "italy_park": [
+              -0.6025,
+              6.4374
+            ],
+            "japan_crossroad": [
+              -4.5418,
+              -5.3606
+            ],
+            "thailand_street": [
+              0.0467,
+              4.9882
+            ]
+          },
+          "by_seed_macro": [
+            [
+              0.2602,
+              7.2556
+            ],
+            [
+              -0.3525,
+              6.3784
+            ],
+            [
+              0.301,
+              7.7063
+            ],
+            [
+              -0.0948,
+              6.8961
+            ],
+            [
+              0.2767,
+              7.6258
+            ]
+          ],
+          "wins_gt_1cm": 721,
+          "losses_gt_1cm": 554
+        }
+      }
+    },
+    "two_complete_peds": {
+      "n": 1285,
+      "n_conditions": 21,
+      "conditions_by_site": {
+        "america_crossroad": 7,
+        "italy_park": 3,
+        "japan_crossroad": 5,
+        "thailand_street": 6
+      },
+      "site_counts": {
+        "america_crossroad": 706,
+        "italy_park": 53,
+        "japan_crossroad": 395,
+        "thailand_street": 131
+      },
+      "models": {
+        "ip": {
+          "macro": [
+            46.4875,
+            102.7433
+          ],
+          "pooled": [
+            62.4428,
+            127.9941
+          ]
+        },
+        "pure_motion": {
+          "macro": [
+            47.7462,
+            105.8782
+          ],
+          "pooled": [
+            65.1043,
+            135.0434
+          ]
+        },
+        "solo": {
+          "macro": [
+            50.8989,
+            108.6496
+          ],
+          "pooled": [
+            68.9427,
+            137.9162
+          ]
+        },
+        "social": {
+          "macro": [
+            51.1071,
+            108.666
+          ],
+          "pooled": [
+            68.8312,
+            137.4196
+          ]
+        },
+        "cv": {
+          "macro": [
+            51.1248,
+            116.0936
+          ],
+          "pooled": [
+            70.7711,
+            150.2856
+          ]
+        },
+        "tuned": {
+          "macro": [
+            45.04,
+            100.4942
+          ],
+          "pooled": [
+            59.2722,
+            123.8881
+          ]
+        }
+      },
+      "comparisons": {
+        "ip_vs_social": {
+          "macro": [
+            -4.6196,
+            -5.9227
+          ],
+          "macro_ci": [
+            [
+              -6.3938,
+              -2.1457
+            ],
+            [
+              -9.1867,
+              -1.5466
+            ]
+          ],
+          "pooled": [
+            -6.3884,
+            -9.4255
+          ],
+          "pooled_ci": [
+            [
+              -8.7711,
+              -2.1816
+            ],
+            [
+              -13.2747,
+              -2.2109
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -8.2894,
+              -12.5974
+            ],
+            "italy_park": [
+              -5.4272,
+              -6.6986
+            ],
+            "japan_crossroad": [
+              -5.4746,
+              -8.6637
+            ],
+            "thailand_street": [
+              0.7128,
+              4.269
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -4.4181,
+              -5.9373
+            ],
+            [
+              -5.4119,
+              -7.5878
+            ],
+            [
+              -4.4427,
+              -5.3072
+            ],
+            [
+              -4.853,
+              -6.0282
+            ],
+            [
+              -3.9722,
+              -4.7529
+            ]
+          ],
+          "wins_gt_1cm": 752,
+          "losses_gt_1cm": 399
+        },
+        "pure_motion_vs_solo": {
+          "macro": [
+            -3.1526,
+            -2.7714
+          ],
+          "macro_ci": [
+            [
+              -3.9154,
+              -1.5617
+            ],
+            [
+              -3.9803,
+              -0.3767
+            ]
+          ],
+          "pooled": [
+            -3.8384,
+            -2.8728
+          ],
+          "pooled_ci": [
+            [
+              -5.5451,
+              -1.3573
+            ],
+            [
+              -4.2065,
+              -0.5647
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -5.4079,
+              -3.6798
+            ],
+            "italy_park": [
+              -4.6049,
+              -5.9943
+            ],
+            "japan_crossroad": [
+              -2.0075,
+              -2.2388
+            ],
+            "thailand_street": [
+              -0.5903,
+              0.8275
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -3.1904,
+              -2.3916
+            ],
+            [
+              -3.0264,
+              -2.8724
+            ],
+            [
+              -2.9776,
+              -2.6115
+            ],
+            [
+              -3.626,
+              -3.6199
+            ],
+            [
+              -2.9429,
+              -2.3613
+            ]
+          ],
+          "wins_gt_1cm": 641,
+          "losses_gt_1cm": 364
+        },
+        "social_vs_solo": {
+          "macro": [
+            0.2082,
+            0.0164
+          ],
+          "macro_ci": [
+            [
+              -0.5024,
+              2.8639
+            ],
+            [
+              -1.3006,
+              5.6239
+            ]
+          ],
+          "pooled": [
+            -0.1115,
+            -0.4967
+          ],
+          "pooled_ci": [
+            [
+              -1.0919,
+              1.6354
+            ],
+            [
+              -2.2699,
+              2.619
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -1.3431,
+              -2.7015
+            ],
+            "italy_park": [
+              -0.0496,
+              -0.0881
+            ],
+            "japan_crossroad": [
+              1.9546,
+              3.4079
+            ],
+            "thailand_street": [
+              0.2709,
+              -0.5527
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -0.336,
+              -0.4804
+            ],
+            [
+              0.7288,
+              0.6874
+            ],
+            [
+              0.4939,
+              0.352
+            ],
+            [
+              -0.013,
+              -0.3373
+            ],
+            [
+              0.1673,
+              -0.1398
+            ]
+          ],
+          "wins_gt_1cm": 466,
+          "losses_gt_1cm": 365
+        },
+        "pure_motion_vs_social": {
+          "macro": [
+            -3.3609,
+            -2.7877
+          ],
+          "macro_ci": [
+            [
+              -5.1059,
+              -1.805
+            ],
+            [
+              -6.3896,
+              -0.6833
+            ]
+          ],
+          "pooled": [
+            -3.7269,
+            -2.3762
+          ],
+          "pooled_ci": [
+            [
+              -5.1575,
+              -1.3661
+            ],
+            [
+              -5.2342,
+              -0.0962
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -4.0648,
+              -0.9784
+            ],
+            "italy_park": [
+              -4.5553,
+              -5.9061
+            ],
+            "japan_crossroad": [
+              -3.9621,
+              -5.6467
+            ],
+            "thailand_street": [
+              -0.8612,
+              1.3802
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -2.8543,
+              -1.9113
+            ],
+            [
+              -3.7552,
+              -3.5598
+            ],
+            [
+              -3.4715,
+              -2.9635
+            ],
+            [
+              -3.613,
+              -3.2826
+            ],
+            [
+              -3.1102,
+              -2.2215
+            ]
+          ],
+          "wins_gt_1cm": 655,
+          "losses_gt_1cm": 436
+        },
+        "tuned_vs_social": {
+          "macro": [
+            -6.067,
+            -8.1718
+          ],
+          "macro_ci": [
+            [
+              -8.1001,
+              -2.3883
+            ],
+            [
+              -11.5356,
+              -2.4813
+            ]
+          ],
+          "pooled": [
+            -9.559,
+            -13.5314
+          ],
+          "pooled_ci": [
+            [
+              -14.0627,
+              -2.1549
+            ],
+            [
+              -20.0215,
+              -2.6239
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              -14.2873,
+              -20.0109
+            ],
+            "italy_park": [
+              -4.4151,
+              -3.8935
+            ],
+            "japan_crossroad": [
+              -4.6718,
+              -7.2093
+            ],
+            "thailand_street": [
+              -0.894,
+              -1.5734
+            ]
+          },
+          "by_seed_macro": [
+            [
+              -5.816,
+              -7.9874
+            ],
+            [
+              -6.5611,
+              -9.0961
+            ],
+            [
+              -5.8855,
+              -7.7042
+            ],
+            [
+              -6.2456,
+              -8.4535
+            ],
+            [
+              -5.827,
+              -7.6177
+            ]
+          ],
+          "wins_gt_1cm": 691,
+          "losses_gt_1cm": 466
+        },
+        "cv_vs_social": {
+          "macro": [
+            0.0177,
+            7.4276
+          ],
+          "macro_ci": [
+            [
+              -3.0497,
+              1.6851
+            ],
+            [
+              -1.0501,
+              10.8942
+            ]
+          ],
+          "pooled": [
+            1.9399,
+            12.866
+          ],
+          "pooled_ci": [
+            [
+              -3.6252,
+              5.3197
+            ],
+            [
+              -2.92,
+              23.4688
+            ]
+          ],
+          "by_site": {
+            "america_crossroad": [
+              6.2597,
+              25.2884
+            ],
+            "italy_park": [
+              -1.4564,
+              5.1302
+            ],
+            "japan_crossroad": [
+              -4.6567,
+              -5.6814
+            ],
+            "thailand_street": [
+              -0.0757,
+              4.9731
+            ]
+          },
+          "by_seed_macro": [
+            [
+              0.2687,
+              7.612
+            ],
+            [
+              -0.4763,
+              6.5032
+            ],
+            [
+              0.1992,
+              7.8952
+            ],
+            [
+              -0.1608,
+              7.1458
+            ],
+            [
+              0.2577,
+              7.9817
+            ]
+          ],
+          "wins_gt_1cm": 636,
+          "losses_gt_1cm": 525
+        }
+      }
+    }
+  }
+}
